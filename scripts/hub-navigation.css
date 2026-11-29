@@ -1,5 +1,5 @@
 /* Shared top-level tabs: macro, regional retail and industry. */
-body.industry-hub{--hub-columns:5}
+
 
 body.site-page:is(.macro-hub,.industry-hub) :is(#macro-navigation,#sector-tabs).hub-navigation{
  display:grid!important;grid-template-columns:repeat(var(--hub-columns,4),minmax(0,1fr))!important;
@@ -35,3 +35,17 @@ body.site-page:is(.macro-hub,.industry-hub) .hub-navigation .industry-sector-ico
 html{scrollbar-gutter:stable}
 
 body.site-page:is(.macro-hub,.industry-hub) .hub-navigation>:is(a,button):focus-visible{outline:2px solid var(--site-accent);outline-offset:-2px}
+
+/* Size industry tabs from their actual count. */
+body.site-page.industry-hub #sector-tabs.hub-navigation {
+ grid-template-columns:none!important;
+ grid-auto-flow:column;
+ grid-auto-columns:minmax(0,1fr);
+}
+@media(max-width:520px){
+ body.site-page.industry-hub #sector-tabs.hub-navigation {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row;
+  height:auto;
+ }
+}
