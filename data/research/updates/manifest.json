@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-11-28T23:02:39.225Z",
+  "syncedAt": "2026-11-29T05:01:42.311Z",
   "sourceGroup": "88888142214212",
   "sourceName": "水木调研纪要-2.0",
-  "coverageFrom": "2026-11-28T17:28:27.855+0800",
-  "coverageTo": "2026-11-28T22:50:56.178+0800",
-  "oldestFetched": "2026-11-28T15:05:27.642+0800",
+  "coverageFrom": "2026-11-28T22:50:56.178+0800",
+  "coverageTo": "2026-11-29T12:53:26.580+0800",
+  "oldestFetched": "2026-11-28T22:50:42.069+0800",
   "fetchedTopics": 30,
   "files": {
     "views": [
@@ -247,6 +247,7 @@
       "data/research/updates/2026-10-14-1258-views.csv"
     ],
     "all_views": [
+      "data/research/updates/2026-11-29-125720-all_views-000.csv",
       "data/research/updates/2026-11-29-070027-all_views-000.csv",
       "data/research/updates/2026-11-28-190436-all_views-000.csv",
       "data/research/updates/2026-11-28-160459-all_views-000.csv",
@@ -698,12 +699,12 @@
   },
   "counts": {
     "views": 1754,
-    "all_views": 10824,
+    "all_views": 10841,
     "minutes": 98
   },
   "latest": {
     "views": "2026-11-28 15:12",
-    "all_views": "2026-11-28 22:50",
+    "all_views": "2026-11-29 12:46",
     "minutes": "2026-10-12T01:07:33"
   },
   "excluded": {
@@ -13187,72 +13188,108 @@
       "82258441281455552",
       "14425118458488212",
       "45548221581511458",
-      "82258441281214142"
+      "82258441281214142",
+      "55521448542285554",
+      "55521448542285514",
+      "55521448542285144",
+      "22258441245512851",
+      "22258441245512521",
+      "55521448542281844",
+      "45548221524418148",
+      "14425118412285142",
+      "55521448542281584",
+      "22258441245518281",
+      "45548221551544258",
+      "55521448558184524",
+      "82258441221841582",
+      "82258441221824122",
+      "22258441221828121",
+      "82258441221828552",
+      "14425118448284512"
     ]
   },
   "lastRun": {
-    "runId": "2026-11-29-070027",
+    "runId": "2026-11-29-125720",
     "sourceGroup": "88888142214212",
     "sourceName": "水木调研纪要-2.0",
-    "previousCoverageTo": "2026-11-28T17:28:27.855+0800",
-    "coverageTo": "2026-11-28T22:50:56.178+0800",
+    "previousCoverageTo": "2026-11-28T22:50:56.178+0800",
+    "coverageTo": "2026-11-29T12:53:26.580+0800",
     "added": {
       "views": 0,
-      "all_views": 6
+      "all_views": 17
     },
     "updated": 0,
-    "expiredRemoved": 30,
+    "expiredRemoved": 0,
     "sourceTopicIds": [
-      "55521448518422114",
-      "22258441281455551",
-      "82258441281455552",
-      "14425118458488212",
-      "45548221581511458",
-      "82258441281214142"
+      "55521448542285554",
+      "55521448542285514",
+      "55521448542285144",
+      "22258441245512851",
+      "22258441245512521",
+      "55521448542281844",
+      "45548221524418148",
+      "14425118412285142",
+      "55521448542281584",
+      "22258441245518281",
+      "45548221551544258",
+      "55521448558184524",
+      "82258441221841582",
+      "82258441221824122",
+      "22258441221828121",
+      "82258441221828552",
+      "14425118448284512"
     ],
     "duplicateTopicIds": [],
     "briefChanges": {
       "added": 0,
       "updated": 0,
-      "expiredRemoved": 30
+      "expiredRemoved": 0
     },
     "duplicates": 0,
     "excludedTopics": [
       {
-        "topicId": "45548221885541128",
+        "topicId": "14425118412521222",
         "reason": "无可读观点正文"
       },
       {
-        "topicId": "22258441882251241",
+        "topicId": "82258441245852142",
         "reason": "无可读观点正文"
       },
       {
-        "topicId": "82258441882252812",
+        "topicId": "45548221524845248",
         "reason": "无可读观点正文"
       },
       {
-        "topicId": "82258441882255242",
+        "topicId": "14425118412524482",
         "reason": "无可读观点正文"
       },
       {
-        "topicId": "55521448115522154",
+        "topicId": "82258441245858512",
         "reason": "无可读观点正文"
       },
       {
-        "topicId": "55521448115184554",
+        "topicId": "55521448558854854",
         "reason": "无可读观点正文"
       },
       {
-        "topicId": "14425118554581552",
+        "topicId": "22258441221124421",
         "reason": "无可读观点正文"
       },
       {
-        "topicId": "22258441882818421",
+        "topicId": "45548221551818228",
         "reason": "无可读观点正文"
       },
       {
-        "topicId": "82258441885845282",
-        "reason": "仅周报标题和链接占位，无实质观点正文"
+        "topicId": "55521448558184854",
+        "reason": "仅研报标题，缺少实质论证"
+      },
+      {
+        "topicId": "22258441221845581",
+        "reason": "仅新闻问题标题，无观点正文"
+      },
+      {
+        "topicId": "45548221551852428",
+        "reason": "仅泛化一句标题，无标的、时间或证据"
       }
     ],
     "pagination": {
@@ -13262,65 +13299,45 @@
       "stoppedWhenPageReachedCoverage": true
     },
     "dedupCheck": {
-      "candidateKeys": 28,
-      "candidateBuckets": 26,
+      "candidateKeys": 80,
+      "candidateBuckets": 70,
       "algorithm": "sha256-utf8-v1"
     },
-    "expiredBriefIds": [
-      "appliance-global-channel-20261116",
-      "mingyue-lens-channel-20261123",
-      "hotel-weekly-supply-demand-20261110",
-      "quanyang-water-minority-acquisition-20261124",
-      "gold-jewelry-product-channel-20261124",
-      "tsingtao-beer-product-channel-20261125",
-      "ai-shopping-agent-commerce-20261124",
-      "xiaomi-q3-product-cost-investment-20261124",
-      "zhongxin-foodservice-packaging-20261126",
-      "moto-brand-channel-20261123",
-      "yijiahe-service-robot-20261126",
-      "edifier-audio-ecommerce-20261126",
-      "yanghe-inventory-price-20261126",
-      "swellfun-management-handover-20261126",
-      "shein-local-fulfillment-20261126",
-      "alihealth-pharmacy-commerce-20261126",
-      "superhi-overseas-restaurants-20261126",
-      "sihuan-aesthetics-channel-20261126",
-      "ccd-hotel-design-refresh-20261126",
-      "boss-recruiting-platform-20261126",
-      "xunyou-game-ownership-20261126",
-      "bosideng-winter-channel-20261126",
-      "sportswear-oem-tariff-20261126",
-      "kingsoft-wps-game-20261126",
-      "eastbuy-live-commerce-20261126",
-      "xiangyuan-tourism-asset-synergy-20261126",
-      "printing-consumables-lactate-20261126",
-      "yiwu-trade-market-services-20261126",
-      "dashang-retail-stores-dividend-20261126",
-      "saivei-apparel-tariff-channel-20261126"
-    ]
+    "expiredBriefIds": []
   },
   "lastUpdateRecord": {
-    "runId": "2026-11-29-070027",
+    "runId": "2026-11-29-125720",
     "sourceGroup": "88888142214212",
     "sourceName": "水木调研纪要-2.0",
-    "previousCoverageTo": "2026-11-28T17:28:27.855+0800",
-    "coverageTo": "2026-11-28T22:50:56.178+0800",
-    "added": 6,
+    "previousCoverageTo": "2026-11-28T22:50:56.178+0800",
+    "coverageTo": "2026-11-29T12:53:26.580+0800",
+    "added": 17,
     "updated": 0,
-    "expiredRemoved": 30,
+    "expiredRemoved": 0,
     "sourceTopicIds": [
-      "55521448518422114",
-      "22258441281455551",
-      "82258441281455552",
-      "14425118458488212",
-      "45548221581511458",
-      "82258441281214142"
+      "55521448542285554",
+      "55521448542285514",
+      "55521448542285144",
+      "22258441245512851",
+      "22258441245512521",
+      "55521448542281844",
+      "45548221524418148",
+      "14425118412285142",
+      "55521448542281584",
+      "22258441245518281",
+      "45548221551544258",
+      "55521448558184524",
+      "82258441221841582",
+      "82258441221824122",
+      "22258441221828121",
+      "82258441221828552",
+      "14425118448284512"
     ],
     "duplicateTopicIds": [],
     "briefChanges": {
       "added": 0,
       "updated": 0,
-      "expiredRemoved": 30
+      "expiredRemoved": 0
     }
   }
 }
