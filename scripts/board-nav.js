@@ -11,6 +11,7 @@
   const scopes = {all:'全部',industry:'行业',companies:'公司'};
   const scope = directory ? (Object.hasOwn(scopes,params.get('scope')) ? params.get('scope') : 'all') : page==='industry.html' ? 'industry' : 'companies';
   const host = document.querySelector('[data-board-nav]');
+  const industryDirectory = directory && scope === 'industry';
   const dialog = document.createElement('dialog');
   const picker = document.createElement('div');
   picker.className = 'board-picker';
@@ -31,13 +32,29 @@
         if(![name,id,aliases,title,scopes[type]].join(' ').toLowerCase().includes(q))continue;
         const link=document.createElement('a'); link.textContent=name;
         link.href=type==='industry' ? path+'?panelSector='+id+'#'+id : path+'?company='+id;
-        section.append(link);
+        if(industryDirectory)results.append(link);
+        else section.append(link);
       }
       if(section.childElementCount>1)results.append(section);
     }
     empty.hidden=results.childElementCount>0;
   }
-  if(directory){
+  if(industryDirectory){
+    document.title='行业目录 · 国金商社数据库';
+    host.closest('.board-index').querySelector('h1').textContent='行业目录';
+    results.className='industry-directory-list';
+    const search=document.createElement('details');
+    search.className='industry-directory-search';
+    const summary=document.createElement('summary');
+    summary.textContent='搜索行业';
+    input.placeholder='行业名称或业务关键词';
+    input.setAttribute('aria-label',input.placeholder);
+    input.value=params.get('q')||'';
+    search.open=Boolean(input.value);
+    search.append(summary,input);
+    picker.prepend(search);
+    host.append(picker);
+  }else if(directory){
     const nav=document.createElement('nav'); nav.setAttribute('aria-label','看板分类');
     for(const [key,label] of Object.entries(scopes)){
       const link=document.createElement('a'); link.textContent=label;link.href=directoryURL(key);
