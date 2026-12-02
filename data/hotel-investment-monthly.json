@@ -11,7 +11,7 @@
   "publisher": "国家统计局",
   "provider": "东方财富Choice",
   "source_url": "https://choicew2z.eastmoney.com/dataDisplay/macroEDB/#/index?macroids=EMM01013000",
-  "retrieved_date": "2026-11-17",
+  "retrieved_date": "2026-12-02",
   "release_date_status": "原始回执未提供，不以获取时间替代",
   "amount_status": "最新累计金额未取得；2017年全年6107亿元为国家统计局公报直接披露值，其余期空值，不由增速倒推",
   "scope": "住宿与餐饮合计；不含农户；不能等同酒店新增房量",
@@ -975,6 +975,15 @@
       "start_date": "2026-01-01",
       "end_date": "2026-09-30",
       "yoy_pct": -16.6,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2026-10",
+      "start_date": "2026-01-01",
+      "end_date": "2026-10-31",
+      "yoy_pct": -17.3,
       "amount_cny_100m": null,
       "amount_source_url": null,
       "release_date": null
