@@ -57,13 +57,13 @@
   }
   function saveState() { var saved = Object.assign({}, state, { week: followLatest ? 'latest' : state.week, rangeVersion: '12w' }); history.replaceState(null, '', '#' + new URLSearchParams(saved).toString()); }
   function switchView(view) {
-    document.querySelector('.hd-toolbar').hidden=view==='annual';
+    document.querySelector('.hd-toolbar').hidden=view==='annual'||view==='monthly';
     $('region-filter').hidden=view!=='overview';
     $('selection-note').hidden=true;
-    $('asof').hidden=false;
+    $('asof').hidden=view==='monthly';
     if(view==='annual'){if(!$('asof').dataset.weeklyMarkup)$('asof').dataset.weeklyMarkup=$('asof').innerHTML;SiteUI.asOf($('asof'),'2025-12-31',[]);}
     else if($('asof').dataset.weeklyMarkup){$('asof').innerHTML=$('asof').dataset.weeklyMarkup;delete $('asof').dataset.weeklyMarkup;}
-    document.querySelector('#dashboard > .hd-footer').hidden=view==='annual';
+    document.querySelector('#dashboard > .hd-footer').hidden=view==='annual'||view==='monthly';
     state.view = view;
     $('weekly-export').hidden = view !== 'overview';
     document.querySelectorAll('.hd-tab').forEach(function (b) { var active = b.dataset.view === view; b.classList.toggle('active', active); b.setAttribute('aria-pressed', active); });
@@ -361,7 +361,7 @@
       var r = data.share.find(function (r) { return r.group === g && Number(r.year) === y; }); return { x: String(y), y: r && validYears.has(y) ? M.num(r.market_share_pct) : null };
     }) }; }), { unit: '%' });
   }
-  function refresh() { if(state.view==='annual'){window.HotelAnnual.render(); saveState(); return;} selectionOptions(); renderPeriod(); if(state.view==='overview') renderOverview(); else if(state.view==='cities') renderCities(); else { renderGroups(); renderSupply(); renderInvestment(); } saveState(); }
+  function refresh() { if(state.view==='monthly'){window.HotelMonthly.show(data.industry);saveState();return;} if(state.view==='annual'){window.HotelAnnual.render(); saveState(); return;} selectionOptions(); renderPeriod(); if(state.view==='overview') renderOverview(); else if(state.view==='cities') renderCities(); else { renderGroups(); renderSupply(); renderInvestment(); } saveState(); }
   async function exportWeekly() {
     var start = $('export-start').value, end = $('export-end').value;
     var tiered = $('export-scope').value === 'segments', error = $('export-error');
@@ -414,7 +414,7 @@
     var saved = new URLSearchParams(location.hash.slice(1));
     if (regions.includes(saved.get('region'))) state.region = saved.get('region');
     if (periods.has(saved.get('week'))) { state.week = saved.get('week'); followLatest = false; }
-    if (['overview', 'cities', 'structure', 'annual'].includes(saved.get('view'))) state.view = saved.get('view');
+    if (['overview', 'cities', 'structure', 'annual', 'monthly'].includes(saved.get('view'))) state.view = saved.get('view');
     if (['12', '13', '26', '52', '156', 'all'].includes(saved.get('window')) && (saved.get('window') !== '52' || saved.get('rangeVersion') === '12w')) state.window = saved.get('window');
     if (['12','13','26','52','156','all'].includes(saved.get('supplyWindow'))) state.supplyWindow=saved.get('supplyWindow');
     if (['12','13','26','52','156','all'].includes(saved.get('investmentWindow'))) state.investmentWindow=saved.get('investmentWindow');
@@ -462,7 +462,7 @@
     $('city-limit').onchange = renderCities; $('city-search').oninput = renderCities; $('city-order').onchange = function () { cityOrder = $('city-order').value; renderCities(); };
     document.querySelectorAll('[data-city-metric]').forEach(function (button) { button.onclick = function () { cityMetric = button.dataset.cityMetric; renderCities(); }; });
     $('view-cities').onclick = function (event) { var b = event.target.closest('[data-region]'); if (!b) return; state.region = b.dataset.region; switchView('overview'); $('region-select').focus(); };
-    window.addEventListener('hotel:switch-view', function(event) { if(['overview','cities','structure','annual'].includes(event.detail))switchView(event.detail); });
+    window.addEventListener('hotel:switch-view', function(event) { if(['overview','cities','structure','annual','monthly'].includes(event.detail))switchView(event.detail); });
     switchView(state.view);
   }
   function error(id, message, cols) { blankTable(id, message, cols); }
@@ -493,6 +493,7 @@
   }).catch(function () { $('investment-period').textContent = '投资数据读取失败'; $('investment-stats').textContent = '投资数据暂时无法读取，请重新加载后重试。'; blankTable('investment-table','投资数据读取失败',3); });
   var resizePending = false;
   window.addEventListener('resize', function () {
+    if (state.view==='monthly') return;
     if (!data.industry || resizePending) return;
     resizePending = true;
     requestAnimationFrame(function () { resizePending = false; renderTrend(); drawSegments(); drawGroups(); drawSupply(); renderInvestment(); if (data.share) renderShare(); });
