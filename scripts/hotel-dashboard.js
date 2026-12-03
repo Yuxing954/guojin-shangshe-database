@@ -55,7 +55,7 @@
       return r.text();
     }).then(function (text) { var rows = M.csv(text); if (!rows.length) throw new Error('没有有效记录'); return rows; });
   }
-  function saveState() { var saved = Object.assign({}, state, { week: followLatest ? 'latest' : state.week, rangeVersion: '12w' }); history.replaceState(null, '', '#' + new URLSearchParams(saved).toString()); }
+  function saveState() { var saved = Object.assign({}, state, { week: followLatest ? 'latest' : state.week, rangeVersion: '12w' }); var params=new URLSearchParams(saved); if(state.view==='monthly' && window.HotelMonthly)window.HotelMonthly.writeState(params); history.replaceState(null, '', '#' + params.toString()); }
   function switchView(view) {
     document.querySelector('.hd-toolbar').hidden=view==='annual'||view==='monthly';
     $('region-filter').hidden=view!=='overview';

@@ -1,0 +1,72 @@
+#hm-legend.hm-curve-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 8px;
+}
+#hm-legend.hm-curve-legend[hidden], .hm-read-scroll[hidden] { display: none; }
+.hm-curve-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--site-muted, #455970);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.hm-curve-legend button svg { flex: none; }
+.hm-curve-legend button:hover, .hm-curve-legend button:focus-visible,
+.hm-curve-legend button[aria-pressed=true] {
+  background: #ecf3f8;
+  border-color: #b5c9da;
+  color: #193d5e;
+}
+.hm-curve-legend small, .hm-readout .hm-axis-label {
+  font-weight: 500;
+  font-size: 11px;
+  color: #586b7c;
+}
+.hm-readout .hm-axis-label { margin-left: 6px; }
+#hm-charts .hm-muted { opacity: .15; }
+#hm-charts .site-line-halo.hm-muted { opacity: 0; }
+#hm-charts [data-hm-month-marker] {
+  stroke: #637990;
+  stroke-width: 1.25;
+  stroke-dasharray: 3 4;
+  pointer-events: none;
+}
+#hm-charts .site-chart-tooltip[data-pinned=true] { display: none; }
+.hm-readout { margin-top: 16px; min-width: 0; }
+.hm-read-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 8px;
+}
+.hm-read-head label { font-size: 15px; font-weight: 650; }
+.hm-read-head select { min-height: 34px; font: inherit; }
+.hm-read-status { font-size: 13px; color: var(--site-muted, #52667a); }
+.hm-read-scroll {
+  overflow: auto;
+  max-height: 330px;
+  max-width: 100%;
+  border: 1px solid var(--site-line, #d8e2eb);
+  border-radius: 6px;
+}
+.hm-read-scroll table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.hm-read-scroll thead th { position: sticky; top: 0; z-index: 1; background: #f2f6fa; }
+.hm-read-scroll th, .hm-read-scroll td { font-variant-numeric: tabular-nums; }
+.hm-read-scroll td:nth-child(n+2):nth-child(-n+4) { text-align: right; white-space: nowrap; }
+.hm-read-scroll th:first-child, .hm-read-scroll td:last-child { text-align: left; }
+.hm-read-scroll td:last-child { font-size: 12px; color: var(--site-muted, #52667a); }
+@media(max-width:650px) {
+  #hm-legend.hm-curve-legend { justify-content: flex-start; }
+  .hm-curve-legend button { min-height: 38px; }
+  .hm-read-scroll table { min-width: 610px; }
+}

@@ -11,14 +11,26 @@
   <script defer src="scripts/hotel-excel-export.js?v=20261017"></script>
   <script defer src="scripts/hotel-annual.js?v=20261113redesign"></script>
   <link rel="stylesheet" href="scripts/hotel-annual.css?v=20261113redesign">
-  <script defer src="scripts/hotel-monthly.js?v=20261203combined"></script>
-  <script defer src="scripts/hotel-dashboard.js?v=20261203monthly"></script>
-<link rel="stylesheet" href="scripts/resource-search.css?v=20261010-unified"><link rel="stylesheet" href="scripts/site-charts.css?v=20261025annotations1"><link rel="stylesheet" href="scripts/industry-embed.css?v=20261014viewfit"><link rel="stylesheet" href="scripts/site-install.css?v=20261014home"><link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean"><script src="scripts/site-charts.js?v=20261113tiers"></script><script defer src="scripts/industry-embed.js?v=20261024asof"></script><link rel="manifest" href="site.webmanifest?v=20261025retailservice2"><meta name="theme-color" content="#4d58a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零售&amp;社服数据库"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png?v=20261025retailservice2"><script defer src="scripts/site-install.js?v=20261014home"></script><script defer src="scripts/hotel-group-entry.js?v=20261017groups"></script><link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/hotel-hci.css?v=20261026"><script defer src="scripts/hotel-hci.js?v=20261026"></script><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261111"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261111visual">
+  <link rel="stylesheet" href="scripts/hotel-curve-picker.css?v=20261204">
+  <link rel="stylesheet" href="scripts/hotel-month-readout.css?v=20261204">
+  <script defer src="scripts/hotel-curve-picker.js?v=20261204"></script>
+  <script defer src="scripts/hotel-month-readout.js?v=20261204"></script>
+  <script defer src="scripts/hotel-monthly.js?v=20261204axes"></script>
+  <script defer src="scripts/hotel-dashboard.js?v=20261204state"></script>
+<link rel="stylesheet" href="scripts/resource-search.css?v=20261010-unified"><link rel="stylesheet" href="scripts/site-charts.css?v=20261025annotations1"><link rel="stylesheet" href="scripts/industry-embed.css?v=20261014viewfit"><link rel="stylesheet" href="scripts/site-install.css?v=20261014home"><link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean"><script src="scripts/site-charts.js?v=20261204axes"></script><script defer src="scripts/industry-embed.js?v=20261024asof"></script><link rel="manifest" href="site.webmanifest?v=20261025retailservice2"><meta name="theme-color" content="#4d58a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零售&amp;社服数据库"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png?v=20261025retailservice2"><script defer src="scripts/site-install.js?v=20261014home"></script><script defer src="scripts/hotel-group-entry.js?v=20261017groups"></script><link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/hotel-hci.css?v=20261026"><script defer src="scripts/hotel-hci.js?v=20261026"></script><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261111"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261111visual">
 
 <link rel="stylesheet" href="scripts/dashboard-compact.css?v=20261113compact3">
 <style>
-#view-monthly .hm-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;border:0;padding:4px 0;margin:8px 0}
-.hm-options legend{font-weight:600;color:#40556c}.hm-options label{white-space:nowrap}#hm-charts .site-chart-legend{display:none}#hm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:#485b70;font-size:13px}#hm-legend span{display:inline-flex;align-items:center;gap:5px}#view-monthly .hd-detail{padding:12px}#view-monthly .hd-kpis{margin:12px 0}
+#hm-charts .site-chart-legend{display:none}
+#hm-charts .site-zero{stroke:#7e8d9b;stroke-width:1.35}
+.hm-controls{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 16px;margin:10px 0}.hm-controls label{display:inline-flex;gap:6px;align-items:center}
+.hm-controls input[type=number]{max-width:6.5em}.hm-controls[hidden],.hm-axis-settings [hidden]{display:none!important}
+.hm-controls button,.hm-controls select,.hm-controls input{font:inherit;padding:6px 10px;border:1px solid #d4deea;border-radius:6px;background:#fff;color:inherit}.hm-controls button,.hm-axis-settings summary{cursor:pointer}
+.hm-axis-settings{padding:6px 0;margin-bottom:8px;color:#42566c}.hm-axis-settings fieldset{border:0;padding:4px 0}.hm-axis-settings fieldset label{display:inline-block;margin:4px 10px 4px 0}#hm-axis-warning{color:#805713}.hm-controls span[role=status]{font-size:.85em}
+#view-monthly .hd-detail{padding:12px}#view-monthly .hd-kpis{margin:12px 0}
+.hm-comparison{--hm-inset:clamp(10px,1.5vw,20px)}
+.hm-comparison>.hm-controls,.hm-comparison>#hm-picker,.hm-comparison>.hm-axis-settings,.hm-comparison>#hm-axis-warning,.hm-comparison>#hm-readout,.hm-comparison>#hm-legend{margin-inline:var(--hm-inset)}
+.hm-comparison #hm-readout th:last-child{text-align:left}
 </style></head>
 <body data-dashboard-density="compact" data-design="workspace" class="hotel-page site-page">
 <main class="hd-wrap industry-board">
@@ -142,12 +154,24 @@
 
 
     <section id="view-monthly" class="hd-view" hidden>
-<div class="hd-card board-panel">
+<div class="hd-card board-panel hm-comparison" data-chart-label-kinds="change">
       <div class="hd-card-head board-panel-head"><h2>月度同比增速对比</h2><span>全国</span></div>
-      <div class="hd-chart-controls"><label>从 <select id="hm-from"></select></label><label>至 <select id="hm-to"></select></label></div>
-      <fieldset class="hm-options"><legend>档次</legend><label><input type="checkbox" name="hm-tier" value="全部" checked> 全部</label><label><input type="checkbox" name="hm-tier" value="经济型" > 经济型</label><label><input type="checkbox" name="hm-tier" value="中档型" > 中档型</label><label><input type="checkbox" name="hm-tier" value="高档型" > 高档型</label><label><input type="checkbox" name="hm-tier" value="豪华型" > 豪华型</label></fieldset>
-      <fieldset class="hm-options"><legend>指标</legend><label><input type="checkbox" name="hm-metric" value="revpar" checked> RevPAR</label><label><input type="checkbox" name="hm-metric" value="adr" checked> ADR</label><label><input type="checkbox" name="hm-metric" value="occ" checked> OCC</label><label><input type="checkbox" name="hm-metric" value="rooms" checked> 供给客房数</label><label><input type="checkbox" name="hm-metric" value="demand" checked> 需求间夜（估算）</label><label><input type="checkbox" name="hm-metric" value="investment" checked> 固定资产投资累计同比</label></fieldset>
-      <style id="hm-line-styles"></style><div class="hd-chart board-chart" id="hm-charts"></div><div id="hm-legend" aria-label="图例"></div>
+<div class="hm-controls">
+        <label>时间范围 <select id="hm-range"><option value="12">近12个月</option><option value="36">近3年</option><option value="custom">自定义</option></select></label>
+        <label>从 <select id="hm-from"></select></label><label>至 <select id="hm-to"></select></label>
+        <button type="button" id="hm-share">复制链接</button><span id="hm-share-status" role="status"></span>
+      </div>
+      <div id="hm-picker"></div>
+      <div class="hm-controls hm-chart-tools"><label>坐标轴 <select id="hm-axis-mode"><option value="single">单轴</option><option value="dual">左右双轴</option></select></label>
+        <label>图表宽高比 <select id="hm-aspect"><option value="auto">自适应</option><option value="wide">宽幅（3:1）</option><option value="standard">标准（2:1）</option><option value="tall">高图（4:3）</option></select></label>
+        <button type="button" id="hm-supply-investment">供给与投资双轴</button><span data-chart-annotation-slot></span></div>
+      <details class="hm-axis-settings"><summary>刻度与轴范围</summary>
+        <div class="hm-controls"><label>横轴刻度 <select id="hm-ticks"><option value="auto">自动</option><option value="3">每3个月</option><option value="6">每6个月</option><option value="12">每12个月</option></select></label></div>
+        <fieldset id="hm-right-fields" hidden><legend>放到右轴的指标</legend><label><input type="checkbox" id="hm-right-revpar" > RevPAR</label> <label><input type="checkbox" id="hm-right-adr" > ADR</label> <label><input type="checkbox" id="hm-right-occ" > OCC</label> <label><input type="checkbox" id="hm-right-rooms" > 供给</label> <label><input type="checkbox" id="hm-right-demand" > 需求</label> <label><input type="checkbox" id="hm-right-investment" checked> 投资</label></fieldset>
+        <div class="hm-controls" id="hm-settings-left" ><label>左轴范围 <select id="hm-scale-left"><option value="fit">贴合所选数据</option><option value="zero">包含零点</option><option value="manual">自定上下限</option></select></label><span id="hm-bounds-left" hidden><label>下限 % <input type="number" step="any" id="hm-min-left"></label> <label>上限 % <input type="number" step="any" id="hm-max-left"></label></span></div><div class="hm-controls" id="hm-settings-right" hidden><label>右轴范围 <select id="hm-scale-right"><option value="fit">贴合所选数据</option><option value="zero">包含零点</option><option value="manual">自定上下限</option></select></label><span id="hm-bounds-right" hidden><label>下限 % <input type="number" step="any" id="hm-min-right"></label> <label>上限 % <input type="number" step="any" id="hm-max-right"></label></span></div>
+      </details>
+      <div id="hm-axis-warning" role="status"></div>
+            <style id="hm-line-styles"></style><div class="hd-chart board-chart" id="hm-charts"></div><div id="hm-legend" aria-label="图例"></div><div id="hm-readout"></div>
       <p class="hd-footnote" id="hm-note"></p><button type="button" id="hm-invest-retry" hidden>重新读取投资数据</button>
       <details class="hd-detail"><summary>对比明细与导出</summary><button id="hm-export" type="button">导出当前选择 CSV</button><div class="hd-table-scroll"><table class="hd-table board-table" id="hm-table"></table></div></details></div>
       <section class="hd-card board-panel" id="monthly-operating">

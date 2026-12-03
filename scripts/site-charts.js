@@ -94,7 +94,9 @@ function valuesControl(svg){
     const control=ChartAnnotations.wrap(node);
     const fields=[...scope.querySelectorAll('select,input[type=date]')].filter(n=>chartScope(n)===scope&&!n.closest('.site-value-options')&&(/window|range|history-start|from|\bto\b|years|price-end/.test(n.id)||/范围|区间/.test(n.getAttribute('aria-label')||'')||/范围|期间|开始|结束/.test(n.closest('label')?.textContent||'')));
     const field=fields.at(-1),anchor=field?.closest('label')||field;
-    if(anchor){let row=anchor.parentElement;if(!row.classList.contains('site-chart-options')){row=document.createElement('span');row.className='site-chart-options';anchor.before(row);row.append(anchor);}row.append(control);}
+    const slot=scope.querySelector('[data-chart-annotation-slot]');
+    if(slot)slot.append(control);
+    else if(anchor){let row=anchor.parentElement;if(!row.classList.contains('site-chart-options')){row=document.createElement('span');row.className='site-chart-options';anchor.before(row);row.append(anchor);}row.append(control);}
     else{const head=scope.querySelector('[data-chart-value-controls]')||scope.querySelector('.hd-card-head,.gj-card-head,.board-panel-head,.portal-panel-head,.quotes-chart-options,.sector-controls,.macro-detail-controls');if(head)head.append(control);else{control.classList.add('site-value-options-standalone');const host=svg.closest('.site-chart-scroll')||svg;host.before(control);}}
   }
   if(config.valueCaption)config.valueCaption.textContent=hotel&&metric!=='数值'?'显示 '+metric:'显示数值';if(hotel)config.changeCaption.textContent='显示同比';
@@ -261,6 +263,36 @@ function chartHeight(width,layout='standard'){
   const compact=width<520;
   return layout==='dual'?(compact?320:360):compact?260:width<900?280:320;
 }
+// The monthly comparison optionally plots change series against two independent percent scales.
+let trendClipSequence=0;
+function trendScale(values,config,intervals){
+  const lo=config?.min,hi=config?.max;
+  if(config?.mode==='manual'&&Number.isFinite(lo)&&Number.isFinite(hi)&&lo<hi&&Number.isFinite(hi-lo)){
+    const step=(hi-lo)/intervals;
+    const ticks=Array.from({length:intervals+1},(_,i)=>i===intervals?hi:lo+step*i);
+    // Include exact manual endpoints, even if their precision differs from the tick step.
+    return {min:lo,max:hi,ticks,format:value=>Number(value.toPrecision(10)).toLocaleString('zh-CN',{maximumSignificantDigits:10})};
+  }
+  return niceScale(values,{zero:config?.mode==='zero',intervals});
+}
+function trendHeight(width,aspect,fallback){
+  // Separate minimums maintain useful plotting areas and preserve the user's selected shape on phones.
+  const shapes={wide:[3,224,540],standard:[2,284,720],tall:[4/3,358,920]};
+  const shape=shapes[aspect];
+  return shape?Math.round(Math.max(shape[1],Math.min(shape[2],width/shape[0]))):fallback;
+}
+function trendTickIndices(xs,px,mode){
+  const last=xs.length-1,indices=new Set([0,last]);
+  const interval=[3,6,12].includes(Number(mode))?Number(mode):1;
+  // Width allowance includes the inward-facing start/end labels and a gap between labels.
+  let prev=0;
+  for(let i=interval;i<last;i+=interval){
+    const x=px(xs[i]);
+    if(x-px(xs[prev])<(prev===0?70:54)||px(xs[last])-x<70)continue;
+    indices.add(i);prev=i;
+  }
+  return indices;
+}
 function paired(rows,opt={}){
   const periodText=value=>opt.periodFormat==='week-short'?String(value??'').replace(/\b\d{2}(\d{2}W\d{2})\b/g,'$1'):value;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -276,34 +308,57 @@ function paired(rows,opt={}){
   const valid=normalized.filter(r=>r.values.some(s=>showValue&&Number.isFinite(s.value)||showChange&&Number.isFinite(s.change)));
   if(!valid.length)return {html:'<p class="portal-empty">暂无数据</p>',points:[]};
   const spacious=opt.layout==='spacious';
-  const w=Math.max(240,opt.width||Math.min(900,typeof innerWidth==='number'?innerWidth-64:900)),compact=w<520,L=spacious?(compact?64:80):(compact?58:76),R=showChange&&showValue?(spacious?(compact?64:84):(compact?52:76)):(spacious?36:24),T=spacious?(compact?80:56):42,B=spacious?56:48;
+  const trend=mode==='change'?opt.trendAxes:null,dualTrend=Boolean(trend?.dual);
+  const rightSeries=new Set(dualTrend?trend.rightIndices:[]);
+  const w=Math.max(240,opt.width||Math.min(900,typeof innerWidth==='number'?innerWidth-64:900)),compact=w<520,L=spacious?(compact?64:80):(compact?58:76),R=(dualTrend||showChange&&showValue)?(spacious?(compact?64:84):(compact?52:76)):(spacious?36:24),T=spacious?(compact?80:56):42,B=spacious?56:48;
   // Geometry follows the container width; observations never make the plot taller.
-  const h=chartHeight(w,spacious?'dual':'standard'),bottom=h-B;
+  const autoHeight=chartHeight(w,spacious?'dual':'standard');
+  const h=trend?trendHeight(w,trend.aspect,autoHeight):autoHeight,bottom=h-B;
   const xs=normalized.map(r=>r.x),xmin=Math.min(...xs),xmax=Math.max(...xs),width=w-L-R;
   const unique=[...new Set(xs)].sort((a,b)=>a-b),delta=unique.length>1?Math.min(...unique.slice(1).map((x,i)=>x-unique[i])):1;
   const margin=width/(unique.length+1)/2,px=x=>L+margin+(x-xmin)/(xmax-xmin||1)*(width-margin*2);
   function domain(key){return niceScale(normalized.flatMap(r=>r.values.map(s=>s[key])),{zero:true,intervals:spacious?4:5});}
-  const valueScale=domain('value'),changeScale=domain('change'),vd=[valueScale.min,valueScale.max],cd=[changeScale.min,changeScale.max],py=(v,d)=>bottom-(v-d[0])/(d[1]-d[0])*(bottom-T);
+  const valueScale=domain('value');
+  function scaleForTrendAxis(right){
+    const values=normalized.flatMap(r=>r.values.filter((_,i)=>rightSeries.has(i)===right).map(s=>s.change));
+    const scale=trendScale(values,right?trend.right:trend.left,compact?4:5);
+    return values.some(Number.isFinite)?scale:{...scale,ticks:[]};
+  }
+  const changeScale=trend?scaleForTrendAxis(false):domain('change');
+  const secondaryChangeScale=dualTrend?scaleForTrendAxis(true):changeScale;
+  const vd=[valueScale.min,valueScale.max],cd=[changeScale.min,changeScale.max],rd=[secondaryChangeScale.min,secondaryChangeScale.max];
+  const py=(v,d)=>bottom-(v-d[0])/(d[1]-d[0])*(bottom-T);
+  const changeDomain=i=>rightSeries.has(i)?rd:cd;
+  const changeY=(value,i)=>py(value,changeDomain(i));
+  function visibleChange(value,i){
+    if(!Number.isFinite(value))return false;
+    const [min,max]=changeDomain(i);
+    return !trend||value>=min&&value<=max;
+  }
   const palette=['#2167a0','#ac863d','#668397','#538db5','#8d7852','#476777'],barPalette=['#abcfe8','#e6d4ab','#c3d0d9','#bfdcec','#d8ccb5','#acc2ce'],colors=Array.from({length:Math.max(...normalized.map(r=>r.values.length))},(_,i)=>(opt.colors||palette)[i%(opt.colors||palette).length]);
   const periodCount=Math.min(normalized.length,Math.max(2,Math.min(6,Math.floor((width-margin*2)/150)+1))),periodTicks=new Set(Array.from({length:periodCount},(_,i)=>Math.round(i*(normalized.length-1)/Math.max(1,periodCount-1))));
+  const monthTicks=trend?trendTickIndices(xs,px,trend.ticks):null;
   let svg='<svg class="site-paired-chart"'+(spacious?' data-chart-layout="spacious"':'')+' style="height:auto!important;min-height:0" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(opt.name||'历史趋势')+'"><title>'+esc(opt.name||'历史趋势')+'</title>';
   const primary=showValue?vd:cd,primaryScale=showValue?valueScale:changeScale;
-  svg+='<text class="site-axis-label" x="'+L+'" y="'+(spacious?24:20)+'">'+esc(showValue?'数值（'+unit+'）':(opt.changeLabel||'同比')+'（'+changeUnit+'）')+'</text>';
+  const trendLabel=side=>(side==='left'?'左':'右')+(compact?' · ':'轴 · ')+(trend[side]?.label||'同比增速')+'（'+changeUnit+'）';
+  svg+='<text class="site-axis-label" x="'+(dualTrend&&compact?6:L)+'" y="'+(spacious?24:20)+'">'+esc(dualTrend?trendLabel('left'):showValue?'数值（'+unit+'）':(opt.changeLabel||'同比')+'（'+changeUnit+'）')+'</text>';
+  if(dualTrend)svg+='<text class="site-axis-label site-change-axis site-trend-right-label" x="'+(compact?w-6:w-R)+'" y="'+(spacious?24:20)+'" text-anchor="end">'+esc(trendLabel('right'))+'</text>';
   if(showValue&&showChange)svg+='<text class="site-axis-label site-change-axis" x="'+(w-R)+'" y="'+(spacious?(compact?48:24):20)+'" text-anchor="end">'+esc((opt.changeLabel||'同比')+'（'+changeUnit+'）')+'</text>';
   for(const v of primaryScale.ticks){const y=py(v,primary);svg+='<line class="site-grid'+(v===0?' site-zero':'')+'" x1="'+L+'" x2="'+(w-R)+'" y1="'+y+'" y2="'+y+'"/><text class="site-tick" x="'+(L-12)+'" y="'+(y+4)+'" text-anchor="end">'+esc(primaryScale.format(v))+'</text>';}
+  if(dualTrend)for(const v of secondaryChangeScale.ticks)svg+='<text class="site-change-axis site-tick site-trend-right-tick" x="'+(w-R+10)+'" y="'+(py(v,rd)+4)+'">'+esc(secondaryChangeScale.format(v))+'</text>';
   if(showValue&&showChange)for(const v of changeScale.ticks)svg+='<text class="site-change-axis site-tick" x="'+(w-R+12)+'" y="'+(py(v,cd)+4)+'">'+esc(changeScale.format(v))+'</text>';
-  svg+='<path class="site-axis-rule" d="M'+L+','+T+'V'+bottom+'H'+(w-R)+(showValue&&showChange?'V'+T:'')+'" fill="none"/>';
+  svg+='<path class="site-axis-rule" d="M'+L+','+T+'V'+bottom+'H'+(w-R)+(dualTrend||showValue&&showChange?'V'+T:'')+'" fill="none"/>';
   const seriesCount=Math.max(...normalized.map(r=>r.values.length)),barWidth=Math.min(44,width*delta/(xmax-xmin+delta)*.72)/seriesCount;
   const points=[];
   normalized.forEach((r,ri)=>{
     const text=periodText(r.period)+'\n'+r.values.map(s=>(seriesCount>1?s.name+'：':'')+(showValue?fmt(s.value)+(Number.isFinite(s.value)?' '+unit:''):'')+(showValue&&showChange?'  |  ':'')+(showChange?(opt.changeLabel||'同比')+' '+(Number.isFinite(s.change)?new Intl.NumberFormat('zh-CN',{minimumFractionDigits:opt.changePrecision??0,maximumFractionDigits:opt.changePrecision??opt.precision??2}).format(s.change):'—')+(Number.isFinite(s.change)?' '+changeUnit:''):'')).join('\n');
     points.push({x:px(r.x),text,labels:r.values.flatMap((s,si)=>[
       ...(showValue&&Number.isFinite(s.value)?[{x:px(r.x)+(opt.valueStyle==='line'?0:(si-(seriesCount-1)/2)*barWidth),y:py(s.value,vd),text:fmt(s.value),kind:'value',color:colors[si%colors.length]}]:[]),
-      ...(showChange&&Number.isFinite(s.change)?[{x:px(r.x),y:py(s.change,cd),text:(s.change>0?'+':'')+new Intl.NumberFormat('zh-CN',{minimumFractionDigits:opt.changePrecision??1,maximumFractionDigits:opt.changePrecision??1}).format(s.change)+(changeUnit==='%'?'%':changeUnit==='百分点'?'pct':changeUnit),kind:'change',color:colors[si%colors.length]}]:[])
+      ...(showChange&&visibleChange(s.change,si)?[{x:px(r.x),y:changeY(s.change,si),text:(s.change>0?'+':'')+new Intl.NumberFormat('zh-CN',{minimumFractionDigits:opt.changePrecision??1,maximumFractionDigits:opt.changePrecision??1}).format(s.change)+(changeUnit==='%'?'%':changeUnit==='百分点'?'pct':changeUnit),kind:'change',color:colors[si%colors.length]}]:[])
     ])});
     if(showValue&&opt.valueStyle!=='line')r.values.forEach((s,si)=>{if(!Number.isFinite(s.value))return;const y=py(s.value,vd),zero=py(0,vd);svg+='<rect class="site-value-bar" x="'+(px(r.x)+(si-seriesCount/2)*barWidth)+'" y="'+Math.min(y,zero)+'" width="'+Math.max(.8,barWidth-1)+'" height="'+Math.max(1,Math.abs(zero-y))+'" rx="2" fill="'+barPalette[si%barPalette.length]+'" opacity="1"><title>'+esc(text)+'</title></rect>';});
     const step=Math.max(1,Math.ceil(normalized.length/Math.max(2,Math.floor(width/110))));
-    if(spacious?periodTicks.has(ri):ri===0||ri===normalized.length-1||w>=520&&ri%step===0&&normalized.length-ri>step/2)svg+='<text class="site-period-tick" x="'+px(r.x)+'" y="'+(spacious?bottom+36:h-17)+'" text-anchor="'+(ri===0?'start':ri===normalized.length-1?'end':'middle')+'">'+esc(ChartPeriod.format(r.period))+'</text>';
+    if(monthTicks?monthTicks.has(ri):spacious?periodTicks.has(ri):ri===0||ri===normalized.length-1||w>=520&&ri%step===0&&normalized.length-ri>step/2)svg+='<text class="site-period-tick" x="'+px(r.x)+'" y="'+(spacious?bottom+36:h-17)+'" text-anchor="'+(ri===0?'start':ri===normalized.length-1?'end':'middle')+'">'+esc(ChartPeriod.format(r.period))+'</text>';
   });
   if(showValue&&opt.valueStyle==='line')for(let si=0;si<seriesCount;si++){
     let path='',prior=null;
@@ -311,10 +366,33 @@ function paired(rows,opt={}){
     svg+='<path class="site-line-halo" d="'+path+'" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><path class="site-value-line" data-series="'+si+'" d="'+path+'" fill="none" stroke="'+colors[si%colors.length]+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     normalized.forEach((r,ri)=>{if(Number.isFinite(r.values[si]?.value)&&(ri%Math.max(1,Math.ceil(normalized.length/(w<520?24:80)))===0||ri===normalized.length-1))svg+='<circle data-chart-point="'+si+'" tabindex="0" cx="'+px(r.x)+'" cy="'+py(r.values[si].value,vd)+'" r="3" fill="white" stroke="'+colors[si%colors.length]+'" stroke-width="1.8"><title>'+esc(points[ri].text)+'</title></circle>';});
   }
-  if(showChange)for(let si=0;si<seriesCount;si++){let path='',prior=null;for(const r of normalized){const s=r.values[si];if(!Number.isFinite(s?.change)){prior=null;continue;}const gap=r.breakBefore||prior&&(r.x-prior.x)>(opt.gap??Infinity);path+=(prior&&!gap?'L':'M')+px(r.x)+','+py(s.change,cd)+' ';prior=r;}svg+='<path class="site-line-halo" d="'+path+'" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><path class="site-change-line"'+(opt.valueStyle==='line'&&showValue?' stroke-dasharray="5 4"':'')+' d="'+path+'" fill="none" stroke="'+colors[si%colors.length]+'" stroke-width="2.5" stroke-linejoin="round"/>';normalized.forEach((r,ri)=>{if(Number.isFinite(r.values[si]?.change)&&(ri%Math.max(1,Math.ceil(normalized.length/(w<520?24:80)))===0||ri===normalized.length-1))svg+='<circle data-chart-point="'+si+'" tabindex="0" cx="'+px(r.x)+'" cy="'+py(r.values[si].change,cd)+'" r="'+(normalized.length>80?2.4:3.4)+'" fill="white" stroke="'+colors[si%colors.length]+'" stroke-width="1.8"><title>'+esc(points[normalized.indexOf(r)].text)+'</title></circle>';});}
+  if(showChange){
+    if(trend){
+      const clip='site-trend-clip-'+(++trendClipSequence);
+      svg+='<defs><clipPath id="'+clip+'"><rect x="'+L+'" y="'+T+'" width="'+width+'" height="'+(bottom-T)+'"/></clipPath></defs><g clip-path="url(#'+clip+')">';
+    }
+    for(let si=0;si<seriesCount;si++){
+      let path='',prior=null;
+      for(const r of normalized){
+        const value=r.values[si]?.change;
+        if(!Number.isFinite(value)){prior=null;continue;}
+        const gap=r.breakBefore||prior&&(r.x-prior.x)>(opt.gap??Infinity);
+        path+=(prior&&!gap?'L':'M')+px(r.x)+','+changeY(value,si)+' ';
+        prior=r;
+      }
+      svg+='<path class="site-line-halo" d="'+path+'" fill="none" stroke="white" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><path class="site-change-line"'+(opt.valueStyle==='line'&&showValue?' stroke-dasharray="5 4"':'')+' d="'+path+'" fill="none" stroke="'+colors[si%colors.length]+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      normalized.forEach((r,ri)=>{
+        const value=r.values[si]?.change;
+        if(!visibleChange(value,si))return;
+        if(ri%Math.max(1,Math.ceil(normalized.length/(w<520?24:80)))!==0&&ri!==normalized.length-1)return;
+        svg+='<circle data-chart-point="'+si+'" tabindex="0" cx="'+px(r.x)+'" cy="'+changeY(value,si)+'" r="'+(normalized.length>80?2.4:3.4)+'" fill="white" stroke="'+colors[si%colors.length]+'" stroke-width="1.8"><title>'+esc(points[ri].text)+'</title></circle>';
+      });
+    }
+    if(trend)svg+='</g>';
+  }
   svg+='</svg>';
   const legend=seriesCount>1?normalized.find(r=>r.values.length===seriesCount).values.map((s,i)=>'<span><i style="background:'+colors[i%colors.length]+'"></i>'+esc(s.name)+'</span>').join(''):'';
-  points.paired={rows,options:opt,showValue:!!opt.valueLabels,showChange:!!opt.yoyLabels,plot:spacious?{left:L,right:R,top:T,bottom}:null};
+  points.paired={rows,options:opt,showValue:!!opt.valueLabels,showChange:!!opt.yoyLabels,plot:spacious||trend?{left:L,right:R,top:T,bottom}:null};
   return {html:svg+'<div class="site-chart-legend">'+(showValue&&(opt.legend!=='series'||showChange)?'<span><i class="'+(opt.valueStyle==='line'?'site-line-key':'site-bar-key')+'"></i>数值 · '+esc(unit)+'</span>':'')+(showChange&&(opt.legend!=='series'||showValue)?'<span><i class="site-line-key"'+(opt.valueStyle==='line'&&showValue?' style="background:repeating-linear-gradient(to right,#2167a0 0 5px,transparent 5px 9px)"':'')+'></i>'+esc(opt.changeLabel||'同比')+' · '+esc(changeUnit)+'</span>':'')+legend+'</div>',points};
 }
 const pairedObservers=new WeakMap();
@@ -337,6 +415,7 @@ addEventListener('resize',()=>{for(const state of states.values())state.hide(tru
 function start(){scan();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(typeof window==='object'?window:{});
+
 
 
 
