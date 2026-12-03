@@ -10,8 +10,8 @@
     independent_hotels:['非连锁酒店数','家'], demand:['需求间夜（估算）','万间夜'],
     investment:['住宿和餐饮业固定资产投资累计同比','%']
   };
-  const overrides=new Map();
-  const colors=['#225f98','#388878','#bc823e','#b85b66','#786eac'];
+  const metricColors={revpar:'#1865a1',adr:'#a75516',occ:'#17826a',rooms:'#7750a2',demand:'#a53e64',investment:'#526779'};
+  const tierDashes=['none','9 4','3 3','9 3 2 3','2 3 6 3'];
   const day=86400000, dates=new Set(), stock=new Map(), investment=new Map();
   let calendar=[], weeksEnd='', operating, initialized=false, supplyLoaded=false, investmentLoaded=false;
   let exportRows=[];
@@ -66,10 +66,10 @@
     if(['revpar','adr','occ'].includes(field)||tier!=='全部')return row?.[field]??null;
     return stock.get(m+'|'+band)?.[field]??null;
   }
-  function change(m,tier,field,band){
+  function change(m,tier,field,band,occInPoints=true){
     const now=value(m,tier,field,band),prior=value(offset(m,-12),tier,field,band);
     if(now==null||prior==null)return null;
-    return field==='occ'?now-prior:prior!==0?(now/prior-1)*100:null;
+    return field==='occ'&&occInPoints?now-prior:prior!==0?(now/prior-1)*100:null;
   }
   const deltaUnit=field=>field==='occ'?'pct':'%';
   const deltaText=(v,field)=>v==null?'—':(v>0?'+':'')+number(v)+deltaUnit(field);
@@ -96,28 +96,25 @@
   }
   function selected(name){return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked'),c=>c.value);}
   function comparison(){
-    const from=$('hm-from').value,to=$('hm-to').value,mode=$('hm-mode').value;
+    const from=$('hm-from').value,to=$('hm-to').value;
     const months=calendar.filter(m=>m>=from&&m<=to),fields=selected('hm-metric'),chosen=selected('hm-tier');
-    const columns=[],active=new Set();
+    const columns=[];
     for(const field of fields){
-      const series=field==='investment'?['全国']:chosen;
-      if(!series.length)continue;
-      active.add(field);
-      const level=(overrides.get(field)||mode)==='value'||field==='investment',unit=level?measure[field][1]:deltaUnit(field);
-      const title=measure[field][0]+(!level?'同比':'')+' · '+unit;
-      const article=$('hm-'+field);
-      article.hidden=false;article.querySelector('h3').textContent=title;
-      const points=months.map(m=>({period:monthLabel(m),x:Date.parse(m+'-01'),values:series.map(tier=>({
-        name:tier,color:colors[Math.max(tiers.indexOf(tier),0)],value:level?value(m,tier,field):change(m,tier,field)
-      }))}));
-      const chart=article.lastElementChild;
-      if(points.some(p=>p.values.some(s=>s.value!=null))){
-        SiteCharts.drawPaired(chart,points,{mode:'value',name:measure[field][0],unit,precision:level?digits(field):1,trimEmpty:false});
-      }else chart.textContent='所选期间暂无数据';
-      series.forEach((t,i)=>columns.push({label:t+' · '+title,values:points.map(p=>p.values[i].value)}));
+      for(const tier of field==='investment'?['全国']:chosen){
+        const name=tier+' · '+measure[field][0];
+        const values=months.map(m=>field==='investment'?value(m,tier,field):change(m,tier,field,'全部',false));
+        columns.push({name,values,color:metricColors[field],dash:tierDashes[Math.max(tiers.indexOf(tier),0)],
+          label:name+(field==='investment'?'':'同比增速')+' · %'});
+      }
     }
-    for(const article of $('hm-charts').children)article.hidden=!active.has(article.id.slice(3));
-    $('hm-note').textContent=!columns.length?'请选择指标及对应档次。':'供给为客房存量，需求为估算已售间夜；投资为全国住宿和餐饮业累计同比。空白表示当期数据不全或缺少同比基期。'+(!investmentLoaded&&fields.includes('investment')?' 投资数据尚未读取。':'');
+    const points=months.map((m,i)=>({period:monthLabel(m),x:Date.parse(m+'-01'),
+      values:columns.map(c=>({name:c.name,change:c.values[i]}))}));
+    SiteCharts.drawPaired($('hm-charts'),points,{mode:'change',name:'月度同比增速对比',changeLabel:'同比增速',
+      changeUnit:'%',changePrecision:1,colors:columns.map(c=>c.color),legend:'series'});
+    $('hm-line-styles').textContent=columns.map((c,i)=>
+      '#hm-charts .site-change-line:nth-child('+(i+1)+' of .site-change-line){stroke-dasharray:'+c.dash+'}').join('\n');
+    $('hm-legend').innerHTML=columns.map(c=>'<span><svg aria-hidden="true" width="32" height="10"><line x1="1" x2="31" y1="5" y2="5" stroke="'+c.color+'" stroke-width="2.5" stroke-dasharray="'+c.dash+'"/></svg>'+c.name+'</span>').join('');
+    $('hm-note').textContent=!columns.length?'请选择指标及对应档次。':'OCC 同比增速＝本月 OCC ÷ 上年同月 OCC − 1。投资为全国住宿和餐饮业累计同比。缺月或缺基期时保留断点。'+(!investmentLoaded&&fields.includes('investment')?' 投资数据尚未读取。':'');
     exportRows=[['月份',...columns.map(c=>c.label)],...months.map((m,i)=>[m,...columns.map(c=>c.values[i]??'')])];
     $('hm-export').disabled=!columns.length;
     $('hm-table').innerHTML='<thead><tr>'+exportRows[0].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+exportRows.slice(1).reverse().map(r=>'<tr>'+r.map(x=>'<td>'+(typeof x==='number'?number(x,2):x||'—')+'</td>').join('')+'</tr>').join('')+'</tbody>';
@@ -162,21 +159,6 @@
   function show(rows){
     if(initialized){redraw();return;}
     operating=aggregate(rows);initialized=true;ranges();
-    for(const field of Array.from(document.querySelectorAll('input[name="hm-metric"]'),c=>c.value)){
-      const article=document.createElement('article');article.id='hm-'+field;
-      const header=document.createElement('div');
-      header.className='hd-card-head board-panel-head';
-      header.append(document.createElement('h3'));
-      if(field!=='investment'){
-        const select=document.createElement('select');
-        select.setAttribute('aria-label',measure[field][0]+'显示方式');
-        select.innerHTML='<option value="">跟随统一设置</option><option value="value">指标水平</option><option value="change">同比变化</option>';
-        select.onchange=()=>overrides.set(field,select.value);
-        header.append(select);
-      }
-      const chart=document.createElement('div');chart.className='hd-chart board-chart';
-      article.append(header,chart);$('hm-charts').append(article);
-    }
     $('view-monthly').addEventListener('change',event=>{
       if($('hm-from').value>$('hm-to').value){
         if(event.target===$('hm-from'))$('hm-to').value=$('hm-from').value;

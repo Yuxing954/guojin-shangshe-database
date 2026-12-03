@@ -11,14 +11,14 @@
   <script defer src="scripts/hotel-excel-export.js?v=20261017"></script>
   <script defer src="scripts/hotel-annual.js?v=20261113redesign"></script>
   <link rel="stylesheet" href="scripts/hotel-annual.css?v=20261113redesign">
-  <script defer src="scripts/hotel-monthly.js"></script>
+  <script defer src="scripts/hotel-monthly.js?v=20261203combined"></script>
   <script defer src="scripts/hotel-dashboard.js?v=20261203monthly"></script>
 <link rel="stylesheet" href="scripts/resource-search.css?v=20261010-unified"><link rel="stylesheet" href="scripts/site-charts.css?v=20261025annotations1"><link rel="stylesheet" href="scripts/industry-embed.css?v=20261014viewfit"><link rel="stylesheet" href="scripts/site-install.css?v=20261014home"><link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean"><script src="scripts/site-charts.js?v=20261113tiers"></script><script defer src="scripts/industry-embed.js?v=20261024asof"></script><link rel="manifest" href="site.webmanifest?v=20261025retailservice2"><meta name="theme-color" content="#4d58a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零售&amp;社服数据库"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png?v=20261025retailservice2"><script defer src="scripts/site-install.js?v=20261014home"></script><script defer src="scripts/hotel-group-entry.js?v=20261017groups"></script><link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/hotel-hci.css?v=20261026"><script defer src="scripts/hotel-hci.js?v=20261026"></script><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261111"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261111visual">
 
 <link rel="stylesheet" href="scripts/dashboard-compact.css?v=20261113compact3">
 <style>
 #view-monthly .hm-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;border:0;padding:4px 0;margin:8px 0}
-.hm-options legend{font-weight:600;color:#40556c}.hm-options label{white-space:nowrap}.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hm-grid article{min-width:0}.hm-grid h3{margin:10px 0 0;font-size:15px}.hm-grid .hd-chart{min-width:0}#view-monthly .hd-detail{padding:12px}#view-monthly .hd-kpis{margin:12px 0}@media(max-width:900px){.hm-grid{grid-template-columns:1fr}}
+.hm-options legend{font-weight:600;color:#40556c}.hm-options label{white-space:nowrap}#hm-charts .site-chart-legend{display:none}#hm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:#485b70;font-size:13px}#hm-legend span{display:inline-flex;align-items:center;gap:5px}#view-monthly .hd-detail{padding:12px}#view-monthly .hd-kpis{margin:12px 0}
 </style></head>
 <body data-dashboard-density="compact" data-design="workspace" class="hotel-page site-page">
 <main class="hd-wrap industry-board">
@@ -143,11 +143,11 @@
 
     <section id="view-monthly" class="hd-view" hidden>
 <div class="hd-card board-panel">
-      <div class="hd-card-head board-panel-head"><h2>月度趋势对比</h2><span>全国</span></div>
-      <div class="hd-chart-controls"><label>从 <select id="hm-from"></select></label><label>至 <select id="hm-to"></select></label><label>统一显示 <select id="hm-mode"><option value="change">同比变化</option><option value="value">指标水平</option></select></label></div>
+      <div class="hd-card-head board-panel-head"><h2>月度同比增速对比</h2><span>全国</span></div>
+      <div class="hd-chart-controls"><label>从 <select id="hm-from"></select></label><label>至 <select id="hm-to"></select></label></div>
       <fieldset class="hm-options"><legend>档次</legend><label><input type="checkbox" name="hm-tier" value="全部" checked> 全部</label><label><input type="checkbox" name="hm-tier" value="经济型" > 经济型</label><label><input type="checkbox" name="hm-tier" value="中档型" > 中档型</label><label><input type="checkbox" name="hm-tier" value="高档型" > 高档型</label><label><input type="checkbox" name="hm-tier" value="豪华型" > 豪华型</label></fieldset>
-      <fieldset class="hm-options"><legend>指标</legend><label><input type="checkbox" name="hm-metric" value="revpar" checked> RevPAR</label><label><input type="checkbox" name="hm-metric" value="adr" > ADR</label><label><input type="checkbox" name="hm-metric" value="occ" > OCC</label><label><input type="checkbox" name="hm-metric" value="rooms" checked> 供给客房数</label><label><input type="checkbox" name="hm-metric" value="demand" checked> 需求间夜（估算）</label><label><input type="checkbox" name="hm-metric" value="investment" > 固定资产投资累计同比</label></fieldset>
-      <div class="hm-grid" id="hm-charts"></div>
+      <fieldset class="hm-options"><legend>指标</legend><label><input type="checkbox" name="hm-metric" value="revpar" checked> RevPAR</label><label><input type="checkbox" name="hm-metric" value="adr" checked> ADR</label><label><input type="checkbox" name="hm-metric" value="occ" checked> OCC</label><label><input type="checkbox" name="hm-metric" value="rooms" checked> 供给客房数</label><label><input type="checkbox" name="hm-metric" value="demand" checked> 需求间夜（估算）</label><label><input type="checkbox" name="hm-metric" value="investment" checked> 固定资产投资累计同比</label></fieldset>
+      <style id="hm-line-styles"></style><div class="hd-chart board-chart" id="hm-charts"></div><div id="hm-legend" aria-label="图例"></div>
       <p class="hd-footnote" id="hm-note"></p><button type="button" id="hm-invest-retry" hidden>重新读取投资数据</button>
       <details class="hd-detail"><summary>对比明细与导出</summary><button id="hm-export" type="button">导出当前选择 CSV</button><div class="hd-table-scroll"><table class="hd-table board-table" id="hm-table"></table></div></details></div>
       <section class="hd-card board-panel" id="monthly-operating">
@@ -169,7 +169,7 @@
         <details class="hd-detail"><summary>月度明细</summary><div class="hd-table-scroll"><table class="hd-table board-table"><thead><tr><th>月份</th><th id="monthly-stock-field">数值</th><th>同比</th></tr></thead><tbody id="monthly-stock-body"></tbody></table></div></details>
       </section>
       <p id="monthly-stock-error" role="alert" hidden>月度供给读取失败。<button type="button" id="monthly-retry">重试</button></p>
-      <details class="hd-detail hd-card"><summary>数据来源与换算口径</summary><p>经营数据来自酒店之家全国全部及分档次周报。跨月周按落入各自然月的天数拆分，假设周内每日经营相同。缺少经营样本间夜数，RevPAR 和 OCC 按天数加权，ADR 按天数 × OCC 加权。各指标只展示覆盖整月的结果。同比比较上年同月，OCC 同比为百分点差。</p><p>对比区全部客房供给取月末原表；经济型至豪华型取月内最后一份已结束周报的同档客房数，两个来源各算各的同比。需求间夜按相邻两个月供给快照的平均客房数 × 当月天数 × 同档月度 OCC 估算，假设经营样本 OCC 适用于对应存量。该指标是已售间夜代理值。参考底稿中按商务需求权重加权 PMI 与出游人次的指标为季度口径。</p><p>固定资产投资为国家统计局全国住宿和餐饮业（不含农户）年初至当月累计同比，每个报告期只显示一条全国序列。</p><p>供给来自《存量数据-按房量-更新至2026年11月》，各月均为月末截面，全部口径含15间以下酒店。2025年4月至2026年4月，原表15–29间档的连锁及非连锁房量合计与该档总房量有差异，相关总量和分项均采用原表值。</p><a href="data/hotel-supply-monthly.csv" download>下载月末供给原值 CSV</a></details>
+      <details class="hd-detail hd-card"><summary>数据来源与换算口径</summary><p>经营数据来自酒店之家全国全部及分档次周报。跨月周按落入各自然月的天数拆分，假设周内每日经营相同。缺少经营样本间夜数，RevPAR 和 OCC 按天数加权，ADR 按天数 × OCC 加权。各指标只展示覆盖整月的结果。同比比较上年同月，增速对比图中的 OCC 为相对同比增速（%）；下方经营明细中 OCC 同比为百分点差。</p><p>对比区全部客房供给取月末原表；经济型至豪华型取月内最后一份已结束周报的同档客房数，两个来源各算各的同比。需求间夜按相邻两个月供给快照的平均客房数 × 当月天数 × 同档月度 OCC 估算，假设经营样本 OCC 适用于对应存量。该指标是已售间夜代理值。参考底稿中按商务需求权重加权 PMI 与出游人次的指标为季度口径。</p><p>固定资产投资为国家统计局全国住宿和餐饮业（不含农户）年初至当月累计同比，每个报告期只显示一条全国序列。</p><p>供给来自《存量数据-按房量-更新至2026年11月》，各月均为月末截面，全部口径含15间以下酒店。2025年4月至2026年4月，原表15–29间档的连锁及非连锁房量合计与该档总房量有差异，相关总量和分项均采用原表值。</p><a href="data/hotel-supply-monthly.csv" download>下载月末供给原值 CSV</a></details>
     </section>
     <section id="view-annual" class="hd-view" hidden><div id="hotel-annual-content" aria-live="polite">正在读取年度数据…</div></section>
     <footer class="hd-footer">酒店之家 · 国金商社研究数据库 </footer>
