@@ -1,7 +1,8 @@
 (function(root){
   'use strict';
-  const navigation=[['industry','boards.html?scope=industry','行业数据','chart'],['macro','macro.html?view=indicators','宏观数据','globe'],['companies','boards.html?scope=companies','重点公司','building'],['research','research.html','观点纪要','document'],['quotes','quotes.html','实时行情','trend']];
+  const navigation=[['industry','boards.html?scope=industry','行业数据','chart'],['online','online.html','线上数据','store'],['macro','macro.html?view=indicators','宏观数据','globe'],['companies','boards.html?scope=companies','重点公司','building'],['research','research.html','观点纪要','document'],['quotes','quotes.html','实时行情','trend']];
   const pages={
+    'online.html':['online','抖音品牌销售'],
     'boards.html':['tools','看板导航'],
     'tools.html':['tools','投研工具'],
     'database-qr.html':['tools','数据库二维码'],
