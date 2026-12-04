@@ -3,6 +3,8 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const tiers = ['全部','经济型','中档型','高档型','豪华型'];
+  const supplyScope='15间及以上';
+  const supplyBands=['15-29间','30-69间','70-149间','150间及以上'];
   const measure = {
     revpar:['RevPAR','元'], adr:['ADR','元'], occ:['OCC','%'],
     rooms:['客房数','间'], hotels:['酒店数','家'], chain_rooms:['连锁客房数','间'],
@@ -10,16 +12,19 @@
     independent_hotels:['非连锁酒店数','家'], demand:['需求间夜（估算）','万间夜'],
     investment:['住宿和餐饮业固定资产投资累计同比','%']
   };
-  const metricColors={revpar:'#1865a1',adr:'#a75516',occ:'#17826a',rooms:'#7750a2',demand:'#a53e64',investment:'#526779'};
+  const metricColors={revpar:'#155e9c',adr:'#94630a',occ:'#334c83',rooms:'#2674ad',demand:'#6d4f0b',investment:'#83591c'};
+  const metricShapes={revpar:'circle',adr:'square',occ:'triangle',rooms:'diamond',demand:'triangle-down',investment:'hexagon'};
+  const tierShapes=['circle','square','triangle','diamond','triangle-down'];
   const axisNames={revpar:'RevPAR',adr:'ADR',occ:'OCC',rooms:'客房供给',demand:'需求间夜',investment:'投资累计同比'};
   const tierDashes=['none','9 4','3 3','9 3 2 3','2 3 6 3'];
+  const tierColors=['#173c63','#2674ad','#94630a','#496985','#6d4f0b'];
   const day=86400000, dates=new Set(), stock=new Map(), investment=new Map();
   let calendar=[], weeksEnd='', operating, initialized=false, supplyLoaded=false, investmentLoaded=false;
-  let exportRows=[], picker, rangeType='12', requestedFrom='', requestedTo='';
+  let exportRows=[], picker, rangeType='36', requestedFrom='', requestedTo='';
   const fields=Object.keys(metricColors);
   const initial=new URLSearchParams(location.hash.slice(1));
   const validKeys=fields.flatMap(field=>(field==='investment'?[0]:tiers.map((_,i)=>i)).map(i=>field+':'+i));
-  const defaultKeys=fields.map(field=>field+':0');
+  const defaultKeys=['revpar:0','adr:0','occ:0'];
   let keys=initial.has('hmKeys')?validKeys.filter(k=>initial.get('hmKeys').split(',').includes(k)):defaultKeys.slice();
   const investmentAmounts=new Map();
   const offset=(month,n)=>new Date(Date.UTC(+month.slice(0,4),+month.slice(5)-1+n,1)).toISOString().slice(0,7);
@@ -46,7 +51,7 @@
         if(rev!==null){b.revenue+=rev;b.nr++;}
         if(adr!==null && occ!==null){b.adrSum+=adr*occ;b.sold+=occ;b.na++;}
         // Last weekly snapshot ending in this calendar month.
-        if(t===end && (!b.end || end>b.end)){b.end=end;b.rooms=HotelMetrics.metric(row,'room_count');}
+        if(t===end && (!b.end || end>b.end)){b.end=end;b.rooms=HotelMetrics.metric(row,'room_count_15plus');}
       }
     }
     for(const [tier,byMonth] of buckets){
@@ -63,7 +68,7 @@
     }
     return result;
   }
-  function value(m,tier,field,band='全部'){
+  function value(m,tier,field,band=supplyScope){
     if(field==='investment')return investment.get(m)??null;
     const row=operating.get(tier)?.get(m);
     if(field==='demand'){
@@ -71,6 +76,10 @@
       return a!=null&&b!=null&&row?.occ!=null?(a+b)/2*days(m)*row.occ/100/10000:null;
     }
     if(['revpar','adr','occ'].includes(field)||tier!=='全部')return row?.[field]??null;
+    if(band===supplyScope){
+      const counts=supplyBands.map(size=>stock.get(m+'|'+size)?.[field]);
+      return counts.every(Number.isFinite)?counts.reduce((sum,n)=>sum+n,0):null;
+    }
     return stock.get(m+'|'+band)?.[field]??null;
   }
   function change(m,tier,field,band,occInPoints=true){
@@ -97,7 +106,7 @@
     const start=calendar.find(m=>value(m,'全部',field,band)!=null);
     const months=calendar.filter(m=>m>=start&&m<=latest&&(range==='all'||m>=offset(latest,1-Number(range))));
     const points=months.map(m=>({period:monthLabel(m),x:Date.parse(m+'-01'),value:value(m,'全部',field,band),change:change(m,'全部',field,band)}));
-    SiteCharts.drawPaired($(prefix+'chart'),points,{name:measure[field][0],mode:'combo',unit:measure[field][1],changeUnit:deltaUnit(field),changeLabel:'同比',precision:digits(field),changePrecision:1});
+    SiteCharts.drawPaired($(prefix+'chart'),points,{name:measure[field][0],mode:'combo',unit:measure[field][1],changeUnit:deltaUnit(field),changeLabel:'同比',precision:digits(field),changePrecision:1,annotationSpacing:112});
     $(prefix+'field').textContent=measure[field].join(' · ');
     $(prefix+'body').innerHTML=points.reverse().map(p=>'<tr><td>'+p.period+'</td><td>'+number(p.value,digits(field))+'</td><td>'+deltaText(p.change,field)+'</td></tr>').join('');
   }
@@ -106,8 +115,16 @@
     const min=$('hm-min-'+axis).valueAsNumber,max=$('hm-max-'+axis).valueAsNumber;
     return {mode,min,max};
   }
+  function activeFields(){
+    return fields.filter(field=>keys.some(key=>key.split(':')[0]===field));
+  }
   function axes(columns){
-    const dual=$('hm-axis-mode').value==='dual';
+    const selected=activeFields(),mode=$('hm-axis-mode');
+    const rightCount=selected.filter(field=>$('hm-right-'+field).checked).length;
+    const dual=mode.value==='dual'&&rightCount>0&&rightCount<selected.length;
+    mode.querySelector('option[value=dual]').disabled=selected.length<2;
+    if(!dual)mode.value='single';
+    for(const field of fields)$('hm-right-'+field).closest('label').hidden=!selected.includes(field);
     const options={dual,left:scale('left'),right:scale('right'),aspect:$('hm-aspect').value,ticks:$('hm-ticks').value,rightIndices:[]};
     const warnings=[];
     for(const [i,c] of columns.entries()){
@@ -118,7 +135,6 @@
       const axis=options[side],visible=side==='left'||dual;
       const assigned=new Set(columns.filter(c=>(c.axis||'left')===side).map(c=>c.field));
       const label=side==='left'?'左轴':'右轴';
-      if(dual&&!assigned.size&&columns.length)warnings.push(label+'未分配指标。');
       axis.label=assigned.size===1?axisNames[[...assigned][0]]:'同比增速';
       $('hm-settings-'+side).hidden=!visible;
       $('hm-bounds-'+side).hidden=axis.mode!=='manual';
@@ -135,34 +151,38 @@
   }
   function sourceFor(field,tier){
     if(field==='investment')return '全国住宿和餐饮业 · 年初至当月累计';
-    if(field==='rooms')return tier==='全部'?'月末客房存量':'月内最后一份周报的同档客房数';
-    if(field==='demand')return '估算已售间夜 · 平均房量 × 天数 × OCC';
+    if(field==='rooms')return tier==='全部'?'15间及以上 · 月末四个房量档合计':'15间及以上 · 月内最后一份周报的同档客房数';
+    if(field==='demand')return '估算已售间夜 · 15间及以上平均房量 × 天数 × 同档OCC';
     return '全国同档周报 · 按自然月折算';
   }
   function comparison(){
     const from=$('hm-from').value,to=$('hm-to').value;
+    $('hm-period-summary').textContent=from&&to?'全国 · '+monthLabel(from)+' – '+monthLabel(to):'全国';
+    $('hm-custom-dates').hidden=rangeType!=='custom';
     const months=calendar.filter(m=>m>=from&&m<=to);
+    const tierComparison=keys.length>1&&activeFields().length===1;
     const columns=keys.map(key=>{
       const [field,n]=key.split(':'),isInvestment=field==='investment';
       const tier=isInvestment?'全国':tiers[Number(n)];
-      const name=tier+' · '+(isInvestment?'住宿餐饮投资（累计同比）':measure[field][0]);
+      const name=tier+' · '+(isInvestment?'住宿餐饮投资（累计同比）':field==='rooms'?'客房数（15间及以上）':measure[field][0]);
       const current=months.map(m=>isInvestment?investmentAmounts.get(m)??null:value(m,tier,field));
       const prior=months.map(m=>isInvestment?investmentAmounts.get(offset(m,-12))??null:value(offset(m,-12),tier,field));
-      const values=months.map(m=>isInvestment?value(m,tier,field):change(m,tier,field,'全部',false));
+      const values=months.map(m=>isInvestment?value(m,tier,field):change(m,tier,field,supplyScope,false));
       const reason=months.map((m,i)=>{
         if(isInvestment)return values[i]==null?'该报告期缺少累计同比':current[i]==null?'累计金额未披露':'';
         if(current[i]==null)return ['occ','adr','revpar','demand'].includes(field)&&m>=weeksEnd.slice(0,7)&&weeksEnd<m+'-'+days(m)?'当月经营周报未覆盖整月':'当期数据不全';
         if(prior[i]==null)return '上年同月缺失';
         return prior[i]===0?'上年基数为零':'';
       });
-      return {key,field,name,values,current,prior,reason,source:sourceFor(field,tier),unit:isInvestment?'亿元':measure[field][1],
-        color:metricColors[field],dash:tierDashes[Number(n)],label:name+(isInvestment?'':'同比增速')+' · %'};
+      return {key,field,name,legendName:tierComparison?(tier==='全部'?'全部酒店':tier):name,values,current,prior,reason,source:sourceFor(field,tier),unit:isInvestment?'亿元':measure[field][1],
+        shape:keys.filter(k=>k.split(':')[0]===field).length>1?tierShapes[Number(n)]:metricShapes[field],
+        color:tierComparison?tierColors[Number(n)]:metricColors[field],dash:tierDashes[Number(n)],label:name+(field==='demand'?'（15间及以上）':'')+(isInvestment?'':'同比增速')+' · %'};
     });
     const trendAxes=axes(columns);
     const points=months.map((m,i)=>({period:monthLabel(m),x:Date.parse(m+'-01'),
       values:columns.map(c=>({name:c.name+(c.axis==='left'?'（左轴）':c.axis==='right'?'（右轴）':''),change:c.values[i]}))}));
     SiteCharts.drawPaired($('hm-charts'),points,{mode:'change',name:'月度同比增速对比',changeLabel:'同比增速',
-      trendAxes,changeUnit:'%',changePrecision:1,colors:columns.map(c=>c.color),legend:'series'});
+      trendAxes,changeUnit:'%',changePrecision:1,colors:columns.map(c=>c.color),pointShapes:columns.map(c=>c.shape),legend:'series',annotationSpacing:Math.max(100,columns.length*42)});
     $('hm-line-styles').textContent=columns.map((c,i)=>
       '#hm-charts .site-change-line:nth-child('+(i+1)+' of .site-change-line){stroke-dasharray:'+c.dash+'}').join('\n');
     HotelMonthReadout.render({chart:$('hm-charts'),legend:$('hm-legend'),host:$('hm-readout'),columns,months});
@@ -190,7 +210,7 @@
     const bound=(m,fallback)=>/^\d{4}-(0[1-9]|1[012])$/.test(m)?(m<calendar[0]?calendar[0]:m>end?end:m):fallback;
     to.value=bound(requestedTo,end);
     const preferred=rangeType==='custom'?requestedFrom:offset(to.value,1-Number(rangeType));
-    const start=bound(preferred,calendar.at(-12)||calendar[0]);
+    const start=bound(preferred,calendar.at(-36)||calendar[0]);
     from.value=start>to.value?to.value:start;
     $('hm-range').value=rangeType;
   }
@@ -247,7 +267,7 @@
   }
   function readState(params){
     keys=params.has('hmKeys')?validKeys.filter(k=>params.get('hmKeys').split(',').includes(k)):defaultKeys.slice();
-    rangeType=['12','36','custom'].includes(params.get('hmRange'))?params.get('hmRange'):'12';
+    rangeType=['12','36','custom'].includes(params.get('hmRange'))?params.get('hmRange'):'36';
     requestedFrom=params.get('hmFrom')||'';requestedTo=params.get('hmTo')||'';
     for(const [param,id] of Object.entries(controlIds)){
       const el=$(id),v=params.get(param);
@@ -274,8 +294,15 @@
     operating=aggregate(rows);initialized=true;
     readState(initial);
     ranges();
-    picker=HotelCurvePicker.mount($('hm-picker'),{tiers,fields,labels:measure,initialKeys:keys,onChange:next=>{
-      keys=next;comparison();remember();
+    const comparisonLabels={...measure,rooms:['客房数（15间及以上）','间']};
+    picker=HotelCurvePicker.mount($('hm-picker'),{tiers,fields,labels:comparisonLabels,initialKeys:keys,onChange:(next,preset)=>{
+      keys=next;
+      if(preset&&preset!=='custom'){
+        $('hm-axis-mode').value=preset==='investment'?'dual':'single';
+        if(preset==='investment')for(const field of fields)$('hm-right-'+field).checked=field==='investment';
+        for(const side of ['left','right'])$('hm-scale-'+side).value='fit';
+      }
+      comparison();remember();
     }});
     const embedded=industryParent();
     (embedded||window).addEventListener('popstate',()=>{
@@ -298,12 +325,18 @@
       requestedFrom=$('hm-from').value;requestedTo=$('hm-to').value;
       comparison();remember();
     };
-    for(const id of [...Object.values(controlIds),...fields.map(f=>'hm-right-'+f)])$(id).onchange=()=>{comparison();remember();};
-    $('hm-supply-investment').onclick=()=>{
-      keys=['rooms:0','investment:0'];picker.setKeys(keys);$('hm-axis-mode').value='dual';
-      for(const f of fields)$('hm-right-'+f).checked=f==='investment';
-      for(const side of ['left','right'])$('hm-scale-'+side).value='fit';
-      $('hm-aspect').value='standard';comparison();remember();
+    const rightIds=fields.map(f=>'hm-right-'+f);
+    for(const id of [...Object.values(controlIds),...rightIds])$(id).onchange=()=>{
+      if($('hm-axis-mode').value==='dual'&&(id==='hm-axis-mode'||rightIds.includes(id))){
+        const selected=activeFields(),right=selected.filter(f=>$('hm-right-'+f).checked);
+        if(selected.length>1&&(right.length===0||right.length===selected.length)){
+          // When moving the final metric off an axis, swap another selected metric to that side.
+          const others=selected.filter(f=>'hm-right-'+f!==id);
+          const swap=others.includes('investment')?'investment':others.at(-1);
+          $('hm-right-'+swap).checked=right.length===0;
+        }
+      }
+      comparison();remember();
     };
     $('hm-share').onclick=share;
     for(const type of ['operating','stock'])for(const what of ['metric','range'])$('monthly-'+type+'-'+what).onchange=()=>baseSection(type);

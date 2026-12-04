@@ -16,10 +16,11 @@
     let draft = new Set();
     let tierField = indexedFields.includes('revpar') ? 'revpar' : indexedFields[0];
     const presets = [
-      ['全国总览', () => fields.map(field => field + ':0')],
-      ['量价拆分', () => ['revpar', 'adr', 'occ'].map(field => field + ':0')],
-      ['供需对照', () => ['rooms', 'demand', 'revpar'].map(field => field + ':0')],
-      ['分档次对比', () => fieldKeys(tierField)]
+      {id:'overview', title:'全国总览', keys:() => fields.map(field => field + ':0')},
+      {id:'price', title:'量价拆分', keys:() => ['revpar:0','adr:0','occ:0']},
+      {id:'supply', title:'供需对照', keys:() => ['rooms:0','demand:0','revpar:0']},
+      {id:'tier', title:'分档次对比', keys:() => fieldKeys(tierField)},
+      {id:'investment', title:'供给与投资', keys:() => ['rooms:0','investment:0']}
     ];
 
     const doc = host.ownerDocument;
@@ -40,19 +41,20 @@
     function commit(keys) {
       selected = keySet(keys);
       paintToolbar();
-      onChange([...selected]);
+      onChange([...selected], viewSelect.value);
     }
 
     const toolbar = element('div', 'hmc-toolbar');
-    const viewGroup = element('div', 'hmc-views');
-    viewGroup.setAttribute('role','group');
-    viewGroup.setAttribute('aria-label','快捷视图');
-    const presetButtons = presets.map(([title, keys]) => {
-      const item = button(title, 'hmc-view');
-      item.onclick = () => commit(keys());
-      viewGroup.append(item);
-      return item;
-    });
+    const viewLabel = element('label','hmc-preset-label','对比视图');
+    const viewSelect = element('select','hmc-preset');
+    viewSelect.id = 'hm-view-preset';
+    viewSelect.setAttribute('aria-label','对比视图');
+    for (const {id, title} of [...presets, {id:'custom', title:'自定义'}]) {
+      const option = element('option', null, title);
+      option.value = id;
+      viewSelect.append(option);
+    }
+    viewLabel.append(viewSelect);
     const tierSelect = element('select','hmc-metric');
     tierSelect.setAttribute('aria-label','分档次对比指标');
     indexedFields.forEach(field => {
@@ -64,8 +66,7 @@
 
     const open = button('选曲线','hmc-open');
     open.setAttribute('aria-haspopup','dialog');
-    const custom = element('span','hmc-custom','自定义');
-    toolbar.append(viewGroup, tierSelect, custom, open);
+    toolbar.append(viewLabel, tierSelect, open);
     host.replaceChildren(toolbar);
 
     const dialog = element('dialog','hmc-dialog');
@@ -180,14 +181,9 @@
       const matchingField = indexedFields.find(field=>matches(fieldKeys(field)));
       if(matchingField) tierField=matchingField;
       tierSelect.value=tierField;
-      let found=false;
-      presets.forEach(([,keys],i)=>{
-        const active=matches(keys());
-        presetButtons[i].setAttribute('aria-pressed',String(active));
-        found ||= active;
-      });
+      const activePreset = presets.find(preset => matches(preset.keys()));
+      viewSelect.value=activePreset?.id || 'custom';
       tierSelect.hidden=!matchingField;
-      custom.hidden=found;
       open.textContent='选曲线（'+selected.size+'）';
     }
     // In the industry hub the child frame grows to the full dashboard height.
@@ -206,7 +202,9 @@
       dialog.style.setProperty('--hmc-center',(top+height/2)+'px');
       dialog.style.setProperty('--hmc-height',Math.max(1,height-24)+'px');
     }
-    open.onclick = () => {
+    let dialogTrigger = open;
+    function openDialog(trigger) {
+      dialogTrigger = trigger;
       draft = new Set(selected);
       paintDraft();
       positionDialog();
@@ -216,6 +214,15 @@
       if(outer) {
         outer.addEventListener('scroll',positionDialog,{passive:true});
         outer.addEventListener('resize',positionDialog);
+      }
+    }
+    open.onclick = () => openDialog(open);
+    viewSelect.onchange = () => {
+      const preset = presets.find(item => item.id === viewSelect.value);
+      if (preset) commit(preset.keys());
+      else {
+        paintToolbar();
+        openDialog(viewSelect);
       }
     };
     dialog.addEventListener('click',event=>{
@@ -229,7 +236,7 @@
         outer.removeEventListener('scroll',positionDialog);
         outer.removeEventListener('resize',positionDialog);
       }
-      open.focus({preventScroll:true});
+      dialogTrigger.focus({preventScroll:true});
     });
     paintToolbar();
     return {setKeys(keys) {

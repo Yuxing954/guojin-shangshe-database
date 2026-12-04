@@ -1,22 +1,114 @@
-.hmc-toolbar {
-  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0 14px;
+.hm-comparison {
+  --hm-inset: clamp(12px, 1.5vw, 20px);
+  --hm-border: var(--site-line, #d6e1ec);
 }
-.hmc-views {
-  display:inline-flex; flex-wrap:wrap; gap:2px; padding:3px; background:#edf2f7; border-radius:8px;
+#view-monthly .hm-comparison .hm-comparison-head {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 14px;
 }
-.hmc-toolbar .hmc-view, .hmc-toolbar .hmc-open, .hmc-dialog button, .hmc-toolbar .hmc-metric {
-  min-height:36px; padding:6px 12px; border:1px solid #cedbe7; border-radius:6px;
-  background:white; color:#264765; font:inherit; font-size:14px; cursor:pointer;
+.hm-comparison #hm-period-summary { margin: 0; color: var(--site-muted, #63778b); font-size: 13px; }
+.hm-comparison-toolbar, #hm-custom-dates, #hm-axis-warning, .hm-comparison > #hm-readout,
+.hm-comparison > #hm-legend { margin-inline: var(--hm-inset); }
+.hm-comparison-toolbar { position: relative; margin-block: 4px 12px; min-width: 0; }
+.hm-primary, .hmc-toolbar, .hm-setting-row, .hm-setting-actions, .hm-axis-ranges > div,
+.hm-axis-ranges span, #hm-custom-dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
-.hmc-toolbar .hmc-view {
-  background:transparent; border-color:transparent; min-height:32px; padding:4px 10px; color:#475e73;
+.hm-primary { padding-inline-end: 110px; gap: 8px 18px; }
+.hm-comparison :is(.hmc-toolbar, .hm-axis-settings) label, .hm-range-label, #hm-custom-dates label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--site-muted, #54697e);
+  font-size: 13px;
 }
-.hmc-toolbar .hmc-view[aria-pressed=true] {
-  background:white; color:#155c91; font-weight:650; box-shadow:0 1px 3px #183d5914;
+.hm-comparison :is(.hmc-toolbar, .hm-range-label, .hm-axis-settings) :is(select, button, input[type=number]),
+.hm-comparison #hm-custom-dates select, #hm-chart-settings > summary, .hmc-dialog button {
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--hm-border, #d6e1ec);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--site-ink, #294763);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
 }
-.hmc-toolbar .hmc-open { margin-left:auto; color:#155c91; font-weight:600; }
-.hmc-custom { font-size:13px; color:#52697e; }
-.hmc-toolbar [hidden] { display:none!important; }
+.hm-comparison .hm-comparison-toolbar select, .hm-comparison #hm-custom-dates select { padding-inline-end: 26px; }
+.hm-comparison .hm-primary .hmc-toolbar .hmc-open, #hm-chart-settings > summary { min-height: 40px; font-size: 14px; }
+.hm-comparison #hm-view-preset { font-weight: 500; }
+.hmc-toolbar { gap: 6px 8px; }
+.hm-comparison button, #hm-chart-settings > summary, .hmc-dialog button { cursor: pointer; }
+#hm-chart-settings > summary {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  white-space: nowrap;
+}
+#hm-chart-settings > summary::-webkit-details-marker { display: none; }
+#hm-chart-settings > summary::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: -3px 1px 0 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+#hm-chart-settings[open] > summary { color: #175e97; border-color: #a9c3da; background: #f2f7fb; }
+#hm-chart-settings[open] > summary::after { transform: rotate(225deg); margin-top: 3px; }
+.hm-axis-settings {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px solid var(--hm-border);
+  border-radius: 8px;
+  background: #f7f9fb;
+  min-width: 0;
+}
+.hm-setting-row { gap: 8px 20px; }
+.hm-axis-settings fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.hm-axis-settings legend { float: left; margin: 5px 10px 4px 0; padding: 0; font-size: 13px; color: #54697e; }
+.hm-axis-settings fieldset label { min-height: 29px; margin-inline-end: 10px; white-space: nowrap; }
+.hm-axis-settings input[type=checkbox] { margin: 0; accent-color: #20669e; }
+.hm-comparison .hm-axis-settings input[type=number] { width: 6em; min-width: 0; }
+.hm-setting-actions { padding-top: 10px; border-top: 1px solid var(--hm-border); }
+#hm-custom-dates { margin-block: -2px 12px; }
+.hm-comparison-toolbar [hidden], #hm-custom-dates[hidden] { display: none !important; }
+.hm-comparison-toolbar :focus-visible, #hm-custom-dates :focus-visible {
+  outline: 2px solid #20669e;
+  outline-offset: 2px;
+}
+#hm-share-status { font-size: 13px; color: #54697e; }
+#hm-axis-warning { color: #805713; font-size: 13px; }
+#hm-axis-warning:not(:empty) { margin-bottom: 8px; }
+.hm-comparison #hm-readout th:last-child { text-align: left; }
+
+@media (max-width: 650px) {
+  .hm-comparison-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .hm-primary { display: contents; }
+  #hm-picker { grid-column: 1 / -1; }
+  .hm-range-label { grid-row: 2; grid-column: 1; align-self: start; width: max-content; z-index: 1; }
+  #hm-chart-settings { grid-row: 2; grid-column: 1 / -1; pointer-events: none; }
+  #hm-chart-settings > summary { position: static; display: flex; width: max-content; margin-left: auto; pointer-events: auto; }
+  .hm-axis-settings { pointer-events: auto; gap: 10px; padding: 10px; }
+  .hm-axis-ranges { align-items: flex-start; }
+  .hm-axis-ranges > div { gap: 6px 10px; }
+  .hm-comparison .hm-axis-settings input[type=number] { width: 5em; }
+}
 .hmc-dialog {
   position:fixed; inset:var(--hmc-center,50vh) 0 auto; transform:translateY(-50%); margin:0 auto;
   width:min(740px,calc(100% - 24px)); max-width:none; max-height:min(85dvh,var(--hmc-height,85vh));
@@ -49,8 +141,6 @@
 .hmc-mobile { display:none; }
 .hmc-toolbar :focus-visible,.hmc-dialog :focus-visible { outline:2px solid #20669e; outline-offset:2px; }
 @media(max-width:700px) {
-  .hmc-views { flex-wrap:nowrap; max-width:100%; }
-  .hmc-toolbar .hmc-view { padding:5px 7px; font-size:13px; white-space:nowrap; }
   .hmc-matrix { display:none; }
   .hmc-mobile { display:block; }
   .hmc-head,.hmc-footer { padding:10px 14px; }
@@ -60,8 +150,5 @@
   .hmc-count { float:right; }
   .hmc-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 8px; padding:0 0 10px; }
   .hmc-choices .hmc-check { justify-content:flex-start; min-height:40px; }
-}
-@media(max-width:370px) {
-  .hmc-views { display:grid; grid-template-columns:repeat(2,1fr); width:100%; }
 }
 

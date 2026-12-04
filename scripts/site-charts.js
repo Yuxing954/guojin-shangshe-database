@@ -111,7 +111,27 @@ function valueLabels(svg,points,config){
   const visible=new Set(Array.from({length:Math.min(budget,candidates.length)},(_,i)=>Math.round(i*(candidates.length-1)/Math.max(1,Math.min(budget,candidates.length)-1))));
   // Thin annotations, never observations; include the latest finite point in every selected series.
   const recent=new Map();for(const p of candidates)for(const label of p.labels||[])if(active(label))recent.set((label.kind||'value')+'|'+(label.color||''),label);
-  const explicit=[...new Set([...candidates.filter((p,i)=>candidates.length<=budget||visible.has(i)).flatMap(p=>p.labels||[]),...recent.values()])];
+  let explicit=[...new Set([...candidates.filter((p,i)=>candidates.length<=budget||visible.has(i)).flatMap(p=>p.labels||[]),...recent.values()])];
+  const spacing=points.paired?.options.annotationSpacing;
+  if(spacing){
+    // Spread monthly labels across dates so overlapping series can use different positions.
+    const series=new Map();
+    for(const point of candidates)for(const label of point.labels.filter(active)){
+      const id=label.kind+'|'+label.series;
+      if(!series.has(id))series.set(id,[]);
+      series.get(id).push(label);
+    }
+    const cap=Math.max(2,Math.floor(plotWidth/spacing));
+    const sampled=[];
+    let index=0;
+    for(const observations of series.values()){
+      sampled.push(observations.at(-1));
+      const every=Math.max(1,Math.ceil(observations.length/cap));
+      const phase=Math.floor(index++*every/series.size);
+      for(let i=phase;i<observations.length-1;i+=every)sampled.push(observations[i]);
+    }
+    explicit=sampled;
+  }
   const labels=hasExplicit?explicit:points.filter(p=>Number.isFinite(p.y)).map(p=>({x:p.x,y:p.y,text:p.label||shortValue(p.text),kind:p.kind||'value'}));
   if(!hasExplicit&&!labels.length)for(const p of nativePoints(svg))labels.push({...p,text:shortValue(p.text),kind:'value'});
   const layer=document.createElementNS(NS,'g');layer.classList.add('site-value-labels');layer.setAttribute('aria-hidden','true');
@@ -120,7 +140,9 @@ function valueLabels(svg,points,config){
   for(const p of labels){
     if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||!p.text||!(p.kind==='change'?config.change:config.value))continue;
     const text=String(p.text),tw=text.length*6.7+8,x=Math.max(left+tw/2+3,Math.min(width-right-tw/2-3,p.x));let y=Math.max(top,Math.min(bottom,p.y-11));
-    for(let i=0;i<36;i++){const next=Math.max(top,Math.min(bottom,p.y+(i?Math.ceil(i/2)*16*(i%2?1:-1):-11)));if(!occupied.some(b=>Math.abs(b.x-x)<(b.w+tw)/2+2&&Math.abs(b.y-next)<14)){y=next;break;}y=next;}
+    let placed=false;
+    for(let i=0;i<(spacing?3:36);i++){const next=Math.max(top,Math.min(bottom,p.y+(i?Math.ceil(i/2)*16*(i%2?1:-1):-11)));if(!occupied.some(b=>Math.abs(b.x-x)<(b.w+tw)/2+2&&Math.abs(b.y-next)<(spacing?17:14))){y=next;placed=true;break;}y=next;}
+    if(spacing&&!placed)continue;
     occupied.push({x,y,w:tw});
     const n=document.createElementNS(NS,'text');n.classList.add('site-value-label');n.dataset.kind=p.kind||'value';n.setAttribute('x',x);n.setAttribute('y',y);n.setAttribute('text-anchor','middle');if(p.color)n.style.fill=p.color;n.textContent=text;layer.append(n);
   }svg.append(layer);
@@ -181,10 +203,12 @@ function attach(container,points,options={}){
   listen(svg,'focus',()=>{if(tip.hidden)show(index);});
   listen(svg,'blur',()=>hide());
   listen(svg,'keydown',e=>{if(e.key==='Escape'){hide(true);e.preventDefault();}else if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?data.length-1:index+(e.key==='ArrowLeft'?-1:1));}});
-  svg.querySelectorAll('[data-chart-point],circle[tabindex],.combo-hit').forEach(node=>listen(node,'focus',()=>{
-    const x=Number(node.getAttribute('cx')??(Number(node.getAttribute('x'))+Number(node.getAttribute('width'))/2));
+  listen(svg,'focusin',event=>{
+    const node=event.target.closest('[data-chart-point],circle[tabindex],.combo-hit');
+    if(!node)return;
+    const x=Number(node.getAttribute('data-point-x')??node.getAttribute('cx')??(Number(node.getAttribute('x'))+Number(node.getAttribute('width'))/2));
     if(Number.isFinite(x))show(data.reduce((a,g,i)=>Math.abs(g.x-x)<Math.abs(data[a].x-x)?i:a,0));
-  }));
+  });
 }
 function nativePoints(svg){
   return [...svg.querySelectorAll('circle>title,rect>title')].filter(t=>!t.parentElement.closest('defs')).map(t=>{
@@ -293,6 +317,22 @@ function trendTickIndices(xs,px,mode){
   }
   return indices;
 }
+// Coordinates are relative to the centre; the chart and its legend use identical silhouettes.
+const markerVertices={
+  square:[[-.85,-.85],[.85,-.85],[.85,.85],[-.85,.85]],
+  triangle:[[0,-1.15],[1.08,.85],[-1.08,.85]],
+  diamond:[[0,-1.17],[1.05,0],[0,1.17],[-1.05,0]],
+  'triangle-down':[[-1.08,-.85],[1.08,-.85],[0,1.15]],
+  hexagon:[[-1,0],[-.5,-.87],[.5,-.87],[1,0],[.5,.87],[-.5,.87]]
+};
+function markerPath(shape,x,y,r){
+  const vertices=markerVertices[shape];
+  const coord=n=>Math.round(n*100)/100;
+  if(!Array.isArray(vertices)){
+    return 'M'+coord(x-r)+','+coord(y)+'a'+r+','+r+' 0 1 0 '+(2*r)+',0a'+r+','+r+' 0 1 0 '+(-2*r)+',0Z';
+  }
+  return vertices.map(([dx,dy],i)=>(i?'L':'M')+coord(x+dx*r)+','+coord(y+dy*r)).join('')+'Z';
+}
 function paired(rows,opt={}){
   const periodText=value=>opt.periodFormat==='week-short'?String(value??'').replace(/\b\d{2}(\d{2}W\d{2})\b/g,'$1'):value;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -353,8 +393,8 @@ function paired(rows,opt={}){
   normalized.forEach((r,ri)=>{
     const text=periodText(r.period)+'\n'+r.values.map(s=>(seriesCount>1?s.name+'：':'')+(showValue?fmt(s.value)+(Number.isFinite(s.value)?' '+unit:''):'')+(showValue&&showChange?'  |  ':'')+(showChange?(opt.changeLabel||'同比')+' '+(Number.isFinite(s.change)?new Intl.NumberFormat('zh-CN',{minimumFractionDigits:opt.changePrecision??0,maximumFractionDigits:opt.changePrecision??opt.precision??2}).format(s.change):'—')+(Number.isFinite(s.change)?' '+changeUnit:''):'')).join('\n');
     points.push({x:px(r.x),text,labels:r.values.flatMap((s,si)=>[
-      ...(showValue&&Number.isFinite(s.value)?[{x:px(r.x)+(opt.valueStyle==='line'?0:(si-(seriesCount-1)/2)*barWidth),y:py(s.value,vd),text:fmt(s.value),kind:'value',color:colors[si%colors.length]}]:[]),
-      ...(showChange&&visibleChange(s.change,si)?[{x:px(r.x),y:changeY(s.change,si),text:(s.change>0?'+':'')+new Intl.NumberFormat('zh-CN',{minimumFractionDigits:opt.changePrecision??1,maximumFractionDigits:opt.changePrecision??1}).format(s.change)+(changeUnit==='%'?'%':changeUnit==='百分点'?'pct':changeUnit),kind:'change',color:colors[si%colors.length]}]:[])
+      ...(showValue&&Number.isFinite(s.value)?[{x:px(r.x)+(opt.valueStyle==='line'?0:(si-(seriesCount-1)/2)*barWidth),y:py(s.value,vd),text:fmt(s.value),kind:'value',series:si,color:colors[si%colors.length]}]:[]),
+      ...(showChange&&visibleChange(s.change,si)?[{x:px(r.x),y:changeY(s.change,si),text:(s.change>0?'+':'')+new Intl.NumberFormat('zh-CN',{minimumFractionDigits:opt.changePrecision??1,maximumFractionDigits:opt.changePrecision??1}).format(s.change)+(changeUnit==='%'?'%':changeUnit==='百分点'?'pct':changeUnit),kind:'change',series:si,color:colors[si%colors.length]}]:[])
     ])});
     if(showValue&&opt.valueStyle!=='line')r.values.forEach((s,si)=>{if(!Number.isFinite(s.value))return;const y=py(s.value,vd),zero=py(0,vd);svg+='<rect class="site-value-bar" x="'+(px(r.x)+(si-seriesCount/2)*barWidth)+'" y="'+Math.min(y,zero)+'" width="'+Math.max(.8,barWidth-1)+'" height="'+Math.max(1,Math.abs(zero-y))+'" rx="2" fill="'+barPalette[si%barPalette.length]+'" opacity="1"><title>'+esc(text)+'</title></rect>';});
     const step=Math.max(1,Math.ceil(normalized.length/Math.max(2,Math.floor(width/110))));
@@ -367,6 +407,16 @@ function paired(rows,opt={}){
     normalized.forEach((r,ri)=>{if(Number.isFinite(r.values[si]?.value)&&(ri%Math.max(1,Math.ceil(normalized.length/(w<520?24:80)))===0||ri===normalized.length-1))svg+='<circle data-chart-point="'+si+'" tabindex="0" cx="'+px(r.x)+'" cy="'+py(r.values[si].value,vd)+'" r="3" fill="white" stroke="'+colors[si%colors.length]+'" stroke-width="1.8"><title>'+esc(points[ri].text)+'</title></circle>';});
   }
   if(showChange){
+    const shapes=mode==='change'&&Array.isArray(opt.pointShapes)&&opt.pointShapes.length?opt.pointShapes:null;
+    // Keep every observation visible. A few monthly tab stops plus arrow keys reach the full timeline.
+    const pointSpacing=(width-2*margin)/Math.max(1,unique.length-1);
+    const radius=Number(Math.min(4,Math.max(1.25,pointSpacing*.28)).toFixed(2));
+    const focusMonths=new Set();
+    if(shapes){
+      const visible=normalized.map((row,i)=>row.values.some((s,si)=>visibleChange(s.change,si))?i:null).filter(i=>i!==null);
+      const stride=Math.max(1,Math.ceil(visible.length/(compact?5:10)));
+      visible.forEach((i,j)=>{if(j%stride===0||j===visible.length-1)focusMonths.add(i);});
+    }
     if(trend){
       const clip='site-trend-clip-'+(++trendClipSequence);
       svg+='<defs><clipPath id="'+clip+'"><rect x="'+L+'" y="'+T+'" width="'+width+'" height="'+(bottom-T)+'"/></clipPath></defs><g clip-path="url(#'+clip+')">';
@@ -384,6 +434,13 @@ function paired(rows,opt={}){
       normalized.forEach((r,ri)=>{
         const value=r.values[si]?.change;
         if(!visibleChange(value,si))return;
+        if(shapes){
+          const shape=shapes[si%shapes.length],x=px(r.x),y=changeY(value,si);
+          const tab=focusMonths.delete(ri)?0:-1;
+          const title=periodText(r.period)+' · '+r.values[si].name+' · '+fmt(value)+changeUnit;
+          svg+='<path data-chart-point="'+si+'" data-point-shape="'+esc(shape)+'" data-point-x="'+x+'" data-point-y="'+y+'" tabindex="'+tab+'" d="'+markerPath(shape,x,y,radius)+'" fill="white" stroke="'+esc(colors[si%colors.length])+'" stroke-width="'+Math.min(1.8,radius*.75)+'" stroke-linejoin="round"><title>'+esc(title)+'</title></path>';
+          return;
+        }
         if(ri%Math.max(1,Math.ceil(normalized.length/(w<520?24:80)))!==0&&ri!==normalized.length-1)return;
         svg+='<circle data-chart-point="'+si+'" tabindex="0" cx="'+px(r.x)+'" cy="'+changeY(value,si)+'" r="'+(normalized.length>80?2.4:3.4)+'" fill="white" stroke="'+colors[si%colors.length]+'" stroke-width="1.8"><title>'+esc(points[ri].text)+'</title></circle>';
       });
@@ -407,7 +464,7 @@ function drawPaired(host,rows,opt={}){
   return result;
 }
 
-root.SiteCharts={attach,scan,canvas,groups,paired,drawPaired,niceScale,axisFormat,chartHeight};
+root.SiteCharts={attach,scan,canvas,groups,paired,drawPaired,niceScale,axisFormat,chartHeight,markerPath};
 document.addEventListener('pointerdown',e=>{if(pinned&&!pinned.svg.contains(e.target))pinned.hide(true);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pinned?.hide(true);});
 addEventListener('scroll',()=>{for(const state of states.values())state.refresh();},{passive:true});

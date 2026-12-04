@@ -39,6 +39,13 @@
       'stroke-dasharray': column.dash || 'none'
     })) line.setAttribute(attr, value);
     svg.append(line);
+    const marker=document.createElementNS(svgNS,'path');
+    marker.setAttribute('d',SiteCharts.markerPath(column.shape,13,5,3.1));
+    marker.setAttribute('fill','white');
+    marker.setAttribute('stroke',column.color);
+    marker.setAttribute('stroke-width','1.6');
+    marker.setAttribute('data-point-shape',column.shape);
+    svg.append(marker);
     return svg;
   }
   function monthGeometry(svg, months) {
@@ -132,7 +139,8 @@
       this.buttons.clear();
       const buttons = columns.map(c => {
         const b = element('button'); b.type = 'button'; b.dataset.key = c.key;
-        b.append(swatch(c), document.createTextNode(c.name));
+        b.append(swatch(c), document.createTextNode(c.legendName||c.name));
+        b.setAttribute('aria-label',c.name+(c.axis?' · '+axisLabel(c):''));
         const axis = axisLabel(c);
         if (axis) b.append(element('small', axis));
         this.buttons.set(c.key, b);
