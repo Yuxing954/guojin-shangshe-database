@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026-12-04T08:05:59.322Z",
+  "syncedAt": "2026-12-04T23:02:48.064Z",
   "sourceGroup": "88888142214212",
   "sourceName": "水木调研纪要-2.0",
-  "coverageFrom": "2026-12-04T12:56:25.126+0800",
+  "coverageFrom": "2026-12-04T13:35:26.786+0800",
   "coverageTo": "2026-12-04T13:35:26.786+0800",
   "oldestFetched": "2026-12-04T11:50:52.274+0800",
   "fetchedTopics": 30,
@@ -14401,54 +14401,26 @@
     ]
   },
   "lastRun": {
-    "runId": "2026-12-04-160214",
+    "runId": "2026-12-05-070204",
     "sourceGroup": "88888142214212",
     "sourceName": "水木调研纪要-2.0",
-    "previousCoverageTo": "2026-12-04T12:56:25.126+0800",
+    "previousCoverageTo": "2026-12-04T13:35:26.786+0800",
     "coverageTo": "2026-12-04T13:35:26.786+0800",
     "added": {
-      "views": 4,
-      "all_views": 10
+      "views": 0,
+      "all_views": 0
     },
     "updated": 0,
-    "expiredRemoved": 0,
-    "sourceTopicIds": [
-      "14425185811222542",
-      "55521481845884214",
-      "82258418142112152",
-      "45548218125115518",
-      "82258418142118842",
-      "45548218125121548",
-      "22258418142144421",
-      "14425185814811412",
-      "45548218125128858",
-      "14425185814812252",
-      "82258418142121222",
-      "82258418142445252",
-      "45548218125285288",
-      "14425185814481412"
-    ],
+    "expiredRemoved": 16,
+    "sourceTopicIds": [],
     "duplicateTopicIds": [],
     "briefChanges": {
-      "added": 2,
-      "updated": 1,
-      "expiredRemoved": 0
+      "added": 0,
+      "updated": 0,
+      "expiredRemoved": 16
     },
     "duplicates": 0,
-    "excludedTopics": [
-      {
-        "topicId": "14425185814881582",
-        "reason": "前两批已归档的大摩企业AI调查中开源模型段落摘录"
-      },
-      {
-        "topicId": "14425185814122582",
-        "reason": "只有提问和来源名"
-      },
-      {
-        "topicId": "14425185814454282",
-        "reason": "仅引出分享，未附正文"
-      }
-    ],
+    "excludedTopics": [],
     "pagination": {
       "pages": 1,
       "pageRowsFetched": 30,
@@ -14456,42 +14428,44 @@
       "stoppedWhenPageReachedCoverage": true
     },
     "dedupCheck": {
-      "candidateKeys": 68,
-      "candidateBuckets": 63,
+      "candidateKeys": 0,
+      "candidateBuckets": 0,
       "algorithm": "sha256-utf8-v1"
     },
-    "expiredBriefIds": []
+    "expiredBriefIds": [
+      "xinjufeng-aseptic-packaging-antitrust-20261130",
+      "white-goods-pricing-product-mix-20261130",
+      "goertek-airpods-business-20261202",
+      "beauty-douyin-november-20261202",
+      "insta360-ace-pro3-product-cycle-20261202",
+      "north-america-commerce-travel-platform-20261202",
+      "chinese-cuisine-heritage-20261202",
+      "consumer-edge-ai-adoption-20261202",
+      "xd-taptap-game-product-cycle-20261202",
+      "general-retail-seasonality-20261202",
+      "huicheng-apple-coating-equipment-20261202",
+      "linqingxuan-yirun-acquisition-20261203",
+      "xinao-wool-yarn-outdoor-demand-20261203",
+      "didi-mobility-international-q3-20261203",
+      "yum-china-store-expansion-20261203",
+      "personal-care-douyin-november-20261203"
+    ]
   },
   "lastUpdateRecord": {
-    "runId": "2026-12-04-160214",
+    "runId": "2026-12-05-070204",
     "sourceGroup": "88888142214212",
     "sourceName": "水木调研纪要-2.0",
-    "previousCoverageTo": "2026-12-04T12:56:25.126+0800",
+    "previousCoverageTo": "2026-12-04T13:35:26.786+0800",
     "coverageTo": "2026-12-04T13:35:26.786+0800",
-    "added": 14,
+    "added": 0,
     "updated": 0,
-    "expiredRemoved": 0,
-    "sourceTopicIds": [
-      "14425185811222542",
-      "55521481845884214",
-      "82258418142112152",
-      "45548218125115518",
-      "82258418142118842",
-      "45548218125121548",
-      "22258418142144421",
-      "14425185814811412",
-      "45548218125128858",
-      "14425185814812252",
-      "82258418142121222",
-      "82258418142445252",
-      "45548218125285288",
-      "14425185814481412"
-    ],
+    "expiredRemoved": 16,
+    "sourceTopicIds": [],
     "duplicateTopicIds": [],
     "briefChanges": {
-      "added": 2,
-      "updated": 1,
-      "expiredRemoved": 0
+      "added": 0,
+      "updated": 0,
+      "expiredRemoved": 16
     }
   }
 }
