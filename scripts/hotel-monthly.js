@@ -12,12 +12,12 @@
     independent_hotels:['非连锁酒店数','家'], demand:['需求间夜（估算）','万间夜'],
     investment:['住宿和餐饮业固定资产投资累计同比','%']
   };
-  const metricColors={revpar:'#155e9c',adr:'#94630a',occ:'#334c83',rooms:'#2674ad',demand:'#6d4f0b',investment:'#83591c'};
+  const metricColors={revpar:'#5998c2',adr:'#c29749',occ:'#788bb8',rooms:'#649ab4',demand:'#b2865a',investment:'#bf974f'};
   const metricShapes={revpar:'circle',adr:'square',occ:'triangle',rooms:'diamond',demand:'triangle-down',investment:'hexagon'};
   const tierShapes=['circle','square','triangle','diamond','triangle-down'];
   const axisNames={revpar:'RevPAR',adr:'ADR',occ:'OCC',rooms:'客房供给',demand:'需求间夜',investment:'投资累计同比'};
   const tierDashes=['none','9 4','3 3','9 3 2 3','2 3 6 3'];
-  const tierColors=['#173c63','#2674ad','#94630a','#496985','#6d4f0b'];
+  const tierColors=['#5887ae','#72a1bd','#c29749','#8695b2','#af8752'];
   const day=86400000, dates=new Set(), stock=new Map(), investment=new Map();
   let calendar=[], weeksEnd='', operating, initialized=false, supplyLoaded=false, investmentLoaded=false;
   let exportRows=[], picker, rangeType='36', requestedFrom='', requestedTo='';
@@ -208,8 +208,10 @@
     from.innerHTML=options;to.innerHTML=options;
     const end=calendar.at(-1);
     const bound=(m,fallback)=>/^\d{4}-(0[1-9]|1[012])$/.test(m)?(m<calendar[0]?calendar[0]:m>end?end:m):fallback;
-    to.value=bound(requestedTo,end);
-    const preferred=rangeType==='custom'?requestedFrom:offset(to.value,1-Number(rangeType));
+    to.value=rangeType==='all'?end:bound(requestedTo,end);
+    let preferred=calendar[0];
+    if(rangeType==='custom')preferred=requestedFrom;
+    else if(rangeType!=='all'&&to.value)preferred=offset(to.value,1-Number(rangeType));
     const start=bound(preferred,calendar.at(-36)||calendar[0]);
     from.value=start>to.value?to.value:start;
     $('hm-range').value=rangeType;
@@ -267,7 +269,7 @@
   }
   function readState(params){
     keys=params.has('hmKeys')?validKeys.filter(k=>params.get('hmKeys').split(',').includes(k)):defaultKeys.slice();
-    rangeType=['12','36','custom'].includes(params.get('hmRange'))?params.get('hmRange'):'36';
+    rangeType=['12','36','all','custom'].includes(params.get('hmRange'))?params.get('hmRange'):'36';
     requestedFrom=params.get('hmFrom')||'';requestedTo=params.get('hmTo')||'';
     for(const [param,id] of Object.entries(controlIds)){
       const el=$(id),v=params.get(param);
