@@ -1,5 +1,7 @@
 """Build the brand-month panel from Douyin sales-record workbooks passed on the command line."""
 import calendar
+import gzip
+import json
 import csv
 import sys
 from collections import defaultdict
@@ -23,7 +25,7 @@ GROUPS = {
 }
 CATEGORY = {brand:group for group, names in GROUPS.items() for brand in names.split('|')}
 
-def aggregate(sheet):
+def aggregate(sheet, daily):
     sheet.reset_dimensions()  # These exports declare A1 as their used range.
     rows = iter(sheet.values)
     header = next(rows)
@@ -39,6 +41,8 @@ def aggregate(sheet):
             raise ValueError(f'Duplicate date {day} in {sheet.title}')
         seen.add(day)
         month = day.isoformat()[:7]
+        values = [row[col] if row[col] not in (None, "", "-") else None for col in columns]
+        daily[day.isoformat()] = values
         for j, col in enumerate(columns):
             if row[col] not in (None, '', '-'):
                 sums[month][j] += Decimal(str(row[col]))
@@ -50,6 +54,7 @@ def aggregate(sheet):
 def build(files):
     result = []
     brands = set()
+    quarters = defaultdict(lambda: defaultdict(dict))
     for path in files:
         wb = load_workbook(path,read_only=True,data_only=True)
         for sheet in wb:
@@ -57,14 +62,23 @@ def build(files):
             if brand in brands:
                 raise ValueError(f'Duplicate brand {brand}')
             brands.add(brand)
-            for row in aggregate(sheet):
+            daily = {}
+            for row in aggregate(sheet, daily):
                 result.append([CATEGORY[brand],brand,*row])
+            for day, values in sorted(daily.items()):
+                key = f'{day[:4]}Q{(int(day[5:7])-1)//3+1}'
+                quarters[key][brand][day] = values
         wb.close()
     output = Path(__file__).resolve().parents[1]/'data/douyin-brand-monthly.csv'
     with output.open('w',encoding='utf-8',newline='') as stream:
         writer=csv.writer(stream,lineterminator='\n')
         writer.writerow(['品类','品牌','月份',*FIELDS])
         writer.writerows(sorted(result))
+    daily_dir = output.parent / 'douyin-daily'
+    daily_dir.mkdir(exist_ok=True)
+    for quarter, records in quarters.items():
+        raw = json.dumps(records, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode()
+        (daily_dir / f'{quarter}.json.gz').write_bytes(gzip.compress(raw, mtime=0))
     print(f'{len(brands)} brands, {len(result)} brand-months')
 
 if __name__ == '__main__':

@@ -3,17 +3,17 @@
 <title>抖音品牌销售 · 线上数据</title>
 <script defer src="scripts/chart-period.js"></script><script defer src="scripts/chart-annotations.js"></script>
 <link rel="icon" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/site.css"><link rel="stylesheet" href="scripts/site-charts.css"><link rel="stylesheet" href="scripts/online.css">
-<script defer src="scripts/site-ui.js?v=20261205online"></script><script defer src="scripts/site-shell.js?v=20261205online"></script><script defer src="scripts/site-charts.js"></script><script defer src="scripts/online.js"></script></head>
+<script defer src="scripts/site-ui.js?v=20261205online"></script><script defer src="scripts/site-shell.js?v=20261205online"></script><script defer src="scripts/site-charts.js"></script><script defer src="scripts/online.js?v=periods1"></script></head>
 <body class="site-page"><main class="site-main online">
 <header><div><small>线上数据</small><h1>抖音品牌销售</h1></div><span id="coverage"></span></header>
 <p id="message" role="status">正在读取品牌销售记录…</p>
 <div id="board" hidden>
-<div class="filters"><label>品类 <select id="category"></select></label><label>品牌 <select id="brand"></select></label><label>月份 <select id="month"></select></label></div>
-<div class="grid"><section class="rank"><div class="head"><h2>样本品牌排名</h2><small>按当月销售额</small></div><div class="scroll"><table><thead><tr><th>品牌</th><th>销售额（万元）</th></tr></thead><tbody id="ranking"></tbody></table></div></section>
+<div class="filters"><label>频率 <select id="frequency"><option value="day">日度</option><option value="month" selected>月度</option><option value="quarter">季度</option></select></label><label>品类 <select id="category"></select></label><label>品牌 <select id="brand"></select></label><label>期间 <select id="month"></select></label></div>
+<div class="grid"><section class="rank"><div class="head"><h2>样本品牌排名</h2><small>按所选期间销售额</small></div><div class="scroll"><table><thead><tr><th>品牌</th><th>销售额（万元）</th></tr></thead><tbody id="ranking"></tbody></table></div></section>
 <div class="detail"><section><div class="head"><h2 id="brand-title"></h2><small id="period"></small></div><div id="kpis"></div></section>
-<section><div class="head"><h2>月度走势</h2><div><select id="metric" aria-label="趋势指标"><option>销售额</option><option>销量</option></select> <select id="range" aria-label="时间范围"><option value="12">近12个月</option><option value="24">近24个月</option><option value="all">全部</option></select></div></div><div id="trend"></div></section>
-<section><div class="head"><h2>销售额构成</h2><small>占品牌当月销售额</small></div><div id="channels"></div></section>
-<details><summary>月度明细与导出</summary><button id="download">导出当前品牌 CSV</button><div class="scroll"><table><thead><tr><th>月份</th><th>销售额（元）</th><th>销量（件）</th><th>销售额同比</th></tr></thead><tbody id="history"></tbody></table></div></details>
+<section><div class="head"><h2 id="trend-title">月度走势</h2><div><select id="metric" aria-label="趋势指标"><option>销售额</option><option>销量</option></select> <select id="range" aria-label="时间范围"><option value="12">近12个月</option><option value="24">近24个月</option><option value="all">全部</option></select></div></div><div id="trend"></div></section>
+<section><div class="head"><h2>销售额构成</h2><small>占本期销售额</small></div><div id="channels"></div></section>
+<details><summary id="detail-title">月度明细与导出</summary><button id="download">导出当前品牌 CSV</button><div class="scroll"><table><thead><tr><th>期间</th><th>销售额（元）</th><th>销量（件）</th><th>销售额同比</th></tr></thead><tbody id="history"></tbody></table></div></details>
 </div></div>
-<p class="note">来源为抖音品牌销售记录。按自然月汇总日值，缺少日值的指标留空。品类按品牌主营方向分组，排名仅覆盖所选品类中当月有销售额的样本品牌。均价为销售额除以销量。</p>
+<p class="note">来源为抖音品牌销售记录。日度取原始销售记录，月度、季度按自然期汇总。季度不足三个月时标明覆盖月份，同比取上年相同月份。品类按品牌主营方向分组，排名仅覆盖所选品类中本期有销售额的样本品牌。均价为销售额除以销量。</p>
 </div></main></body></html>
