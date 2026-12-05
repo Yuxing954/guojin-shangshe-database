@@ -83,8 +83,8 @@
       if(!tr.hidden)count++;
     }
     const status=$('search-status');
-    status.hidden=!query;
-    status.textContent=count?'匹配 '+count+' 个品牌':'当前品类和期间没有匹配的品牌';
+    status.hidden=!query&&count>0;
+    status.textContent=count?'匹配 '+count+' 个品牌':(query?'当前品类和期间没有匹配的品牌':'当前期间暂无可排名的品牌');
 
   }
   function selectBrand(preferred){
@@ -93,11 +93,21 @@
     available.sort((a,b)=>(b[1].records.get(month)['销售额']??-1)-(a[1].records.get(month)['销售额']??-1));
     $('brand').replaceChildren(...available.map(([name])=>option(name)));
     if(available.some(([name])=>name===preferred))$('brand').value=preferred;
+    const field=$('rank-by').value;
+    const ranked=available.map(([name,b])=>({
+      name,value:field==='销售额同比'?growth(b.records,month,'销售额'):metricValue(b.records.get(month),field)
+    })).filter(item=>Number.isFinite(item.value)).sort((a,b)=>b.value-a.value);
+    const units={'销售额':moneyUnit(),'销售额同比':'%','销量':'万件','均价':'元/件'};
+    $('rank-unit').textContent=field+'（'+units[field]+'）';
     const rank=document.createDocumentFragment();
-    for(const [name,b] of available){
-      const amount=b.records.get(month)['销售额'];if(amount==null)continue;
+    let place=0;
+    for(const [index,{name,value}] of ranked.entries()){
+      if(!index||value!==ranked[index-1].value)place=index+1;
       const tr=document.createElement('tr');tr.classList.toggle('selected',name===$('brand').value);
-      const button=cell(cell(tr,'td',''),'button',name);
+      cell(tr,'td',String(place)).className='rank-number';
+      const displayName=name.match(/[\u3400-\u9fff]+(?:[+＋])?/)?.[0]||name;
+      const button=cell(cell(tr,'td',''),'button',displayName);
+      button.title=name;button.setAttribute('aria-label',name);
       tr.dataset.search=searchKey(name+' '+(aliases[name]||''));
       button.prepend(brandIcon(name));button.setAttribute('aria-pressed',String(name===$('brand').value));
       button.onclick=()=>{
@@ -105,7 +115,8 @@
         if(matchMedia('(max-width:850px)').matches)$('brand-title').scrollIntoView({block:'start'});
         else [...$('ranking').querySelectorAll('button')].find(b=>b.getAttribute('aria-pressed')==='true')?.focus({preventScroll:true});
       };
-      cell(tr,'td',money(amount));rank.append(tr);
+      const formatted=field==='销售额同比'?pct(value):field==='销售额'?money(value):fmt(field==='销量'?value/10000:value);
+      cell(tr,'td',formatted);rank.append(tr);
     }
     $('ranking').replaceChildren(rank);filterRanking();
   }
@@ -114,7 +125,7 @@
     const detail=document.querySelector('.online .detail');detail.hidden=!b;
     $('message').hidden=!!b;
     if(!b)$('message').textContent='所选品类在该期间暂无记录。';
-    SiteUI.save({frequency,unit:moneyUnit(),category:$('category').value,brand:name,month:m,range:$('range').value,metric:$('metric').value});
+    SiteUI.save({frequency,'rank-by':$('rank-by').value,unit:moneyUnit(),category:$('category').value,brand:name,month:m,range:$('range').value,metric:$('metric').value});
     document.querySelectorAll('[data-money-heading]').forEach(th=>th.textContent='销售额（'+moneyUnit()+'）');
     if(!b)return;
     const map=b.records,row=map.get(m),amount=row['销售额'],volume=row['销量'];
@@ -238,7 +249,7 @@
       $('category').replaceChildren(option('全部品类',''),...categories.map(x=>option(x)));
       if([...$('money-unit').options].some(o=>o.value===params.get('unit')))$('money-unit').value=params.get('unit');
       $('money-unit').onchange=()=>{selectBrand($('brand').value);render();};
-      for(const id of ['category','metric','frequency']){
+      for(const id of ['category','metric','frequency','rank-by']){
         if([...$(id).options].some(o=>o.value===params.get(id)))$(id).value=params.get(id);
       }
       function endDate(t){
@@ -250,7 +261,7 @@
       }
       await configure($('frequency').value,params.get('brand'),endDate(params.get('month')),params.get('range'));
       $('frequency').onchange=()=>configure($('frequency').value,$('brand').value,endDate($('month').value),$('range').value);
-      for(const id of ['category','brand','month'])$(id).onchange=()=>{selectBrand($('brand').value);render();};
+      for(const id of ['category','brand','month','rank-by'])$(id).onchange=()=>{selectBrand($('brand').value);render();};
       for(const id of ['metric','range'])$(id).onchange=render;
     }catch(error){console.error(error);$('message').hidden=false;$('message').textContent='数据读取失败。';cell($('message'),'button','重试').onclick=()=>location.reload();}
   }
