@@ -84,12 +84,27 @@
     }
     const status=$('search-status');
     status.hidden=!query&&count>0;
-    status.textContent=count?'匹配 '+count+' 个品牌':(query?'当前品类和期间没有匹配的品牌':'当前期间暂无可排名的品牌');
+    status.textContent=count?'匹配 '+count+' 个品牌':(query?'当前筛选范围没有匹配的品牌':'当前期间暂无可排名的品牌');
 
+  }
+  const companyByBrand=new Map();
+  const companyOf=name=>companyByBrand.get(name)||'待核实';
+  function updateCompanies(preferred){
+    const category=$('category').value;
+    const companies=new Set([...monthly].filter(([,b])=>!category||b.category===category).map(([name])=>companyOf(name)));
+    const sorted=[...companies].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+    $('company').replaceChildren(option('全部公司',''),...sorted.map(c=>option(c)));
+    if(companies.has(preferred))$('company').value=preferred;
+  }
+  function companyLabel(node,name){
+    const caption=cell(node,'small',companyOf(name));
+    caption.className='brand-company';
+    if(name==='dodie')caption.title='品牌持有人为健合集团；中国纸尿裤业务由可靠股份获许可运营。';
   }
   function selectBrand(preferred){
     const category=$('category').value,month=$('month').value;
-    const available=[...brands].filter(([,b])=>(!category||category===b.category)&&b.records.has(month));
+    const company=$('company').value;
+    const available=[...brands].filter(([name,b])=>(!category||category===b.category)&&(!company||company===companyOf(name))&&b.records.has(month));
     available.sort((a,b)=>(b[1].records.get(month)['销售额']??-1)-(a[1].records.get(month)['销售额']??-1));
     $('brand').replaceChildren(...available.map(([name])=>option(name)));
     if(available.some(([name])=>name===preferred))$('brand').value=preferred;
@@ -106,9 +121,10 @@
       const tr=document.createElement('tr');tr.classList.toggle('selected',name===$('brand').value);
       cell(tr,'td',String(place)).className='rank-number';
       const displayName=name.match(/[\u3400-\u9fff]+(?:[+＋])?/)?.[0]||name;
-      const button=cell(cell(tr,'td',''),'button',displayName);
-      button.title=name;button.setAttribute('aria-label',name);
-      tr.dataset.search=searchKey(name+' '+(aliases[name]||''));
+      const button=cell(cell(tr,'td',''),'button','');
+      const caption=cell(button,'span',displayName);companyLabel(caption,name);
+      button.title=name+' · '+companyOf(name);button.setAttribute('aria-label',name);
+      tr.dataset.search=searchKey(name+' '+(aliases[name]||'')+' '+companyOf(name));
       button.prepend(brandIcon(name));button.setAttribute('aria-pressed',String(name===$('brand').value));
       button.onclick=()=>{
         selectBrand(name);render();
@@ -124,12 +140,12 @@
     const name=$('brand').value,m=$('month').value,b=brands.get(name);
     const detail=document.querySelector('.online .detail');detail.hidden=!b;
     $('message').hidden=!!b;
-    if(!b)$('message').textContent='所选品类在该期间暂无记录。';
-    SiteUI.save({frequency,'rank-by':$('rank-by').value,unit:moneyUnit(),category:$('category').value,brand:name,month:m,range:$('range').value,metric:$('metric').value});
+    if(!b)$('message').textContent='当前筛选范围在该期间暂无记录。';
+    SiteUI.save({frequency,company:$('company').value,'rank-by':$('rank-by').value,unit:moneyUnit(),category:$('category').value,brand:name,month:m,range:$('range').value,metric:$('metric').value});
     document.querySelectorAll('[data-money-heading]').forEach(th=>th.textContent='销售额（'+moneyUnit()+'）');
     if(!b)return;
     const map=b.records,row=map.get(m),amount=row['销售额'],volume=row['销量'];
-    $('brand-title').replaceChildren(brandIcon(name),document.createTextNode(name));$('period').textContent=b.category+' · '+label(m);
+    $('brand-title').replaceChildren(brandIcon(name),document.createTextNode(name));companyLabel($('brand-title'),name);$('period').textContent=b.category+' · '+label(m);
     $('kpis').replaceChildren();
     for(const [title,v,d,g] of [['销售额（'+moneyUnit()+'）',amount==null?null:amount/moneyScale(),2,growth(map,m,'销售额')],['销量（万件）',volume==null?null:volume/10000,2,growth(map,m,'销量')],['均价（元/件）',metricValue(row,'均价'),2,growth(map,m,'均价')]]){
       const k=document.createElement('div');cell(k,'small',title);cell(k,'strong',fmt(v,d));cell(k,'span','同比 '+pct(g));$('kpis').append(k);
@@ -237,7 +253,14 @@
         brandIcons=icons;
         document.querySelectorAll('.brand-icon').forEach(icon=>icon.replaceWith(brandIcon(icon.dataset.brand)));
       }).catch(()=>{});
-      read(await SiteUI.request('data/douyin-brand-monthly.csv','text'));
+      const [sales,groups]=await Promise.all([
+        SiteUI.request('data/douyin-brand-monthly.csv','text'),
+        SiteUI.request('data/douyin-brand-companies.json','json')
+      ]);
+      for(const [company,names] of Object.entries(groups)){
+        for(const name of names)companyByBrand.set(name,company);
+      }
+      read(sales);
       monthly=brands;
       for(const m of [...months].sort()){
         const q=quarter(m);
@@ -252,6 +275,7 @@
       for(const id of ['category','metric','frequency','rank-by']){
         if([...$(id).options].some(o=>o.value===params.get(id)))$(id).value=params.get(id);
       }
+      updateCompanies(params.get('company'));
       function endDate(t){
         if(!t)return null;
         const month=quarterMonths.get(t)?.at(-1)||t;
@@ -261,7 +285,8 @@
       }
       await configure($('frequency').value,params.get('brand'),endDate(params.get('month')),params.get('range'));
       $('frequency').onchange=()=>configure($('frequency').value,$('brand').value,endDate($('month').value),$('range').value);
-      for(const id of ['category','brand','month','rank-by'])$(id).onchange=()=>{selectBrand($('brand').value);render();};
+      $('category').onchange=()=>{updateCompanies($('company').value);selectBrand($('brand').value);render();};
+      for(const id of ['company','brand','month','rank-by'])$(id).onchange=()=>{selectBrand($('brand').value);render();};
       for(const id of ['metric','range'])$(id).onchange=render;
     }catch(error){console.error(error);$('message').hidden=false;$('message').textContent='数据读取失败。';cell($('message'),'button','重试').onclick=()=>location.reload();}
   }

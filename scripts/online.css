@@ -36,3 +36,7 @@
  .online .grid:has(.detail[hidden]) .rank{position:static}
 }
 @media(max-width:850px){.online .rank .scroll{max-height:clamp(145px,25vh,215px)}}
+
+.online small.brand-company{display:inline-block;font-size:11px;line-height:1.35;font-weight:400;color:#65717c;margin-inline-start:.45em}
+.online #brand-title{flex-wrap:wrap}
+.online #brand-title .brand-company{font-size:12px;margin:0}
