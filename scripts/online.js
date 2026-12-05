@@ -33,8 +33,12 @@
   function cell(parent,tag,value){
     const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;
   }
+  function metricValue(row,field){
+    if(field!=='均价')return row?.[field]??null;
+    return row?.['销量']>0 && Number.isFinite(row['销售额']) ? row['销售额']/row['销量'] : null;
+  }
   function growth(map,m,field){
-    const a=map.get(m)?.[field],b=priorRow(map,m)?.[field];
+    const a=metricValue(map.get(m),field),b=metricValue(priorRow(map,m),field);
     return Number.isFinite(a)&&b>0?(a/b-1)*100:null;
   }
   function read(csv){
@@ -115,15 +119,17 @@
     if(!b)return;
     const map=b.records,row=map.get(m),amount=row['销售额'],volume=row['销量'];
     $('brand-title').replaceChildren(brandIcon(name),document.createTextNode(name));$('period').textContent=b.category+' · '+label(m);
-    const prior=priorRow(map,m);
-    const price=volume>0&&amount!=null?amount/volume:null;
-    const oldPrice=prior?.['销量']>0&&prior['销售额']!=null?prior['销售额']/prior['销量']:null;
     $('kpis').replaceChildren();
-    for(const [title,v,d,g] of [['销售额（'+moneyUnit()+'）',amount==null?null:amount/moneyScale(),2,growth(map,m,'销售额')],['销量（万件）',volume==null?null:volume/10000,2,growth(map,m,'销量')],['均价（元/件）',price,2,price!=null&&oldPrice>0?(price/oldPrice-1)*100:null]]){
+    for(const [title,v,d,g] of [['销售额（'+moneyUnit()+'）',amount==null?null:amount/moneyScale(),2,growth(map,m,'销售额')],['销量（万件）',volume==null?null:volume/10000,2,growth(map,m,'销量')],['均价（元/件）',metricValue(row,'均价'),2,growth(map,m,'均价')]]){
       const k=document.createElement('div');cell(k,'small',title);cell(k,'strong',fmt(v,d));cell(k,'span','同比 '+pct(g));$('kpis').append(k);
     }
-    const metric=$('metric').value,dates=filteredMonths(map),unit=metric==='销量'?'万件':moneyUnit();
-    const points=dates.map(t=>({period:short(t),x:Date.parse(frequency==='day'?t:(frequency==='quarter'?quarterMonths.get(t)[0]:t)+'-01'),value:map.get(t)?.[metric]==null?null:map.get(t)[metric]/(metric==='销量'?10000:moneyScale()),change:growth(map,t,metric)}));
+    const metric=$('metric').value,dates=filteredMonths(map);
+    const [unit,scale]=metric==='均价'?['元/件',1]:metric==='销量'?['万件',10000]:[moneyUnit(),moneyScale()];
+    const points=dates.map(t=>{
+      const value=metricValue(map.get(t),metric);
+      const date=frequency==='day'?t:(frequency==='quarter'?quarterMonths.get(t)[0]:t)+'-01';
+      return {period:short(t),x:Date.parse(date),value:value==null?null:value/scale,change:growth(map,t,metric)};
+    });
     $('trend').style.minWidth=(dates.length*(unit==='元'?102:54)+152)+'px';
     SiteCharts.drawPaired($('trend'),points,{name,mode:'combo',unit,changeLabel:'同比',changeUnit:'%',precision:2,minimumFractionDigits:2,changePrecision:1});
     const frame=$('trend').parentElement;frame.scrollLeft=frame.scrollWidth;
