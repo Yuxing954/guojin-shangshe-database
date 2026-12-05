@@ -157,9 +157,7 @@
       const date=frequency==='day'?t:(frequency==='quarter'?quarterMonths.get(t)[0]:t)+'-01';
       return {period:short(t),x:Date.parse(date),value:value==null?null:value/scale,change:growth(map,t,metric)};
     });
-    $('trend').style.minWidth=(dates.length*(unit==='元'?102:54)+152)+'px';
     SiteCharts.drawPaired($('trend'),points,{name,mode:'combo',unit,changeLabel:'同比',changeUnit:'%',precision:2,minimumFractionDigits:2,changePrecision:1});
-    const frame=$('trend').parentElement;frame.scrollLeft=frame.scrollWidth;
     $('channels').replaceChildren();
     for(const field of channels){
       const val=row[field],share=val!=null&&amount>0?100*val/amount:null;
@@ -232,9 +230,9 @@
       const name={day:'日度',month:'月度',quarter:'季度'}[next];
       $('frequency').value=next;$('trend-title').textContent=name+'走势';$('detail-title').textContent=name+'明细与导出';
       const unit={day:'天',month:'个月',quarter:'个季度'}[next];
-      const sizes={day:[30,90],month:[12,24],quarter:[4,8]}[next];
+      const sizes={day:[30,90],month:[12,18,24],quarter:[4,8]}[next];
       $('range').replaceChildren(...sizes.map(n=>option('近'+n+unit,n)),option('全部','all'));
-      if([...$('range').options].some(o=>o.value===range))$('range').value=range;
+      $('range').value=[...$('range').options].some(o=>o.value===range)?range:String(next==='month'?18:sizes[0]);
       selectBrand(preferred);board.hidden=false;render();
     }catch(error){
       dailyPromise=null;$('frequency').value=frequency;$('message').textContent='数据读取失败。';
