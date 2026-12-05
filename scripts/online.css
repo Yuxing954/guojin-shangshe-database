@@ -12,3 +12,5 @@
 .online .rank button,.online #brand-title{display:inline-flex;align-items:center;gap:7px}
 .online .rank td:first-child{overflow-wrap:anywhere}
 @media(max-width:850px){.online .detail{grid-row:auto}.online .rank .scroll{max-height:185px}.online #brand-title{scroll-margin-top:64px}}
+
+.online .trend-viewport{min-width:0;max-width:100%;overflow-x:auto}.online .brand-icon img{object-fit:contain}
