@@ -51,6 +51,35 @@
     const periods=[...months].filter(m=>m<=end&&m>=first).sort();
     return $('range').value==='all'?periods:periods.slice(-Number($('range').value));
   }
+  let brandIcons={};
+  const aliases={'亚朵星球':'atour planet', '名创优品':'miniso','布鲁可':'blokees','老凤祥':'laofengxiang','SK-II':'神仙水 sk2','Olay玉兰油':'olay','老庙(laomiao)':'老庙黄金','彩棠':'timage','可复美':'comfy','润百颜':'biohyalux','奇梦岛':'heyone','明月镜片':'mingyue','冷酸灵':'dencare'};
+  function searchKey(value){
+    return value.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
+  }
+  function brandIcon(name){
+    const icon=document.createElement('span');
+    icon.dataset.brand=name;icon.className='brand-icon';icon.setAttribute('aria-hidden','true');
+    const han=name.match(/[\u3400-\u9fff]+/u);
+    icon.textContent=(han?han[0]:name).slice(0,2).toUpperCase();
+    if(brandIcons[name]){
+      const image=new Image();image.alt='';image.src=brandIcons[name].icon;
+      image.onerror=()=>image.remove();
+      icon.append(image);
+    }
+    return icon;
+  }
+  function filterRanking(){
+    const query=searchKey($('brand-search').value);
+    let count=0;
+    for(const tr of $('ranking').rows){
+      tr.hidden=!tr.dataset.search.includes(query);
+      if(!tr.hidden)count++;
+    }
+    const status=$('search-status');
+    status.hidden=!query;
+    status.textContent=count?'匹配 '+count+' 个品牌':'当前品类和期间没有匹配的品牌';
+
+  }
   function selectBrand(preferred){
     const category=$('category').value,month=$('month').value;
     const available=[...brands].filter(([,b])=>(!category||category===b.category)&&b.records.has(month));
@@ -62,10 +91,16 @@
       const amount=b.records.get(month)['销售额'];if(amount==null)continue;
       const tr=document.createElement('tr');tr.classList.toggle('selected',name===$('brand').value);
       const button=cell(cell(tr,'td',''),'button',name);
-      button.onclick=()=>{selectBrand(name);render();};
+      tr.dataset.search=searchKey(name+' '+(aliases[name]||''));
+      button.prepend(brandIcon(name));button.setAttribute('aria-pressed',String(name===$('brand').value));
+      button.onclick=()=>{
+        selectBrand(name);render();
+        if(matchMedia('(max-width:850px)').matches)$('brand-title').scrollIntoView({block:'start'});
+        else [...$('ranking').querySelectorAll('button')].find(b=>b.getAttribute('aria-pressed')==='true')?.focus({preventScroll:true});
+      };
       cell(tr,'td',fmt(amount/10000));rank.append(tr);
     }
-    $('ranking').replaceChildren(rank);
+    $('ranking').replaceChildren(rank);filterRanking();
   }
   function render(){
     const name=$('brand').value,m=$('month').value,b=brands.get(name);
@@ -75,7 +110,7 @@
     SiteUI.save({frequency,category:$('category').value,brand:name,month:m,range:$('range').value,metric:$('metric').value});
     if(!b)return;
     const map=b.records,row=map.get(m),amount=row['销售额'],volume=row['销量'];
-    $('brand-title').textContent=name;$('period').textContent=b.category+' · '+label(m);
+    $('brand-title').replaceChildren(brandIcon(name),document.createTextNode(name));$('period').textContent=b.category+' · '+label(m);
     const prior=priorRow(map,m);
     const price=volume>0&&amount!=null?amount/volume:null;
     const oldPrice=prior?.['销量']>0&&prior['销售额']!=null?prior['销售额']/prior['销量']:null;
@@ -169,6 +204,16 @@
   }
   async function start(){
     try{
+      $('brand-search').oninput=()=>{filterRanking();$('ranking').closest('.scroll').scrollTop=0;};
+      $('brand-search').onkeydown=event=>{
+        if(event.isComposing)return;
+        if(event.key==='Escape'){$('brand-search').value='';filterRanking();}
+        if(event.key==='Enter')$('ranking').querySelector('tr:not([hidden]) button')?.click();
+      };
+      fetch('scripts/online-brand-icons.json').then(r=>r.ok?r.json():{}).then(icons=>{
+        brandIcons=icons;
+        document.querySelectorAll('.brand-icon').forEach(icon=>icon.replaceWith(brandIcon(icon.dataset.brand)));
+      }).catch(()=>{});
       read(await SiteUI.request('data/douyin-brand-monthly.csv','text'));
       monthly=brands;
       for(const m of [...months].sort()){
