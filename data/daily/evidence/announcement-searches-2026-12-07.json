@@ -2360,5 +2360,72 @@
       "result": "11月博彩收入找到12月1日发布候选，但未核实原始时分，暂不列入24小时数据栏。"
     }
   ],
-  "limitations": "逐公司分别执行法定披露和IR的候选检索；未逐一完整回读所有公司IR与分页，未将无返回作为确认无公告。复核重点项目法定披露原文、发布时间及财报预约。"
+  "limitations": "逐公司分别执行法定披露和IR的候选检索；未逐一完整回读所有公司IR与分页，未将无返回作为确认无公告。复核重点项目法定披露原文、发布时间及财报预约。",
+  "currentDailyWindow": {
+    "windowStart": "2026-12-04T18:00:00+08:00",
+    "cutoff": "2026-12-07T18:00:00+08:00",
+    "checkedAt": "2026-12-07T18:05:54+08:00"
+  },
+  "freshGroupedSearches": [
+    {
+      "scope": "A股覆盖公司法定披露",
+      "officialDomains": [
+        "cninfo.com.cn",
+        "sse.com.cn",
+        "szse.cn",
+        "bse.cn"
+      ],
+      "checkedAt": "2026-12-07T18:05:54+08:00",
+      "result": "未确认窗口内达到日报重要性标准且已回读原文的候选；官方列表分页未完整覆盖。"
+    },
+    {
+      "scope": "港股覆盖公司法定披露",
+      "officialDomains": [
+        "hkexnews.hk",
+        "hkex.com.hk"
+      ],
+      "checkedAt": "2026-12-07T18:05:54+08:00",
+      "result": "泡泡玛特12月4日17:08股份购回披露早于周一窗口起点，未入选；部分列表分页未完整覆盖。"
+    },
+    {
+      "scope": "美股/OTC覆盖公司",
+      "officialDomains": [
+        "sec.gov",
+        "公司IR"
+      ],
+      "checkedAt": "2026-12-07T18:05:54+08:00",
+      "result": "未确认窗口内达到日报重要性标准且已回读原文的候选；公司IR覆盖不完整。"
+    }
+  ],
+  "industryChecksCurrent": [
+    {
+      "url": "https://www.hq.news.cn/20261207/4591bf28c0c74ca2b738ff25ee6914e0/c.html",
+      "publishedAt": "2026-12-07T08:38:20+08:00",
+      "status": "verified_in_window",
+      "result": "海南1—11月游客、入境、海洋旅游及封关以来离岛免税数据。"
+    },
+    {
+      "url": "https://hlj.people.com.cn/n2/2026/1207/c220005-41772217.html",
+      "publishedAt": "2026-12-07T15:00:00+08:00",
+      "status": "event_context",
+      "result": "哈尔滨采冰节及冰雪季供给计划；未作为行业统计数据条目。"
+    },
+    {
+      "title": "海拉尔酒店预订同比增长78%",
+      "publishedAt": "2026-12-06T05:05:00+08:00",
+      "status": "excluded_outside_24h"
+    },
+    {
+      "title": "美国人口普查局Q3零售财务报告",
+      "scheduledAt": "2026-12-07T23:00:00+08:00",
+      "status": "excluded_after_cutoff"
+    }
+  ],
+  "earningsChecksCurrent": {
+    "rangeStart": "2026-12-07",
+    "rangeEnd": "2026-12-10",
+    "calendarSource": "data/earnings-calendar.json",
+    "status": "partial",
+    "verifiedItems": 0
+  }
 }
