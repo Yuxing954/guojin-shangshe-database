@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "date": "2026-12-07",
+  "windowStart": "2026-12-04T18:00:00+08:00",
+  "cutoff": "2026-12-07T18:00:00+08:00",
+  "sourceThrough": "2026-12-04T13:35:26.786+0800",
+  "attachmentCatalog": {
+    "generatedAt": "2026-12-06T08:33:57.441Z",
+    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "scan": {
+      "observedAt": "2026-12-07T09:25:38.273Z",
+      "sourceGroup": "88888142214212",
+      "sourceName": "水木调研纪要-2.0",
+      "topicsScanned": 30,
+      "topicsInWindow": 0,
+      "topicPages": 1,
+      "topicWindowFrom": "2026-12-05T00:00:00+08:00",
+      "topicWindowTo": null,
+      "boundaryReachedBeforeWindow": true,
+      "attachmentsObserved": 0,
+      "uniqueFileIds": 0,
+      "duplicateFileIds": 0,
+      "newRecords": 0,
+      "existingRecordsRefreshed": 0,
+      "attachmentContentRead": false,
+      "sourceMetadataFields": [
+        "fileId",
+        "topicId",
+        "filename",
+        "extension",
+        "mime",
+        "bytes",
+        "fileCreatedAt",
+        "topicCreatedAt",
+        "durationSeconds",
+        "downloadCount",
+        "sourceHash",
+        "source"
+      ],
+      "windowStart": "2026-12-05T00:00:00+08:00",
+      "windowEnd": "2026-12-07T09:25:38.273Z",
+      "windowEndDate": "2026-12-07",
+      "windowComplete": true,
+      "archiveHasMore": true
+    },
+    "coverageStatus": "pending",
+    "requestedWindowStart": "2026-12-04T18:00:00+08:00",
+    "requestedCutoff": "2026-12-07T18:00:00+08:00",
+    "missingIntervals": [
+      {
+        "start": "2026-12-04T18:00:00+08:00",
+        "end": "2026-12-05T00:00:00+08:00"
+      },
+      {
+        "start": "2026-12-07T17:25:38.273000+08:00",
+        "end": "2026-12-07T18:00:00+08:00"
+      }
+    ],
+    "publicationEligibility": {
+      "policy": "scan-observed-after-16",
+      "eligible": true,
+      "scanObservedAt": "2026-12-07T09:25:38.273Z",
+      "coverageComplete": false
+    }
+  },
+  "groups": {
+    "segments": [],
+    "minutes": [],
+    "audio": [],
+    "reports": []
+  },
+  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。"
+}
