@@ -5,8 +5,8 @@
   "cutoff": "2026-11-23T18:00:00+08:00",
   "sourceThrough": "2026-11-23T15:55:24.638+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-11-23T08:53:31.413Z",
-    "sourceThrough": "2026-11-23T16:35:47.959+0800",
+    "generatedAt": "2026-12-06T08:33:57.441Z",
+    "sourceThrough": "2026-12-04T13:35:26.786+0800",
     "scan": {
       "observedAt": "2026-11-23T08:53:31.413Z",
       "sourceGroup": "88888142214212",
@@ -40,16 +40,164 @@
       "windowEnd": "2026-11-23T08:53:31.413Z",
       "windowEndDate": "2026-11-23",
       "windowComplete": true,
-      "archiveHasMore": true
+      "archiveHasMore": true,
+      "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+      "commit": "b29abb749750c10bcaf5d45bcb9483ba8d22d12b"
     },
     "coverageStatus": "pending",
     "requestedWindowStart": "2026-11-20T18:00:00+08:00",
     "requestedCutoff": "2026-11-23T18:00:00+08:00",
-    "missingIntervals": [
+    "coverageScans": [
       {
-        "start": "2026-11-20T18:00:00+08:00",
-        "end": "2026-11-21T00:00:00+08:00"
+        "observedAt": "2026-11-23T08:53:31.413Z",
+        "sourceGroup": "88888142214212",
+        "sourceName": "水木调研纪要-2.0",
+        "topicsScanned": 420,
+        "topicsInWindow": 380,
+        "topicPages": 14,
+        "topicWindowFrom": "2026-11-21T00:00:00+08:00",
+        "topicWindowTo": "2026-11-23T16:35:47.959+0800",
+        "boundaryReachedBeforeWindow": true,
+        "attachmentsObserved": 271,
+        "uniqueFileIds": 271,
+        "duplicateFileIds": 0,
+        "newRecords": 217,
+        "existingRecordsRefreshed": 54,
+        "attachmentContentRead": false,
+        "sourceMetadataFields": [
+          "fileId",
+          "topicId",
+          "filename",
+          "extension",
+          "bytes",
+          "fileCreatedAt",
+          "topicCreatedAt",
+          "durationSeconds",
+          "downloadCount",
+          "sourceHash",
+          "source"
+        ],
+        "windowStart": "2026-11-21T00:00:00+08:00",
+        "windowEnd": "2026-11-23T08:53:31.413Z",
+        "windowEndDate": "2026-11-23",
+        "windowComplete": true,
+        "archiveHasMore": true,
+        "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+        "commit": "b29abb749750c10bcaf5d45bcb9483ba8d22d12b"
       },
+      {
+        "observedAt": "2026-11-23T08:53:31.413Z",
+        "sourceGroup": "88888142214212",
+        "sourceName": "水木调研纪要-2.0",
+        "topicsScanned": 420,
+        "topicsInWindow": 380,
+        "topicPages": 14,
+        "topicWindowFrom": "2026-11-21T00:00:00+08:00",
+        "topicWindowTo": "2026-11-23T16:35:47.959+0800",
+        "boundaryReachedBeforeWindow": true,
+        "attachmentsObserved": 271,
+        "uniqueFileIds": 271,
+        "duplicateFileIds": 0,
+        "newRecords": 217,
+        "existingRecordsRefreshed": 54,
+        "attachmentContentRead": false,
+        "sourceMetadataFields": [
+          "fileId",
+          "topicId",
+          "filename",
+          "extension",
+          "bytes",
+          "fileCreatedAt",
+          "topicCreatedAt",
+          "durationSeconds",
+          "downloadCount",
+          "sourceHash",
+          "source"
+        ],
+        "windowStart": "2026-11-21T00:00:00+08:00",
+        "windowEnd": "2026-11-23T08:53:31.413Z",
+        "windowEndDate": "2026-11-23",
+        "windowComplete": true,
+        "archiveHasMore": true,
+        "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+        "commit": "0954af71b220b6ae3563572faf871ba85cd084bb"
+      },
+      {
+        "observedAt": "2026-11-22T08:33:03.516Z",
+        "sourceGroup": "88888142214212",
+        "sourceName": "水木调研纪要-2.0",
+        "topicsScanned": 330,
+        "topicsInWindow": 294,
+        "topicPages": 11,
+        "topicWindowFrom": "2026-11-20T00:00:00+08:00",
+        "topicWindowTo": "2026-11-22T15:42:09.467+0800",
+        "boundaryReachedBeforeWindow": true,
+        "attachmentsObserved": 184,
+        "uniqueFileIds": 184,
+        "duplicateFileIds": 0,
+        "newRecords": 54,
+        "existingRecordsRefreshed": 130,
+        "attachmentContentRead": false,
+        "sourceMetadataFields": [
+          "fileId",
+          "topicId",
+          "filename",
+          "extension",
+          "bytes",
+          "fileCreatedAt",
+          "topicCreatedAt",
+          "durationSeconds",
+          "downloadCount",
+          "sourceHash",
+          "source"
+        ],
+        "windowStart": "2026-11-20T00:00:00+08:00",
+        "windowEnd": "2026-11-22T08:33:03.516Z",
+        "windowEndDate": "2026-11-22",
+        "windowComplete": true,
+        "archiveHasMore": true,
+        "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+        "commit": "59f420f78ffa8fcdbd70d24d038b29871eb1e3b5"
+      },
+      {
+        "observedAt": "2026-11-21T08:51:17.938Z",
+        "sourceGroup": "88888142214212",
+        "sourceName": "水木调研纪要-2.0",
+        "topicsScanned": 480,
+        "topicsInWindow": 445,
+        "topicPages": 16,
+        "topicWindowFrom": "2026-11-19T00:00:00+08:00",
+        "topicWindowTo": "2026-11-21T15:34:08.407+0800",
+        "boundaryReachedBeforeWindow": true,
+        "attachmentsObserved": 302,
+        "uniqueFileIds": 302,
+        "duplicateFileIds": 0,
+        "newRecords": 10,
+        "existingRecordsRefreshed": 292,
+        "attachmentContentRead": false,
+        "sourceMetadataFields": [
+          "fileId",
+          "topicId",
+          "filename",
+          "extension",
+          "bytes",
+          "fileCreatedAt",
+          "topicCreatedAt",
+          "durationSeconds",
+          "downloadCount",
+          "sourceHash",
+          "source"
+        ],
+        "windowStart": "2026-11-19T00:00:00+08:00",
+        "windowEnd": "2026-11-21T08:51:17.938Z",
+        "windowEndDate": "2026-11-21",
+        "windowComplete": true,
+        "archiveHasMore": true,
+        "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+        "commit": "1a491d96214bd8c3002e4b14d1c261d321eb1420"
+      }
+    ],
+    "missingIntervals": [
       {
         "start": "2026-11-23T16:53:31.413000+08:00",
         "end": "2026-11-23T18:00:00+08:00"
@@ -60,7 +208,8 @@
       "eligible": true,
       "scanObservedAt": "2026-11-23T08:53:31.413Z",
       "coverageComplete": false
-    }
+    },
+    "usedHistoricalScan": true
   },
   "groups": {
     "segments": [
@@ -158,5 +307,11 @@
       }
     ]
   },
-  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。"
+  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
+  "attachmentBackfill": {
+    "at": "2026-12-07T10:03:23+08:00",
+    "originalCutoff": "2026-11-23T18:00:00+08:00",
+    "indexGeneratedAt": "2026-12-06T08:33:57.441Z",
+    "previousIndexGeneratedAt": "2026-11-23T08:53:31.413Z"
+  }
 }

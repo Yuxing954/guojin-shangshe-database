@@ -14,6 +14,7 @@ def allowed_attachment(r):
  if re.search(r'速冻(?:食品|行业)|速冻.*(?:结构性增长|新机遇)',name):return False
  if re.search(r'中国汽车|China Automobiles|汽车行业|汽车零部件|消费电子|房地产',name,re.I):return False
  if re.search(r'LendAPI|嵌入式金融|金融科技',name,re.I):return False
+ if re.search(r'^国债利息免税|^飞亚达20261130\.',name):return False
  if re.search(r'^爱美客[:：]',name):return False
  if is_ecommerce_topic(name) or EXCLUDE.search(name):return False
  if re.match(r'^美国经济[:：]能源价格冲击还有多少会传导至消费价格',name):return True
@@ -33,6 +34,24 @@ def catalog_for_window(library,start,end):
  current=attachment_catalog(library,start,end)
  if current['coverageStatus']=='complete' or scan_updated_after_four(current.get('scan'),end):return current
  scans=[library.get('attachmentScan') or {}]
+ # Historical restores may use the actual scans retained in main's receipt history.
+ # Keep the original scan timestamps; a later complete scan may fill an earlier window.
+ receipts=list((ROOT/'data/daily/evidence').glob('attachment-scan-history-*.json'))
+ historical=[]
+ for path in sorted(receipts):
+  for record in json.loads(path.read_text()).get('receipts',[]):
+   scan=record.get('receipt',{}).get('attachmentScan',{})
+   lo,hi=stamp(scan.get('windowStart')),stamp(scan.get('windowEnd'))
+   if lo and hi and lo<end and hi>start:
+    historical.append({**scan,'receiptFile':str(path.relative_to(ROOT)),'commit':record['commit']})
+ eligible_historical=None
+ if historical:
+  representative=next((s for s in historical if scan_updated_after_four(s,end)),max(historical,key=lambda s:stamp(s['windowEnd'])))
+  snapshot=attachment_catalog({**library,'attachmentScan':representative,'attachmentScans':historical},start,end)
+  if snapshot['coverageStatus']=='complete' or scan_updated_after_four(representative,end):
+   snapshot['usedHistoricalScan']=True
+   if snapshot['coverageStatus']=='complete':return snapshot
+   eligible_historical=snapshot
  # A newer narrow scan does not invalidate an older completed historical scan.
  folder=ROOT/'data/daily/resources'
  for path in sorted(folder.glob('*.json'),reverse=True):
@@ -44,11 +63,16 @@ def catalog_for_window(library,start,end):
   if candidate['coverageStatus']=='complete' or scan_updated_after_four(scan,end):
    candidate['scanReceiptFile']=str(path.relative_to(ROOT))
    candidate['usedHistoricalScan']=True
-   return candidate
- unique={json.dumps(s,sort_keys=True,ensure_ascii=False):s for s in scans}
+   if candidate['coverageStatus']=='complete' and eligible_historical is None:return candidate
+   if eligible_historical is None:eligible_historical=candidate
+ unique={json.dumps(s,sort_keys=True,ensure_ascii=False):s for s in scans+historical}
  combined=attachment_catalog({**library,'attachmentScans':list(unique.values())},start,end)
  if combined['coverageStatus']=='complete':
-  combined['usedHistoricalScan']=True
+  if eligible_historical is None or historical:
+   combined['usedHistoricalScan']=True
+   return combined
+ if eligible_historical is not None:return eligible_historical
+ if historical:
   return combined
  return current
 def build(date,cutoff=None):

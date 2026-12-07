@@ -5,8 +5,8 @@
   "cutoff": "2026-10-16T16:00:00+08:00",
   "sourceThrough": "2026-10-16T17:32:37.642+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-10-17T16:33:06.220+08:00",
-    "sourceThrough": "2026-10-17T15:58:34.944+0800",
+    "generatedAt": "2026-12-06T08:33:57.441Z",
+    "sourceThrough": "2026-12-04T13:35:26.786+0800",
     "scan": {
       "observedAt": "2026-10-17T16:33:06.220+08:00",
       "sourceGroup": "88888142214212",
@@ -46,7 +46,9 @@
     },
     "coverageStatus": "complete",
     "requestedWindowStart": "2026-10-15T16:00:00+08:00",
-    "requestedCutoff": "2026-10-16T16:00:00+08:00"
+    "requestedCutoff": "2026-10-16T16:00:00+08:00",
+    "scanReceiptFile": "data/daily/resources/2026-10-16.json",
+    "usedHistoricalScan": true
   },
   "groups": {
     "segments": [
@@ -112,6 +114,14 @@
     ],
     "reports": [
       {
+        "id": "zsxq-file-584141828255584",
+        "title": "消费行业底部推荐20261015.pdf",
+        "publishedAt": "2026-10-16T13:01:28.617000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548551484585448",
+        "status": "仅标题登记",
+        "sector": ""
+      },
+      {
         "id": "zsxq-file-181515821228442",
         "title": "中国化妆品：双十一观察：头部达人首日直播价格竞争加剧；珀莱雅China Cosmetics_ Double 11 pulse check_ Heightened price competition in top tier KOL Day 1 live stream; Proya strong in focus albeit with higher promotions;Increasing discounts for MNCs.pdf",
         "publishedAt": "2026-10-16T10:23:41.659000+08:00",
@@ -131,9 +141,9 @@
   },
   "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
   "attachmentBackfill": {
-    "at": "2026-10-18T16:06:35+08:00",
+    "at": "2026-12-07T10:04:54+08:00",
     "originalCutoff": "2026-10-16T16:00:00+08:00",
-    "indexGeneratedAt": "2026-10-17T16:33:06.220+08:00",
-    "previousIndexGeneratedAt": "2026-10-16T16:37:30.000+08:00"
+    "indexGeneratedAt": "2026-12-06T08:33:57.441Z",
+    "previousIndexGeneratedAt": "2026-10-17T16:33:06.220+08:00"
   }
 }

@@ -5,23 +5,23 @@
   "cutoff": "2026-11-22T18:00:00+08:00",
   "sourceThrough": "2026-11-22T15:42:09.467+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-11-23T08:53:31.413Z",
-    "sourceThrough": "2026-11-23T16:35:47.959+0800",
+    "generatedAt": "2026-12-06T08:33:57.441Z",
+    "sourceThrough": "2026-12-04T13:35:26.786+0800",
     "scan": {
-      "observedAt": "2026-11-23T08:53:31.413Z",
+      "observedAt": "2026-11-22T08:33:03.516Z",
       "sourceGroup": "88888142214212",
       "sourceName": "水木调研纪要-2.0",
-      "topicsScanned": 420,
-      "topicsInWindow": 380,
-      "topicPages": 14,
-      "topicWindowFrom": "2026-11-21T00:00:00+08:00",
-      "topicWindowTo": "2026-11-23T16:35:47.959+0800",
+      "topicsScanned": 330,
+      "topicsInWindow": 294,
+      "topicPages": 11,
+      "topicWindowFrom": "2026-11-20T00:00:00+08:00",
+      "topicWindowTo": "2026-11-22T15:42:09.467+0800",
       "boundaryReachedBeforeWindow": true,
-      "attachmentsObserved": 271,
-      "uniqueFileIds": 271,
+      "attachmentsObserved": 184,
+      "uniqueFileIds": 184,
       "duplicateFileIds": 0,
-      "newRecords": 217,
-      "existingRecordsRefreshed": 54,
+      "newRecords": 54,
+      "existingRecordsRefreshed": 130,
       "attachmentContentRead": false,
       "sourceMetadataFields": [
         "fileId",
@@ -36,21 +36,63 @@
         "sourceHash",
         "source"
       ],
-      "windowStart": "2026-11-21T00:00:00+08:00",
-      "windowEnd": "2026-11-23T08:53:31.413Z",
-      "windowEndDate": "2026-11-23",
+      "windowStart": "2026-11-20T00:00:00+08:00",
+      "windowEnd": "2026-11-22T08:33:03.516Z",
+      "windowEndDate": "2026-11-22",
       "windowComplete": true,
-      "archiveHasMore": true
+      "archiveHasMore": true,
+      "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+      "commit": "59f420f78ffa8fcdbd70d24d038b29871eb1e3b5"
     },
     "coverageStatus": "complete",
     "requestedWindowStart": "2026-11-21T18:00:00+08:00",
     "requestedCutoff": "2026-11-22T18:00:00+08:00",
+    "coverageScans": [
+      {
+        "observedAt": "2026-11-23T08:53:31.413Z",
+        "sourceGroup": "88888142214212",
+        "sourceName": "水木调研纪要-2.0",
+        "topicsScanned": 420,
+        "topicsInWindow": 380,
+        "topicPages": 14,
+        "topicWindowFrom": "2026-11-21T00:00:00+08:00",
+        "topicWindowTo": "2026-11-23T16:35:47.959+0800",
+        "boundaryReachedBeforeWindow": true,
+        "attachmentsObserved": 271,
+        "uniqueFileIds": 271,
+        "duplicateFileIds": 0,
+        "newRecords": 217,
+        "existingRecordsRefreshed": 54,
+        "attachmentContentRead": false,
+        "sourceMetadataFields": [
+          "fileId",
+          "topicId",
+          "filename",
+          "extension",
+          "bytes",
+          "fileCreatedAt",
+          "topicCreatedAt",
+          "durationSeconds",
+          "downloadCount",
+          "sourceHash",
+          "source"
+        ],
+        "windowStart": "2026-11-21T00:00:00+08:00",
+        "windowEnd": "2026-11-23T08:53:31.413Z",
+        "windowEndDate": "2026-11-23",
+        "windowComplete": true,
+        "archiveHasMore": true,
+        "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+        "commit": "b29abb749750c10bcaf5d45bcb9483ba8d22d12b"
+      }
+    ],
     "publicationEligibility": {
       "policy": "scan-observed-after-16",
       "eligible": true,
-      "scanObservedAt": "2026-11-23T08:53:31.413Z",
+      "scanObservedAt": "2026-11-22T08:33:03.516Z",
       "coverageComplete": true
-    }
+    },
+    "usedHistoricalScan": true
   },
   "groups": {
     "segments": [],
@@ -78,9 +120,9 @@
   },
   "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
   "attachmentBackfill": {
-    "at": "2026-11-23T17:59:34+08:00",
+    "at": "2026-12-07T10:03:26+08:00",
     "originalCutoff": "2026-11-22T18:00:00+08:00",
-    "indexGeneratedAt": "2026-11-23T08:53:31.413Z",
-    "previousIndexGeneratedAt": "2026-11-22T08:33:03.516Z"
+    "indexGeneratedAt": "2026-12-06T08:33:57.441Z",
+    "previousIndexGeneratedAt": "2026-11-23T08:53:31.413Z"
   }
 }

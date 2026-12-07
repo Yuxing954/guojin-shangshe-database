@@ -1,0 +1,2008 @@
+{
+  "date": "2026-12-05",
+  "checkedAt": "2026-12-07T10:00:08+08:00",
+  "windowStart": "2026-12-04T18:00:00+08:00",
+  "cutoff": "2026-12-05T18:00:00+08:00",
+  "publicationEligibility": {
+    "policy": "scan-observed-after-16",
+    "eligible": true,
+    "scanObservedAt": "2026-12-06T08:33:57.441Z",
+    "coverageComplete": true,
+    "authorizedBy": "user-2026-10-23",
+    "restoredBy": "user-2026-12-07",
+    "recordedAt": "2026-12-07T10:00:08+08:00",
+    "basis": "complete-historical-receipts"
+  },
+  "sourceCoverage": {
+    "researchSourceTo": "2026-12-04T13:35:26.786+0800",
+    "researchMissingIntervals": [
+      {
+        "start": "2026-12-04T18:00:00+08:00",
+        "end": "2026-12-05T18:00:00+08:00"
+      }
+    ],
+    "attachmentScanObservedAt": "2026-12-06T08:33:57.441Z",
+    "attachmentCoverageStatus": "complete",
+    "attachmentMissingIntervals": [],
+    "resourceFile": "data/daily/resources/2026-12-05.json"
+  },
+  "attachmentCatalog": {
+    "generatedAt": "2026-12-06T08:33:57.441Z",
+    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "scan": {
+      "observedAt": "2026-12-06T08:33:57.441Z",
+      "sourceGroup": "88888142214212",
+      "sourceName": "水木调研纪要-2.0",
+      "topicsScanned": 210,
+      "topicsInWindow": 176,
+      "topicPages": 7,
+      "topicWindowFrom": "2026-12-04T00:00:00+08:00",
+      "topicWindowTo": "2026-12-04T13:35:26.786+0800",
+      "boundaryReachedBeforeWindow": true,
+      "attachmentsObserved": 102,
+      "uniqueFileIds": 102,
+      "duplicateFileIds": 0,
+      "newRecords": 0,
+      "existingRecordsRefreshed": 61,
+      "attachmentContentRead": false,
+      "sourceMetadataFields": [
+        "fileId",
+        "topicId",
+        "filename",
+        "extension",
+        "mime",
+        "bytes",
+        "fileCreatedAt",
+        "topicCreatedAt",
+        "durationSeconds",
+        "downloadCount",
+        "sourceHash",
+        "source"
+      ],
+      "windowStart": "2026-12-04T00:00:00+08:00",
+      "windowEnd": "2026-12-06T08:33:57.441Z",
+      "windowEndDate": "2026-12-06",
+      "windowComplete": true,
+      "archiveHasMore": true
+    },
+    "coverageStatus": "complete",
+    "requestedWindowStart": "2026-12-04T18:00:00+08:00",
+    "requestedCutoff": "2026-12-05T18:00:00+08:00",
+    "publicationEligibility": {
+      "policy": "scan-observed-after-16",
+      "eligible": true,
+      "scanObservedAt": "2026-12-06T08:33:57.441Z",
+      "coverageComplete": true
+    }
+  },
+  "scanEvidenceFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+  "announcementMonitoring": {
+    "checkedAt": "2026-12-07T10:00:08+08:00",
+    "windowStart": "2026-12-04T18:00:00+08:00",
+    "cutoff": "2026-12-05T18:00:00+08:00",
+    "coverageFile": "data/coverage-companies.json",
+    "checkedCompanies": [
+      {
+        "company": "泡泡玛特",
+        "code": "9992.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 泡泡玛特 9992 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"泡泡玛特\" 9992 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "名创优品",
+        "code": "9896.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 名创优品 9896 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"名创优品\" 9896 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "思摩尔国际",
+        "code": "6969.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 思摩尔国际 6969 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"思摩尔国际\" 6969 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "中烟香港",
+        "code": "6055.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 中烟香港 6055 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"中烟香港\" 6055 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "小商品城",
+        "code": "600415.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 小商品城 600415 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"小商品城\" 600415 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "特海国际",
+        "code": "9658.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 特海国际 9658 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"特海国际\" 9658 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "周大福",
+        "code": "1929.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 周大福 1929 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"周大福\" 1929 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "老铺黄金",
+        "code": "6181.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 老铺黄金 6181 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"老铺黄金\" 6181 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "老凤祥",
+        "code": "600612.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 老凤祥 600612 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"老凤祥\" 600612 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "六福集团",
+        "code": "0590.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 六福集团 0590 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"六福集团\" 0590 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "菜百股份",
+        "code": "605599.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 菜百股份 605599 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"菜百股份\" 605599 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "周大生",
+        "code": "002867.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 周大生 002867 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"周大生\" 002867 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "潮宏基",
+        "code": "002345.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 潮宏基 002345 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"潮宏基\" 002345 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "周六福",
+        "code": "6168.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 周六福 6168 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"周六福\" 6168 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "巨子生物",
+        "code": "2367.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 巨子生物 2367 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"巨子生物\" 2367 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "毛戈平",
+        "code": "1318.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 毛戈平 1318 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"毛戈平\" 1318 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "珀莱雅",
+        "code": "603605.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 珀莱雅 603605 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"珀莱雅\" 603605 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "上美股份",
+        "code": "2145.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 上美股份 2145 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"上美股份\" 2145 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "华熙生物",
+        "code": "688363.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 华熙生物 688363 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"华熙生物\" 688363 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "贝泰妮",
+        "code": "300957.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 贝泰妮 300957 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"贝泰妮\" 300957 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "上海家化",
+        "code": "600315.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 上海家化 600315 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"上海家化\" 600315 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "丸美生物",
+        "code": "603983.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 丸美生物 603983 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"丸美生物\" 603983 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "林清轩",
+        "code": "2657.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 林清轩 2657 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"林清轩\" 2657 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "original_disclosure",
+            "source": "香港交易所披露易",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401578.pdf",
+            "result": "已核对原始披露关键事实及发布时间"
+          }
+        ],
+        "status": "partial",
+        "result": "本期有1条已核实入选项；未完整覆盖法定披露与IR历史分页。"
+      },
+      {
+        "company": "水羊股份",
+        "code": "300740.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 水羊股份 300740 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"水羊股份\" 300740 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "福瑞达",
+        "code": "600223.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 福瑞达 600223 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"福瑞达\" 600223 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "中国中免",
+        "code": "601888.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 中国中免 601888 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"中国中免\" 601888 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "王府井",
+        "code": "600859.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 王府井 600859 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"王府井\" 600859 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "上海机场",
+        "code": "600009.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 上海机场 600009 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"上海机场\" 600009 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "携程集团-S",
+        "code": "9961.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 携程集团-S 9961 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"携程集团\" 9961 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "同程旅行",
+        "code": "0780.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 同程旅行 0780 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"同程旅行\" 0780 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "华住集团-S",
+        "code": "1179.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 华住集团-S 1179 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"华住集团\" 1179 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "亚朵",
+        "code": "ATAT.O",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "site:sec.gov 亚朵 ATAT 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"亚朵\" ATAT 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "锦江酒店",
+        "code": "600754.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 锦江酒店 600754 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"锦江酒店\" 600754 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "首旅酒店",
+        "code": "600258.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 首旅酒店 600258 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"首旅酒店\" 600258 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "宋城演艺",
+        "code": "300144.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 宋城演艺 300144 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"宋城演艺\" 300144 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "长白山",
+        "code": "603099.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 长白山 603099 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"长白山\" 603099 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "陕西旅游",
+        "code": "603402.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 陕西旅游 603402 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"陕西旅游\" 603402 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "黄山旅游",
+        "code": "600054.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 黄山旅游 600054 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"黄山旅游\" 600054 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "众信旅游",
+        "code": "002707.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 众信旅游 002707 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"众信旅游\" 002707 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "峨眉山A",
+        "code": "000888.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 峨眉山A 000888 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"峨眉山A\" 000888 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "香港中旅",
+        "code": "0308.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 香港中旅 0308 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"香港中旅\" 0308 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "君亭酒店",
+        "code": "301073.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 君亭酒店 301073 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"君亭酒店\" 301073 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "九华旅游",
+        "code": "603199.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 九华旅游 603199 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"九华旅游\" 603199 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "天目湖",
+        "code": "603136.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 天目湖 603136 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"天目湖\" 603136 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "蜜雪集团",
+        "code": "2097.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 蜜雪集团 2097 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"蜜雪集团\" 2097 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "百胜中国",
+        "code": "9987.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 百胜中国 9987 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"百胜中国\" 9987 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "海底捞",
+        "code": "6862.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 海底捞 6862 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"海底捞\" 6862 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "古茗",
+        "code": "1364.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 古茗 1364 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"古茗\" 1364 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "瑞幸咖啡",
+        "code": "LKNCY.OO",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "site:sec.gov 瑞幸咖啡 LKNCY 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"瑞幸咖啡\" LKNCY 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "小菜园",
+        "code": "0999.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 小菜园 0999 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"小菜园\" 0999 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "茶百道",
+        "code": "2555.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 茶百道 2555 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"茶百道\" 2555 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "沪上阿姨",
+        "code": "2589.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 沪上阿姨 2589 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"沪上阿姨\" 2589 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "达势股份",
+        "code": "1405.HK",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:hkexnews.hk OR site:hkex.com.hk) 达势股份 1405 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"达势股份\" 1405 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "重庆百货",
+        "code": "600729.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 重庆百货 600729 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"重庆百货\" 600729 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "永辉超市",
+        "code": "601933.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 永辉超市 601933 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"永辉超市\" 601933 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "红旗连锁",
+        "code": "002697.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 红旗连锁 002697 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"红旗连锁\" 002697 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "家家悦",
+        "code": "603708.SH",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:sse.com.cn OR site:cninfo.com.cn) 家家悦 603708 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"家家悦\" 603708 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      },
+      {
+        "company": "孩子王",
+        "code": "301078.SZ",
+        "sources": [
+          {
+            "kind": "statutory",
+            "query": "(site:szse.cn OR site:cninfo.com.cn) 孩子王 301078 公告 業績 results after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          },
+          {
+            "kind": "IR",
+            "query": "\"孩子王\" 301078 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+            "checkedAt": "2026-12-07T10:00:08+08:00",
+            "receiptFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+            "status": "candidate_search",
+            "result": "已执行候选查询；未验证全部分页及公司IR"
+          }
+        ],
+        "status": "partial",
+        "result": "已按公司检索候选；未完整核对两类源的全部列表。"
+      }
+    ],
+    "failedCompanies": [
+      {
+        "company": "泡泡玛特",
+        "code": "9992.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "名创优品",
+        "code": "9896.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "思摩尔国际",
+        "code": "6969.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "中烟香港",
+        "code": "6055.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "小商品城",
+        "code": "600415.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "特海国际",
+        "code": "9658.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "周大福",
+        "code": "1929.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "老铺黄金",
+        "code": "6181.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "老凤祥",
+        "code": "600612.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "六福集团",
+        "code": "0590.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "菜百股份",
+        "code": "605599.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "周大生",
+        "code": "002867.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "潮宏基",
+        "code": "002345.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "周六福",
+        "code": "6168.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "巨子生物",
+        "code": "2367.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "毛戈平",
+        "code": "1318.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "珀莱雅",
+        "code": "603605.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "上美股份",
+        "code": "2145.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "华熙生物",
+        "code": "688363.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "贝泰妮",
+        "code": "300957.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "上海家化",
+        "code": "600315.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "丸美生物",
+        "code": "603983.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "林清轩",
+        "code": "2657.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "水羊股份",
+        "code": "300740.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "福瑞达",
+        "code": "600223.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "中国中免",
+        "code": "601888.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "王府井",
+        "code": "600859.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "上海机场",
+        "code": "600009.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "携程集团-S",
+        "code": "9961.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "同程旅行",
+        "code": "0780.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "华住集团-S",
+        "code": "1179.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "亚朵",
+        "code": "ATAT.O",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "锦江酒店",
+        "code": "600754.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "首旅酒店",
+        "code": "600258.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "宋城演艺",
+        "code": "300144.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "长白山",
+        "code": "603099.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "陕西旅游",
+        "code": "603402.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "黄山旅游",
+        "code": "600054.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "众信旅游",
+        "code": "002707.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "峨眉山A",
+        "code": "000888.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "香港中旅",
+        "code": "0308.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "君亭酒店",
+        "code": "301073.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "九华旅游",
+        "code": "603199.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "天目湖",
+        "code": "603136.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "蜜雪集团",
+        "code": "2097.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "百胜中国",
+        "code": "9987.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "海底捞",
+        "code": "6862.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "古茗",
+        "code": "1364.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "瑞幸咖啡",
+        "code": "LKNCY.OO",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "小菜园",
+        "code": "0999.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "茶百道",
+        "code": "2555.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "沪上阿姨",
+        "code": "2589.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "达势股份",
+        "code": "1405.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "重庆百货",
+        "code": "600729.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "永辉超市",
+        "code": "601933.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "红旗连锁",
+        "code": "002697.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "家家悦",
+        "code": "603708.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      },
+      {
+        "company": "孩子王",
+        "code": "301078.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "法定披露及公司IR历史原始列表未全部逐页核对。"
+      }
+    ],
+    "excludedCompanies": [
+      {
+        "company": "若羽臣",
+        "code": "003010.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "乖宝宠物",
+        "code": "301498.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "中宠股份",
+        "code": "002891.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "依依股份",
+        "code": "001206.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "佩蒂股份",
+        "code": "300673.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "源飞宠物",
+        "code": "001222.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "影石创新",
+        "code": "688775.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "安克创新",
+        "code": "300866.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "乐舒适",
+        "code": "2698.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "石头科技",
+        "code": "688169.SH",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "绿联科技",
+        "code": "301606.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "赛维时代",
+        "code": "301381.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "致欧科技",
+        "code": "301376.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "爱美客",
+        "code": "300896.SZ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "注射类医疗美容产品，按日报医疗范围排除。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "锦波生物",
+        "code": "920982.BJ",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "以医疗器械及医用胶原为核心，按日报医疗范围排除。",
+        "status": "excluded_from_daily"
+      },
+      {
+        "company": "SHEIN",
+        "code": "0625.HK",
+        "checkedAt": "2026-12-07T10:00:08+08:00",
+        "reason": "电商、食品饮料、科技硬件或轻工制造不在本期日报范围。",
+        "status": "excluded_from_daily"
+      }
+    ],
+    "status": "partial",
+    "evidenceFile": "data/daily/evidence/2026-12-05.json"
+  },
+  "companyAnnouncements": [
+    {
+      "company": "林清轩",
+      "code": "2657.HK",
+      "title": "披露当日H股回购进展",
+      "category": "回购",
+      "publishedAt": "2026-12-04T18:04:00+08:00",
+      "timePrecision": "timestamp",
+      "summary": "披露当日已回购13.4万股H股，支付约793.18万港元；回购授权下累计已回购333.37万股。",
+      "impact": "这是已执行回购，后续观察持有及处理安排。",
+      "source": "香港交易所披露易",
+      "sourceType": "exchange",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401578.pdf",
+      "checkedAt": "2026-12-07T10:00:08+08:00",
+      "evidenceFile": "data/daily/evidence/2026-12-05.json",
+      "verified": true
+    }
+  ],
+  "industryUpdates": [
+    {
+      "title": "美国11月非农与零售用工",
+      "period": "2026年11月，初值",
+      "summary": "经季调非农就业环比减少0.6万人，失业率为4.0%；零售就业环比减少0.6万人，综合商店增加1.0万人。私人非农平均时薪同比增3.0%，环比增0.2%，用工放缓下工资仍增长。",
+      "source": "美国劳工统计局",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "publishedAt": "2026-12-04T21:30:00+08:00",
+      "availableAt": "2026-12-07T10:00:08+08:00",
+      "evidenceFile": "data/daily/evidence/2026-12-05.json"
+    }
+  ],
+  "earningsUpcoming": [],
+  "sourceSearchFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+  "industryMonitoring": {
+    "status": "partial",
+    "windowStart": "2026-12-04T18:00:00+08:00",
+    "cutoff": "2026-12-05T18:00:00+08:00",
+    "evidenceFile": "data/daily/evidence/announcement-searches-2026-12-07.json"
+  },
+  "earningsMonitoring": {
+    "status": "partial",
+    "evidenceFile": "data/daily/evidence/announcement-searches-2026-12-07.json",
+    "calendarSource": "data/earnings-calendar.json",
+    "calendarUpdatedAt": "2026-10-12T03:23:54.024Z",
+    "cutoffRule": "保留当期截点时仍未实际披露的已核实预约；不实时回填已发布历史。"
+  },
+  "researchNotes": {
+    "latestTopicTime": "2026-12-04T13:35:26.786+0800",
+    "manifestSyncedAt": "2026-12-06T23:06:44.522Z",
+    "lastRunPagination": {
+      "pages": 1,
+      "pageRowsFetched": 30,
+      "limit": 30,
+      "stoppedWhenPageReachedCoverage": true
+    },
+    "priorDraftFocus": [],
+    "originals": []
+  }
+}

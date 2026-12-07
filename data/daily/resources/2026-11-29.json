@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "date": "2026-11-29",
+  "windowStart": "2026-11-28T18:00:00+08:00",
+  "cutoff": "2026-11-29T18:00:00+08:00",
+  "sourceThrough": "2026-12-04T13:35:26.786+0800",
+  "attachmentCatalog": {
+    "generatedAt": "2026-12-06T08:33:57.441Z",
+    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "scan": {
+      "observedAt": "2026-11-29T08:31:48.477Z",
+      "sourceGroup": "88888142214212",
+      "sourceName": "水木调研纪要-2.0",
+      "topicsScanned": 390,
+      "topicsInWindow": 365,
+      "topicPages": 13,
+      "topicWindowFrom": "2026-11-27T00:00:00+08:00",
+      "topicWindowTo": "2026-11-29T16:29:48.859+0800",
+      "boundaryReachedBeforeWindow": true,
+      "attachmentsObserved": 208,
+      "uniqueFileIds": 208,
+      "duplicateFileIds": 0,
+      "newRecords": 38,
+      "existingRecordsRefreshed": 170,
+      "attachmentContentRead": false,
+      "sourceMetadataFields": [
+        "fileId",
+        "topicId",
+        "filename",
+        "extension",
+        "mime",
+        "bytes",
+        "fileCreatedAt",
+        "topicCreatedAt",
+        "durationSeconds",
+        "downloadCount",
+        "sourceHash",
+        "source"
+      ],
+      "windowStart": "2026-11-27T00:00:00+08:00",
+      "windowEnd": "2026-11-29T08:31:48.477Z",
+      "windowEndDate": "2026-11-29",
+      "windowComplete": true,
+      "archiveHasMore": true,
+      "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+      "commit": "786d4a8e017e97a6b2cb7407c868efa6de6ce8e7"
+    },
+    "coverageStatus": "complete",
+    "requestedWindowStart": "2026-11-28T18:00:00+08:00",
+    "requestedCutoff": "2026-11-29T18:00:00+08:00",
+    "coverageScans": [
+      {
+        "observedAt": "2026-11-30T08:33:01.584Z",
+        "sourceGroup": "88888142214212",
+        "sourceName": "水木调研纪要-2.0",
+        "topicsScanned": 540,
+        "topicsInWindow": 521,
+        "topicPages": 18,
+        "topicWindowFrom": "2026-11-28T00:00:00+08:00",
+        "topicWindowTo": "2026-11-30T15:45:06.064+0800",
+        "boundaryReachedBeforeWindow": true,
+        "attachmentsObserved": 225,
+        "uniqueFileIds": 225,
+        "duplicateFileIds": 0,
+        "newRecords": 166,
+        "existingRecordsRefreshed": 59,
+        "attachmentContentRead": false,
+        "sourceMetadataFields": [
+          "fileId",
+          "topicId",
+          "filename",
+          "extension",
+          "mime",
+          "bytes",
+          "fileCreatedAt",
+          "topicCreatedAt",
+          "durationSeconds",
+          "downloadCount",
+          "sourceHash",
+          "source"
+        ],
+        "windowStart": "2026-11-28T00:00:00+08:00",
+        "windowEnd": "2026-11-30T08:33:01.584Z",
+        "windowEndDate": "2026-11-30",
+        "windowComplete": true,
+        "archiveHasMore": true,
+        "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+        "commit": "5c7d1c5080b8aa36d7c5072908cbcefd0778c22c"
+      }
+    ],
+    "publicationEligibility": {
+      "policy": "scan-observed-after-16",
+      "eligible": true,
+      "scanObservedAt": "2026-11-29T08:31:48.477Z",
+      "coverageComplete": true
+    },
+    "usedHistoricalScan": true
+  },
+  "groups": {
+    "segments": [
+      {
+        "title": "【新消费策略】央视财经聚焦水贝购金热潮，重视黄金珠宝产业链价值重估！",
+        "publishedAt": "2026-11-29T15:08:38.851000+08:00",
+        "sector": "黄金珠宝",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/14425118415554122"
+      }
+    ],
+    "minutes": [],
+    "audio": [],
+    "reports": [
+      {
+        "id": "zsxq-file-412588458842488",
+        "title": "中国必选消费-渠道转型：折扣零售商核心争议，下沉渗透与稳健单店经济模型是关键；2027 年开店或放缓，行业整合持续.pdf",
+        "publishedAt": "2026-11-29T12:15:10.642000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521448558854854",
+        "status": "仅标题登记",
+        "sector": "other"
+      }
+    ]
+  },
+  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
+  "attachmentBackfill": {
+    "at": "2026-12-07T10:00:08+08:00",
+    "originalCutoff": "2026-11-29T18:00:00+08:00",
+    "indexGeneratedAt": "2026-12-06T08:33:57.441Z"
+  }
+}

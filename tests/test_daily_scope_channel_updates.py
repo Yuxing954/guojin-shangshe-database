@@ -33,6 +33,9 @@ class ChannelUpdates(unittest.TestCase):
   self.assertIsNone(sector_for('双11大促跟踪：平台经营','阿里巴巴 京东 拼多多'))
  def test_airline_not_manufacturing(self):
   self.assertEqual(sector_for('9月各航司供需持续恢复'),'酒店旅游')
+  self.assertEqual(sector_for('航空：基本面向好，把握底部布局油价下跌期权','客座率与国内含油票价'), '酒店旅游')
+  self.assertEqual(sector_for('航空出行日度跟踪','旅客运输量、客运航班量、票价'), '酒店旅游')
+  self.assertIsNone(sector_for('飞亚达：人形机器人减速器与液冷','公司仍经营手表业务'))
   self.assertIsNone(sector_for('航空发动机经营数据'))
 
 class SnackRetailScopeTests(unittest.TestCase):

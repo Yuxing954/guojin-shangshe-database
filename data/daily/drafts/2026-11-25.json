@@ -1894,9 +1894,10 @@
   },
   "generatedAt": "2026-11-25T18:12:00+08:00",
   "originals": {},
-  "publicationStatus": "blocked",
-  "publicationStatusReason": null,
-  "publicationBlockers": [
+  "publicationStatus": "superseded",
+  "publicationStatusReason": "按本期原截止及2026-10-23发布条件重新核对当前候选和全文，2026-12-07恢复发布。",
+  "supersededBy": "data/daily/onepage/2026-11-25.json",
+  "supersededPublicationBlockers": [
     "最新main真实附件扫描observedAt为北京时间2026-11-23 16:53，11月25日缺少当天16:00或之后的扫描回执，本期附件窗口未获覆盖。",
     "最新已入库研究批次仅覆盖至北京时间2026-11-24 10:15，早于本期窗口起点2026-11-24 18:00，不能把空候选视为确认无新增。"
   ]

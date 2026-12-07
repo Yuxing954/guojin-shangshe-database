@@ -5,29 +5,30 @@
   "cutoff": "2026-10-20T18:00:00+08:00",
   "sourceThrough": "2026-10-22T19:36:38.325+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-10-22T11:01:55.996Z",
-    "sourceThrough": "2026-10-22T18:20:03.989+0800",
+    "generatedAt": "2026-12-06T08:33:57.441Z",
+    "sourceThrough": "2026-12-04T13:35:26.786+0800",
     "scan": {
-      "observedAt": "2026-10-22T11:01:55.996Z",
+      "observedAt": "2026-12-06T08:33:57.441Z",
       "sourceGroup": "88888142214212",
       "sourceName": "水木调研纪要-2.0",
-      "topicsScanned": 780,
-      "topicsInWindow": 751,
-      "topicPages": 26,
-      "topicWindowFrom": "2026-10-20T00:00:00+08:00",
-      "topicWindowTo": "2026-10-22T18:20:03.989+0800",
+      "topicsScanned": 210,
+      "topicsInWindow": 176,
+      "topicPages": 7,
+      "topicWindowFrom": "2026-12-04T00:00:00+08:00",
+      "topicWindowTo": "2026-12-04T13:35:26.786+0800",
       "boundaryReachedBeforeWindow": true,
-      "attachmentsObserved": 452,
-      "uniqueFileIds": 452,
+      "attachmentsObserved": 102,
+      "uniqueFileIds": 102,
       "duplicateFileIds": 0,
-      "newRecords": 312,
-      "existingRecordsRefreshed": 140,
+      "newRecords": 0,
+      "existingRecordsRefreshed": 61,
       "attachmentContentRead": false,
       "sourceMetadataFields": [
         "fileId",
         "topicId",
         "filename",
         "extension",
+        "mime",
         "bytes",
         "fileCreatedAt",
         "topicCreatedAt",
@@ -36,9 +37,9 @@
         "sourceHash",
         "source"
       ],
-      "windowStart": "2026-10-20T00:00:00+08:00",
-      "windowEnd": "2026-10-22T11:01:55.996Z",
-      "windowEndDate": "2026-10-22",
+      "windowStart": "2026-12-04T00:00:00+08:00",
+      "windowEnd": "2026-12-06T08:33:57.441Z",
+      "windowEndDate": "2026-12-06",
       "windowComplete": true,
       "archiveHasMore": true
     },
@@ -208,6 +209,14 @@
     ],
     "reports": [
       {
+        "id": "work-minutes-e08915cfc58d5a4b9d81",
+        "title": "20261020 中国东方教育.docx",
+        "publishedAt": "2026-10-20T00:00:00+08:00",
+        "url": "",
+        "status": "有正文索引",
+        "sector": "education"
+      },
+      {
         "id": "zsxq-file-181514214241852",
         "title": "学大教育20261019.pdf",
         "publishedAt": "2026-10-19T21:57:38.913000+08:00",
@@ -235,9 +244,9 @@
   },
   "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
   "attachmentBackfill": {
-    "at": "2026-10-22T20:53:44+08:00",
+    "at": "2026-12-07T10:04:42+08:00",
     "originalCutoff": "2026-10-20T18:00:00+08:00",
-    "indexGeneratedAt": "2026-10-22T11:01:55.996Z",
-    "reason": "Complete late attachment scan arrived before formal publication; metadata only."
+    "indexGeneratedAt": "2026-12-06T08:33:57.441Z",
+    "previousIndexGeneratedAt": "2026-10-22T11:01:55.996Z"
   }
 }

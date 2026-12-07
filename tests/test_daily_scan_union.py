@@ -11,6 +11,21 @@ def scan(start,end):
  return {'windowStart':start,'windowEnd':end,'observedAt':end,'windowComplete':True,'boundaryReachedBeforeWindow':True,'topicPages':2}
 
 class ScanUnionTest(unittest.TestCase):
+ def test_main_receipt_archive_restores_covered_window_only(self):
+  older=scan('2026-11-24T00:00:00+08:00','2026-11-26T20:59:00+08:00')
+  latest=scan('2026-12-04T00:00:00+08:00','2026-12-06T16:33:00+08:00')
+  with tempfile.TemporaryDirectory() as folder:
+   root=Path(folder);out=root/'data/daily/evidence';out.mkdir(parents=True)
+   (out/'attachment-scan-history-2026-12-07.json').write_text(json.dumps({
+     'receipts':[{'commit':'fixture','receipt':{'attachmentScan':older}}]}))
+   with patch('build_daily_resource_list.ROOT',root):
+    recovered=catalog_for_window({'attachmentScan':latest},stamp('2026-11-24T18:00:00+08:00'),stamp('2026-11-25T18:00:00+08:00'))
+    blocked=catalog_for_window({'attachmentScan':latest},stamp('2026-11-23T18:00:00+08:00'),stamp('2026-11-24T18:00:00+08:00'))
+   self.assertTrue(recovered['publicationEligibility']['eligible'])
+   self.assertEqual(recovered['scan']['observedAt'],older['observedAt'])
+   self.assertFalse(blocked['publicationEligibility']['eligible'])
+   self.assertEqual(blocked['missingIntervals'],[{'start':'2026-11-23T18:00:00+08:00','end':'2026-11-24T00:00:00+08:00'}])
+
  def test_later_index_preserves_real_after_four_receipt_for_historical_backfill(self):
   old=scan('2026-11-02T00:00:00+08:00','2026-11-04T16:32:00+08:00')
   latest=scan('2026-11-06T00:00:00+08:00','2026-11-08T16:29:00+08:00')

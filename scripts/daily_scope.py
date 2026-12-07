@@ -70,7 +70,7 @@ def sector_for(title,body=''):
  subject=re.sub(r'【[^】]*(?:食饮|传媒|轻工|商社|消费|纺织服装珠宝|纺服)[^】]*】','',title_for(title,body))
  if re.match(r'#?\s*双11总结\s*纺织服装行业',subject) and all(x in body for x in ('高端阵营','安踏','李宁','波司登')):return '零售与消费出海'
  if EXCLUDE.search(subject) or is_ecommerce_topic(subject) or re.search(r'航空照明|航空航天|航空发动机|航材制造',subject):return None
- if '飞亚达' in subject and re.search(r'灵巧手|机器人精密结构件|对标本体减速器',subject):return None
+ if '飞亚达' in subject and re.search(r'灵巧手|机器人(?:精密结构件|减速器)|对标本体减速器',subject):return None
  if re.search(r'雅诗兰黛|登康口腔|新鲜零食（散装山姆）',subject):return '零售与消费出海'
  # Component/contract electronics manufacturing is outside consumer operations.
  if any(x in subject for x in ('盈趣科技','电子制造行业','祥源新材','海天味业','晨光股份')):return None
@@ -81,6 +81,8 @@ def sector_for(title,body=''):
  if re.search(r'运动服饰行业|运动鞋服终端交流|\bOn\s+Running\b|潮玩观察员[:：].*海外潮玩',subject,re.I):return '零售与消费出海'
  if re.search(r'天目湖|三特索道|宋城演艺|李宁|报喜鸟|CTE(?:潮玩|玩具)展',subject):return '酒店旅游' if re.search(r'天目湖|三特索道|宋城演艺',subject) else '零售与消费出海'
  if re.search(r'航空[:：].*航司控班保价',subject):return '酒店旅游'
+ if re.search(r'航空出行日度跟踪',subject) and all(x in body for x in ('旅客运输量','客运航班量','票价')):return '酒店旅游'
+ if re.search(r'航空.*(?:油价下跌期权|油价回调.*看涨期权)',subject) and all(x in body for x in ('客座率','票价')):return '酒店旅游'
  # Geographic fieldwork can have a generic title; require explicit duty-free
  # business in the body rather than matching incidental sector mentions broadly.
  if re.search(r'海南.*(?:调研|渠道|反馈)',subject) and re.search(r'离岛免税|免税|中免',body):return '免税'

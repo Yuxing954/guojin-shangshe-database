@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 2,
+  "date": "2026-12-04",
+  "windowStart": "2026-12-03T18:00:00+08:00",
+  "cutoff": "2026-12-04T18:00:00+08:00",
+  "sourceThrough": "2026-12-04T13:35:26.786+0800",
+  "attachmentCatalog": {
+    "generatedAt": "2026-12-06T08:33:57.441Z",
+    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "scan": {
+      "observedAt": "2026-12-04T08:31:38.156Z",
+      "sourceGroup": "88888142214212",
+      "sourceName": "水木调研纪要-2.0",
+      "topicsScanned": 780,
+      "topicsInWindow": 728,
+      "topicPages": 26,
+      "topicWindowFrom": "2026-12-02T00:00:00+08:00",
+      "topicWindowTo": "2026-12-04T13:35:26.786+0800",
+      "boundaryReachedBeforeWindow": true,
+      "attachmentsObserved": 418,
+      "uniqueFileIds": 418,
+      "duplicateFileIds": 0,
+      "newRecords": 150,
+      "existingRecordsRefreshed": 242,
+      "attachmentContentRead": false,
+      "sourceMetadataFields": [
+        "fileId",
+        "topicId",
+        "filename",
+        "extension",
+        "mime",
+        "bytes",
+        "fileCreatedAt",
+        "topicCreatedAt",
+        "durationSeconds",
+        "downloadCount",
+        "sourceHash",
+        "source"
+      ],
+      "windowStart": "2026-12-02T00:00:00+08:00",
+      "windowEnd": "2026-12-04T08:31:38.156Z",
+      "windowEndDate": "2026-12-04",
+      "windowComplete": true,
+      "archiveHasMore": true,
+      "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+      "commit": "de653763ec7b111ae8e5e01dd7fdec5bc2779356"
+    },
+    "coverageStatus": "complete",
+    "requestedWindowStart": "2026-12-03T18:00:00+08:00",
+    "requestedCutoff": "2026-12-04T18:00:00+08:00",
+    "coverageScans": [
+      {
+        "observedAt": "2026-12-05T08:34:49.008Z",
+        "sourceGroup": "88888142214212",
+        "sourceName": "水木调研纪要-2.0",
+        "topicsScanned": 480,
+        "topicsInWindow": 437,
+        "topicPages": 16,
+        "topicWindowFrom": "2026-12-03T00:00:00+08:00",
+        "topicWindowTo": "2026-12-04T13:35:26.786+0800",
+        "boundaryReachedBeforeWindow": true,
+        "attachmentsObserved": 259,
+        "uniqueFileIds": 259,
+        "duplicateFileIds": 0,
+        "newRecords": 0,
+        "existingRecordsRefreshed": 186,
+        "attachmentContentRead": false,
+        "sourceMetadataFields": [
+          "fileId",
+          "topicId",
+          "filename",
+          "extension",
+          "mime",
+          "bytes",
+          "fileCreatedAt",
+          "topicCreatedAt",
+          "durationSeconds",
+          "downloadCount",
+          "sourceHash",
+          "source"
+        ],
+        "windowStart": "2026-12-03T00:00:00+08:00",
+        "windowEnd": "2026-12-05T08:34:49.008Z",
+        "windowEndDate": "2026-12-05",
+        "windowComplete": true,
+        "archiveHasMore": true,
+        "receiptFile": "data/daily/evidence/attachment-scan-history-2026-12-07.json",
+        "commit": "ce5cb360bc0dd77ee1ea6f8939ef34ee175fd0cf"
+      }
+    ],
+    "publicationEligibility": {
+      "policy": "scan-observed-after-16",
+      "eligible": true,
+      "scanObservedAt": "2026-12-04T08:31:38.156Z",
+      "coverageComplete": true
+    },
+    "usedHistoricalScan": true
+  },
+  "groups": {
+    "segments": [
+      {
+        "title": "【华西教育】中国东方教育跟踪261203",
+        "publishedAt": "2026-12-04T08:33:46.252000+08:00",
+        "sector": "教育人服",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258418154282141"
+      },
+      {
+        "title": "【天风轻纺】东方教育：过度演绎悲观预期",
+        "publishedAt": "2026-12-03T18:50:57.185000+08:00",
+        "sector": "教育人服",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/14425185144458522"
+      }
+    ],
+    "minutes": [],
+    "audio": [
+      {
+        "id": "zsxq-file-584515248545424",
+        "title": "消费行业投资观点更新20261203.mp3",
+        "publishedAt": "2026-12-04T10:54:07.833000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548218155248458",
+        "status": "未转写",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-181454218412252",
+        "title": "春秋雪假对旅游出行市场影响及展望20261203.mp3",
+        "publishedAt": "2026-12-04T10:51:04.079000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258418122282241",
+        "status": "未转写",
+        "sector": "other"
+      }
+    ],
+    "reports": [
+      {
+        "id": "zsxq-file-412585414822848",
+        "title": "周大生20261203.pdf",
+        "publishedAt": "2026-12-04T12:52:35.991000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521481841852114",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-214282581541821",
+        "title": "消费行业投资观点更新20261203.pdf",
+        "publishedAt": "2026-12-03T22:30:09.589000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258418415541442",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-412585481428528",
+        "title": "春秋雪假对旅游出行市场影响及展望20261203.pdf",
+        "publishedAt": "2026-12-03T22:25:13.431000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521481482251444",
+        "status": "仅标题登记",
+        "sector": "other"
+      }
+    ]
+  },
+  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
+  "attachmentBackfill": {
+    "at": "2026-12-07T10:00:08+08:00",
+    "originalCutoff": "2026-12-04T18:00:00+08:00",
+    "indexGeneratedAt": "2026-12-06T08:33:57.441Z"
+  }
+}

@@ -1,0 +1,2364 @@
+{
+  "checkedAt": "2026-12-07T10:00:08+08:00",
+  "range": {
+    "from": "2026-11-16",
+    "to": "2026-12-07"
+  },
+  "status": "partial",
+  "queries": [
+    {
+      "code": "1929.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 周大福 1929 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www3.hkexnews.hk/reports/doe/eent_c.htm"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "1929.HK",
+      "kind": "IR",
+      "q": "\"周大福\" 1929 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf#page=103",
+        "https://www.ctfs.com.hk/zh-CN/investor-world/announcements",
+        "https://www.chowtaifook.com/zh-hk/house-of-ctf/about-chow-tai-fook",
+        "https://webmedia.nwd.com.hk/drupal/sites/default/files/c_chi_announcement.pdf#page=1",
+        "https://www.ctfs.com.hk/zh-HK/investor-world/announcements"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6181.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 老铺黄金 6181 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500533_c.pdf#page=3"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6181.HK",
+      "kind": "IR",
+      "q": "\"老铺黄金\" 6181 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://stockpage.10jqka.com.cn/basicweb/176/HK6181/rating.html",
+        "https://www.lixinger.com/equity/company/detail/hk/06181/6181/announcement?type=fs",
+        "https://gmg.9fzt.com/notice/HKSE/06181/index.html",
+        "https://www.itiger.com/hans/stock/06181/filings",
+        "https://wap.stockstar.com/detail/AN2026112600012988"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600612.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 老凤祥 600612 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "600612.SH",
+      "kind": "IR",
+      "q": "\"老凤祥\" 600612 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600612.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12682369&stockid=600612",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_BulletinGather.php?ftype=0&stock_str=600612",
+        "https://data.cfi.cn/ggqw/1319/600612.html",
+        "https://static.cninfo.com.cn/finalpage/2026-12-01/1225696033.PDF#page=1"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "0590.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 六福集团 0590 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601245_c.pdf#page=1",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601245_c.pdf#page=3"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "0590.HK",
+      "kind": "IR",
+      "q": "\"六福集团\" 0590 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=gshk0000590&stockCode=00590",
+        "https://basic.10jqka.com.cn/176/HK0590/",
+        "https://4g.stockstar.com/detail/AN2026120100020677",
+        "https://basic.10jqka.com.cn/HK0590/index.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9992.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 泡泡玛特 9992 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=1000068054",
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20070625&lang=EN&market=SEHK&stockId=1000068054&t1code=10000&t2Gcode=3&t2code=13250&to=20260927",
+        "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/EQD_23_26_e.pdf#page=8"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9992.HK",
+      "kind": "IR",
+      "q": "\"泡泡玛特\" 9992 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://basic.10jqka.com.cn/mobile/HK9992/pub.html",
+        "https://www.lixinger.com/equity/company/detail/hk/09992/9992/announcement?type=fs",
+        "https://www.lixinger.com/equity/company/detail/hk/09992/9992/announcement?type=all",
+        "https://www.lixinger.com/equity/company/detail/hk/09992/9992/announcement",
+        "https://www.labook.cn/articles/7819ed9e9f81/"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9896.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 名创优品 9896 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700379_c.pdf#page=1",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700379_c.pdf#page=6"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9896.HK",
+      "kind": "IR",
+      "q": "\"名创优品\" 9896 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://ir-sc.miniso.com/overview",
+        "https://ir-sc.miniso.com/sec-filings?ticker=9896%3AHK",
+        "https://cibo.hk/zh-CN/announcement-09896.html",
+        "https://webcontent.megahubhk.com/Web/KGIbmp/sc/Fundamental/CorpInfo?code=9896&stock_type=1",
+        "https://ir-sc.miniso.com/sec-filings?cat=3&ticker=9896%3AHK&year=2026"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600415.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 小商品城 600415 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600415"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600415.SH",
+      "kind": "IR",
+      "q": "\"小商品城\" 600415 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600415.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600415.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600415.phtml?ftype=lsgg",
+        "https://www.lixinger.com/equity/company/detail/sh/600415/600415/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_Bulletin.php/page_type/ndbg.phtml?stockid=600415"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9658.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 特海国际 9658 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "9658.HK",
+      "kind": "IR",
+      "q": "\"特海国际\" 9658 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://ir.superhiinternational.com/zh-hans/news-events/news-releases",
+        "https://ir.superhiinternational.com/zh-hans"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6969.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 思摩尔国际 6969 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112401207.pdf#page=1",
+        "https://www.hkex.com.hk/Global/Exchange/FAQ/Getting-Started/Getting-Started-for-individual-investors?sc_lang=zh-HK"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6969.HK",
+      "kind": "IR",
+      "q": "\"思摩尔国际\" 6969 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.smooreholdings.com/investor/",
+        "https://static.cninfo.com.cn/finalpage/2026-11-21/1225682086.PDF#page=7",
+        "https://www.lixinger.com/equity/company/detail/hk/06969/6969/announcement",
+        "https://stock.stockstar.com/AN2026120300006769.shtml",
+        "https://www.cnfin.com/announ/detail/index.html?announ=hk&code=06969&dannoun=hkdetail&id=842122169119"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6055.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 中烟香港 6055 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=225936",
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=1530"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6055.HK",
+      "kind": "IR",
+      "q": "\"中烟香港\" 6055 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.ctihk.com.hk/tc/contact30.html",
+        "https://www.ctihk.com.hk/",
+        "https://cibo.hk/zh-CN/announcement-06055.html",
+        "https://wap.stockstar.com/detail/AN2026120100000940",
+        "https://longbridge.com/zh-CN/news/307235808"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2367.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 巨子生物 2367 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=1000171758"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2367.HK",
+      "kind": "IR",
+      "q": "\"巨子生物\" 2367 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900056993&stockCode=02367",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601313_c.pdf#page=1",
+        "https://www.lixinger.com/equity/company/detail/hk/02367/2367/announcement?type=all"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "1318.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 毛戈平 1318 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "1318.HK",
+      "kind": "IR",
+      "q": "\"毛戈平\" 1318 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.maogeping.com/investor/notice.html",
+        "https://www.maogeping.com/investor/information.html",
+        "https://www.maogeping.com/investor/performance.html",
+        "https://www.maogeping.com/en/investor/notice.html",
+        "https://basic.10jqka.com.cn/new/HK1318/"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "605599.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 菜百股份 605599 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "605599.SH",
+      "kind": "IR",
+      "q": "\"菜百股份\" 605599 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/605599.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12734549&stockid=605599",
+        "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699536.PDF#page=1",
+        "https://www.lixinger.com/equity/company/detail/sh/605599/605599/announcement?type=all",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/605599.phtml?ftype=0"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "002867.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 周大生 002867 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "002867.SZ",
+      "kind": "IR",
+      "q": "\"周大生\" 002867 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002867.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12731254&stockid=002867",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12739263&stockid=002867",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12724118&stockid=002867",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12721768&stockid=002867"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "002345.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 潮宏基 002345 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "002345.SZ",
+      "kind": "IR",
+      "q": "\"潮宏基\" 002345 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://static.cninfo.com.cn/finalpage/2026-12-02/1225702163.PDF#page=1",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002345.phtml?ftype=0",
+        "https://www.lixinger.com/equity/company/detail/sz/002345/2345/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12736475&stockid=002345",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12690589&stockid=002634%E9%97%82%E5%82%9A%E5%80%B8%E9%8D%8A%E6%90%81%E5%B4%90%E9%8E%BC%E4%BD%B8%E7%A3%B9%E9%96%B9%E9%97%B4%E7%A4%81%E7%BA%BE%E5%BD%92%E6%9F%9F%E9%97%82%E5%AF%B8%EE%98%A6%E7%BB%BE%E5%89%A7%E6%87%93%E9%A1%AA%E5%86%AA%E2%82%AC%EF%BD%8E%E4%BA%9D%E9%8E%B9%EF%BD%89%E6%9F%A3%E9%A1%93%E7%82%B4%EE%97%9C%E9%97%87%E5%A4%90%E6%9F%A8%E5%A9%B5%E5%97%99%E5%A2%9B%E9%96%B5%E5%97%97%E5%95%B4%E9%8F%8C%EF%BD%89%E5%B9%92%E9%8E%B4%EE%88%9D%E5%90%AB%E9%97%81%E5%93%84%E6%9C%AC%E7%BB%8B%E6%88%A6%E5%9F%A5%E6%BE%B6%E5%A8%BE%E6%9E%8E%E9%96%B9%E9%82%A6%E5%96%9A%E9%88%BB%E5%BF%95%E7%B4%93%E9%8D%8C%E6%AC%92%E5%85%8C%E5%A9%B5%EE%88%A3%E5%8F%83%E5%AE%95%E5%BD%92%E5%B4%BC%E9%8F%87%E7%82%B6%E6%91%95%E9%97%81%E9%9D%9B%C5%88%E9%8F%85%E6%BB%88%E5%B4%91%E9%8D%A1%E6%B6%99%E7%85%95%E9%90%8F%E7%82%B2%E5%A2%BD%E9%88%BD%E5%A4%8B%E3%81%84%E8%B9%87%E6%B0%AD%E7%A1%BE%E9%96%B3%E8%A7%84%E5%9E%BF%E9%A1%A2%E6%AC%91%E6%B6%B5%E5%AE%84%E6%9D%BF%EE%9D%A0%E7%BC%82%E5%82%99%E7%B7%A1%E9%8D%A3%EE%87%80%E5%B4%B9%E9%8D%AB%E6%9B%A0%E5%B5%81%E9%9F%AB%E5%9B%A8%E7%A8%91%E5%AE%B8%E6%BF%87%E3%81%84%E9%8F%8D%E3%84%A7%E7%9F%8C%E9%96%BB%E6%92%B4%E6%8D%87%E9%8F%8C%EF%BD%89%E6%82%A9%E9%8D%8F%E5%91%B0%E5%9F%85%E9%97%81%E5%91%8A%E6%9F%A8%E7%BB%89%E5%BD%92%E3%80%81%E5%A8%86%E6%92%B3%E7%AE%9B%E9%96%BB%E6%A5%80%E7%89%83%E9%8E%B7%E7%BB%98%E7%B9%9B%E6%9D%88%E5%89%A7%E6%82%BC%E9%96%B8%E5%BA%9B%E5%80%9D%E5%AE%95%E7%94%B8%E5%9F%80%E9%A1%92%E5%8B%AC%E2%92%91%E9%96%B9%E8%82%A9%E5%81%9B%E2%82%AC%E9%8F%8D%EE%85%9F%E5%81%8B%E9%96%BB%E6%A8%BF%E5%B4%B5%E5%AE%93%E4%BE%80%E7%85%AB%E9%8D%A5%E3%84%A7%E2%8A%95%E9%96%BA%E5%91%AE%E6%82%82%E9%8F%8C%E3%84%A9%E6%82%A4%E9%8D%8C%E6%B6%98%EE%81%B6%2C002574%2C002532%2C601311%2C002029%2C002640%2C600612%2C002520%2C002614%2C002345%2C600373%2C600030"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6168.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 周六福 6168 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=1000262959"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6168.HK",
+      "kind": "IR",
+      "q": "\"周六福\" 6168 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "688363.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 华熙生物 688363 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "688363.SH",
+      "kind": "IR",
+      "q": "\"华熙生物\" 688363 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688363",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/688363.phtml"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "300957.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 贝泰妮 300957 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "300957.SZ",
+      "kind": "IR",
+      "q": "\"贝泰妮\" 300957 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.botanee.com.cn/investors",
+        "https://www.botanee.com.cn/",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12733643&stockid=300957",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/300957.phtml",
+        "https://www.reportgem.com/zh/company-filings/1225698378.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2657.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 林清轩 2657 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "2657.HK",
+      "kind": "IR",
+      "q": "\"林清轩\" 2657 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://basic.10jqka.com.cn/176/HK2657/",
+        "https://cibo.hk/zh-CN/announcement-02657.html",
+        "https://www.forest-cabin.com/ir.html?lang=en",
+        "https://financialfilings.com/filings/shanghai-forest-cabin-cosmetics-group-co-ltd/interim-quarterly-report/2026/59763572/",
+        "https://stockpage.10jqka.com.cn/basicweb/176/HK2657/"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "300740.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 水羊股份 300740 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "300740.SZ",
+      "kind": "IR",
+      "q": "\"水羊股份\" 300740 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://static.cninfo.com.cn/finalpage/2026-11-25/1225685831.PDF#page=1",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/300740.phtml",
+        "https://www.lixinger.com/equity/company/detail/sz/300740/300740/announcement?type=all",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12570738&stockid=300740",
+        "https://guba.eastmoney.com/qa/search?code=300740&type=3"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600315.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 上海家化 600315 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600315"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600315.SH",
+      "kind": "IR",
+      "q": "\"上海家化\" 600315 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.jahwa.com.cn/investor/",
+        "https://www.jahwa.com.cn/investor/report/",
+        "https://www.sse.com.cn/assortment/stock/list/info/summary/index.shtml?COMPANY_CODE=600315",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600315.phtml",
+        "https://www.lixinger.com/equity/company/detail/sh/600315/600315/announcement"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603983.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 丸美生物 603983 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=603983&endDate=2026-10-31&name=%E4%B8%B8%E7%BE%8E%E7%94%9F%E7%89%A9&orgId=9900029039&startDate=2026-10-31&url=disclosure%2Flist%2Fsearch",
+        "https://www.sse.com.cn/home/search/index.shtml?webswd=603983"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603983.SH",
+      "kind": "IR",
+      "q": "\"丸美生物\" 603983 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=603983",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12685800",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603983.phtml",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603983.phtml?ftype=lsgg",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12570763"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600859.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 王府井 600859 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=600859&endDate=2026-10-31&name=%E7%8E%8B%E5%BA%9C%E4%BA%95&orgId=gssh0600859&startDate=2026-10-31&url=disclosure%2Flist%2Fsearch",
+        "https://www.sse.com.cn/home/search/?webswd=600859",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=600859&endDate=2026-11-21&name=%E7%8E%8B%E5%BA%9C%E4%BA%95&orgId=gssh0600859&startDate=2026-11-21&url=disclosure%2Flist%2Fsearch"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600859.SH",
+      "kind": "IR",
+      "q": "\"王府井\" 600859 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600859",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=600859&endDate=2026-12-04&name=%E7%8E%8B%E5%BA%9C%E4%BA%95&orgId=gssh0600859&startDate=2026-12-04&url=disclosure%2Flist%2Fsearch",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600859.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12439220&stockid=600859",
+        "https://basic.10jqka.com.cn/600859/event.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600009.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 上海机场 600009 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600009"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600009.SH",
+      "kind": "IR",
+      "q": "\"上海机场\" 600009 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.lixinger.com/equity/company/detail/sh/600009/600009/announcement?type=irs",
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=600009",
+        "https://webf10.gw.com.cn/SH/B14/SH600009_B14.html",
+        "https://www.sse.com.cn/home/search/?webswd=%E4%B8%8A%E6%B5%B7%E6%9C%BA%E5%9C%BA"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600223.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 福瑞达 600223 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "600223.SH",
+      "kind": "IR",
+      "q": "\"福瑞达\" 600223 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600223&tabActive=1",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=600223&endDate=2026-11-26&name=%E7%A6%8F%E7%91%9E%E8%BE%BE&orgId=gssh0600223&startDate=2026-11-26&url=disclosure%2Flist%2Fsearch",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600223.phtml",
+        "https://www.lixinger.com/equity/company/detail/sh/600223/600223/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600223.phtml"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "601888.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 中国中免 601888 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=601888",
+        "https://www.sse.com.cn/disclosure/listedinfo/summaries/indexDetail.shtml?SEQ=334709745",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=601888&endDate=2026-12-02&name=%E4%B8%AD%E5%9B%BD%E4%B8%AD%E5%85%8D&orgId=9900008313&startDate=2026-12-02&url=disclosure%2Flist%2Fsearch"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "601888.SH",
+      "kind": "IR",
+      "q": "\"中国中免\" 601888 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.lixinger.com/equity/company/detail/sh/601888/601888/announcement?type=irs",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12684888",
+        "https://601888.irlianmeng.com/",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12578989&stockid=601888",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12728005&stockid=601888"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603605.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 珀莱雅 603605 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "603605.SH",
+      "kind": "IR",
+      "q": "\"珀莱雅\" 603605 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.proya-group.com/investor",
+        "https://www.proya-group.com/notice/2/1",
+        "https://proya-group.com/notice/1/0",
+        "https://www.proya-group.com/notice/2/2",
+        "https://www.proya-group.com/en/notice/1/0"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2145.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 上美股份 2145 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "2145.HK",
+      "kind": "IR",
+      "q": "\"上美股份\" 2145 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "9961.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 携程集团-S 9961 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200004_c.pdf#page=2",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200003.pdf#page=2",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200004_c.pdf#page=3",
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=1000090312",
+        "https://www1.hkexnews.hk/search/predefineddoc.xhtml?lang=zh&predefineddocuments=7"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9961.HK",
+      "kind": "IR",
+      "q": "\"携程集团\" 9961 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://investors.trip.com/zh-hans/",
+        "https://investors.trip.com/zh-hans",
+        "https://www.lixinger.com/equity/company/detail/hk/09961/9961/announcement",
+        "https://www.lixinger.com/equity/company/detail/hk/09961/9961/announcement?type=all"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "0780.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 同程旅行 0780 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=205645"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "0780.HK",
+      "kind": "IR",
+      "q": "\"同程旅行\" 0780 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400251_c.pdf#page=1",
+        "https://financialfilings.com/filings/tongcheng-travel-holdings-limited/interim-quarterly-report/2026/59760189/",
+        "https://stockpage.10jqka.com.cn/basicweb/176/HK0780/rating.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "1179.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 华住集团-S 1179 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=1179"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "1179.HK",
+      "kind": "IR",
+      "q": "\"华住集团\" 1179 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://chinalodginggrouplimited.gcs-web.com/zh-hans",
+        "https://ir.hworld.com/zh-hans/news-and-events/press-releases",
+        "https://quote.stockstar.com/Inform/inform_2026-09-16_0_7.html",
+        "https://quote.stockstar.com/Inform/inform_2026-09-16_0_6.html",
+        "https://stockpage.10jqka.com.cn/basicweb/176/HK1179/"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "ATAT.O",
+      "kind": "statutory",
+      "q": "site:sec.gov 亚朵 ATAT 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sec.gov/edgar/browse/?CIK=1853717&owner=exclude"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "ATAT.O",
+      "kind": "IR",
+      "q": "\"亚朵\" ATAT 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://store.roadshowchina.cn/about/profile?orgCode=kP9KG5",
+        "https://basic.10jqka.com.cn/184/ATAT/",
+        "https://basic.10jqka.com.cn/184/ATAT/company.html",
+        "https://www.know2.co/c/ATAT/sources/1467",
+        "https://basic.10jqka.com.cn/184/ATAT/manager.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "300144.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 宋城演艺 300144 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "300144.SZ",
+      "kind": "IR",
+      "q": "\"宋城演艺\" 300144 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12732307&stockid=300144",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12660883&stockid=300144",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12663891&stockid=300144",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/300144.phtml?ftype=0",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12518351&stockid=300144"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603099.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 长白山 603099 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=603099&endDate=2026-10-29&name=%E9%95%BF%E7%99%BD%E5%B1%B1&orgId=9900022933&startDate=2026-10-29&url=disclosure%2Flist%2Fsearch"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603099.SH",
+      "kind": "IR",
+      "q": "\"长白山\" 603099 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603099",
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=603099&tabActive=1",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12735534&stockid=603099",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603099.phtml",
+        "https://static.cninfo.com.cn/finalpage/2026-12-02/1225701014.PDF#page=1"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600754.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 锦江酒店 600754 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/home/search/index.shtml?webswd=900934"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600754.SH",
+      "kind": "IR",
+      "q": "\"锦江酒店\" 600754 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600754",
+        "https://www.sse.com.cn/home/search/index.shtml?webswd=600754",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600754.phtml",
+        "https://www.lixinger.com/equity/company/detail/sh/600754/600754/announcement?type=all",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12571971&stockid=600754"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600258.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 首旅酒店 600258 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600258"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600258.SH",
+      "kind": "IR",
+      "q": "\"首旅酒店\" 600258 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/summary/index.shtml?COMPANY_CODE=600258",
+        "https://ir.bthhotels.com/companyNotice/index",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600258.phtml",
+        "https://ir.bthhotels.com/periodicReport/index",
+        "https://ir.bthhotels.com/indexH5?type=6"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603402.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 陕西旅游 603402 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "603402.SH",
+      "kind": "IR",
+      "q": "\"陕西旅游\" 603402 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603402",
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=603402",
+        "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-30/603402_20261130_EKR7.pdf#page=1",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=603402&endDate=2026-11-30&name=%E9%99%95%E8%A5%BF%E6%97%85%E6%B8%B8&orgId=gfbj0870432&startDate=2026-11-30&url=disclosure%2Flist%2Fsearch",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12680317"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600054.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 黄山旅游 600054 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "600054.SH",
+      "kind": "IR",
+      "q": "\"黄山旅游\" 600054 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600054",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600054.phtml?ftype=0",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600054.phtml?ftype=lsgg",
+        "https://basic.10jqka.com.cn/600054/event.html",
+        "https://emweb.securities.eastmoney.com/NewsBulletin/Index?code=SH600054&type=web"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "002707.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 众信旅游 002707 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "002707.SZ",
+      "kind": "IR",
+      "q": "\"众信旅游\" 002707 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002707.phtml",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002707.phtml?ftype=0",
+        "https://www.lixinger.com/equity/company/detail/sz/002707/2707/announcement",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12675829&stockid=002707",
+        "https://basic.10jqka.com.cn/002707/event.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "000888.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 峨眉山A 000888 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "000888.SZ",
+      "kind": "IR",
+      "q": "\"峨眉山A\" 000888 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/000888.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12676432&stockid=000888",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/000888.phtml",
+        "https://static.cninfo.com.cn/finalpage/2026-11-24/1225683841.PDF#page=1",
+        "https://basic.10jqka.com.cn/000888/event.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2097.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 蜜雪集团 2097 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=1000249228"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2097.HK",
+      "kind": "IR",
+      "q": "\"蜜雪集团\" 2097 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.lixinger.com/equity/company/detail/hk/02097/2097/announcement?type=all",
+        "https://www.lixinger.com/equity/company/detail/hk/02097/2097/announcement?type=m_a_v",
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=02097",
+        "https://www.lixinger.com/equity/company/detail/hk/02097/2097/announcement?type=fs",
+        "https://basic.10jqka.com.cn/176/HK2097/"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9987.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 百胜中国 9987 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500701_c.pdf#page=1"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9987.HK",
+      "kind": "IR",
+      "q": "\"百胜中国\" 9987 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://ir.yumchina.com/zh-hans/",
+        "https://ir.yumchina.com/zh-hans",
+        "https://cibo.hk/zh-CN/announcement-09987.html",
+        "https://ir.yumchina.com/zh-hans/about-yum-china",
+        "https://yumchinaholdingsinc.gcs-web.com/zh-hans"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6862.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 海底捞 6862 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=199151"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "6862.HK",
+      "kind": "IR",
+      "q": "\"海底捞\" 6862 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112000398.pdf#page=1",
+        "https://basic.10jqka.com.cn/HK6862/rating.html",
+        "https://www.webull.hk/quote/hkg-06862/releases",
+        "https://www.cfi.net.cn/p20261120000789.html",
+        "https://4g.stockstar.com/detail/AN2026112100013888"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "1364.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 古茗 1364 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "1364.HK",
+      "kind": "IR",
+      "q": "\"古茗\" 1364 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103210_c.pdf#page=1",
+        "https://www.lixinger.com/equity/company/detail/hk/01364/1364/announcement?type=all",
+        "https://www.lixinger.com/equity/company/detail/hk/01364/1364/announcement?type=fs",
+        "https://gmg.9fzt.com/notice/HKSE/01364/index.html",
+        "https://content.etnet.com.hk/content/cpyrevamp/sc/company_info.php?code=1364"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "0308.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 香港中旅 0308 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=539",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400251_c.pdf#page=4"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "0308.HK",
+      "kind": "IR",
+      "q": "\"香港中旅\" 0308 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.ctg.cn/investors",
+        "https://www.ctg.cn/business-invested",
+        "https://www.ctgii.com/about"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "301073.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 君亭酒店 301073 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=gfbj0835939&stockCode=301073"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "301073.SZ",
+      "kind": "IR",
+      "q": "\"君亭酒店\" 301073 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=301073",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/301073.phtml",
+        "https://www.lixinger.com/equity/company/detail/sz/301073/301073/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/301073.phtml",
+        "https://basic.10jqka.com.cn/301073/event.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603199.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 九华旅游 603199 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/home/search/index.shtml?webswd=603199",
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900030172&stockCode=603199"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603199.SH",
+      "kind": "IR",
+      "q": "\"九华旅游\" 603199 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=603199&endDate=2026-10-29&name=%E4%B9%9D%E5%8D%8E%E6%97%85%E6%B8%B8&orgId=9900030172&startDate=2026-10-29&url=disclosure%2Flist%2Fsearch",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603199.phtml?ftype=0",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603199.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12400538&stockid=603199",
+        "https://quotewh.cfi.cn/quote.aspx?client=phone&contenttype=ggqw&stockid=19541"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603136.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 天目湖 603136 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "603136.SH",
+      "kind": "IR",
+      "q": "\"天目湖\" 603136 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900032263&stockCode=603136",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603136.phtml",
+        "https://www.lixinger.com/equity/company/detail/sh/603136/603136/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603136.phtml",
+        "https://basic.10jqka.com.cn/603136/event.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "LKNCY.OO",
+      "kind": "statutory",
+      "q": "site:sec.gov 瑞幸咖啡 LKNCY 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sec.gov/edgar/browse/?CIK=0001767582&owner=exclude"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "LKNCY.OO",
+      "kind": "IR",
+      "q": "\"瑞幸咖啡\" LKNCY 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.centurium.com/press/",
+        "https://pitchhub.36kr.com/project/1679640662315782"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "0999.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 小菜园 0999 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111701362_c.pdf#page=1",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1119/2026111901195.pdf#page=1",
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=1000236656"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "0999.HK",
+      "kind": "IR",
+      "q": "\"小菜园\" 0999 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cfi.cn/p20261119001877.html",
+        "https://basic.10jqka.com.cn/new/HK0999/rating.html",
+        "https://basic.10jqka.com.cn/new/HK0999/company.html",
+        "https://www.itiger.com/hans/stock/00999/filings",
+        "https://stock.finance.sina.com.cn/hkstock/news/00999.html"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2555.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 茶百道 2555 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www1.hkexnews.hk/search/predefineddoc.xhtml?lang=zh&predefineddocuments=9",
+        "https://www.hkex.com.hk/chi/stat/smstat/dayquot/d261124c.htm",
+        "https://www.hkex.com.hk/chi/stat/smstat/dayquot/d261117c.htm"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2555.HK",
+      "kind": "IR",
+      "q": "\"茶百道\" 2555 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-04/526010_20261204_BPT2.pdf#page=1",
+        "https://financialfilings.com/filings/sichuan-baicha-baidao-industrial-co-ltd/interim-quarterly-report/2026/60329006/",
+        "https://www.finet.hk/newscenter/news_content/6acdeff92308293dbe695f52",
+        "https://treelazy.com/stock/hk/02555/conference",
+        "https://www.itiger.com/hans/stock/02555/filings"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "2589.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 沪上阿姨 2589 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "2589.HK",
+      "kind": "IR",
+      "q": "\"沪上阿姨\" 2589 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://ir.hsay.com/?lang=zh-cn",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111801202_c.pdf#page=1",
+        "https://ir.hsay.com/sc/index.aspx",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111801201.pdf#page=1",
+        "https://basic.10jqka.com.cn/176/HK2589/"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "603708.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 家家悦 603708 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "603708.SH",
+      "kind": "IR",
+      "q": "\"家家悦\" 603708 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=603708&tabActive=1",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603708.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12672144&stockid=603708",
+        "https://static.cninfo.com.cn/finalpage/2026-11-17/1225672648.PDF#page=1",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12720582&stockid=603708"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "301078.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 孩子王 301078 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "301078.SZ",
+      "kind": "IR",
+      "q": "\"孩子王\" 301078 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=301078",
+        "https://static.cninfo.com.cn/finalpage/2026-11-25/1225687830.PDF#page=1",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/301078.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12723577&stockid=301078",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12071739&stockid=301078"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "1405.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 达势股份 1405 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "1405.HK",
+      "kind": "IR",
+      "q": "\"达势股份\" 1405 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://basic.10jqka.com.cn/HK1405/",
+        "https://stock.finance.sina.com.cn/hkstock/info/01405.html",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0507/2025050700016_c.pdf#page=1"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600729.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 重庆百货 600729 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600729",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=600729&endDate=2026-11-20&name=%E9%87%8D%E7%99%BE%E9%9B%86%E5%9B%A2&orgId=gssh0600729&startDate=2026-11-20&url=disclosure%2Flist%2Fsearch"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "600729.SH",
+      "kind": "IR",
+      "q": "\"重庆百货\" 600729 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://star.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600729",
+        "https://www.csrc.gov.cn/chongqing/c104815/c7510890/content.shtml",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vGP_StockHolderMeeting/stockid/600729.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12107412&stockid=600729",
+        "https://emweb.securities.eastmoney.com/pc_hsf10/CompanySurvey/Index?code=SH600729&type=web"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "601933.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 永辉超市 601933 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=%E6%B0%B8%E8%BE%89%E8%B6%85%E5%B8%82"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "601933.SH",
+      "kind": "IR",
+      "q": "\"永辉超市\" 601933 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://static.cninfo.com.cn/finalpage/2026-11-24/1225684567.PDF#page=1",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/601933.phtml",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=601933&endDate=2026-11-24&name=%E6%B0%B8%E8%BE%89%E8%B6%85%E5%B8%82&orgId=9900016367&startDate=2026-11-24&url=disclosure%2Flist%2Fsearch",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12685173",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12511786"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "002697.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 红旗连锁 002697 公告 業績 results after:2026-11-16 before:2026-11-20",
+      "hits": [],
+      "queryReturned": true
+    },
+    {
+      "code": "002697.SZ",
+      "kind": "IR",
+      "q": "\"红旗连锁\" 002697 公司公告 投资者关系 IR after:2026-11-16 before:2026-11-20",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002697.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002697.phtml?ftype=lsgg",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002697.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_Bulletin.php?stockid=002697",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_Bulletin.php/page_type/ndbg.phtml?stockid=002697"
+      ],
+      "queryReturned": true
+    },
+    {
+      "code": "9992.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 泡泡玛特 9992 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=1000068054",
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20070625&lang=EN&market=SEHK&stockId=1000068054&t1code=10000&t2Gcode=3&t2code=13250&to=20260927",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400351_c.pdf#page=1",
+        "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/EQD_23_26_e.pdf#page=8",
+        "https://www.hkex.com.hk/chi/stat/dmstat/dayrpt/dqec261123.htm"
+      ]
+    },
+    {
+      "code": "9992.HK",
+      "kind": "IR",
+      "q": "\"泡泡玛特\" 9992 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://basic.10jqka.com.cn/mobile/HK9992/pub.html",
+        "https://www.lixinger.com/equity/company/detail/hk/09992/9992/announcement?type=fs",
+        "https://www.lixinger.com/equity/company/detail/hk/09992/9992/announcement?type=all",
+        "https://www.lixinger.com/equity/company/detail/hk/09992/9992/announcement",
+        "https://www.labook.cn/articles/7819ed9e9f81/"
+      ]
+    },
+    {
+      "code": "9896.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 名创优品 9896 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "9896.HK",
+      "kind": "IR",
+      "q": "\"名创优品\" 9896 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://ir-sc.miniso.com/overview",
+        "https://ir-sc.miniso.com/FAQs",
+        "https://cibo.hk/zh-CN/announcement-09896.html",
+        "https://webcontent.megahubhk.com/Web/KGIbmp/sc/Fundamental/CompProfile?code=9896&stock_type=Stock"
+      ]
+    },
+    {
+      "code": "6969.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 思摩尔国际 6969 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112401207.pdf#page=1"
+      ]
+    },
+    {
+      "code": "6969.HK",
+      "kind": "IR",
+      "q": "\"思摩尔国际\" 6969 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.smooreholdings.com/investor/",
+        "https://www.lixinger.com/equity/company/detail/hk/06969/6969/announcement",
+        "https://stock.stockstar.com/AN2026120300006769.shtml",
+        "https://www.cnfin.com/announ/detail/index.html?announ=hk&code=06969&dannoun=hkdetail&id=842122169119",
+        "https://www.itiger.com/hans/stock/06969/filings"
+      ]
+    },
+    {
+      "code": "6055.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 中烟香港 6055 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=1530",
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=1000219323"
+      ]
+    },
+    {
+      "code": "6055.HK",
+      "kind": "IR",
+      "q": "\"中烟香港\" 6055 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.ctihk.com.hk/tc/contact30.html",
+        "https://www.ctihk.com.hk/",
+        "https://cibo.hk/zh-CN/announcement-06055.html",
+        "https://ctihk.com.hk/tc/",
+        "https://wap.stockstar.com/detail/AN2026120100000940"
+      ]
+    },
+    {
+      "code": "600415.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 小商品城 600415 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "600415.SH",
+      "kind": "IR",
+      "q": "\"小商品城\" 600415 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600415.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600415.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600415.phtml?ftype=lsgg",
+        "https://www.lixinger.com/equity/company/detail/sh/600415/600415/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_Bulletin.php/page_type/ndbg.phtml?stockid=600415"
+      ]
+    },
+    {
+      "code": "9658.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 特海国际 9658 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "9658.HK",
+      "kind": "IR",
+      "q": "\"特海国际\" 9658 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://ir.superhiinternational.com/zh-hans/news-events/news-releases",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112501085.pdf#page=1",
+        "https://ir.superhiinternational.com/static-files/ea1fbf64-b042-4118-b7bb-b2c3a342ba32#page=1"
+      ]
+    },
+    {
+      "code": "1929.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 周大福 1929 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www3.hkexnews.hk/reports/doe/eent_c.htm"
+      ]
+    },
+    {
+      "code": "1929.HK",
+      "kind": "IR",
+      "q": "\"周大福\" 1929 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400276.pdf#page=103",
+        "https://www.ctfs.com.hk/zh-CN/investor-world/announcements",
+        "https://www.chowtaifook.com/zh-hk/house-of-ctf/about-chow-tai-fook",
+        "https://webmedia.nwd.com.hk/drupal/sites/default/files/c_chi_announcement.pdf#page=1",
+        "https://www.ctfs.com.hk/zh-HK/investor-world/announcements"
+      ]
+    },
+    {
+      "code": "6181.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 老铺黄金 6181 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500533_c.pdf#page=3"
+      ]
+    },
+    {
+      "code": "6181.HK",
+      "kind": "IR",
+      "q": "\"老铺黄金\" 6181 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://stockpage.10jqka.com.cn/basicweb/176/HK6181/rating.html",
+        "https://www.lixinger.com/equity/company/detail/hk/06181/6181/announcement?type=fs",
+        "https://gmg.9fzt.com/notice/HKSE/06181/index.html",
+        "https://www.itiger.com/hans/stock/06181/filings"
+      ]
+    },
+    {
+      "code": "600612.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 老凤祥 600612 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "600612.SH",
+      "kind": "IR",
+      "q": "\"老凤祥\" 600612 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12682369&stockid=600612",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_BulletinGather.php?ftype=0&stock_str=600612",
+        "https://static.cninfo.com.cn/finalpage/2026-12-01/1225696033.PDF#page=1",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12682370&stockid=600612",
+        "https://vote.sseinfo.com/o/home/gddhDetail117199/20261125"
+      ]
+    },
+    {
+      "code": "0590.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 六福集团 0590 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601245_c.pdf#page=1",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601245_c.pdf#page=3"
+      ]
+    },
+    {
+      "code": "0590.HK",
+      "kind": "IR",
+      "q": "\"六福集团\" 0590 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://basic.10jqka.com.cn/176/HK0590/",
+        "https://4g.stockstar.com/detail/AN2026120100020677",
+        "https://basic.10jqka.com.cn/HK0590/index.html"
+      ]
+    },
+    {
+      "code": "605599.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 菜百股份 605599 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "605599.SH",
+      "kind": "IR",
+      "q": "\"菜百股份\" 605599 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/605599.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12734549&stockid=605599",
+        "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699536.PDF#page=1",
+        "https://www.lixinger.com/equity/company/detail/sh/605599/605599/announcement?type=all",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/605599.phtml?ftype=0"
+      ]
+    },
+    {
+      "code": "002867.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 周大生 002867 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "002867.SZ",
+      "kind": "IR",
+      "q": "\"周大生\" 002867 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002867.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12731254&stockid=002867",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12739263&stockid=002867",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12724118&stockid=002867",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12721768&stockid=002867"
+      ]
+    },
+    {
+      "code": "002345.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 潮宏基 002345 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "002345.SZ",
+      "kind": "IR",
+      "q": "\"潮宏基\" 002345 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://static.cninfo.com.cn/finalpage/2026-12-02/1225702163.PDF#page=1",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002345.phtml?ftype=0",
+        "https://www.lixinger.com/equity/company/detail/sz/002345/2345/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12736475&stockid=002345",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80136338&gather=1&id=12690589"
+      ]
+    },
+    {
+      "code": "6168.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 周六福 6168 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=1000262959"
+      ]
+    },
+    {
+      "code": "6168.HK",
+      "kind": "IR",
+      "q": "\"周六福\" 6168 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "2367.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 巨子生物 2367 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=1000171758"
+      ]
+    },
+    {
+      "code": "2367.HK",
+      "kind": "IR",
+      "q": "\"巨子生物\" 2367 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900056993&stockCode=02367",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601313_c.pdf#page=1"
+      ]
+    },
+    {
+      "code": "1318.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 毛戈平 1318 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "1318.HK",
+      "kind": "IR",
+      "q": "\"毛戈平\" 1318 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.maogeping.com/investor/notice.html",
+        "https://www.maogeping.com/investor/information.html",
+        "https://www.maogeping.com/investor/performance.html"
+      ]
+    },
+    {
+      "code": "603605.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 珀莱雅 603605 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "603605.SH",
+      "kind": "IR",
+      "q": "\"珀莱雅\" 603605 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.proya-group.com/investor",
+        "https://www.proya-group.com/notice/2/1",
+        "https://proya-group.com/notice/1/0",
+        "https://www.proya-group.com/notice/2/2",
+        "https://www.proya-group.com/en/notice/1/0"
+      ]
+    },
+    {
+      "code": "2145.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 上美股份 2145 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "2145.HK",
+      "kind": "IR",
+      "q": "\"上美股份\" 2145 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "688363.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 华熙生物 688363 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "688363.SH",
+      "kind": "IR",
+      "q": "\"华熙生物\" 688363 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://688363.irlianmeng.com/",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/688363.phtml"
+      ]
+    },
+    {
+      "code": "300957.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 贝泰妮 300957 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "300957.SZ",
+      "kind": "IR",
+      "q": "\"贝泰妮\" 300957 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.botanee.com.cn/investors",
+        "https://www.botanee.com.cn/",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12733643&stockid=300957",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/300957.phtml",
+        "https://www.reportgem.com/zh/company-filings/1225698378.html"
+      ]
+    },
+    {
+      "code": "600315.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 上海家化 600315 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600315"
+      ]
+    },
+    {
+      "code": "600315.SH",
+      "kind": "IR",
+      "q": "\"上海家化\" 600315 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.jahwa.com.cn/investor/",
+        "https://www.jahwa.com.cn/investor/report/",
+        "https://www.sse.com.cn/assortment/stock/list/info/summary/index.shtml?COMPANY_CODE=600315",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600315.phtml?ftype=0",
+        "https://www.lixinger.com/equity/company/detail/sh/600315/600315/announcement"
+      ]
+    },
+    {
+      "code": "603983.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 丸美生物 603983 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=603983",
+        "https://www.sse.com.cn/home/search/index.shtml?webswd=603983"
+      ]
+    },
+    {
+      "code": "603983.SH",
+      "kind": "IR",
+      "q": "\"丸美生物\" 603983 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603983.phtml",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603983.phtml?ftype=lsgg",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12570763",
+        "https://basic.10jqka.com.cn/603983/event.html"
+      ]
+    },
+    {
+      "code": "2657.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 林清轩 2657 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "2657.HK",
+      "kind": "IR",
+      "q": "\"林清轩\" 2657 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://basic.10jqka.com.cn/176/HK2657/",
+        "https://www.forest-cabin.com/ir.html?lang=en",
+        "https://stockpage.10jqka.com.cn/basicweb/176/HK2657/rating.html",
+        "https://www.newtimespace.com/zh-cn/finance/1467300.html",
+        "https://www.hstong.com/news/detail/26120420582951041"
+      ]
+    },
+    {
+      "code": "300740.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 水羊股份 300740 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "300740.SZ",
+      "kind": "IR",
+      "q": "\"水羊股份\" 300740 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://static.cninfo.com.cn/finalpage/2026-11-25/1225685831.PDF#page=1",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/300740.phtml",
+        "https://www.lixinger.com/equity/company/detail/sz/300740/300740/announcement?type=all",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12570738&stockid=300740",
+        "https://basic.10jqka.com.cn/300740/event.html"
+      ]
+    },
+    {
+      "code": "600223.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 福瑞达 600223 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "600223.SH",
+      "kind": "IR",
+      "q": "\"福瑞达\" 600223 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600223&tabActive=1",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=600223&endDate=2026-11-26&name=%E7%A6%8F%E7%91%9E%E8%BE%BE&orgId=gssh0600223&startDate=2026-11-26&url=disclosure%2Flist%2Fsearch",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600223.phtml",
+        "https://static.cninfo.com.cn/finalpage/2026-11-26/1225688591.PDF#page=1",
+        "https://www.lixinger.com/equity/company/detail/sh/600223/600223/announcement"
+      ]
+    },
+    {
+      "code": "601888.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 中国中免 601888 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=601888",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=601888&endDate=2026-12-02&name=%E4%B8%AD%E5%9B%BD%E4%B8%AD%E5%85%8D&orgId=9900008313&startDate=2026-12-02&url=disclosure%2Flist%2Fsearch"
+      ]
+    },
+    {
+      "code": "601888.SH",
+      "kind": "IR",
+      "q": "\"中国中免\" 601888 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.lixinger.com/equity/company/detail/sh/601888/601888/announcement?type=irs",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12684888",
+        "https://601888.irlianmeng.com/",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12578989&stockid=601888",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12728005&stockid=601888"
+      ]
+    },
+    {
+      "code": "600859.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 王府井 600859 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/home/search/?webswd=600859",
+        "https://www.cninfo.com.cn/new/disclosure/stock?orgId=gssh0600859&stockCode=600859"
+      ]
+    },
+    {
+      "code": "600859.SH",
+      "kind": "IR",
+      "q": "\"王府井\" 600859 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=600859&endDate=2026-12-04&name=%E7%8E%8B%E5%BA%9C%E4%BA%95&orgId=gssh0600859&startDate=2026-12-04&url=disclosure%2Flist%2Fsearch",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600859.phtml",
+        "https://basic.10jqka.com.cn/600859/event.html",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12439220&stockid=600859",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12726487&stockid=600859"
+      ]
+    },
+    {
+      "code": "600009.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 上海机场 600009 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=600009"
+      ]
+    },
+    {
+      "code": "600009.SH",
+      "kind": "IR",
+      "q": "\"上海机场\" 600009 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.lixinger.com/equity/company/detail/sh/600009/600009/announcement?type=irs",
+        "https://webf10.gw.com.cn/SH/B14/SH600009_B14.html",
+        "https://www.sse.com.cn/home/search/?webswd=%E4%B8%8A%E6%B5%B7%E6%9C%BA%E5%9C%BA",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600009.phtml"
+      ]
+    },
+    {
+      "code": "9961.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 携程集团-S 9961 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200004_c.pdf#page=2",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200003.pdf#page=2",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200004_c.pdf#page=3",
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=1000090312",
+        "https://www1.hkexnews.hk/search/predefineddoc.xhtml?lang=zh&predefineddocuments=7"
+      ]
+    },
+    {
+      "code": "9961.HK",
+      "kind": "IR",
+      "q": "\"携程集团\" 9961 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.lixinger.com/equity/company/detail/hk/09961/9961/announcement",
+        "https://www.lixinger.com/equity/company/detail/hk/09961/9961/announcement?type=all",
+        "https://www.samr.gov.cn/xw/zj/art/2026/art_46d2c74cbd7249f189622dd030e3c3a7.html",
+        "https://investors.trip.com/zh-hans/shareholder-services/investor-faqs/"
+      ]
+    },
+    {
+      "code": "0780.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 同程旅行 0780 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=205645"
+      ]
+    },
+    {
+      "code": "0780.HK",
+      "kind": "IR",
+      "q": "\"同程旅行\" 0780 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400251_c.pdf#page=1",
+        "https://stockpage.10jqka.com.cn/basicweb/176/HK0780/rating.html"
+      ]
+    },
+    {
+      "code": "1179.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 华住集团-S 1179 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "1179.HK",
+      "kind": "IR",
+      "q": "\"华住集团\" 1179 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://chinalodginggrouplimited.gcs-web.com/zh-hans",
+        "https://ir.hworld.com/zh-hans/news-and-events/press-releases",
+        "https://quote.stockstar.com/Inform/inform_2026-09-16_0_7.html",
+        "https://quote.stockstar.com/Inform/inform_2026-09-16_0_6.html",
+        "https://stockpage.10jqka.com.cn/basicweb/176/HK1179/"
+      ]
+    },
+    {
+      "code": "ATAT.O",
+      "kind": "statutory",
+      "q": "site:sec.gov 亚朵 ATAT 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sec.gov/edgar/browse/?CIK=1853717&owner=exclude"
+      ]
+    },
+    {
+      "code": "ATAT.O",
+      "kind": "IR",
+      "q": "\"亚朵\" ATAT 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://store.roadshowchina.cn/about/profile?orgCode=kP9KG5",
+        "https://basic.10jqka.com.cn/184/ATAT/",
+        "https://basic.10jqka.com.cn/184/ATAT/company.html",
+        "https://www.know2.co/c/ATAT/sources/1467",
+        "https://ir.yaduo.com/static-files/e06dd056-7297-490b-9ace-39ec7f3dc3f2#page=1"
+      ]
+    },
+    {
+      "code": "600754.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 锦江酒店 600754 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/home/search/index.shtml?webswd=900934"
+      ]
+    },
+    {
+      "code": "600754.SH",
+      "kind": "IR",
+      "q": "\"锦江酒店\" 600754 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600754",
+        "https://www.sse.com.cn/home/search/index.shtml?webswd=600754",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600754.phtml",
+        "https://www.lixinger.com/equity/company/detail/sh/600754/600754/announcement?type=all",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12571971&stockid=600754"
+      ]
+    },
+    {
+      "code": "600258.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 首旅酒店 600258 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600258",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=600258&endDate=2026-11-20&name=%E9%A6%96%E6%97%85%E9%85%92%E5%BA%97&orgId=gssh0600258&startDate=2026-11-20&url=disclosure%2Flist%2Fsearch"
+      ]
+    },
+    {
+      "code": "600258.SH",
+      "kind": "IR",
+      "q": "\"首旅酒店\" 600258 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://ir.bthhotels.com/companyNotice/index",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600258.phtml",
+        "https://ir.bthhotels.com/periodicReport/index",
+        "https://ir.bthhotels.com/indexH5?type=2",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600258.phtml"
+      ]
+    },
+    {
+      "code": "300144.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 宋城演艺 300144 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "300144.SZ",
+      "kind": "IR",
+      "q": "\"宋城演艺\" 300144 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12732307&stockid=300144",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12660883",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12663891&stockid=300144",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/300144.phtml?ftype=0",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12518351&stockid=300144"
+      ]
+    },
+    {
+      "code": "603099.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 长白山 603099 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "603099.SH",
+      "kind": "IR",
+      "q": "\"长白山\" 603099 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=603099&tabActive=1",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12735534&stockid=603099",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12673794&stockid=603099",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603099.phtml",
+        "https://static.cninfo.com.cn/finalpage/2026-12-02/1225701014.PDF#page=1"
+      ]
+    },
+    {
+      "code": "603402.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 陕西旅游 603402 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "603402.SH",
+      "kind": "IR",
+      "q": "\"陕西旅游\" 603402 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603402",
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=603402",
+        "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-30/603402_20261130_EKR7.pdf#page=1",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=603402&endDate=2026-11-30&name=%E9%99%95%E8%A5%BF%E6%97%85%E6%B8%B8&orgId=gfbj0870432&startDate=2026-11-30&url=disclosure%2Flist%2Fsearch",
+        "https://basic.10jqka.com.cn/603402/"
+      ]
+    },
+    {
+      "code": "600054.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 黄山旅游 600054 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "600054.SH",
+      "kind": "IR",
+      "q": "\"黄山旅游\" 600054 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600054",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/600054.phtml?ftype=0",
+        "https://basic.10jqka.com.cn/600054/event.html",
+        "https://emweb.securities.eastmoney.com/NewsBulletin/Index?code=SH600054&type=web",
+        "https://basic.10jqka.com.cn/144/600054/event.html"
+      ]
+    },
+    {
+      "code": "002707.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 众信旅游 002707 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "002707.SZ",
+      "kind": "IR",
+      "q": "\"众信旅游\" 002707 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002707.phtml",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002707.phtml?ftype=0",
+        "https://www.lixinger.com/equity/company/detail/sz/002707/2707/announcement",
+        "https://basic.10jqka.com.cn/002707/event.html"
+      ]
+    },
+    {
+      "code": "000888.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 峨眉山A 000888 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "000888.SZ",
+      "kind": "IR",
+      "q": "\"峨眉山A\" 000888 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/000888.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12676432&stockid=000888",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/000888.phtml",
+        "https://static.cninfo.com.cn/finalpage/2026-11-24/1225683841.PDF#page=1",
+        "https://basic.10jqka.com.cn/000888/event.html"
+      ]
+    },
+    {
+      "code": "0308.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 香港中旅 0308 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=539",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400251_c.pdf#page=4"
+      ]
+    },
+    {
+      "code": "0308.HK",
+      "kind": "IR",
+      "q": "\"香港中旅\" 0308 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.ctg.cn/investors",
+        "https://www.ctg.cn/business-invested",
+        "https://www.ctgii.com/about"
+      ]
+    },
+    {
+      "code": "301073.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 君亭酒店 301073 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=301073"
+      ]
+    },
+    {
+      "code": "301073.SZ",
+      "kind": "IR",
+      "q": "\"君亭酒店\" 301073 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/301073.phtml",
+        "https://www.lixinger.com/equity/company/detail/sz/301073/301073/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/301073.phtml",
+        "https://basic.10jqka.com.cn/301073/event.html",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllMemordDetail.php?stockid=301073"
+      ]
+    },
+    {
+      "code": "603199.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 九华旅游 603199 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/home/search/index.shtml?webswd=603199"
+      ]
+    },
+    {
+      "code": "603199.SH",
+      "kind": "IR",
+      "q": "\"九华旅游\" 603199 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603199.phtml?ftype=0",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603199.phtml",
+        "https://www.yyqyx.com/s/603199.SH",
+        "https://q.stock.sohu.com/cn/603199/bw.shtml",
+        "https://news.stockstar.com/info/dstock_603199_c76_p1.shtml"
+      ]
+    },
+    {
+      "code": "603136.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 天目湖 603136 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "603136.SH",
+      "kind": "IR",
+      "q": "\"天目湖\" 603136 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603136.phtml",
+        "https://www.lixinger.com/equity/company/detail/sh/603136/603136/announcement",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603136.phtml",
+        "https://basic.10jqka.com.cn/603136/event.html",
+        "https://62233.com/notice/603136"
+      ]
+    },
+    {
+      "code": "2097.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 蜜雪集团 2097 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "2097.HK",
+      "kind": "IR",
+      "q": "\"蜜雪集团\" 2097 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.lixinger.com/equity/company/detail/hk/02097/2097/announcement?type=all",
+        "https://www.lixinger.com/equity/company/detail/hk/02097/2097/announcement?type=m_a_v",
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=02097",
+        "https://www.lixinger.com/equity/company/detail/hk/02097/2097/announcement?type=fs",
+        "https://basic.10jqka.com.cn/176/HK2097/"
+      ]
+    },
+    {
+      "code": "9987.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 百胜中国 9987 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500701_c.pdf#page=1"
+      ]
+    },
+    {
+      "code": "9987.HK",
+      "kind": "IR",
+      "q": "\"百胜中国\" 9987 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://ir.yumchina.com/zh-hans",
+        "https://ir.yumchina.com/zh-hans/",
+        "https://cibo.hk/zh-CN/announcement-09987.html",
+        "https://ir.yumchina.com/zh-hans/about-yum-china",
+        "https://yumchinaholdingsinc.gcs-web.com/zh-hans"
+      ]
+    },
+    {
+      "code": "6862.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 海底捞 6862 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=199151",
+        "https://www.hkex.com.hk/Global/Exchange/FAQ/Getting-Started/Getting-Started-for-individual-investors?sc_lang=zh-HK"
+      ]
+    },
+    {
+      "code": "6862.HK",
+      "kind": "IR",
+      "q": "\"海底捞\" 6862 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://basic.10jqka.com.cn/HK6862/rating.html",
+        "https://www.webull.hk/quote/hkg-06862/releases",
+        "https://www.lixinger.com/equity/company/detail/hk/06862/6862/announcement"
+      ]
+    },
+    {
+      "code": "1364.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 古茗 1364 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.hkex.com.hk/chi/market/sec_tradinfo/ds20261201_c.htm"
+      ]
+    },
+    {
+      "code": "1364.HK",
+      "kind": "IR",
+      "q": "\"古茗\" 1364 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103210_c.pdf#page=1",
+        "https://www.lixinger.com/equity/company/detail/hk/01364/1364/announcement?type=all",
+        "https://www.lixinger.com/equity/company/detail/hk/01364/1364/announcement?type=fs",
+        "https://gmg.9fzt.com/notice/HKSE/01364/index.html",
+        "https://content.etnet.com.hk/content/cpyrevamp/sc/company_info.php?code=1364"
+      ]
+    },
+    {
+      "code": "LKNCY.OO",
+      "kind": "statutory",
+      "q": "site:sec.gov 瑞幸咖啡 LKNCY 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sec.gov/edgar/browse/?CIK=0001767582&owner=exclude",
+        "https://www.sec.gov/Archives/edgar/data/923184/000094040026046160/primary_doc.xml"
+      ]
+    },
+    {
+      "code": "LKNCY.OO",
+      "kind": "IR",
+      "q": "\"瑞幸咖啡\" LKNCY 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.centurium.com/press/",
+        "https://pitchhub.36kr.com/project/1679640662315782",
+        "https://www.stockvane.com/zh/quote/lkncy/news/",
+        "https://finance.sina.com.cn/wm/2026-09-10/doc-iniritau7694872.shtml"
+      ]
+    },
+    {
+      "code": "0999.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 小菜园 0999 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=1000236656"
+      ]
+    },
+    {
+      "code": "0999.HK",
+      "kind": "IR",
+      "q": "\"小菜园\" 0999 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://basic.10jqka.com.cn/new/HK0999/rating.html",
+        "https://basic.10jqka.com.cn/new/HK0999/company.html",
+        "https://www.itiger.com/hans/stock/00999/filings",
+        "https://stock.finance.sina.com.cn/hkstock/news/00999.html",
+        "https://www.vzkoo.com/document/list-0-0?char=2&ind=1&ind=20&time=1"
+      ]
+    },
+    {
+      "code": "2555.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 茶百道 2555 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www1.hkexnews.hk/search/predefineddoc.xhtml?lang=zh&predefineddocuments=9",
+        "https://www.hkex.com.hk/chi/stat/smstat/dayquot/d261124c.htm"
+      ]
+    },
+    {
+      "code": "2555.HK",
+      "kind": "IR",
+      "q": "\"茶百道\" 2555 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-04/526010_20261204_BPT2.pdf#page=1",
+        "https://treelazy.com/stock-jp/hk/02555/conference",
+        "https://financialfilings.com/filings/sichuan-baicha-baidao-industrial-co-ltd/interim-quarterly-report/2026/60329006/",
+        "https://www.itiger.com/hant/stock/02555/filings",
+        "https://treelazy.com/stock/hk/02555/conference"
+      ]
+    },
+    {
+      "code": "2589.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 沪上阿姨 2589 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "2589.HK",
+      "kind": "IR",
+      "q": "\"沪上阿姨\" 2589 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://ir.hsay.com/?lang=zh-cn",
+        "https://ir.hsay.com/sc/index.aspx",
+        "https://basic.10jqka.com.cn/176/HK2589/"
+      ]
+    },
+    {
+      "code": "1405.HK",
+      "kind": "statutory",
+      "q": "(site:hkexnews.hk OR site:hkex.com.hk) 达势股份 1405 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "1405.HK",
+      "kind": "IR",
+      "q": "\"达势股份\" 1405 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://basic.10jqka.com.cn/HK1405/",
+        "https://basic.10jqka.com.cn/HK1405/rating.html",
+        "https://www.webull.hk/quote/hkg-01405/releases",
+        "https://cn.investing.com/news/stock-market-news/article-3687712",
+        "https://www.prnewswire.com/apac/zh/news-releases/-ip-302951145.html"
+      ]
+    },
+    {
+      "code": "600729.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 重庆百货 600729 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600729"
+      ]
+    },
+    {
+      "code": "600729.SH",
+      "kind": "IR",
+      "q": "\"重庆百货\" 600729 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://star.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600729",
+        "https://www.csrc.gov.cn/chongqing/c104815/c7630806/content.shtml",
+        "https://www.csrc.gov.cn/chongqing/c104815/c7624470/content.shtml",
+        "https://www.csrc.gov.cn/chongqing/c104815/c7575062/content.shtml",
+        "https://www.csrc.gov.cn/chongqing/c104815/c7498706/content.shtml"
+      ]
+    },
+    {
+      "code": "601933.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 永辉超市 601933 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=%E6%B0%B8%E8%BE%89%E8%B6%85%E5%B8%82"
+      ]
+    },
+    {
+      "code": "601933.SH",
+      "kind": "IR",
+      "q": "\"永辉超市\" 601933 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://static.cninfo.com.cn/finalpage/2026-11-24/1225684567.PDF#page=1",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/601933.phtml",
+        "https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=601933&endDate=2026-11-24&name=%E6%B0%B8%E8%BE%89%E8%B6%85%E5%B8%82&orgId=9900016367&startDate=2026-11-24&url=disclosure%2Flist%2Fsearch",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12685173",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12511786"
+      ]
+    },
+    {
+      "code": "002697.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 红旗连锁 002697 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "002697.SZ",
+      "kind": "IR",
+      "q": "\"红旗连锁\" 002697 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002697.phtml",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002697.phtml?ftype=lsgg",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002697.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_Bulletin.php?stockid=002697",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12494374&stockid=002697"
+      ]
+    },
+    {
+      "code": "603708.SH",
+      "kind": "statutory",
+      "q": "(site:sse.com.cn OR site:cninfo.com.cn) 家家悦 603708 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "603708.SH",
+      "kind": "IR",
+      "q": "\"家家悦\" 603708 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=603708&tabActive=1",
+        "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603708.phtml",
+        "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-27/603708_20261127_QWXP.pdf#page=1",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12672144&stockid=603708",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12720582&stockid=603708"
+      ]
+    },
+    {
+      "code": "301078.SZ",
+      "kind": "statutory",
+      "q": "(site:szse.cn OR site:cninfo.com.cn) 孩子王 301078 公告 業績 results after:2026-11-23 before:2026-12-08",
+      "hits": []
+    },
+    {
+      "code": "301078.SZ",
+      "kind": "IR",
+      "q": "\"孩子王\" 301078 公司公告 投资者关系 IR after:2026-11-23 before:2026-12-08",
+      "hits": [
+        "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=301078",
+        "https://static.cninfo.com.cn/finalpage/2026-11-25/1225687830.PDF#page=1",
+        "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/301078.phtml",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12723577&stockid=301078",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12071739&stockid=301078"
+      ]
+    }
+  ],
+  "industryAndEarnings": [
+    {
+      "source": "香港交易所董事会日程",
+      "url": "https://www3.hkexnews.hk/reports/bmn/ebmn.htm",
+      "result": "以公司原始预约通知复核日期；日期和实际公告分别记录。"
+    },
+    {
+      "source": "国家统计局",
+      "url": "https://www.stats.gov.cn/sj/zxfb/",
+      "result": "读取重点发布，纳入11月30日服务业调查；行业分类指标为扩散指数。"
+    },
+    {
+      "source": "香港政府统计处",
+      "url": "https://www.info.gov.hk/gia/general/202612/01/P2026120100312.htm",
+      "result": "香港10月零售12月1日16:30发布。"
+    },
+    {
+      "source": "美国经济分析局",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026",
+      "result": "10月PCE为11月25日美东8:30首发，落入11月26日北京时间截点。"
+    },
+    {
+      "source": "美国劳工统计局",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "result": "11月就业12月4日美东8:30发布，落入12月5日窗口；CPI不在此轮已核实新增。"
+    },
+    {
+      "source": "吉林省人民政府",
+      "url": "https://jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202612/t20261206_3692353.html",
+      "result": "12月6日07:20发布当期雪假现场运营情况，为样本观察，不作同比指标。"
+    },
+    {
+      "source": "新华社",
+      "url": "https://www.news.cn/20261206/f22ea214ea554f1da78383909c3d9362/c.html",
+      "result": "12月6日15:09报道雪假配套及乌鲁木齐冰雪节当日启动；不冒充销量统计。"
+    },
+    {
+      "source": "商务部",
+      "url": "https://www.mofcom.gov.cn/xwfb/",
+      "result": "检索消费市场发布；不能将未见候选视为全量确认。"
+    },
+    {
+      "source": "文化和旅游部",
+      "url": "https://zwgk.mct.gov.cn/zfxxgkml/",
+      "result": "文旅冰雪与景区候选检索，统计口径和真实发布时间另核。"
+    },
+    {
+      "source": "民航局",
+      "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/",
+      "result": "交通出行候选检索，未将研究估算升级为官方发布。"
+    },
+    {
+      "source": "澳门博彩监察协调局",
+      "url": "https://www.dicj.gov.mo/",
+      "result": "11月博彩收入找到12月1日发布候选，但未核实原始时分，暂不列入24小时数据栏。"
+    }
+  ],
+  "limitations": "逐公司分别执行法定披露和IR的候选检索；未逐一完整回读所有公司IR与分页，未将无返回作为确认无公告。复核重点项目法定披露原文、发布时间及财报预约。"
+}
