@@ -196,7 +196,7 @@
     const points=months.map((m,i)=>({period:monthLabel(m),x:Date.parse(m+'-01'),
       values:columns.map(c=>({name:c.name+(c.axis==='left'?'（左轴）':c.axis==='right'?'（右轴）':''),change:c.values[i]}))}));
     SiteCharts.drawPaired($('hm-charts'),points,{mode:'change',name:'月度同比增速对比',changeLabel:'同比增速',
-      trendAxes,changeUnit:'%',changePrecision:1,colors:columns.map(c=>c.color),pointShapes:columns.map(c=>c.shape),legend:'series',annotationSpacing:Math.max(100,columns.length*42)});
+      trendAxes,prioritizeLatest:true,changeUnit:'%',changePrecision:1,colors:columns.map(c=>c.color),pointShapes:columns.map(c=>c.shape),legend:'series',annotationSpacing:Math.max(100,columns.length*42)});
     $('hm-line-styles').textContent=columns.map((c,i)=>
       '#hm-charts .site-change-line:nth-child('+(i+1)+' of .site-change-line){stroke-dasharray:'+c.dash+'}').join('\n');
     HotelMonthReadout.render({chart:$('hm-charts'),legend:$('hm-legend'),host:$('hm-readout'),columns,months});

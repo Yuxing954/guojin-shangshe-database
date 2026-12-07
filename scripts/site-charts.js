@@ -113,6 +113,7 @@ function valueLabels(svg,points,config){
   const recent=new Map();for(const p of candidates)for(const label of p.labels||[])if(active(label))recent.set((label.kind||'value')+'|'+(label.color||''),label);
   let explicit=[...new Set([...candidates.filter((p,i)=>candidates.length<=budget||visible.has(i)).flatMap(p=>p.labels||[]),...recent.values()])];
   const spacing=points.paired?.options.annotationSpacing;
+  const latestLabels=new Set();
   if(spacing){
     // Spread monthly labels across dates so overlapping series can use different positions.
     const series=new Map();
@@ -125,12 +126,14 @@ function valueLabels(svg,points,config){
     const sampled=[];
     let index=0;
     for(const observations of series.values()){
-      sampled.push(observations.at(-1));
+      const last=observations.at(-1);
+      if(points.paired.options.prioritizeLatest)latestLabels.add(last);
+      sampled.push(last);
       const every=Math.max(1,Math.ceil(observations.length/cap));
       const phase=Math.floor(index++*every/series.size);
       for(let i=phase;i<observations.length-1;i+=every)sampled.push(observations[i]);
     }
-    explicit=sampled;
+    explicit=[...new Set([...latestLabels,...sampled])];
   }
   const labels=hasExplicit?explicit:points.filter(p=>Number.isFinite(p.y)).map(p=>({x:p.x,y:p.y,text:p.label||shortValue(p.text),kind:p.kind||'value'}));
   if(!hasExplicit&&!labels.length)for(const p of nativePoints(svg))labels.push({...p,text:shortValue(p.text),kind:'value'});
@@ -141,10 +144,19 @@ function valueLabels(svg,points,config){
     if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||!p.text||!(p.kind==='change'?config.change:config.value))continue;
     const text=String(p.text),tw=text.length*6.7+8,x=Math.max(left+tw/2+3,Math.min(width-right-tw/2-3,p.x));let y=Math.max(top,Math.min(bottom,p.y-11));
     let placed=false;
-    for(let i=0;i<(spacing?3:36);i++){const next=Math.max(top,Math.min(bottom,p.y+(i?Math.ceil(i/2)*16*(i%2?1:-1):-11)));if(!occupied.some(b=>Math.abs(b.x-x)<(b.w+tw)/2+2&&Math.abs(b.y-next)<(spacing?17:14))){y=next;placed=true;break;}y=next;}
+    for(let i=0;i<(latestLabels.has(p)?2*Math.ceil((bottom-top)/16)+3:spacing?3:36);i++){const next=Math.max(top,Math.min(bottom,p.y+(i?Math.ceil(i/2)*16*(i%2?1:-1):-11)));if(!occupied.some(b=>Math.abs(b.x-x)<(b.w+tw)/2+2&&Math.abs(b.y-next)<(spacing?17:14))){y=next;placed=true;break;}y=next;}
     if(spacing&&!placed)continue;
     occupied.push({x,y,w:tw});
-    const n=document.createElementNS(NS,'text');n.classList.add('site-value-label');n.dataset.kind=p.kind||'value';n.setAttribute('x',x);n.setAttribute('y',y);n.setAttribute('text-anchor','middle');if(p.color)n.style.fill=p.color;n.textContent=text;layer.append(n);
+    const n=document.createElementNS(NS,'text');n.classList.add('site-value-label');if(latestLabels.has(p)){
+      n.dataset.latestSeries=p.series;
+      n.style.fontWeight='700';
+      if(Math.abs(y-p.y)>20){
+        const guide=document.createElementNS(NS,'line');
+        for(const [key,value] of Object.entries({x1:p.x,y1:p.y,x2:x,y2:y-3,stroke:p.color,opacity:.6}))guide.setAttribute(key,value);
+        layer.prepend(guide);
+      }
+    }
+    n.dataset.kind=p.kind||'value';n.setAttribute('x',x);n.setAttribute('y',y);n.setAttribute('text-anchor','middle');if(p.color)n.style.fill=p.color;n.textContent=text;layer.append(n);
   }svg.append(layer);
 }
 function prepareValues(svg,points,config){
@@ -353,7 +365,10 @@ function paired(rows,opt={}){
   const w=Math.max(240,opt.width||Math.min(900,typeof innerWidth==='number'?innerWidth-64:900)),compact=w<520,L=spacious?(compact?64:80):(compact?58:76),R=(dualTrend||showChange&&showValue)?(spacious?(compact?64:84):(compact?52:76)):(spacious?36:24),T=spacious?(compact?80:56):42,B=spacious?56:48;
   // Geometry follows the container width; observations never make the plot taller.
   const autoHeight=chartHeight(w,spacious?'dual':'standard');
-  const h=trend?trendHeight(w,trend.aspect,autoHeight):autoHeight,bottom=h-B;
+  const requestedHeight=trend?trendHeight(w,trend.aspect,autoHeight):autoHeight;
+  const adaptiveHeight=opt.prioritizeLatest&&trend?.aspect==='auto'?Math.min(560,Math.max(320,w/2.8)):requestedHeight;
+  const seriesSpace=opt.prioritizeLatest?T+B+40+22*(opt.colors?.length||1):0;
+  const h=Math.round(Math.max(adaptiveHeight,seriesSpace)),bottom=h-B;
   const xs=normalized.map(r=>r.x),xmin=Math.min(...xs),xmax=Math.max(...xs),width=w-L-R;
   const unique=[...new Set(xs)].sort((a,b)=>a-b),delta=unique.length>1?Math.min(...unique.slice(1).map((x,i)=>x-unique[i])):1;
   const margin=width/(unique.length+1)/2,px=x=>L+margin+(x-xmin)/(xmax-xmin||1)*(width-margin*2);
