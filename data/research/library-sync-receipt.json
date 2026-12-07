@@ -1,24 +1,24 @@
 {
-  "batchId": "metadata-b8e74d80310387d2",
+  "batchId": "metadata-4ddf7ed77f1e4f20",
   "sha256": "b64e8afeeb71d6a22a1c1ca562b09cd136873a61fae733ecaa2bd563ab02e556",
   "bytes": 19695241,
   "recordCount": 7793,
   "blobSha": "26464627ac7265d462da85ee20afe1bf2e81d5fa",
   "attachmentScan": {
-    "observedAt": "2026-12-06T08:33:57.441Z",
+    "observedAt": "2026-12-07T09:25:38.273Z",
     "sourceGroup": "88888142214212",
     "sourceName": "水木调研纪要-2.0",
-    "topicsScanned": 210,
-    "topicsInWindow": 176,
-    "topicPages": 7,
-    "topicWindowFrom": "2026-12-04T00:00:00+08:00",
-    "topicWindowTo": "2026-12-04T13:35:26.786+0800",
+    "topicsScanned": 30,
+    "topicsInWindow": 0,
+    "topicPages": 1,
+    "topicWindowFrom": "2026-12-05T00:00:00+08:00",
+    "topicWindowTo": null,
     "boundaryReachedBeforeWindow": true,
-    "attachmentsObserved": 102,
-    "uniqueFileIds": 102,
+    "attachmentsObserved": 0,
+    "uniqueFileIds": 0,
     "duplicateFileIds": 0,
     "newRecords": 0,
-    "existingRecordsRefreshed": 61,
+    "existingRecordsRefreshed": 0,
     "attachmentContentRead": false,
     "sourceMetadataFields": [
       "fileId",
@@ -34,13 +34,13 @@
       "sourceHash",
       "source"
     ],
-    "windowStart": "2026-12-04T00:00:00+08:00",
-    "windowEnd": "2026-12-06T08:33:57.441Z",
-    "windowEndDate": "2026-12-06",
+    "windowStart": "2026-12-05T00:00:00+08:00",
+    "windowEnd": "2026-12-07T09:25:38.273Z",
+    "windowEndDate": "2026-12-07",
     "windowComplete": true,
     "archiveHasMore": true
   },
   "schemaVersion": 2,
-  "baseBlobSha": "54dfe48314cd3c131f0d49107af9f6aa1f802b59",
-  "scanSha256": "b8e74d80310387d2457c7cd1ea741627ea11541f4994602fc2df638f8a4525d8"
+  "baseBlobSha": "26464627ac7265d462da85ee20afe1bf2e81d5fa",
+  "scanSha256": "4ddf7ed77f1e4f2064a25cabc668a1c7a014c381bedc92aa036c5066cac789e4"
 }
