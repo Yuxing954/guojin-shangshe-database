@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T16:09:05+08:00",
+  "generatedAt": "2026-12-07T19:38:56+08:00",
   "industries": [
     {
       "id": "hotel",
       "name": "酒店",
       "metric": "每间可售客房收入",
-      "value": 109.812672,
+      "value": 101.968864,
       "unit": "元",
       "precision": 2,
-      "change": 3.061316828607241,
-      "changeLabel": "同比",
-      "period": "2026W48 · 2026-11-29",
-      "asOf": "2026-11-29",
+      "change": -0.6732523199755813,
+      "changeLabel": "同周号同比，未作节假日错期调整",
+      "period": "2026W49 · 2026-12-06",
+      "asOf": "2026-12-06",
       "freshnessDays": 14,
       "source": "酒店之家 / 仓库周度样本",
       "sourceFile": "data/hotel_industry_weekly.csv",
@@ -71,8 +71,8 @@
     {
       "sector": "酒店经营",
       "title": "酒店量价",
-      "summary": "全国 RevPAR 为 109.8 元，同比 +3.1%。",
-      "asOf": "2026-11-29",
+      "summary": "全国 RevPAR 为 102.0 元，同周号同比 -0.7%（未作节假日错期调整）。",
+      "asOf": "2026-12-06",
       "href": "industry.html#hotel"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-07",
   "datasets": [
     {
       "id": "hotel",
@@ -12,22 +12,22 @@
       "name": "酒店行业周度经营",
       "file": "data/hotel_industry_weekly.csv",
       "category": "酒店",
-      "asOf": "2026-11-29",
-      "latestPeriod": "2026W48",
-      "rowCount": 54274,
+      "asOf": "2026-12-06",
+      "latestPeriod": "2026W49",
+      "rowCount": 54379,
       "updateRecord": "data/hotel-update-record.json",
       "historyCoverage": "data/hotel-city-history-coverage.json",
       "sourceAnomalies": "data/hotel-source-anomalies.csv",
-      "cityLatestPeriod": "2026W48"
+      "cityLatestPeriod": "2026W49"
     },
     {
       "id": "hotel_group_weekly",
       "name": "酒店集团周度经营",
       "file": "data/hotel_group_weekly.csv",
       "category": "酒店",
-      "asOf": "2026-11-29",
-      "latestPeriod": "2026W48",
-      "rowCount": 608,
+      "asOf": "2026-12-06",
+      "latestPeriod": "2026W49",
+      "rowCount": 612,
       "updateRecord": "data/hotel-update-record.json"
     },
     {
@@ -35,12 +35,12 @@
       "name": "酒店供给结构",
       "file": "data/hotel_supply_weekly.csv",
       "category": "酒店",
-      "asOf": "2026-11-29",
-      "latestPeriod": "2026W48",
-      "rowCount": 28533,
+      "asOf": "2026-12-06",
+      "latestPeriod": "2026W49",
+      "rowCount": 28659,
       "updateRecord": "data/hotel-update-record.json",
       "historyCoverage": "data/hotel-city-history-coverage.json",
-      "cityLatestPeriod": "2026W48"
+      "cityLatestPeriod": "2026W49"
     },
     {
       "id": "hotel_market_share_annual",
