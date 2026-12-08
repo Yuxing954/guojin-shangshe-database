@@ -1,0 +1,26 @@
+#opening-chart{margin:0;padding:16px clamp(12px,2vw,24px) 14px;border-block:1px solid #dbe5eb;background:#f7fafc;color:#19334b;font-family:inherit}
+#opening-chart [hidden]{display:none!important}
+#opening-chart .hoc-overline{color:#526983;font-size:12px;margin:0 0 10px;letter-spacing:.04em}
+#opening-chart .hoc-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#opening-chart .hoc-dims{display:flex;flex-wrap:wrap;gap:5px}
+#opening-chart button,#opening-chart select{font:inherit;font-size:13px;color:#23435b;background:white;border:1px solid #bacbd6;border-radius:5px;padding:5px 10px;min-height:32px}
+#opening-chart button{cursor:pointer}
+#opening-chart button[aria-pressed=true]{background:#174866;color:white;border-color:#174866}
+#opening-chart button:focus-visible,#opening-chart select:focus-visible{outline:2px solid #137ab0;outline-offset:2px}
+#opening-chart label{display:flex;align-items:center;gap:7px;color:#526983;font-size:12px}
+#opening-chart .hoc-heading{display:flex;align-items:baseline;gap:12px;margin:0 0 9px}
+#opening-chart .hoc-title{font-size:17px;color:#19334b;margin:0}
+#opening-chart .hoc-unit,#opening-chart .hoc-note{color:#546b7e;font-size:12px}
+#opening-chart .hoc-note{margin:10px 0 0}
+#opening-chart .hoc-plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+#opening-chart .hoc-figure{background:white;border:1px solid #d9e4eb;border-radius:6px;margin:0;padding:10px 12px;min-width:0}
+#opening-chart figcaption{font-size:13px;font-weight:650;color:#203b52;margin-bottom:6px}
+#opening-chart .hoc-row{display:grid;grid-template-columns:24px minmax(30px,1fr) 46px;gap:5px;align-items:center;min-height:22px;font-variant-numeric:tabular-nums}
+#opening-chart .hoc-month{color:#576b7e;font-size:11px}
+#opening-chart .hoc-value{font-size:12px;text-align:right;color:#18364e}
+#opening-chart .hoc-track{position:relative;display:block;height:12px;background:#f2f5f8}
+#opening-chart .hoc-track:before{content:'';position:absolute;left:clamp(0px,var(--zero),calc(100% - 1px));height:100%;border-left:1px solid #a5b6c2}
+#opening-chart .hoc-bar{position:absolute;top:2px;height:8px;border-radius:1px}
+#opening-chart .hoc-m0{background:#88a6bf}#opening-chart .hoc-m1{background:#4881aa}#opening-chart .hoc-m2{background:#16615f}
+@media(max-width:540px){#opening-chart .hoc-plots{grid-template-columns:1fr 1fr}#opening-chart .hoc-figure{padding:8px}#opening-chart .hoc-row{gap:3px;grid-template-columns:20px minmax(16px,1fr) 37px}#opening-chart button{padding:4px 7px}}
+@media(max-width:360px){#opening-chart .hoc-plots{grid-template-columns:1fr}}
