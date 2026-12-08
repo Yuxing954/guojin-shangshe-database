@@ -219,9 +219,31 @@
     renderTierStock();
     section.hidden=false;
   }
+  function drawNetSupply(){
+    const host=$('monthly-net-chart');
+    if(!host)return;
+    const field=$('monthly-net-field').value;
+    const name=field==='rooms'?'客房净增':'酒店净增';
+    const unit=measure[field][1];
+    const periods=calendar.filter(m=>value(m,'全部',field,supplyScope)!=null);
+    const start=periods[0],end=periods.at(-1);
+    const range=$('monthly-net-range').value;
+    const rows=calendar.filter(m=>m>start && m<=end &&
+      (range==='all'||m>=offset(end,1-Number(range)))).map(m=>{
+      const now=value(m,'全部',field,supplyScope);
+      const prior=value(offset(m,-1),'全部',field,supplyScope);
+      return {month:m,period:monthLabel(m),x:Date.parse(m+'-01'),
+        value:now!=null&&prior!=null?now-prior:null,change:investment.get(m)??null};
+    });
+    SiteCharts.drawPaired(host,rows,{name,mode:'combo',unit,changeUnit:'%',
+      changeLabel:'投资累计同比',precision:0,changePrecision:1,annotationSpacing:112});
+    $('monthly-net-unit').textContent=name+'（'+unit+'）';
+    $('monthly-net-body').innerHTML=rows.slice().reverse().map(r=>'<tr><td>'+r.month+
+      '</td><td>'+number(r.value,0)+'</td><td>'+(r.change==null?'—':number(r.change,1)+'%')+'</td></tr>').join('');
+  }
   function redraw(){
     if(!initialized||$('view-monthly').hidden)return;
-    comparison();baseSection('operating');baseSection('stock');
+    comparison();baseSection('operating');baseSection('stock');drawNetSupply();
   }
   function ranges(){
     const sorted=[...dates].sort(),from=$('hm-from'),to=$('hm-to');
@@ -367,6 +389,7 @@
     };
     $('hm-share').onclick=share;
     for(const type of ['operating','stock'])for(const what of ['metric','range'])$('monthly-'+type+'-'+what).onchange=()=>baseSection(type);
+    for(const id of ['monthly-net-field','monthly-net-range'])if($(id))$(id).onchange=drawNetSupply;
     $('monthly-band').onchange=()=>baseSection('stock');
     $('hm-export').onclick=()=>{
       const csv=exportRows.map(row=>row.join(',')).join('\r\n');
