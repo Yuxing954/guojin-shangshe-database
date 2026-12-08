@@ -9,8 +9,8 @@
   const tiers = ['经济型','中档型','高档型','豪华型'];
   const levels = ['一线','新一线','二线','三线','四线及以下'];
   const supply = ['新开','连锁新开','新开连锁率','新开同比','新开环比','连锁新开同比','连锁新开环比'];
-  const dims = ['酒店档次','城市线级','全国概览','城市样本','市场经营'];
-  const titles = {'新开':'新开酒店数','连锁新开':'连锁新开酒店数','新开连锁率':'新开酒店连锁率','新开同比':'新开酒店数同比','新开环比':'新开酒店数环比','连锁新开同比':'连锁新开酒店数同比','连锁新开环比':'连锁新开酒店数环比','OCC环比':'入住率（OCC）环比','ADR同比':'平均房价（ADR）同比'};
+  const dims = ['酒店档次','城市线级','全国概览','城市样本','城市月榜','市场经营'];
+  const titles = {'新开':'新开酒店数','连锁新开':'连锁新开酒店数','新开连锁率':'新开酒店连锁率','新开同比':'新开酒店数同比','新开环比':'新开酒店数环比','连锁新开同比':'连锁新开酒店数同比','连锁新开环比':'连锁新开酒店数环比','OCC同比':'入住率（OCC）同比','ADR环比':'平均房价（ADR）环比','OCC环比':'入住率（OCC）环比','ADR同比':'平均房价（ADR）同比'};
   const area = root.querySelector('.hoc-plots'), select = root.querySelector('select');
   const dimButtons = root.querySelector('.hoc-dims');
   const note = root.querySelector('.hoc-note'), title = root.querySelector('.hoc-title');
@@ -47,11 +47,30 @@
     '酒店档次':'各档次共用同一刻度。连锁率及同环比采用报告图示值。',
     '城市线级':'各线级共用同一刻度。连锁率及同环比采用报告图示值。',
     '全国概览':'分项合计按当月档次加总。全国概览来自10月报告，9月环比来自9月正文；两组家数口径不同，分开比较。',
-    '城市样本':'展示三个月均披露新开数量的城市，不代表完整城市排名。',
-    '市场经营':'仅列简报连续三个月披露的经营比较值；入住率环比按简报标注的百分比展示。'
+    '城市样本':'展示三个月均披露新开家数的城市。各月完整TOP20及累计供给排名见下方逐月明细。',
+    '市场经营':'仅列简报连续三个月披露的经营比较值；ADR、OCC 同比与环比均为简报图示百分比，独立于周数据折算的月度经营指标。'
   };
   function render() {
-    const met=select.value, groups=series(met);
+    const met=select.value;
+    if(dim==='城市月榜') {
+      const month=months[periods.indexOf(met)];
+      const names=[...data.values()].filter(r=>r.cat==='城市榜'&&r.metric==='图示顺序')
+        .map(r=>r.obj).filter((n,i,ns)=>ns.indexOf(n)===i && get('城市榜',n,'图示顺序',month))
+        .sort((a,b)=>get('城市榜',a,'图示顺序',month).value-get('城市榜',b,'图示顺序',month).value);
+      const count=n=>get('城市榜',n,'新开',month)?.value??null;
+      const max=Math.max(...names.map(n=>count(n)??0));
+      title.textContent=met+'新开酒店供给 TOP20';root.querySelector('.hoc-unit').textContent='单位：家';
+      note.textContent=(met==='8月'?'累计供给排名取自原图；9个城市未标家数，上海柱标49家与排列顺序不一致。':(parseInt(met)-1)+'月累计供给排名取自原图。')+' 城市按当月榜单原图顺序排列。';
+      area.replaceChildren();const chart=el('div','hoc-ranking');
+      for(const n of names){
+        const v=count(n),rank=get('城市榜',n,'存量排名',month)?.value;
+        const line=el('div','hoc-rank-row'),track=el('span','hoc-track');track.setAttribute('aria-hidden','true');
+        if(v!==null){const bar=el('i','hoc-bar hoc-m'+periods.indexOf(met));bar.style.left='0';bar.style.width=(100*v/max)+'%';track.append(bar);}
+        line.append(el('span','',get('城市榜',n,'图示顺序',month).value+'. '+n),track,el('span','hoc-value',v===null?'—':v+'家'),el('span','hoc-yoy','存量第'+rank));chart.append(line);
+      }
+      area.append(chart);return;
+    }
+    const groups=series(met);
     const showYoy=met==='新开'||met==='连锁新开';
     const yoyValue=(g,i)=>get(g.cat,g.obj,met+'同比',months[i])?.value ?? null;
     const all=groups.flatMap(g=>g.values).filter(v=>v!==null);
@@ -86,13 +105,13 @@
   function activate(d) {
     const old=select.value;dim=d;
     dimButtons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===d)));
-    const opts=d==='市场经营'?['ADR同比','OCC环比']:d==='城市样本'?['新开']:d==='全国概览'?supply.filter(m=>m!=='新开连锁率'):supply;
+    const opts=d==='城市月榜'?periods:d==='市场经营'?['ADR同比','ADR环比','OCC同比','OCC环比']:d==='城市样本'?['新开']:d==='全国概览'?supply.filter(m=>m!=='新开连锁率'):supply;
     select.replaceChildren(...opts.map(m=>new Option(titles[m]||m,m)));
     select.value=opts.includes(old)?old:opts[0];render();
   }
   async function init() {
     try {
-      const response=await fetch('data/hotel-opening-reports.csv');
+      const response=await fetch('data/hotel-opening-reports.csv?v=20261208report2');
       if(!response.ok)throw Error(response.status);
       for(const r of HotelMetrics.csv(await response.text())) {
         if(!months.includes(r['月份']))continue;
