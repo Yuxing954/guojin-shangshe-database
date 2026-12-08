@@ -63,7 +63,7 @@
         const values={rooms:HotelMetrics.metric(last,'room_count_15plus'),yoy:{},occPoints:null};
         const pairs=items.map(row=>weekly.get(tier).get(HotelMetrics.priorPeriod(row)));
         for(const [field,key] of Object.entries(operatingFields)){
-          const level=complete?mean(items.map(row=>HotelMetrics.metric(row,key))):null;
+          const level=complete&&field!=='revpar'?mean(items.map(row=>HotelMetrics.metric(row,key))):null;
           values[field]=level===null?null:field==='occ'?level*100:level;
           values.yoy[field]=complete?mean(items.map((row,i)=>{
             if(field!=='occ')return HotelMetrics.change(row,pairs[i],key);
@@ -71,6 +71,7 @@
             return now!==null&&prior!==null&&prior>0?(now/prior-1)*100:null;
           })):null;
         }
+        values.revpar=values.adr!=null&&values.occ!=null?values.adr*(values.occ/100):null;
         values.occPoints=complete?mean(items.map((row,i)=>HotelMetrics.change(row,pairs[i],'occupancy_rate'))):null;
         result.get(tier).set(m,values);
       }
@@ -120,7 +121,7 @@
     const months=calendar.filter(m=>m>=start&&m<=latest&&(range==='all'||m>=offset(latest,1-Number(range))));
     const points=months.map(m=>({period:monthLabel(m),x:Date.parse(m+'-01'),value:value(m,'全部',field,band),change:change(m,'全部',field,band)}));
     SiteCharts.drawPaired($(prefix+'chart'),points,{name:measure[field][0],mode:'combo',unit:measure[field][1],changeUnit:deltaUnit(field),changeLabel:isStock?'同比':'周同比均值',precision:digits(field),changePrecision:1,annotationSpacing:112});
-    $(prefix+'field').textContent=measure[field].join(' · ')+(isStock?'':' · 周度均值');
+    $(prefix+'field').textContent=measure[field].join(' · ')+(isStock?'':field==='revpar'?' · 月度ADR × 月度OCC':' · 周度均值');
     $(prefix+'body').innerHTML=points.reverse().map(p=>'<tr><td>'+p.period+'</td><td>'+number(p.value,digits(field))+'</td><td>'+deltaText(p.change,field)+'</td></tr>').join('');
   }
   function scale(axis){
@@ -166,6 +167,7 @@
     if(field==='investment')return '全国住宿和餐饮业 · 年初至当月累计';
     if(field==='rooms')return tier==='全部'?'15间及以上 · 月末四个房量档合计':'15间及以上 · 月内最后一份周报的同档客房数';
     if(field==='demand')return '估算已售间夜 · 15间及以上平均房量 × 天数 × 同档OCC';
+    if(field==='revpar')return '全国同档周报 · 月度ADR × 月度OCC、周同比增速均值';
     return '全国同档周报 · 周度数值均值、周同比增速均值';
   }
   function comparison(){
@@ -201,7 +203,7 @@
       '#hm-charts .site-change-line:nth-child('+(i+1)+' of .site-change-line){stroke-dasharray:'+c.dash+'}').join('\n');
     HotelMonthReadout.render({chart:$('hm-charts'),legend:$('hm-legend'),host:$('hm-readout'),columns,months});
     const notes=[];
-    if(columns.some(c=>isOperating(c.field)))notes.push('RevPAR、ADR、OCC：月度数值为周度数值均值，月度同比为周同比增速均值。');
+    if(columns.some(c=>isOperating(c.field)))notes.push('月度ADR和OCC取各周算术平均，月度RevPAR为两者乘积；同比曲线取各周同比增速的均值。');
     if(keys.includes('investment:0'))notes.push(investmentLoaded?'投资为全国住宿和餐饮业累计同比。':'投资数据尚未读取。');
     notes.push('缺月或缺基期时保留断点。');
     $('hm-note').textContent=columns.length?notes.join(' '):'请选择指标及对应档次。';
