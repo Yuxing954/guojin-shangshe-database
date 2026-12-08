@@ -183,7 +183,7 @@
         const source = sourceNote(c); if (source) info.push(source);
         if (!finite(growth)) info.push(c.reason?.[index] || (prior === 0 ? '上年基数为零' : !finite(current) ? '当期缺失' : '缺少同比基期'));
         if (c.field === 'investment' && !finite(current) && finite(growth)) info.push('累计金额未取得');
-        if (c.field === 'occ' && finite(c.occPoints?.[index])) info.push('入住率周同比变动均值 '+signed(c.occPoints[index], 'pct'));
+        if (c.field === 'occ' && finite(c.occPoints?.[index])) info.push('入住率同比变化 '+signed(c.occPoints[index], 'pct'));
         row.append(th, element('td', unitFormat(current, unit)), element('td', unitFormat(prior, unit)),
           element('td', signed(growth, '%')), element('td', info.join(' · ')));
         return row;
