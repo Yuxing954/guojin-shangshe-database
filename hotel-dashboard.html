@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="scripts/hotel-month-readout.css?v=20261204">
   <script defer src="scripts/hotel-curve-picker.js?v=20261204compact2"></script>
   <script defer src="scripts/hotel-month-readout.js?v=20261208monthyoy"></script>
-  <script defer src="scripts/hotel-monthly.js?v=20261208monthyoy"></script>
+  <script defer src="scripts/hotel-monthly.js?v=20261208tierstock"></script>
   <script defer src="scripts/hotel-dashboard.js?v=20261204state"></script>
 <link rel="stylesheet" href="scripts/resource-search.css?v=20261010-unified"><link rel="stylesheet" href="scripts/site-charts.css?v=20261025annotations1"><link rel="stylesheet" href="scripts/industry-embed.css?v=20261014viewfit"><link rel="stylesheet" href="scripts/site-install.css?v=20261014home"><link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean"><script src="scripts/site-charts.js?v=20261208monthyoy"></script><script defer src="scripts/industry-embed.js?v=20261024asof"></script><link rel="manifest" href="site.webmanifest?v=20261025retailservice2"><meta name="theme-color" content="#4d58a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零售&amp;社服数据库"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png?v=20261025retailservice2"><script defer src="scripts/site-install.js?v=20261014home"></script><script defer src="scripts/hotel-group-entry.js?v=20261017groups"></script><link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/hotel-hci.css?v=20261026"><script defer src="scripts/hotel-hci.js?v=20261026"></script><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261111"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261111visual">
 
@@ -207,13 +207,18 @@
         <details class="hd-detail"><summary>月度明细</summary><div class="hd-table-scroll"><table class="hd-table board-table"><thead><tr><th>月份</th><th id="monthly-operating-field">周度数值均值</th><th>月度同比</th></tr></thead><tbody id="monthly-operating-body"></tbody></table></div></details>
       </section>
       <section class="hd-card board-panel" id="monthly-stock" data-chart-values-default data-chart-change-default>
-        <div class="hd-card-head board-panel-head"><h2>月末酒店供给</h2><span id="monthly-stock-date"></span></div>
+        <div class="hd-card-head board-panel-head"><h2>全国月末酒店存量</h2><span id="monthly-stock-date"></span></div>
         <div class="hd-kpis board-kpis" id="monthly-stock-kpis"></div>
         <div class="hd-card-head board-panel-head"><label>指标 <select id="monthly-stock-metric"><option value="rooms">客房数</option><option value="hotels">酒店数</option><option value="chain_rooms">连锁客房数</option><option value="chain_hotels">连锁酒店数</option><option value="independent_rooms">非连锁客房数</option><option value="independent_hotels">非连锁酒店数</option></select></label>
         <label>客房规模 <select id="monthly-band"><option value="15间及以上" selected>15间及以上</option><option value="全部">全部</option><option value="15间以下">15间以下</option><option value="15-29间">15-29间</option><option value="30-69间">30-69间</option><option value="70-149间">70-149间</option><option value="150间及以上">150间及以上</option></select></label>
         <label>范围 <select id="monthly-stock-range"><option value="12">近12个月</option><option value="36" selected>近3年</option><option value="all">全部</option></select></label></div>
         <div class="hd-chart board-chart" id="monthly-stock-chart"></div>
         <details class="hd-detail"><summary>月度明细</summary><div class="hd-table-scroll"><table class="hd-table board-table"><thead><tr><th>月份</th><th id="monthly-stock-field">数值</th><th>同比</th></tr></thead><tbody id="monthly-stock-body"></tbody></table></div></details>
+      <div id="monthly-tier-stock" hidden>
+          <div class="hd-card-head board-panel-head"><h3>分档次客房供给</h3><label>月份 <select id="monthly-tier-period"></select></label></div>
+          <div class="hd-table-scroll"><table class="hd-table board-table"><thead><tr><th>酒店档次</th><th>客房数（间）</th><th>上年同月（间）</th><th>同比</th></tr></thead><tbody id="monthly-tier-body" aria-live="polite"></tbody></table></div>
+          <p class="hd-note">15间及以上酒店，取当月最后一个周日的分档客房数。上方全国存量取自然月末。</p>
+        </div>
       </section>
       <p id="monthly-stock-error" role="alert" hidden>月度供给读取失败。<button type="button" id="monthly-retry">重试</button></p>
       <details class="hd-detail hd-card"><summary>数据来源与换算口径</summary><p>月度 ADR 和 OCC 分别取周度算术平均，月度 RevPAR 为月度 ADR 乘以月度 OCC（入住率用小数）。周次按结束日归月。同比增速为当月值除以上年同月值减一；经营明细另列入住率同比百分点差。</p><p>客房供给按单店15间及以上统计。全国客房数加总月末原表的15–29间、30–69间、70–149间、150间及以上四档。经济型至豪华型取月内最后一份已结束周报披露的同档15间及以上酒店客房数，缺值留空。全国与各档次分别按各自来源计算同比。需求间夜为估算值，取相邻两个月15间及以上酒店客房数的均值，乘以当月天数和月度 OCC。全国及各档次分别使用全国经营样本对应的 OCC，假设该入住率适用于同口径存量客房。参考底稿中按商务需求权重加权 PMI 与出游人次的指标为季度口径。</p><p>固定资产投资为国家统计局全国住宿和餐饮业（不含农户）年初至当月累计同比，每个报告期只显示一条全国序列。</p><p>供给来自《存量数据-按房量-更新至2026年11月》，各月均为月末截面。客房规模选择“全部”时包含15间以下酒店。2025年4月至2026年4月，原表15–29间档的连锁及非连锁房量合计与该档总房量有差异，相关总量和分项均采用原表值。</p><a href="data/hotel-supply-monthly.csv" download>下载月末供给原值 CSV</a></details>
