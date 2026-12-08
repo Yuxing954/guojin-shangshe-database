@@ -46,12 +46,65 @@ const disclosures={
 };
 const headers=['公司','总市值（亿元）','股息率TTM','分红比例2023','2024','2025','2026年分红安排','年内回购或增持','PB MRQ','PB五年分位','近10日涨跌','2026E净利（亿元）','2027E净利（亿元）','2026E PE'];
 let snapshot,shown=[],version=0;
+let catalog=[], directory=[], catalogFailed=false;
+async function loadCatalog(){
+  const response=await fetch('data/coverage-companies.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('公司目录读取失败');
+  return (await response.json()).companies;
+}
+function preparePool(){
+  const rows=new Map(snapshot.rows.map(r=>[r.code,r]));
+  directory=catalog.map(c=>{
+    const row=/\.(SH|SZ|BJ)$/.test(c.code)?rows.get(c.code.split('.')[0]):null;
+    if(row)rows.delete(row.code);
+    return {...c,row};
+  });
+  for(const row of rows.values())directory.push({code:row.code,name:row.name,sector:sector(row),aliases:[],row});
+  const options=items=>[new Option('全部行业',''),...Array.from(new Set(items)).sort((a,b)=>a.localeCompare(b,'zh-CN')).map(s=>new Option(s,s))];
+  el('poolIndustry').replaceChildren(...options(directory.map(c=>c.sector)));
+  el('industry').replaceChildren(...options(snapshot.rows.map(sector)));
+  setSamples();
+}
+function eligible(r){ return el('rangePool').value==='all'||(Number.isFinite(r.yieldPct)&&r.yieldPct>=3); }
+function setSamples(){
+  const subset=snapshot.rows.filter(r=>eligible(r)&&(!el('industry').value || sector(r)===el('industry').value));
+  el('sample').replaceChildren(new Option('全部公司',''),...subset.map(r=>new Option(r.name,r.code)));
+}
+function listPool(){
+  const query=el('companyQuery').value.trim().toLowerCase(), industry=el('poolIndustry').value, status=el('poolStatus').value;
+  const hits=directory.filter(c=>(!industry||c.sector===industry)&&(!status||(status==='tracked')===Boolean(c.row))&&
+    [c.name,c.code,c.row?.name,...(c.aliases||[])].some(v=>v?.toLowerCase().includes(query)))
+    .sort((a,b)=>Number(Boolean(b.row))-Number(Boolean(a.row))||(b.row?.yieldPct??-1)-(a.row?.yieldPct??-1)||a.name.localeCompare(b.name,'zh-CN'));
+  el('poolCount').textContent=(catalogFailed?'公共目录暂时无法读取，当前显示本期样本。 ':'')+hits.length+' 家公司 · 本期已跟踪 '+hits.filter(c=>c.row).length+' 家';
+  el('poolList').replaceChildren();
+  for(const c of hits){
+    const entry=document.createElement('div');entry.className='pool-entry';
+    const title=document.createElement('div'), name=document.createElement('strong'), meta=document.createElement('small');
+    name.textContent=c.row?.name||c.name;meta.textContent=c.code+' · '+c.sector;title.append(name,meta);
+    const yieldText=document.createElement('span');yieldText.textContent=c.row?'股息率 '+fmt(c.row.yieldPct,'%'):'暂无本期数据';
+    entry.append(title,yieldText);
+    if(c.row){
+      const open=document.createElement('button');open.textContent='查看跟踪';
+      open.onclick=()=>{el('rangePool').value='all';el('industry').value='';setSamples();el('sample').value=c.row.code;draw();el('pool').close();};entry.append(open);
+    }else{
+      const quote=document.createElement('a');quote.textContent='查看行情';quote.href='quotes.html?symbol='+encodeURIComponent(c.code);entry.append(quote);
+    }
+    el('poolList').append(entry);
+  }
+  if(!hits.length)el('poolList').textContent='没有匹配的公司';
+}
+el('openPool').onclick=()=>{listPool();el('pool').showModal();el('companyQuery').focus();};
+el('pool').addEventListener('keydown',event=>{
+  if(event.key==='Escape'){event.preventDefault();event.stopPropagation();el('pool').close();}
+});
+el('companyQuery').oninput=listPool;el('poolIndustry').onchange=listPool;el('poolStatus').onchange=listPool;
+el('rangePool').onchange=el('industry').onchange=()=>{setSamples();draw();};
 function fmt(n,suffix=''){return Number.isFinite(n)?n.toFixed(2)+suffix:'—';}
-function cells(r){const d=disclosures[r.code] || {ratios:[null,null,null],policy:'—'};return [r.name+' '+r.code,fmt(r.cap),fmt(r.yieldPct,'%'),...d.ratios.map(n=>fmt(n,'%')),d.policy,r.repurchase,fmt(r.pb),fmt(r.percentile,'%'),fmt(r.change,'%'),fmt(r.profit26),fmt(r.profit27),fmt(r.pe)];}
+function cells(r){const d=disclosures[r.code] || {ratios:[null,null,null],policy:'—'};return [r.name+' '+r.code,fmt(r.cap),fmt(r.yieldPct,'%'),...d.ratios.map(n=>fmt(n,'%')),disclosures[r.code]?.policy || r.distribution || '—',r.repurchase,fmt(r.pb),fmt(r.percentile,'%'),fmt(r.change,'%'),fmt(r.profit26),fmt(r.profit27),fmt(r.pe)];}
 function sector(r){return r.sector || ({'002867':'珠宝零售','600729':'百货零售','605098':'教育服务'}[r.code] || '其他');}
 function link(box,title,url){const a=document.createElement('a');a.href=url;a.textContent=title;a.target='_blank';a.rel='noopener';box.append(a);}
 function draw(){
- shown=snapshot.rows.filter(r=>!el('sample').value||r.code===el('sample').value).sort((a,b)=>b.yieldPct-a.yieldPct);
+ shown=snapshot.rows.filter(r=>eligible(r)&&(!el('industry').value||sector(r)===el('industry').value)&&(!el('sample').value||r.code===el('sample').value)).sort((a,b)=>b.yieldPct-a.yieldPct);
  el('subtitle').textContent=snapshot.date+' 收盘  ·  '+shown.length+' 家样本  ·  按股息率降序';
  const body=el('report').tBodies[0];body.replaceChildren();el('sources').replaceChildren();
  for(const r of shown){
@@ -62,16 +115,17 @@ function draw(){
   (disclosures[r.code]?.refs || []).forEach((ref,i)=>link(box,['2023年','2024年','2025年','分红安排'][i],ref.startsWith('https:')?ref:'https://static.cninfo.com.cn/finalpage/'+ref+'.PDF'));
  }
  el('foot').textContent='来源：公司公告、东方财富数据中心　｜　行情 '+snapshot.date+'，预测取数 '+snapshot.retrieved+'。预测净利按机构预测 EPS × 总股本测算。';
- paint();
+ if(!shown.length){ready(true);for(const id of ['capture','csv','png'])el(id).disabled=true;el('status').textContent='该行业没有符合条件的公司。';return;}
+ ready(true);el('status').textContent='';paint();
 }
 async function json(path){const res=await fetch('data/products/dividend/'+path+'.json',{cache:'no-cache'});if(!res.ok)throw Error();return res.json();}
-function ready(ok){for(const id of ['capture','csv','png','sample'])el(id).disabled=!ok;el('sheet').hidden=el('refs').hidden=el('ledger').hidden=!ok;}
+function ready(ok){for(const id of ['capture','csv','png','sample','industry','openPool','rangePool'])el(id).disabled=!ok;el('sheet').hidden=el('refs').hidden=el('ledger').hidden=!ok||!shown.length;}
 async function load(){
  const token=++version;ready(false);el('status').textContent='正在读取数据…';
  try{
   if(!el('dates').length){const dates=await json('index');el('dates').replaceChildren(...dates.map(d=>new Option(d,d)));}
-  const next=await json(el('dates').value);if(token!==version)return;
-  snapshot=next;el('sample').replaceChildren(new Option('全部公司',''),...next.rows.map(r=>new Option(r.name,r.code)));draw();el('status').textContent='';ready(true);
+  const [next,companies]=await Promise.all([json(el('dates').value),catalog.length?catalog:loadCatalog().catch(()=>[])]);if(token!==version)return;
+  snapshot=next;catalog=companies;catalogFailed=!companies.length;preparePool();draw();el('status').textContent='';ready(true);
  }catch{if(token===version){el('status').textContent='读取失败。';const retry=document.createElement('button');retry.textContent='重试';retry.onclick=load;el('status').append(retry);}}
 }
 function save(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='商社红利跟踪_'+snapshot.date+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
@@ -122,7 +176,7 @@ function paint() {
   box(0,78,W,119,blue);
   if (banner) ctx.drawImage(banner,0,78,W,119);
   label('红利资产股息率动态跟踪',pad,124,45,'#fff',true);
-  label(snapshot.date+' 收盘　·　'+shown.length+' 家样本',pad,169,21,'#edf4fa');
+  label(snapshot.date+' 收盘　·　商社覆盖 A 股　·　'+(el('rangePool').value==='all'?'全部股息率':'股息率 TTM ≥ 3%')+'　·　'+shown.length+' 家',pad,169,21,'#edf4fa');
   label('本期要点',pad,228,23,blue,true);
   const yields=shown.filter(r=>Number.isFinite(r.yieldPct)), leader=yields[0];
   const payouts=shown.filter(r=>Number.isFinite(disclosures[r.code]?.ratios[2]))
@@ -130,7 +184,7 @@ function paint() {
   const observations=[
     leader ? (yields.length===1?leader.name+'股息率为 '+fmt(leader.yieldPct,'%')+'。':
       '样本股息率为 '+fmt(yields.at(-1).yieldPct,'%')+' 至 '+fmt(leader.yieldPct,'%')+'，'+leader.name+'最高。') : '本期缺少可比股息率。',
-    payouts.length ? payouts[0].name+' 2025 年现金分红比例为 '+fmt(disclosures[payouts[0].code].ratios[2],'%')+(payouts.length>1?'，居本期样本首位。':'。'):'本期缺少年度分红比例。'
+    shown.length>1 ? '本期共覆盖 '+groups.size+' 个行业，'+Array.from(groups).sort((a,b)=>b[1].length-a[1].length)[0][0]+'入选 '+Math.max(...Array.from(groups.values(),rows=>rows.length))+' 家。' : payouts.length ? payouts[0].name+' 2025 年现金分红比例为 '+fmt(disclosures[payouts[0].code].ratios[2],'%')+(payouts.length>1?'，居已核实该指标的样本首位。':'。'):'本期缺少年度分红比例。'
   ];
   observations.forEach((v,i)=>{label(String(i+1).padStart(2,'0'),pad,262+i*28,16,'#738694',true);label(v,pad+38,262+i*28,19);});
   label('分行业跟踪',pad,330,23,blue,true);

@@ -12,3 +12,12 @@ body.div-capture .site-nav,body.div-capture .skip-link,body.div-capture #ledger{
 body.site-page.div-capture{padding-left:0!important}
 body.div-capture #back{display:block;margin-left:auto}
 @media print{.site-nav,.skip-link,.dividend>header,.controls,#back,#refs,#ledger{display:none!important}body.site-page{padding:0!important}.dividend{padding:0!important}.sheet-view canvas{min-width:0}.sheet-view{overflow:visible}@page{size:landscape;margin:8mm}}
+
+#pool{width:min(640px,94vw);border:1px solid #cddde7;border-radius:10px;color:#173f60;padding:20px}
+#pool::backdrop{background:#102b4680}
+.pool-heading,.pool-entry,.pool-controls{display:flex;align-items:center;gap:12px}
+.pool-heading{justify-content:space-between}.pool-heading h2{margin:0;font-size:21px}
+.pool-controls{flex-wrap:wrap;margin-top:16px}.pool-controls input{min-width:140px;flex:1;border:1px solid #cad7e1;border-radius:6px;padding:10px;font:inherit}
+#poolCount,.pool-entry small{color:#587083;font-size:13px}.pool-entry small{display:block;margin-top:3px}
+.pool-list{max-height:min(52vh,420px);overflow:auto}.pool-entry{padding:9px 4px;border-top:1px solid #e3eaf0}.pool-entry div{flex:1}.pool-entry span,.pool-entry a,.pool-entry button{font-size:13px}.pool-entry a{padding:6px;color:#104f87}
+@media(max-width:500px){#pool{padding:14px}.pool-controls input{flex-basis:100%}.pool-entry{gap:6px}}
