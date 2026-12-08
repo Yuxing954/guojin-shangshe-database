@@ -15,16 +15,16 @@
 #opening-chart .hoc-plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
 #opening-chart .hoc-figure{background:white;border:1px solid #d9e4eb;border-radius:6px;margin:0;padding:10px 12px;min-width:0}
 #opening-chart figcaption{font-size:13px;font-weight:650;color:#203b52;margin-bottom:6px}
-#opening-chart .hoc-row{display:grid;grid-template-columns:24px minmax(30px,1fr) 46px;gap:5px;align-items:center;min-height:22px;font-variant-numeric:tabular-nums}
-#opening-chart .hoc-month{color:#576b7e;font-size:11px}
+#opening-chart .hoc-row{display:grid;grid-template-columns:minmax(3em,max-content) minmax(0,1fr) 46px;gap:5px;align-items:center;min-height:22px;font-variant-numeric:tabular-nums}
+#opening-chart .hoc-month{white-space:nowrap;color:#576b7e;font-size:11px}
 #opening-chart .hoc-value{font-size:12px;text-align:right;color:#18364e}
 #opening-chart .hoc-track{position:relative;display:block;height:12px;background:#f2f5f8}
 #opening-chart .hoc-track:before{content:'';position:absolute;left:clamp(0px,var(--zero),calc(100% - 1px));height:100%;border-left:1px solid #a5b6c2}
 #opening-chart .hoc-bar{position:absolute;top:2px;height:8px;border-radius:1px}
 #opening-chart .hoc-m0{background:#88a6bf}#opening-chart .hoc-m1{background:#4881aa}#opening-chart .hoc-m2{background:#16615f}
-@media(max-width:540px){#opening-chart .hoc-plots{grid-template-columns:1fr 1fr}#opening-chart .hoc-figure{padding:8px}#opening-chart .hoc-row{gap:3px;grid-template-columns:20px minmax(16px,1fr) 37px}#opening-chart button{padding:4px 7px}}
+@media(max-width:540px){#opening-chart .hoc-plots{grid-template-columns:1fr 1fr}#opening-chart .hoc-figure{padding:8px}#opening-chart .hoc-row{gap:3px;grid-template-columns:minmax(3em,max-content) minmax(0,1fr) 37px}#opening-chart button{padding:4px 7px}}
 @media(max-width:360px){#opening-chart .hoc-plots{grid-template-columns:1fr}}
-#opening-chart .hoc-count-row{grid-template-columns:24px minmax(15px,1fr) 38px 68px}
+#opening-chart .hoc-count-row{grid-template-columns:minmax(3em,max-content) minmax(0,1fr) 38px 68px}
 #opening-chart .hoc-yoy{font-size:12px;text-align:right;white-space:nowrap;color:#344f67}
 @media(max-width:540px){#opening-chart .hoc-plots:has(.hoc-count-row){grid-template-columns:1fr}}
 
@@ -36,7 +36,7 @@
 #opening-chart .hoc-plots:has(>.hoc-figure:only-child){grid-template-columns:1fr}
 #opening-chart .hoc-figure{padding:14px clamp(10px,1.4vw,20px)}
 #opening-chart figcaption{font-size:15px;margin-bottom:10px}
-#opening-chart .hoc-row,#opening-chart .hoc-rank-row{min-height:30px;gap:8px}
+#opening-chart .hoc-row,#opening-chart .hoc-rank-row{min-height:30px;gap:4px}
 #opening-chart .hoc-month,#opening-chart .hoc-value,#opening-chart .hoc-yoy{font-size:13px}
 #opening-chart .hoc-track{height:16px}
 #opening-chart .hoc-bar{height:10px;top:3px}
