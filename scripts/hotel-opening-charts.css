@@ -24,3 +24,6 @@
 #opening-chart .hoc-m0{background:#88a6bf}#opening-chart .hoc-m1{background:#4881aa}#opening-chart .hoc-m2{background:#16615f}
 @media(max-width:540px){#opening-chart .hoc-plots{grid-template-columns:1fr 1fr}#opening-chart .hoc-figure{padding:8px}#opening-chart .hoc-row{gap:3px;grid-template-columns:20px minmax(16px,1fr) 37px}#opening-chart button{padding:4px 7px}}
 @media(max-width:360px){#opening-chart .hoc-plots{grid-template-columns:1fr}}
+#opening-chart .hoc-count-row{grid-template-columns:24px minmax(15px,1fr) 38px 68px}
+#opening-chart .hoc-yoy{font-size:12px;text-align:right;white-space:nowrap;color:#344f67}
+@media(max-width:540px){#opening-chart .hoc-plots:has(.hoc-count-row){grid-template-columns:1fr}}

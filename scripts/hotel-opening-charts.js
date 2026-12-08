@@ -21,7 +21,7 @@
   let dim=dims[0];
   function readSeries(cat, obj, met, label=obj) {
     const rows=months.map(m => get(cat,obj,met,m));
-    return {label,values:rows.map(r=>r?.value ?? null),unit:rows.find(r=>r?.unit)?.unit || '', rows};
+    return {cat,obj,label,values:rows.map(r=>r?.value ?? null),unit:rows.find(r=>r?.unit)?.unit || '', rows};
   }
   function continuous(cats,met) {
     const out=[];
@@ -52,26 +52,33 @@
   };
   function render() {
     const met=select.value, groups=series(met);
+    const showYoy=met==='新开'||met==='连锁新开';
+    const yoyValue=(g,i)=>get(g.cat,g.obj,met+'同比',months[i])?.value ?? null;
     const all=groups.flatMap(g=>g.values).filter(v=>v!==null);
     const lo=Math.min(0,...all),hi=Math.max(0,...all),span=hi-lo||1;
     const zero=-100*lo/span;
     const fmt=(v,u)=>v==null?'—':(v>0 && /同比|环比/.test(met)?'+':'')+v.toLocaleString('zh-CN')+(u==='%'?'%':'');
     title.textContent=titles[met]||met;
     const unit=groups[0]?.unit||'';
-    root.querySelector('.hoc-unit').textContent=unit==='家'?'单位：家':'单位：%';
-    note.textContent=desc[dim]+(groups.some(s=>s.values.includes(null))?'　— 表示原图未披露或数值不可辨。':'');
+    root.querySelector('.hoc-unit').textContent=showYoy?'家数（家） / 同比增速（%）':unit==='家'?'单位：家':'单位：%';
+    note.textContent=desc[dim]+(groups.some(s=>s.values.includes(null)||(showYoy&&months.some((_,i)=>yoyValue(s,i)===null)))?'　— 表示原图未披露或数值不可辨。':'');
     area.replaceChildren();
     for(const g of groups) {
       const fig=el('figure','hoc-figure');
       fig.append(el('figcaption','',g.label));
       g.values.forEach((v,i)=>{
-        const line=el('div','hoc-row'), track=el('span','hoc-track');
+        const line=el('div',showYoy?'hoc-row hoc-count-row':'hoc-row'), track=el('span','hoc-track');
         track.setAttribute('aria-hidden','true');track.style.setProperty('--zero',zero+'%');
         if(v!==null) {
           const bar=el('i','hoc-bar hoc-m'+i);
           bar.style.left=(v<0?(v-lo)*100/span:zero)+'%';bar.style.width=Math.abs(v)*100/span+'%';track.append(bar);
         }
-        line.append(el('span','hoc-month',periods[i]),track,el('span','hoc-value',fmt(v,g.unit)));fig.append(line);
+        line.append(el('span','hoc-month',periods[i]),track,el('span','hoc-value',fmt(v,g.unit)));
+        if(showYoy){
+          const yoy=yoyValue(g,i);
+          line.append(el('span','hoc-yoy','同比 '+(yoy===null?'—':(yoy>0?'+':'')+yoy+'%')));
+        }
+        fig.append(line);
       });
       area.append(fig);
     }
