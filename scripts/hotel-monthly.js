@@ -196,6 +196,29 @@
     $('hm-export').disabled=!columns.length;
     $('hm-table').innerHTML='<thead><tr>'+exportRows[0].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+exportRows.slice(1).reverse().map(r=>'<tr>'+r.map(x=>'<td>'+(typeof x==='number'?number(x,2):x||'—')+'</td>').join('')+'</tr>').join('')+'</tbody>';
   }
+  function initTierStock() {
+    const section=$('monthly-tier-stock');
+    if(!section)return;
+    const select=$('monthly-tier-period');
+    const segments=tiers.slice(1);
+    const months=[...dates].sort().reverse().filter(month=>
+      segments.some(tier=>value(month,tier,'rooms')!=null));
+    if(!months.length)return;
+    select.replaceChildren(...months.map(month=>new Option(month,month)));
+    function renderTierStock() {
+      const month=select.value;
+      $('monthly-tier-body').innerHTML=segments.map(tier=>{
+        const rooms=value(month,tier,'rooms');
+        const prior=value(offset(month,-12),tier,'rooms');
+        const yoy=change(month,tier,'rooms',supplyScope);
+        return '<tr><th scope="row">'+tier+'</th><td>'+number(rooms,0)+'</td><td>'+
+          number(prior,0)+'</td><td>'+(yoy==null?'—':(yoy>0?'+':'')+number(yoy,2)+'%')+'</td></tr>';
+      }).join('');
+    }
+    select.onchange=renderTierStock;
+    renderTierStock();
+    section.hidden=false;
+  }
   function redraw(){
     if(!initialized||$('view-monthly').hidden)return;
     comparison();baseSection('operating');baseSection('stock');
@@ -295,6 +318,7 @@
   function show(rows){
     if(initialized){redraw();return;}
     operating=aggregate(rows);initialized=true;
+    initTierStock();
     readState(initial);
     ranges();
     const comparisonLabels={...measure,rooms:['客房数（15间及以上）','间']};
