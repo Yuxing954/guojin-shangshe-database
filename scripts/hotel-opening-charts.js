@@ -19,9 +19,9 @@
   const key = (...parts) => JSON.stringify(parts);
   const get = (cat,obj,met,month) => data.get(key(cat,obj,met,month));
   let dim=dims[0];
-  function readSeries(cat, obj, met, label=obj) {
-    const rows=months.map(m => get(cat,obj,met,m));
-    return {cat,obj,label,values:rows.map(r=>r?.value ?? null),unit:rows.find(r=>r?.unit)?.unit || '', rows};
+  function readSeries(cat, obj, met, label=obj, seriesMonths=months) {
+    const rows=seriesMonths.map(m => get(cat,obj,met,m));
+    return {cat,obj,label,seriesMonths,values:rows.map(r=>r?.value ?? null),unit:rows.find(r=>r?.unit)?.unit || '', rows};
   }
   function continuous(cats,met) {
     const out=[];
@@ -40,13 +40,13 @@
       case '城市线级': return levels.map(n=>readSeries('线级供给',n,met));
       case '城市样本': return continuous(['城市榜'],met);
       case '市场经营': return continuous(['档次经营','线级经营'],met);
-      default: return ['分项加总','全国新开'].map((c,i)=>readSeries(c,'全国',met,i?'报告全国概览':'当月分项合计')).filter(s=>s.values.some(v=>v!==null));
+      case '全国概览': return [readSeries('全国新开','全国',met,'报告全国概览',['2026-10'])];
     }
   }
   const desc = {
     '酒店档次':'各档次共用同一刻度。连锁率及同环比采用报告图示值。',
     '城市线级':'各线级共用同一刻度。连锁率及同环比采用报告图示值。',
-    '全国概览':'分项合计按当月档次加总。全国概览来自10月报告，9月环比来自9月正文；两组家数口径不同，分开比较。',
+    '全国概览':'数据取自10月报告全国概览。',
     '城市样本':'展示三个月均披露新开家数的城市。各月完整TOP20及累计供给排名见下方逐月明细。',
     '市场经营':'仅列简报连续三个月披露的经营比较值；ADR、OCC 同比与环比均为简报图示百分比，独立于周数据折算的月度经营指标。'
   };
@@ -71,8 +71,8 @@
       area.append(chart);return;
     }
     const groups=series(met);
-    const showYoy=(met==='新开'||met==='连锁新开') && groups.some(g=>months.some(m=>get(g.cat,g.obj,met+'同比',m)?.value!=null));
-    const yoyValue=(g,i)=>get(g.cat,g.obj,met+'同比',months[i])?.value ?? null;
+    const showYoy=(met==='新开'||met==='连锁新开') && groups.some(g=>g.seriesMonths.some(m=>get(g.cat,g.obj,met+'同比',m)?.value!=null));
+    const yoyValue=(g,i)=>get(g.cat,g.obj,met+'同比',g.seriesMonths[i])?.value ?? null;
     const all=groups.flatMap(g=>g.values).filter(v=>v!==null);
     const lo=Math.min(0,...all),hi=Math.max(0,...all),span=hi-lo||1;
     const zero=-100*lo/span;
@@ -80,23 +80,23 @@
     title.textContent=titles[met]||met;
     const unit=groups[0]?.unit||'';
     root.querySelector('.hoc-unit').textContent=showYoy?'家数（家） / 同比增速（%）':unit==='家'?'单位：家':'单位：%';
-    note.textContent=desc[dim]+(groups.some(s=>s.values.includes(null)||(showYoy&&months.some((_,i)=>yoyValue(s,i)===null)))?'　— 表示原图未披露或数值不可辨。':'');
+    note.textContent=desc[dim]+(groups.some(s=>s.values.includes(null)||(showYoy&&s.seriesMonths.some((_,i)=>yoyValue(s,i)===null)))?'　— 表示原图未披露或数值不可辨。':'');
     if(dim==='市场经营' && met==='OCC环比') note.textContent+=' 9月豪华型为−22%，中档型为−18%；原文所称“中档降幅最深”与图示不符，此处取图示。';
     if((dim==='酒店档次'||dim==='城市线级')&&met==='新开连锁率')note.textContent+=' 图示连锁率与按门店家数相除的结果并不一致，报告未说明分母。';
-    if(dim==='全国概览' && (met==='新开'||met==='连锁新开')) note.textContent+=' 10月全国概览为1,442家（连锁281家），当月分项合计为1,403家（连锁268家）。';
     area.replaceChildren();
     for(const g of groups) {
       const fig=el('figure','hoc-figure');
       fig.append(el('figcaption','',g.label));
       if(dim==='市场经营')fig.firstElementChild?.setAttribute('data-group',g.cat==='档次经营'?'档次':'城市线级');
       g.values.forEach((v,i)=>{
+        const monthIndex=months.indexOf(g.seriesMonths[i]);
         const line=el('div',showYoy?'hoc-row hoc-count-row':'hoc-row'), track=el('span','hoc-track');
         track.setAttribute('aria-hidden','true');track.style.setProperty('--zero',zero+'%');
         if(v!==null) {
-          const bar=el('i','hoc-bar hoc-m'+i);
+          const bar=el('i','hoc-bar hoc-m'+monthIndex);
           bar.style.left=(v<0?(v-lo)*100/span:zero)+'%';bar.style.width=Math.abs(v)*100/span+'%';track.append(bar);
         }
-        line.append(el('span','hoc-month',periods[i]),track,el('span','hoc-value',fmt(v,g.unit)));
+        line.append(el('span','hoc-month',periods[monthIndex]),track,el('span','hoc-value',fmt(v,g.unit)));
         if(showYoy){
           const yoy=yoyValue(g,i);
           line.append(el('span','hoc-yoy','同比 '+(yoy===null?'—':(yoy>0?'+':'')+yoy+'%')));
