@@ -44,3 +44,9 @@
 #hotel-opening-reports>.hoc-archive>summary small{margin-left:.8em;color:#566a7b;font-weight:400}
 #hotel-opening-reports>.hoc-archive>p{margin:12px 18px}
 @media(max-width:760px){#opening-chart .hoc-plots{grid-template-columns:1fr}}
+
+#opening-chart .hoc-sourcebar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+#opening-chart .hoc-sourcebar p{margin:0}
+#opening-chart .hoc-sourcebar nav{font-size:12px;color:#51677d}
+#opening-chart .hoc-sourcebar a{padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
+#opening-chart figcaption[data-group]::after{content:attr(data-group);margin-left:8px;font-size:11px;font-weight:400;color:#536b80}

@@ -71,7 +71,7 @@
       area.append(chart);return;
     }
     const groups=series(met);
-    const showYoy=met==='新开'||met==='连锁新开';
+    const showYoy=(met==='新开'||met==='连锁新开') && groups.some(g=>months.some(m=>get(g.cat,g.obj,met+'同比',m)?.value!=null));
     const yoyValue=(g,i)=>get(g.cat,g.obj,met+'同比',months[i])?.value ?? null;
     const all=groups.flatMap(g=>g.values).filter(v=>v!==null);
     const lo=Math.min(0,...all),hi=Math.max(0,...all),span=hi-lo||1;
@@ -81,10 +81,14 @@
     const unit=groups[0]?.unit||'';
     root.querySelector('.hoc-unit').textContent=showYoy?'家数（家） / 同比增速（%）':unit==='家'?'单位：家':'单位：%';
     note.textContent=desc[dim]+(groups.some(s=>s.values.includes(null)||(showYoy&&months.some((_,i)=>yoyValue(s,i)===null)))?'　— 表示原图未披露或数值不可辨。':'');
+    if(dim==='市场经营' && met==='OCC环比') note.textContent+=' 9月豪华型为−22%，中档型为−18%；原文所称“中档降幅最深”与图示不符，此处取图示。';
+    if((dim==='酒店档次'||dim==='城市线级')&&met==='新开连锁率')note.textContent+=' 图示连锁率与按门店家数相除的结果并不一致，报告未说明分母。';
+    if(dim==='全国概览' && (met==='新开'||met==='连锁新开')) note.textContent+=' 10月全国概览为1,442家（连锁281家），当月分项合计为1,403家（连锁268家）。';
     area.replaceChildren();
     for(const g of groups) {
       const fig=el('figure','hoc-figure');
       fig.append(el('figcaption','',g.label));
+      if(dim==='市场经营')fig.firstElementChild?.setAttribute('data-group',g.cat==='档次经营'?'档次':'城市线级');
       g.values.forEach((v,i)=>{
         const line=el('div',showYoy?'hoc-row hoc-count-row':'hoc-row'), track=el('span','hoc-track');
         track.setAttribute('aria-hidden','true');track.style.setProperty('--zero',zero+'%');
@@ -107,7 +111,7 @@
     dimButtons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===d)));
     const opts=d==='城市月榜'?periods:d==='市场经营'?['ADR同比','ADR环比','OCC同比','OCC环比']:d==='城市样本'?['新开']:d==='全国概览'?supply.filter(m=>m!=='新开连锁率'):supply;
     select.replaceChildren(...opts.map(m=>new Option(titles[m]||m,m)));
-    select.value=opts.includes(old)?old:opts[0];render();
+    select.value=opts.includes(old)?old:d==='城市月榜'?opts[opts.length-1]:opts[0];render();
   }
   async function init() {
     try {
