@@ -2,8 +2,8 @@
   const groups = [
     ['industry','酒店与出行','industry.html',[['酒店','hotel','RevPAR ADR OCC 饭店协会'],['旅游','travel','出入境'],['三峡游轮','tourism','游轮客运']]],
     ['industry','消费与服务','industry.html',[['免税','dutyfree','海南 韩国'],['餐饮','dining','餐饮消费'],['美团','meituan','外卖 闪购 小象超市'],['企业招聘','recruitment','人力资源']]],
-    ['companies','国内酒店','company-database.html',[['锦江酒店','jinjiang'],['首旅酒店','btg','如家'],['华住集团','hworld','华住 H World'],['亚朵集团','atour']]],
-    ['companies','海外酒店','overseas-hotels.html',[['万豪国际','marriott'],['希尔顿','hilton'],['凯悦酒店','hyatt'],['洲际酒店集团','ihg']]]
+    ['companies','国内酒店','company-database.html',[['锦江酒店','jinjiang'],['首旅酒店','btg','如家'],['华住集团','hworld','华住 H World'],['亚朵集团','atour'],['国内酒店同业对比','domestic-comparison','国内酒店同行比较 锦江 首旅 华住 亚朵','company-database.html?peers=jinjiang,btg,hworld,atour']]],
+    ['companies','海外酒店','overseas-hotels.html',[['万豪国际','marriott'],['希尔顿','hilton'],['凯悦酒店','hyatt'],['洲际酒店集团','ihg'],['海外酒店同业对比','overseas-comparison','海外酒店同行比较 万豪 希尔顿 凯悦 洲际','overseas-hotels.html?peers=marriott,hilton,hyatt,ihg']]]
   ];
   const page = location.pathname.split('/').pop();
   const directory = page === 'boards.html';
@@ -28,10 +28,10 @@
       if(scope!=='all' && type!==scope)continue;
       const section=document.createElement('section'), heading=document.createElement('h2');
       heading.textContent=title; section.append(heading);
-      for(const [name,id,aliases=''] of items){
+      for(const [name,id,aliases='',href] of items){
         if(![name,id,aliases,title,scopes[type]].join(' ').toLowerCase().includes(q))continue;
         const link=document.createElement('a'); link.textContent=name;
-        link.href=type==='industry' ? path+'?panelSector='+id+'#'+id : path+'?company='+id;
+        link.href=href ?? (type==='industry' ? path+'?panelSector='+id+'#'+id : path+'?company='+id);
         if(industryDirectory)results.append(link);
         else section.append(link);
       }
