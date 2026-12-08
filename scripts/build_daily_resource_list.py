@@ -75,6 +75,24 @@ def catalog_for_window(library,start,end):
  if historical:
   return combined
  return current
+def load_library():
+ path=ROOT/'data/research/library.json'
+ raw=path.read_bytes()
+ library=json.loads(raw)
+ receipt_path=path.with_name('library-sync-receipt.json')
+ if not receipt_path.exists():return library
+ receipt=json.loads(receipt_path.read_text())
+ current=receipt.get('attachmentScan') or {}
+ previous=library.get('attachmentScan') or {}
+ observed=stamp(current.get('observedAt'))
+ previous_at=stamp(previous.get('observedAt'))
+ # A metadata-only sync can advance the scan while leaving the index blob intact.
+ if observed and (not previous_at or observed>previous_at) and receipt.get('sha256')==hashlib.sha256(raw).hexdigest():
+  scans=library.get('attachmentScans') or ([previous] if previous else [])
+  library['attachmentScan']=current
+  library['attachmentScans']=[*scans,current]
+ return library
+
 def build(date,cutoff=None):
  editorial_path=ROOT/'data/daily/onepage'/f'{date}.json'
  if not editorial_path.exists():editorial_path=ROOT/'data/daily/drafts'/f'{date}.json'
@@ -90,7 +108,7 @@ def build(date,cutoff=None):
    url=r.get('原文链接','');identity=re.sub(r'\s','',body)
    if identity in seen or url in seen:continue
    seen.update([identity,url]);groups['segments'].append({'title':title,'publishedAt':stamp(when).isoformat(),'sector':sector,'url':url})
- library=json.loads((ROOT/'data/research/library.json').read_text());seen_files=set()
+ library=load_library();seen_files=set()
  for r in library.get('records',[]):
   if not within(r.get('published'),start,end) or not allowed_attachment(r):continue
   key=r.get('fileId') or r.get('sha256') or filename_key(r['name'])

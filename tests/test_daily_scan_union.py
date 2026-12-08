@@ -1,16 +1,37 @@
-import sys,unittest,json,tempfile
+import sys,unittest,json,tempfile,hashlib
 from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build_daily_report import stamp
 from daily_attachment_coverage import attachment_catalog,validate_attachment_coverage
 from daily_scope import sector_for
-from build_daily_resource_list import allowed_attachment,catalog_for_window
+from build_daily_resource_list import allowed_attachment,catalog_for_window,load_library
 
 def scan(start,end):
  return {'windowStart':start,'windowEnd':end,'observedAt':end,'windowComplete':True,'boundaryReachedBeforeWindow':True,'topicPages':2}
 
 class ScanUnionTest(unittest.TestCase):
+ def test_metadata_only_receipt_advances_scan_for_matching_library(self):
+  old=scan('2026-12-04T00:00:00+08:00','2026-12-06T16:33:00+08:00')
+  latest=scan('2026-12-06T00:00:00+08:00','2026-12-08T16:30:00+08:00')
+  with tempfile.TemporaryDirectory() as folder:
+   root=Path(folder)
+   data=root/'data/research';data.mkdir(parents=True)
+   raw=json.dumps({'attachmentScan':old,'records':[]}).encode()
+   (data/'library.json').write_bytes(raw)
+   receipt=data/'library-sync-receipt.json'
+   with patch('build_daily_resource_list.ROOT',root):
+    receipt.write_text(json.dumps({'sha256':'unrelated-index','attachmentScan':latest}))
+    self.assertEqual(load_library()['attachmentScan'],old)
+    receipt.write_text(json.dumps({'sha256':hashlib.sha256(raw).hexdigest(),'attachmentScan':latest}))
+    updated=load_library()
+    self.assertEqual(updated['attachmentScan'],latest)
+    catalog=catalog_for_window(updated,stamp('2026-12-04T18:00:00+08:00'),stamp('2026-12-07T18:00:00+08:00'))
+    self.assertEqual(catalog['coverageStatus'],'complete')
+    today=catalog_for_window(updated,stamp('2026-12-07T18:00:00+08:00'),stamp('2026-12-08T18:00:00+08:00'))
+    self.assertTrue(today['publicationEligibility']['eligible'])
+    self.assertEqual(today['missingIntervals'],[{'start':'2026-12-08T16:30:00+08:00','end':'2026-12-08T18:00:00+08:00'}])
+
  def test_main_receipt_archive_restores_covered_window_only(self):
   older=scan('2026-11-24T00:00:00+08:00','2026-11-26T20:59:00+08:00')
   latest=scan('2026-12-04T00:00:00+08:00','2026-12-06T16:33:00+08:00')
