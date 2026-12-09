@@ -8,13 +8,13 @@
     "generatedAt": "2026-12-06T08:33:57.441Z",
     "sourceThrough": "2026-12-04T13:35:26.786+0800",
     "scan": {
-      "observedAt": "2026-12-08T08:30:52.928Z",
+      "observedAt": "2026-12-09T08:30:38.905Z",
       "sourceGroup": "88888142214212",
       "sourceName": "水木调研纪要-2.0",
       "topicsScanned": 30,
       "topicsInWindow": 0,
       "topicPages": 1,
-      "topicWindowFrom": "2026-12-06T00:00:00+08:00",
+      "topicWindowFrom": "2026-12-07T00:00:00+08:00",
       "topicWindowTo": null,
       "boundaryReachedBeforeWindow": true,
       "attachmentsObserved": 0,
@@ -37,9 +37,9 @@
         "sourceHash",
         "source"
       ],
-      "windowStart": "2026-12-06T00:00:00+08:00",
-      "windowEnd": "2026-12-08T08:30:52.928Z",
-      "windowEndDate": "2026-12-08",
+      "windowStart": "2026-12-07T00:00:00+08:00",
+      "windowEnd": "2026-12-09T08:30:38.905Z",
+      "windowEndDate": "2026-12-09",
       "windowComplete": true,
       "archiveHasMore": true
     },
@@ -123,9 +123,10 @@
     "publicationEligibility": {
       "policy": "scan-observed-after-16",
       "eligible": true,
-      "scanObservedAt": "2026-12-08T08:30:52.928Z",
+      "scanObservedAt": "2026-12-09T08:30:38.905Z",
       "coverageComplete": true
-    }
+    },
+    "usedHistoricalScan": true
   },
   "groups": {
     "segments": [],
@@ -135,7 +136,7 @@
   },
   "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
   "attachmentBackfill": {
-    "at": "2026-12-08T18:04:29+08:00",
+    "at": "2026-12-09T18:02:30+08:00",
     "originalCutoff": "2026-12-07T18:00:00+08:00",
     "indexGeneratedAt": "2026-12-06T08:33:57.441Z",
     "previousIndexGeneratedAt": "2026-12-06T08:33:57.441Z"
