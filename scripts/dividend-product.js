@@ -45,7 +45,27 @@ const disclosures={
   }
 };
 const headers=['公司','总市值（亿元）','股息率TTM','分红比例2023','2024','2025','2026年分红安排','年内回购或增持','PB MRQ','PB五年分位','近10日涨跌','2026E净利（亿元）','2027E净利（亿元）','2026E PE（倍）','2027E PE（倍）','2028E PE（倍）'];
-let snapshot,shown=[],version=0;
+const groupsSpec=[[0,1,'公司 / 代码'],[1,2,'总市值','亿／币种'],[2,3,'股息率','TTM'],[3,6,'现金分红比例',['2023','2024','2025']],[6,7,'2026 年分红安排'],[7,8,'年内回购','或增持'],[8,9,'PB','MRQ'],[9,10,'PB 分位','近五年'],[10,11,'股价涨跌','近10日'],[11,13,'预测归母净利（亿）',['2026E','2027E']],[13,16,'Wind 一致预测 PE（倍）',['2026E','2027E','2028E']]];
+let snapshot,shown=[],active=[],version=0;
+
+function configureColumns(){
+ const samples=snapshot.rows.map(cells);
+ active=headers.map((_,i)=>i).filter(i=>samples.filter(row=>row[i]==='—'||row[i]==='待核实').length*2<=samples.length);
+ const head=el('report').tHead;head.replaceChildren();
+ const top=head.insertRow(), bottom=head.insertRow();
+ const add=(row,title,span,down)=>{
+   const th=document.createElement('th');th.textContent=title;th.colSpan=span;th.rowSpan=down;
+   th.scope=span>1?'colgroup':'col';row.append(th);
+ };
+ for(const [a,b,title,sub] of groupsSpec){
+   const visible=active.filter(i=>i>=a&&i<b);
+   if(!visible.length)continue;
+   if(Array.isArray(sub)){
+     add(top,title,visible.length,1);
+     visible.forEach(i=>add(bottom,sub[i-a],1,1));
+   }else add(top,[title,sub].filter(Boolean).join(' '),1,2);
+ }
+}
 let directory=[];
 const disclosure = r => disclosures[r.code.split('.')[0]];
 function preparePool(){
@@ -91,9 +111,10 @@ el('companyQuery').oninput=listPool;el('poolIndustry').onchange=listPool;el('poo
 el('rangePool').onchange=el('industry').onchange=()=>{setSamples();draw();};
 function fmt(n,suffix=''){return Number.isFinite(n)?n.toFixed(2)+suffix:'—';}
 function cells(r){
- const d=disclosure(r), ratios=d?.ratios || [null,null,r.ratio25];
+ const d=disclosure(r), ratios=d?.ratios || [r.ratio23,r.ratio24,r.ratio25];
  const cap=Number.isFinite(r.cap)?fmt(r.cap)+' '+(r.market || 'CNY'):'—';
- return [r.name+' '+r.code,cap,fmt(r.yieldPct,'%'),...ratios.map(n=>fmt(n,'%')),d?.policy || r.distribution || '—',r.repurchase,fmt(r.pb),fmt(r.percentile,'%'),fmt(r.change,'%'),fmt(r.profit26),fmt(r.profit27),...(Array.isArray(r.pe)?r.pe:[r.pe,null,null]).map(n=>fmt(n))];
+ const profit=n=>Number.isFinite(n)?fmt(n)+(r.profitCurrency&&r.profitCurrency!=='CNY'?' '+r.profitCurrency:''):'—';
+ return [r.name+' '+r.code,cap,fmt(r.yieldPct,'%'),...ratios.map(n=>fmt(n,'%')),d?.policy || r.distribution || '—',r.repurchase || '—',fmt(r.pb),fmt(r.percentile,'%'),fmt(r.change,'%'),profit(r.profit26),profit(r.profit27),...(Array.isArray(r.pe)?r.pe:[r.pe,null,null]).map(n=>fmt(n))];
 }
 function sector(r){return r.sector || ({'002867':'珠宝零售','600729':'百货零售','605098':'教育服务'}[r.code] || '其他');}
 function link(box,title,url){const a=document.createElement('a');a.href=url;a.textContent=title;a.target='_blank';a.rel='noopener';box.append(a);}
@@ -103,12 +124,13 @@ function draw(){
  const body=el('report').tBodies[0];body.replaceChildren();el('sources').replaceChildren();
  for(const r of shown){
   const row=body.insertRow();
-  for(const [i,value] of cells(r).entries()){const td=row.insertCell();td.textContent=i===0?r.name:value;if(i===0){const code=document.createElement('small');code.textContent=r.code;td.append(code);}}
+  const values=cells(r);
+  for(const i of active){const value=values[i];const td=row.insertCell();td.textContent=i===0?r.name:value;if(i===6||i===7)td.className='div-text';if(i===0){const code=document.createElement('small');code.textContent=r.code;td.append(code);}}
   const box=document.createElement('p');box.textContent=r.name+'　';el('sources').append(box);
   if(/\.(SH|SZ)$/.test(r.code))link(box,'分红明细','https://data.eastmoney.com/yjfp/detail/'+r.code.split('.')[0]+'.html');
   (disclosure(r)?.refs || []).forEach((ref,i)=>link(box,['2023年','2024年','2025年','分红安排'][i],ref.startsWith('https:')?ref:'https://static.cninfo.com.cn/finalpage/'+ref+'.PDF'));
  }
- el('foot').textContent='来源：Wind、公司公告、东方财富数据中心　｜　行情 '+snapshot.date+'，预测取数 '+snapshot.retrieved+'。预测净利按机构预测 EPS × 总股本测算。';
+ el('foot').textContent='来源：Wind、公司公告、东方财富数据中心　｜　行情 '+snapshot.date+'，预测取数 '+snapshot.retrieved+'。蜜雪集团股息率按 Wind 港元特别股息与收盘价计算。';
  if(!shown.length){ready(true);for(const id of ['capture','csv','png'])el(id).disabled=true;el('status').textContent='该行业没有符合条件的公司。';return;}
  ready(true);el('status').textContent='';paint();
 }
@@ -119,12 +141,12 @@ async function load(){
  try{
   if(!el('dates').length){const dates=await json('index');el('dates').replaceChildren(...dates.map(d=>new Option(d,d)));}
   const next=await json(el('dates').value);if(token!==version)return;
-  snapshot=next;preparePool();draw();
+  snapshot=next;configureColumns();preparePool();draw();
  }catch{if(token===version){el('status').textContent='读取失败。';const retry=document.createElement('button');retry.textContent='重试';retry.onclick=load;el('status').append(retry);}}
 }
 function save(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='商社红利跟踪_'+snapshot.date+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 el('dates').onchange=load;el('sample').onchange=draw;
-el('csv').onclick=()=>{const lines=[['行情日期','预测取数日','行业',...headers],...shown.map(r=>[snapshot.date,snapshot.retrieved,sector(r),...cells(r)])];save(new Blob(['\ufeff'+lines.map(line=>line.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'csv');};
+el('csv').onclick=()=>{const lines=[['行情日期','预测取数日','行业',...active.map(i=>headers[i])],...shown.map(r=>{const values=cells(r);return [snapshot.date,snapshot.retrieved,sector(r),...active.map(i=>values[i])];})];save(new Blob(['\ufeff'+lines.map(line=>line.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'csv');};
 function capture(on){document.body.classList.toggle('div-capture',on);el('back').hidden=!on;}
 el('capture').onclick=()=>capture(true);el('back').onclick=()=>capture(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')capture(false);});
 
@@ -148,10 +170,11 @@ function paint() {
     if (!groups.has(name)) groups.set(name, []);
     groups.get(name).push(r);
   }
-  const W = 1694, pad = 42, blue = '#104f87', ink = '#173f60';
+  const pad = 42, blue = '#104f87', ink = '#173f60';
   const widths = [137,125,106,78,78,78,182,109,81,95,104,99,99,80,80,80];
   const edges = [pad];
-  for (const w of widths) edges.push(edges.at(-1) + w);
+  widths.forEach((w,i)=>edges.push(edges.at(-1)+(active.includes(i)?w:0)));
+  const W=edges.at(-1)+pad;
   const gridWidth = edges.at(-1) - pad;
   const tableTop = 351, rowsTop = tableTop + 75;
   const footTop = rowsTop + groups.size * 33 + shown.length * 64 + 17;
@@ -185,11 +208,11 @@ function paint() {
   label('行业内按股息率降序排列',W-pad,330,15,'#627b8e',false,'right');
   box(pad,tableTop,gridWidth,75,blue);
   const head=(start,end,txt,y,size=16)=>label(txt,(edges[start]+edges[end])/2,y,size,'#fff',true,'center');
-  const blocks=[[0,1,'公司 / 代码'],[1,2,'总市值','亿／币种'],[2,3,'股息率','TTM'],[3,6,'现金分红比例',['2023','2024','2025']],[6,7,'2026 年分红安排'],[7,8,'年内回购','或增持'],[8,9,'PB','MRQ'],[9,10,'PB 分位','近五年'],[10,11,'股价涨跌','近10日'],[11,13,'归母净利润测算（亿元）',['2026E','2027E']],[13,16,'Wind 一致预测 PE（倍）',['2026E','2027E','2028E']]];
-  for (const [a,b,title,sub] of blocks){
+  for (const [a,b,title,sub] of groupsSpec){
+    if(edges[a]===edges[b])continue;
     if(a) box(edges[a],tableTop,1,75,'#5881a5');
     head(a,b,title,tableTop+(sub?23:38));
-    if(Array.isArray(sub)){box(edges[a]+5,tableTop+39,edges[b]-edges[a]-10,1,'#5881a5');sub.forEach((t,i)=>head(a+i,a+i+1,t,tableTop+56,15));}
+    if(Array.isArray(sub)){box(edges[a]+5,tableTop+39,edges[b]-edges[a]-10,1,'#5881a5');sub.forEach((t,i)=>{if(active.includes(a+i))head(a+i,a+i+1,t,tableTop+56,15);});}
     else if(sub) head(a,b,sub,tableTop+53,15);
   }
   let y=rowsTop;
@@ -198,11 +221,11 @@ function paint() {
     y+=33;
     for(const r of rows){
       const values=cells(r);
-      box(edges[2],y,widths[2],64,'#fbf3dc');
+      box(edges[2],y,edges[3]-edges[2],64,'#fbf3dc');
       box(edges[13],y,edges[16]-edges[13],64,'#edf5fb');
       label(r.name,pad+10,y+22,19,ink,true);
       label(r.code,pad+10,y+45,14,'#647b8c');
-      for(let i=1;i<values.length;i++){
+      for(const i of active.slice(1)){
         const cx=(edges[i]+edges[i+1])/2;
         if(i===6 || i===7) { label(values[i],cx,y+32,i===6?15:16,values[i]==='待核实'?'#647b8c':ink,false,'center');continue; }
         const change=i===10;
