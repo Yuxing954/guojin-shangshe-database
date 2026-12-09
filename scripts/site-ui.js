@@ -6,7 +6,6 @@
     'boards.html':['tools','看板导航'],
     'tools.html':['tools','投研工具'],
     'database-qr.html':['tools','数据库二维码'],
-    'forecast-pe-product.html':['tools','商社三年预测 PE'],
     'dividend-product.html':['tools','红利资产股息率跟踪'],
     'retail-monthly-product.html':['tools','社零月度产品'],
     'cpi-monthly-product.html':['tools','CPI月度产品'],
