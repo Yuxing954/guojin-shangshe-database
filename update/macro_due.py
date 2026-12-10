@@ -178,7 +178,8 @@ def expected_period(spec: dict, day: date) -> str:
     """Latest data period expected to have been published by this Beijing date."""
     frequency = spec.get("frequency")
     if frequency == "monthly":
-        index = day.year * 12 + day.month - 2
+        lag_months = 2 if spec.get("id") == "us-trade-balance" else 1
+        index = day.year * 12 + day.month - 1 - lag_months
         year, month0 = divmod(index, 12)
         return f"{year}-{month0 + 1:02d}"
     if frequency == "quarterly":

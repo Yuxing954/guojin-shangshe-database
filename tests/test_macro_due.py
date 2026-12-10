@@ -11,6 +11,12 @@ spec.loader.exec_module(due)
 
 
 class DueWindowTests(unittest.TestCase):
+    def test_trade_balance_uses_bea_reference_month(self):
+        trade = {"id": "us-trade-balance", "frequency": "monthly"}
+        self.assertEqual(due.expected_period(trade, date(2026, 12, 9)), "2026-10")
+        self.assertEqual(due.expected_period(trade, date(2027, 1, 8)), "2026-11")
+        self.assertFalse(due.has_expected_period(trade, [{"period": "2026-09"}], date(2026, 12, 9)))
+
     def test_public_treasury_uses_official_lane_without_a_choice_request(self):
         registry={'series':[{'id':'us-treasury10','publisher':'美联储','frequency':'daily','adapter':'treasury-public'}]}
         day=date(2026,10,17);plan=due.build_plan(day,registry)
