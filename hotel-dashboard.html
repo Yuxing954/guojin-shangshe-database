@@ -25,7 +25,7 @@
 #hm-charts .site-value-label{fill:#304963!important}
 #hm-charts .site-zero{stroke:#7e8d9b;stroke-width:1.35}
 #view-monthly .hd-detail{padding:12px}#view-monthly .hd-kpis{margin:12px 0}
-</style><link rel="stylesheet" href="scripts/hotel-opening-charts.css?v=20261208months"><script defer src="scripts/hotel-opening-charts.js?v=20261208months"></script></head>
+</style><link rel="stylesheet" href="scripts/hotel-opening-charts.css?v=20261208months"><script defer src="scripts/hotel-opening-charts.js?v=20261208months"></script><script defer src="scripts/hotel-le-quarterly.js"></script></head>
 <body data-dashboard-density="compact" data-design="workspace" class="hotel-page site-page">
 <main class="hd-wrap industry-board">
   <header class="hd-header">
@@ -139,6 +139,15 @@
         <div class="hd-chart-controls"><span>供给：周度同比 · 投资：月度累计同比</span><div class="hd-range-controls"><label>范围 <select id="investment-window"><option value="12">最近12周</option><option value="13">近3个月</option><option value="26">近半年</option><option value="52">近1年</option><option value="156">近3年</option><option value="all">全部历史</option></select></label></div></div><p class="hd-chart-caption" id="investment-chart-caption">% · 酒店15间及以上 / 投资含住宿与餐饮、不含农户</p><div class="hd-chart board-chart" id="investment-chart"></div>
         <div class="hd-source-links"><a href="https://choicew2z.eastmoney.com/dataDisplay/macroEDB/#/index?macroids=EMM01013000" target="_blank" rel="noopener">来源：国家统计局 / Choice ↗</a><a href="data/hotel-investment-monthly.csv" download>下载投资数据</a><a href="https://github.com/yuxing954/guojin-shangshe-database/blob/main/docs/hotel-investment.md" target="_blank" rel="noopener">指标口径 ↗</a></div>
         <details class="hd-detail board-detail"><summary>月度历史数据</summary><div class="hd-table-scroll hd-investment-history" tabindex="0" aria-label="投资月度历史，可上下和左右滚动"><table class="hd-table board-table" id="investment-table"></table></div></details>
+      </div>
+      <div class="hd-card board-panel" id="le-construction">
+        <div class="hd-card-head board-panel-head"><h2>中国酒店在建客房 · LE</h2><span id="le-latest" aria-live="polite"></span></div>
+        <div class="hd-chart-controls"><label>指标 <select id="le-metric"><option value="rooms">在建客房（间）</option><option value="yoyPct">同比（%）</option></select></label>
+          <label>范围 <select id="le-range"><option value="12">最近12季</option><option value="all">全部历史</option></select></label></div>
+        <div class="hd-chart board-chart" id="le-chart"></div>
+        <div class="hd-source-links"><a id="le-source" hidden target="_blank" rel="noopener">LE 季报 ↗</a><button type="button" id="le-export" disabled>下载 CSV</button><a href="data-notes.html#hotel-le">数据说明</a></div>
+        <details class="hd-detail board-detail"><summary>季度明细与来源</summary><div class="hd-table-scroll hd-investment-history"><table class="hd-table board-table"><thead><tr><th>季度</th><th>在建客房（间）</th><th>同比</th><th>来源</th></tr></thead><tbody id="le-rows"></tbody></table></div></details>
+        <details class="hd-detail board-detail"><summary>早期补充披露</summary><div class="hd-table-scroll"><table class="hd-table board-table"><thead><tr><th>期间</th><th>在建客房（间）</th><th>口径</th><th>来源</th></tr></thead><tbody id="le-extra"></tbody></table></div></details>
       </div>
       <div class="hd-card board-panel" id="group-card"><div class="hd-card-head board-panel-head"><h2>集团经营与规模</h2><span id="group-period"></span></div><div class="hd-table-scroll" tabindex="0" aria-label="全国集团表，可左右滚动"><table class="hd-table board-table" id="group-table"></table></div>
         <div class="hd-detail board-detail"><h3>集团酒店走势</h3><label>指标 <select id="group-metric"><option value="room_count">房间数量</option><option value="hotel_count">酒店数量</option><option value="stay_adr">ADR</option></select></label> <div class="hd-range-controls"><label>范围 <select id="group-window"><option value="12">最近12周</option><option value="13">近3个月</option><option value="26">近半年</option><option value="52">近1年</option><option value="156">近3年</option><option value="all">全部历史</option></select></label></div><p class="hd-detail-caption" id="group-chart-caption"></p><div class="hd-chart board-chart" id="group-chart"></div></div>
