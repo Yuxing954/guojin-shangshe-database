@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const dir = 'data/products/dividend/';
 const input = require('../'+dir+'choice-input-20261209.json');
 const prior = require('../'+dir+'2026-12-08.json');
+const payoutAssumptions = require('../'+dir+'payout-assumptions-20261209.json');
 const date = '2026-12-09';
 const extras = [{name:'爱施德',code:'002416.SZ',sector:'数码分销'},{name:'周大生',code:'002867.SZ',sector:'黄金珠宝'}];
 const norm = s => s.replace(/^0+(?=\d+\.HK$)/,'');
@@ -40,20 +41,24 @@ const rows=Array.from(universe.values(),old=>{
  r.pe=[26,27,28].map(y=>r.cap>0&&r['profit'+y]>0&&market===r.profitCurrency?r.cap/r['profit'+y]:null);
  r.growth27=r.profit26>0&&Number.isFinite(r.profit27)?100*(r.profit27/r.profit26-1):null;
  r.growthNote=Number.isFinite(r.profit26)&&r.profit26<=0?'非正基数':'';
- const ratios=[r.ratio23,r.ratio24,r.ratio25].filter(Number.isFinite);
- if(['600754.SH','600258.SH'].includes(code)){r.payout26=70;r.basis='用户指定研究假设';}
- else if(ratios.length && ratios.every(x=>x>=0)){
- const ordered=ratios.slice().sort((a,b)=>a-b), mid=Math.floor(ordered.length/2);
- r.payout26=Math.round(ordered.length%2?ordered[mid]:(ordered[mid-1]+ordered[mid])/2);
- r.basis='2023–2025财年有效现金分红比例中位数取整（'+ratios.map(x=>x.toFixed(1)+'%').join('、')+'）；历史外推，未采用政策下限';
- }else{r.payout26=null;r.basis='历史比例不足或含负基数';}
- if(input.notices[name])r.notice=input.notices[name];
  r.inclusion=code==='600754.SH'?'手动纳入':yieldPct===null?'待核验':yieldPct>=3?'达标':'未达标';
- if(code==='1179.HK'){
-   r.inclusion='研究指定观察（非港股通）';
-   r.payout26=90;
-   r.basis='研究预测沿用2025财年约90%的现金分红水平；三年25亿美元回报计划涵盖股息及回购，2026年8月已宣派2.75亿美元现金股息，计划未规定年度现金分红率。';
-   r.notice={title:'2026年中期业绩及现金股息公告',url:'https://pdf.dfcfw.com/pdf/H2_AN202608171828055135_1.PDF'};
+ if(code==='1179.HK')r.inclusion='研究指定观察（非港股通）';
+ const assumption=payoutAssumptions[code];
+ if(['600754.SH','600258.SH'].includes(code)){
+   r.payout26=70;
+   r.basis='用户指定研究假设：2026E现金分红率70%。';
+ }else if(assumption){
+   const {unit,den,ann,lo,base,hi,note,sources}=assumption;
+   const profit=den??r.profit26;
+   if(!(profit>0&&ann>=0&&lo>=0&&lo<=base&&base<=hi))throw Error(code+' 分红测算输入无效');
+   const ratios=[lo,base,hi].map(amount=>Math.round(100*(ann+amount)/profit));
+   r.payout26=ratios[1];
+   r.basis=note+' 基准现金分红'+(ann+base).toFixed(2)+unit+' / Choice预测归母净利润'+profit.toFixed(2)+unit+'。';
+   r.payoutRange=ratios[0]+'%–'+ratios[2]+'%';
+   r.payoutSources=sources;
+ }else{
+   r.payout26=null;
+   r.basis='未纳入本期研究预测。';
  }
  return r;
 });

@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id);
 const headers=['公司','基准总市值（亿/原币）','股息率TTM','2023分红比例','2024分红比例','2025分红比例','市净率PB','近10日涨跌','2026E归母净利（亿）','2027E归母净利（亿）','2026E PE（倍）','2027E PE（倍）','2028E PE（倍）','2026E现金分红率（研究预测）','2028E归母净利（亿）','2027E归母净利同比'];
 const choice=()=>snapshot?.source==='Choice MCP';
-function columnGroups(){return [[0,1,'公司 / 代码'],[1,2,'基准总市值',snapshot.date.slice(5)+' · 亿'],[2,3,'股息率','TTM'],[3,6,'现金分红比例',['2023','2024','2025']],[6,7,'市净率','PB'],[7,8,'股价涨跌','近10日'],[8,10,choice()?'Choice 一致预测归母净利（亿）':'Wind 一致预测归母净利（亿）',['2026E','2027E']],[10,13,choice()?'Choice 预测 PE（倍）':'Choice 预测 PE（倍）',['2026E','2027E','2028E']],...(choice()?[[13,14,'分红率','2026E 研究'],[14,15,'归母净利','2028E · 亿'],[15,16,'利润增速','2027E']]:[])];}
+function columnGroups(){return [[0,1,'公司 / 代码'],[1,2,'基准总市值',snapshot.date.slice(5)+' · 亿'],[2,3,'股息率','TTM'],[3,6,'现金分红比例',['2023','2024','2025']],[6,7,'市净率','PB'],[7,8,'股价涨跌','近10日'],[8,10,choice()?'Choice 一致预测归母净利（亿）':'Wind 一致预测归母净利（亿）',['2026E','2027E']],[10,13,choice()?'Choice 预测 PE（倍）':'Choice 预测 PE（倍）',['2026E','2027E','2028E']],...(choice()?[[13,14,'分红率','2026E预测'],[14,15,'归母净利','2028E · 亿'],[15,16,'利润增速','2027E']]:[])];}
 let snapshot, universe=[], shown=[], active=[], version=0;
 const minYield=3;
 const byYield=(a,b)=>b.yieldPct-a.yieldPct||a.code.localeCompare(b.code);
@@ -94,7 +94,7 @@ function draw(){
  for(const r of shown){
   const row=body.insertRow();
   const values=cells(r);
-  for(const i of active){const value=values[i];const td=row.insertCell();td.textContent=i===0?r.name:value;if(i===2)td.className='div-yield';if(i===0){const code=document.createElement('small');code.textContent=r.code;td.append(code);}}
+  for(const i of active){const value=values[i];const td=row.insertCell();td.textContent=i===0?r.name:value;if(i===13)td.title=r.basis||'';if(i===2)td.className='div-yield';if(i===0){const code=document.createElement('small');code.textContent=r.code;td.append(code);}}
 
  }
  el('foot').textContent=choice()?'Choice MCP · 分红率预测为研究假设；缺失项见 CSV。':'来源：Choice MCP，Wind（预测归母净利润）。';
@@ -113,7 +113,7 @@ async function load(){
 }
 function save(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='商社红利跟踪_'+snapshot.date+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 el('dates').onchange=load;el('sample').onchange=draw;
-el('csv').onclick=()=>{const lines=[['基准行情日','股息率时间','PE取数日',choice()?'Choice盈利预测时点':'Wind盈利预测时点','行业',...active.map(i=>headers[i]),'分红预测依据','入选口径'],...shown.map(r=>{const values=cells(r);return [snapshot.date,r.yieldAsOf,choice()?snapshot.date:snapshot.retrieved,snapshot.date,sector(r),...active.map(i=>values[i]),[r.basis,r.notice?.title,r.notice?.url].filter(Boolean).join(' · '),r.inclusion||''];})];save(new Blob(['\ufeff'+lines.map(line=>line.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'csv');};
+el('csv').onclick=()=>{const lines=[['基准行情日','股息率时间','PE取数日',choice()?'Choice盈利预测时点':'Wind盈利预测时点','行业',...active.map(i=>headers[i]),'分红预测依据','分红率情景区间','预测参考公告','入选口径'],...shown.map(r=>{const values=cells(r);return [snapshot.date,r.yieldAsOf,choice()?snapshot.date:snapshot.retrieved,snapshot.date,sector(r),...active.map(i=>values[i]),r.basis||'',r.payoutRange||'',(r.payoutSources||[]).map(s=>s.title+' '+s.url).join(' | '),r.inclusion||''];})];save(new Blob(['\ufeff'+lines.map(line=>line.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'csv');};
 function capture(on){document.body.classList.toggle('div-capture',on);el('back').hidden=!on;}
 el('capture').onclick=()=>capture(true);el('back').onclick=()=>capture(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')capture(false);});
 
