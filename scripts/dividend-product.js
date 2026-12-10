@@ -1,7 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const headers=['公司','基准总市值（亿/原币）','当前总市值（亿/原币）','股息率TTM','2023分红比例','2024分红比例','2025分红比例','市净率PB','近10日涨跌','2026E归母净利（亿）','2027E归母净利（亿）','2026E PE（倍）','2027E PE（倍）','2028E PE（倍）'];
-function columnGroups(){return [[0,1,'公司 / 代码'],[1,2,'基准总市值',snapshot.date.slice(5)+' · 亿'],[2,3,'当前总市值',snapshot.currentCapDate?.slice(5)+' · 亿'],[3,4,'股息率','TTM'],[4,7,'现金分红比例',['2023','2024','2025']],[7,8,'市净率','PB'],[8,9,'股价涨跌','近10日'],[9,11,'Wind 一致预测归母净利（亿）',['2026E','2027E']],[11,14,'Choice 预测 PE（倍）',['2026E','2027E','2028E']]];}
+const headers=['公司','基准总市值（亿/原币）','股息率TTM','2023分红比例','2024分红比例','2025分红比例','市净率PB','近10日涨跌','2026E归母净利（亿）','2027E归母净利（亿）','2026E PE（倍）','2027E PE（倍）','2028E PE（倍）'];
+function columnGroups(){return [[0,1,'公司 / 代码'],[1,2,'基准总市值',snapshot.date.slice(5)+' · 亿'],[2,3,'股息率','TTM'],[3,6,'现金分红比例',['2023','2024','2025']],[6,7,'市净率','PB'],[7,8,'股价涨跌','近10日'],[8,10,'Wind 一致预测归母净利（亿）',['2026E','2027E']],[10,13,'Choice 预测 PE（倍）',['2026E','2027E','2028E']]];}
 let snapshot, universe=[], shown=[], active=[], version=0;
 const minYield=3;
 const byYield=(a,b)=>b.yieldPct-a.yieldPct||a.code.localeCompare(b.code);
@@ -81,22 +81,22 @@ el('industry').onchange=()=>{setSamples();draw();};
 function fmt(n,suffix=''){return Number.isFinite(n)?n.toFixed(2)+suffix:'—';}
 function cells(r){
  const amount=(n,currency)=>Number.isFinite(n)?fmt(n)+' '+currency:'—';
- return [r.name+' '+r.code,amount(r.cap,r.market),amount(r.currentCap,r.market),fmt(r.yieldPct,'%'),
+ return [r.name+' '+r.code,amount(r.cap,r.market),fmt(r.yieldPct,'%'),
   ...[r.ratio23,r.ratio24,r.ratio25].map(n=>fmt(n,'%')),fmt(r.pb),fmt(r.change,'%'),
   amount(r.profit26,r.profitCurrency),amount(r.profit27,r.profitCurrency),...r.pe.map(n=>fmt(n))];
 }
 function sector(r){return r.sector || ({'002867':'珠宝零售','600729':'百货零售','605098':'教育服务'}[r.code] || '其他');}
 function draw(){
  shown=universe.filter(r=>(!el('industry').value||sector(r)===el('industry').value)&&(!el('sample').value||r.code===el('sample').value));
- el('subtitle').textContent='当前总市值 '+snapshot.currentCapDate+' 收盘 · '+shown.length+' 家 · 股息率 TTM ≥ '+minYield+'%';
+ el('subtitle').textContent='基准日 '+snapshot.date+' · '+shown.length+' 家 · 股息率 TTM ≥ '+minYield+'%';
  const body=el('report').tBodies[0];body.replaceChildren();
  for(const r of shown){
   const row=body.insertRow();
   const values=cells(r);
-  for(const i of active){const value=values[i];const td=row.insertCell();td.textContent=i===0?r.name:value;if(i===3)td.className='div-yield';if(i===0){const code=document.createElement('small');code.textContent=r.code;td.append(code);}}
+  for(const i of active){const value=values[i];const td=row.insertCell();td.textContent=i===0?r.name:value;if(i===2)td.className='div-yield';if(i===0){const code=document.createElement('small');code.textContent=r.code;td.append(code);}}
 
  }
- el('foot').textContent='来源：Choice MCP，Wind（预测归母净利润）。当前总市值以 '+snapshot.currentCapDate+' 收盘为准。';
+ el('foot').textContent='来源：Choice MCP，Wind（预测归母净利润）。';
  if(!shown.length){ready(true);for(const id of ['capture','csv','png'])el(id).disabled=true;el('status').textContent='没有股息率 TTM ≥ '+minYield+'% 的公司。';return;}
  ready(true);el('status').textContent=shown.length+' 家公司 · 股息率 TTM ≥ '+minYield+'%';paint();
 }
@@ -112,7 +112,7 @@ async function load(){
 }
 function save(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='商社红利跟踪_'+snapshot.date+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 el('dates').onchange=load;el('sample').onchange=draw;
-el('csv').onclick=()=>{const lines=[['基准行情日','当前市值日','股息率时间','PE取数日','Wind盈利预测时点','行业',...active.map(i=>headers[i])],...shown.map(r=>{const values=cells(r);return [snapshot.date,snapshot.currentCapDate,r.yieldAsOf,snapshot.retrieved,snapshot.date,sector(r),...active.map(i=>values[i])];})];save(new Blob(['\ufeff'+lines.map(line=>line.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'csv');};
+el('csv').onclick=()=>{const lines=[['基准行情日','股息率时间','PE取数日','Wind盈利预测时点','行业',...active.map(i=>headers[i])],...shown.map(r=>{const values=cells(r);return [snapshot.date,r.yieldAsOf,snapshot.retrieved,snapshot.date,sector(r),...active.map(i=>values[i])];})];save(new Blob(['\ufeff'+lines.map(line=>line.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'csv');};
 function capture(on){document.body.classList.toggle('div-capture',on);el('back').hidden=!on;}
 el('capture').onclick=()=>capture(true);el('back').onclick=()=>capture(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')capture(false);});
 
@@ -137,7 +137,7 @@ function paint() {
     groups.get(name).push(r);
   }
   const pad = 42, blue = '#104f87', ink = '#173f60';
-  const widths = [137,137,137,110,80,80,80,85,106,132,132,80,80,80];
+  const widths = [137,137,110,80,80,80,85,106,132,132,80,80,80];
   const edges = [pad];
   widths.forEach((w,i)=>edges.push(edges.at(-1)+(active.includes(i)?w:0)));
   const W=edges.at(-1)+pad;
@@ -159,7 +159,7 @@ function paint() {
   box(0,78,W,119,blue);
   if (banner) ctx.drawImage(banner,0,78,W,119);
   label('红利资产股息率与三年估值跟踪',pad,124,45,'#fff',true);
-  label('A 股及港股通　·　股息率 TTM ≥ '+minYield+'%　·　'+shown.length+' 家　·　当前总市值 '+snapshot.currentCapDate+' 收盘',pad,169,21,'#edf4fa');
+  label('A 股及港股通　·　股息率 TTM ≥ '+minYield+'%　·　'+shown.length+' 家　·　基准日 '+snapshot.date,pad,169,21,'#edf4fa');
   label('本期要点',pad,228,23,blue,true);
   const yields=[...shown].sort(byYield), leader=yields[0];
   const payouts=shown.filter(r=>Number.isFinite(r.ratio25))
@@ -187,15 +187,15 @@ function paint() {
     y+=33;
     for(const r of rows){
       const values=cells(r);
-      box(edges[3],y,edges[4]-edges[3],64,'#fbf3dc');
-      box(edges[11],y,edges[14]-edges[11],64,'#edf5fb');
+      box(edges[2],y,edges[3]-edges[2],64,'#fbf3dc');
+      box(edges[10],y,edges[13]-edges[10],64,'#edf5fb');
       label(r.name,pad+10,y+22,19,ink,true);
       label(r.code,pad+10,y+45,14,'#647b8c');
       for(const i of active.slice(1)){
-        const change=i===8;
+        const change=i===7;
         const color=change && r.change>0?'#ac3b40':change && r.change<0?'#217460':ink;
         const val=change && r.change>0?'+'+values[i]:values[i];
-        label(val,edges[i+1]-10,y+32,i===3?23:17,color,i===3||change,'right');
+        label(val,edges[i+1]-10,y+32,i===2?23:17,color,i===2||change,'right');
       }
       y+=64;box(pad,y-1,gridWidth,1,'#d8e2ea');
     }
