@@ -25,7 +25,7 @@
 #hm-charts .site-value-label{fill:#304963!important}
 #hm-charts .site-zero{stroke:#7e8d9b;stroke-width:1.35}
 #view-monthly .hd-detail{padding:12px}#view-monthly .hd-kpis{margin:12px 0}
-</style><link rel="stylesheet" href="scripts/hotel-opening-charts.css?v=20261208months"><script defer src="scripts/hotel-opening-charts.js?v=20261208months"></script><script defer src="scripts/hotel-le-quarterly.js?v=20261211entry"></script></head>
+</style><link rel="stylesheet" href="scripts/hotel-opening-charts.css?v=20261208months"><script defer src="scripts/hotel-opening-charts.js?v=20261208months"></script><script defer src="scripts/hotel-le-quarterly.js?v=20261211supply"></script></head>
 <body data-dashboard-density="compact" data-design="workspace" class="hotel-page site-page">
 <main class="hd-wrap industry-board">
   <header class="hd-header">
@@ -120,7 +120,7 @@
 
     <section id="view-structure" class="hd-view" hidden>
       <div class="hd-card board-panel" id="supply-card" data-chart-change-default><div class="hd-card-head board-panel-head"><h2>酒店供给 · 15间及以上</h2><span id="supply-period"></span></div><div class="hd-supply-stats hd-supply-four" id="supply-stats"></div>
-        <div class="hd-chart-controls"><label>指标 <select id="supply-metric"><option value="room_count">房间数量</option><option value="hotel_count">酒店数量</option><option value="chain_room_count">连锁房量</option></select></label><div class="hd-range-controls"><label>范围 <select id="supply-window"><option value="12">最近12周</option><option value="13">近3个月</option><option value="26">近半年</option><option value="52">近1年</option><option value="156">近3年</option><option value="all">全部历史</option></select></label></div></div><p class="hd-chart-caption" id="supply-chart-caption"></p><div class="hd-source-links"><button type="button" id="le-jump">查看 LE 在建客房</button></div><div class="hd-chart board-chart" id="supply-chart"></div>
+        <div class="hd-chart-controls"><label>指标 <select id="supply-metric"><option value="room_count">房间数量</option><option value="hotel_count">酒店数量</option><option value="chain_room_count">连锁房量</option></select></label><div class="hd-range-controls"><label>范围 <select id="supply-window"><option value="12">最近12周</option><option value="13">近3个月</option><option value="26">近半年</option><option value="52">近1年</option><option value="156">近3年</option><option value="all">全部历史</option></select></label></div></div><p class="hd-chart-caption" id="supply-chart-caption"></p><div class="hd-chart board-chart" id="supply-chart"></div>
         
       </div>
       <div class="hd-supply-breakdowns">
@@ -140,7 +140,7 @@
         <div class="hd-source-links"><a href="https://choicew2z.eastmoney.com/dataDisplay/macroEDB/#/index?macroids=EMM01013000" target="_blank" rel="noopener">来源：国家统计局 / Choice ↗</a><a href="data/hotel-investment-monthly.csv" download>下载投资数据</a><a href="https://github.com/yuxing954/guojin-shangshe-database/blob/main/docs/hotel-investment.md" target="_blank" rel="noopener">指标口径 ↗</a></div>
         <details class="hd-detail board-detail"><summary>月度历史数据</summary><div class="hd-table-scroll hd-investment-history" tabindex="0" aria-label="投资月度历史，可上下和左右滚动"><table class="hd-table board-table" id="investment-table"></table></div></details>
       </div>
-      <div class="hd-card board-panel" id="le-construction" tabindex="-1">
+      <div class="hd-card board-panel" id="le-construction">
         <div class="hd-card-head board-panel-head"><h2>中国酒店在建客房 · LE</h2><span id="le-latest" aria-live="polite"></span></div>
         <div class="hd-chart-controls"><label>指标 <select id="le-metric"><option value="combo">在建客房数与同比增速</option><option value="rooms">在建客房（间）</option><option value="yoyPct">同比增速（%）</option></select></label>
           <label>范围 <select id="le-range"><option value="12">最近12季</option><option value="all">全部历史</option></select></label></div>
