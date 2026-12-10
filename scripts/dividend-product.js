@@ -159,8 +159,11 @@ function paint() {
   label('国金商社研究',W-pad,40,21,blue,true,'right');
   box(0,78,W,119,blue);
   if (banner) ctx.drawImage(banner,0,78,W,119);
-  label('红利资产股息率、分红与三年估值跟踪',pad,124,45,'#fff',true);
-  label((shown.some(r=>r.code==='1179.HK')?'A 股、港股通及指定观察':'A 股及港股通')+'　·　'+shown.length+' 家　·　基准日 '+snapshot.date,pad,169,21,'#edf4fa');
+  const [,month,day]=snapshot.date.split('-').map(Number);
+  const title='零售&社服板块高股息公司梳理（'+month+'.'+day+'）';
+  document.title=title;document.querySelector('main h1').textContent=title;document.querySelector('#ledger h2').textContent=title;
+  label(title,pad,124,45,'#fff',true);
+  label('A 股及港股'+'　·　'+shown.length+' 家　·　基准日 '+snapshot.date,pad,169,21,'#edf4fa');
   label('分行业跟踪',pad,228,23,blue,true);
   label('行业按入选 A 股家数降序 · 行业内按股息率降序',W-pad,228,15,'#627b8e',false,'right');
   box(pad,tableTop,gridWidth,75,blue);
