@@ -25,7 +25,7 @@
 #hm-charts .site-value-label{fill:#304963!important}
 #hm-charts .site-zero{stroke:#7e8d9b;stroke-width:1.35}
 #view-monthly .hd-detail{padding:12px}#view-monthly .hd-kpis{margin:12px 0}
-</style><link rel="stylesheet" href="scripts/hotel-opening-charts.css?v=20261208months"><script defer src="scripts/hotel-opening-charts.js?v=20261208months"></script><script defer src="scripts/hotel-le-quarterly.js"></script></head>
+</style><link rel="stylesheet" href="scripts/hotel-opening-charts.css?v=20261208months"><script defer src="scripts/hotel-opening-charts.js?v=20261208months"></script><script defer src="scripts/hotel-le-quarterly.js?v=20261210combo"></script></head>
 <body data-dashboard-density="compact" data-design="workspace" class="hotel-page site-page">
 <main class="hd-wrap industry-board">
   <header class="hd-header">
@@ -142,7 +142,7 @@
       </div>
       <div class="hd-card board-panel" id="le-construction">
         <div class="hd-card-head board-panel-head"><h2>中国酒店在建客房 · LE</h2><span id="le-latest" aria-live="polite"></span></div>
-        <div class="hd-chart-controls"><label>指标 <select id="le-metric"><option value="rooms">在建客房（间）</option><option value="yoyPct">同比（%）</option></select></label>
+        <div class="hd-chart-controls"><label>指标 <select id="le-metric"><option value="combo">在建客房数与同比增速</option><option value="rooms">在建客房（间）</option><option value="yoyPct">同比增速（%）</option></select></label>
           <label>范围 <select id="le-range"><option value="12">最近12季</option><option value="all">全部历史</option></select></label></div>
         <div class="hd-chart board-chart" id="le-chart"></div>
         <div class="hd-source-links"><a id="le-source" hidden target="_blank" rel="noopener">LE 季报 ↗</a><button type="button" id="le-export" disabled>下载 CSV</button><a href="data-notes.html#hotel-le">数据说明</a></div>
