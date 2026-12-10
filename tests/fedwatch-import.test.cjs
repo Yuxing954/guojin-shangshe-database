@@ -11,3 +11,15 @@ test('recovery appends evidence and snapshots, preserving previous history and u
 test('same full values and ready status do not rewrite or append acquisition-only snapshots',()=>{const ready=I.merge(prior(),receipt,raw,now).data;const out=I.merge(ready,{...receipt,retrievedAt:new Date(now).toISOString()},raw,now);assert.equal(out.noChange,true);assert.equal(out.data,ready);assert.deepEqual(out.changedFiles,[]);});
 test('failed import leaves existing bytes unchanged',()=>{const root=fs.mkdtempSync(path.join(os.tmpdir(),'fedwatch-test-'));try{const dir=path.join(root,'data/gold-jewelry');fs.mkdirSync(dir,{recursive:true});const target=path.join(dir,'macro.json'),bad=path.join(root,'bad.json');fs.writeFileSync(target,JSON.stringify(D));fs.writeFileSync(bad,JSON.stringify({...receipt,provider:'unreviewed'}));const before=fs.readFileSync(target);assert.throws(()=>I.run(root,bad));assert.deepEqual(fs.readFileSync(target),before);}finally{fs.rmSync(root,{recursive:true,force:true});}});
 
+
+test('compares meeting dates with the FOMC local calendar including the meeting day',()=>{
+  const r=structuredClone(receipt);
+  r.retrievedAt='2026-10-22T03:00:00Z'; // October 21 in New York.
+  const first=r.tables[1].rows[2];
+  for(const date of ['2026/10/21','2026/10/22']){
+    first[0]=date;
+    assert.doesNotThrow(()=>I.parse(r,Date.parse(r.retrievedAt)));
+  }
+  first[0]='2026/10/20';
+  assert.throws(()=>I.parse(r,Date.parse(r.retrievedAt)),/meeting_date/);
+});

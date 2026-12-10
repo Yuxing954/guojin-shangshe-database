@@ -13,10 +13,11 @@ function parse(receipt,now=Date.now()){
  if(futures.length!==3||futures[0].join('')!=='FED FUND FUTURES'||futures[1].length!==futures[2].length||!futures[1].length)reject('futures_shape');
  if(!Array.isArray(prob)||prob.length<3||prob[0].filter(Boolean).join('')!==TITLE||prob[1][0]!=='MEETING DATE')reject('probabilities_shape');
  const columns=prob[1].slice(1).map(label=>{const m=/^(\d+)-(\d+)$/.exec(label);if(!m)reject('rate_range');return {lower:Number(m[1])/100,upper:Number(m[2])/100,labelBps:label};});
+ const meetingCalendarDay=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(time);
  const rows=prob.slice(2).map(row=>{
   if(row.length!==columns.length+1)reject('missing_cells');
   const m=/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(row[0]);if(!m)reject('meeting_date');
-  const date=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');if(new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date||date<=receipt.retrievedAt.slice(0,10))reject('meeting_date');
+  const date=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');if(new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date||date<meetingCalendarDay)reject('meeting_date');
   return {meetingDate:date,probabilities:row.slice(1).map(p=>{if(p==='')return null;if(!/^\d+(?:\.\d+)?%$/.test(p))reject('probability_format');return Number(p.slice(0,-1));})};
  });
  const prices=futures[1].map((contract,i)=>{const m=/^ZQ([FGHJKMNQUVXZ])(\d{1,2})$/.exec(contract),rawPrice=futures[2][i];if(!m||!/^\d+(?:\.\d+)?$/.test(rawPrice))reject('future_format');const digits=m[2],current=Number(receipt.retrievedAt.slice(0,4));let year=digits.length===2?2000+Number(digits):Math.floor(current/10)*10+Number(digits);if(digits.length===1&&year<current)year+=10;return {contract,contractMonth:year+'-'+({F:'01',G:'02',H:'03',J:'04',K:'05',M:'06',N:'07',Q:'08',U:'09',V:'10',X:'11',Z:'12'}[m[1]]),price:Number(rawPrice),rawPrice};});
