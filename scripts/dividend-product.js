@@ -108,7 +108,7 @@ async function load(){
  try{
   if(!el('dates').length){const dates=await json('index');el('dates').replaceChildren(...dates.map(d=>new Option(d,d)));}
   const next=await json(el('dates').value);if(token!==version)return;
-  snapshot=next;el('windRefs').hidden=!choice();el('legacyRefs').hidden=choice();el('pending').textContent=choice()?'股息率待核：'+next.rows.filter(r=>r.inclusion==='待核验').map(r=>r.name).join('、'):'';universe=rankUniverse(snapshot.rows.filter(row=>isAshare(row)||row.southbound?.sh||row.southbound?.sz));configureColumns();preparePool();draw();
+  snapshot=next;el('windRefs').hidden=!choice();el('legacyRefs').hidden=choice();el('pending').textContent=choice()?'股息率待核：'+next.rows.filter(r=>r.inclusion==='待核验').map(r=>r.name).join('、'):'';universe=rankUniverse(snapshot.rows.filter(row=>isAshare(row)||row.inclusion==='研究指定观察（非港股通）'||row.southbound?.sh||row.southbound?.sz));configureColumns();preparePool();draw();
  }catch{if(token===version){el('status').textContent='读取失败。';const retry=document.createElement('button');retry.textContent='重试';retry.onclick=load;el('status').append(retry);}}
 }
 function save(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='商社红利跟踪_'+snapshot.date+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
@@ -160,7 +160,7 @@ function paint() {
   box(0,78,W,119,blue);
   if (banner) ctx.drawImage(banner,0,78,W,119);
   label('红利资产股息率、分红与三年估值跟踪',pad,124,45,'#fff',true);
-  label('A 股及港股通　·　'+shown.length+' 家　·　基准日 '+snapshot.date,pad,169,21,'#edf4fa');
+  label((shown.some(r=>r.code==='1179.HK')?'A 股、港股通及指定观察':'A 股及港股通')+'　·　'+shown.length+' 家　·　基准日 '+snapshot.date,pad,169,21,'#edf4fa');
   label('本期要点',pad,228,23,blue,true);
   const yields=shown.filter(r=>Number.isFinite(r.yieldPct)).sort(byYield), leader=yields[0];
   const payouts=shown.filter(r=>Number.isFinite(r.ratio25))
