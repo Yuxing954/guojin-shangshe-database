@@ -30,6 +30,7 @@ input.hm[0].columns.push(hzCode);
 for(const row of input.hm[0].items)row.push(hz.hm.items.find(item=>item[0]===row[0])[1]);
 extras.push({name:'华住集团-S',code:'1179.HK',sector:'旅游酒店'});
 const universe=new Map([...prior.rows,...extras].map(r=>[r.code,r]));
+universe.delete('300729.SZ');
 const rows=Array.from(universe.values(),old=>{
  const {code,name,sector}=old,hk=code.endsWith('.HK'),m=hk?'hm':'amarket',market=hk?'HKD':'CNY';
  const hkData=code==='1179.HK'?hz.row:hk?require('../'+dir+'choice-hk-20261209.json').rows.find(x=>norm(x.EM_CODE)===norm(code)):null;
@@ -65,10 +66,12 @@ const rows=Array.from(universe.values(),old=>{
  }
  r.yield26=Number.isFinite(payoutFraction)&&r.profit26>0&&r.cap>0&&r.market===r.profitCurrency
    ? 100*payoutFraction*r.profit26/r.cap : null;
- r.payout27=r.payout26;
- r.basis27=r.payout27===null?'': '用户指定研究假设：2027E现金分红比例沿用2026E，股息率按未取整分红比例和2027E归母净利润测算。';
- r.yield27=Number.isFinite(payoutFraction)&&r.profit27>0&&r.cap>0&&r.market===r.profitCurrency
-   ? 100*payoutFraction*r.profit27/r.cap : null;
+ const plan27=assumption?.forecast27;
+ const fraction27=plan27?.method==='ratio'?plan27.value:payoutFraction;
+ r.payout27=Number.isFinite(fraction27)?Math.round(100*fraction27):null;
+ r.basis27=plan27?.method==='ratio'?plan27.note:r.payout27===null?'': '用户指定研究假设：2027E现金分红比例沿用2026E，股息率按未取整分红比例和2027E归母净利润测算。';
+ r.yield27=Number.isFinite(fraction27)&&r.profit27>0&&r.cap>0&&r.market===r.profitCurrency
+   ? 100*fraction27*r.profit27/r.cap : null;
  return r;
 });
 const output={date,retrieved:'2026-12-10',source:'Choice MCP',receipt:'choice-input-20261209.json',rows};
