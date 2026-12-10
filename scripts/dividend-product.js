@@ -143,7 +143,7 @@ function paint() {
   widths.forEach((w,i)=>edges.push(edges.at(-1)+(active.includes(i)?w:0)));
   const W=edges.at(-1)+pad;
   const gridWidth = edges.at(-1) - pad;
-  const tableTop = 351, rowsTop = tableTop + 75;
+  const tableTop = 249, rowsTop = tableTop + 75;
   const footTop = rowsTop + groups.size * 33 + shown.length * 64 + 17;
   const H = footTop + 95;
   canvas.width = W * 2; canvas.height = H * 2;
@@ -161,18 +161,8 @@ function paint() {
   if (banner) ctx.drawImage(banner,0,78,W,119);
   label('红利资产股息率、分红与三年估值跟踪',pad,124,45,'#fff',true);
   label((shown.some(r=>r.code==='1179.HK')?'A 股、港股通及指定观察':'A 股及港股通')+'　·　'+shown.length+' 家　·　基准日 '+snapshot.date,pad,169,21,'#edf4fa');
-  label('本期要点',pad,228,23,blue,true);
-  const yields=shown.filter(r=>Number.isFinite(r.yieldPct)).sort(byYield), leader=yields[0];
-  const payouts=shown.filter(r=>Number.isFinite(r.ratio25))
-    .sort((a,b)=>b.ratio25-a.ratio25);
-  const observations=[
-    leader ? (yields.length===1?leader.name+'股息率为 '+fmt(leader.yieldPct,'%')+'。':
-      '样本股息率为 '+fmt(yields.at(-1).yieldPct,'%')+' 至 '+fmt(leader.yieldPct,'%')+'，'+leader.name+'最高。') : '本期缺少可比股息率。',
-    choice()?'锦江酒店、首旅酒店 2026E 现金分红率研究假设均为 70%。':shown.length>1 ? '本期共覆盖 '+groups.size+' 个行业，'+Array.from(groups).sort((a,b)=>b[1].length-a[1].length)[0][0]+'入选 '+Math.max(...Array.from(groups.values(),rows=>rows.length))+' 家。' : payouts.length ? payouts[0].name+' 2025 年现金分红比例为 '+fmt(payouts[0].ratio25,'%')+(payouts.length>1?'，居已核实该指标的样本首位。':'。'):'本期缺少年度分红比例。'
-  ];
-  observations.forEach((v,i)=>{label(String(i+1).padStart(2,'0'),pad,262+i*28,16,'#738694',true);label(v,pad+38,262+i*28,19);});
-  label('分行业跟踪',pad,330,23,blue,true);
-  label('行业按入选 A 股家数降序 · 行业内按股息率降序',W-pad,330,15,'#627b8e',false,'right');
+  label('分行业跟踪',pad,228,23,blue,true);
+  label('行业按入选 A 股家数降序 · 行业内按股息率降序',W-pad,228,15,'#627b8e',false,'right');
   box(pad,tableTop,gridWidth,75,blue);
   const head=(start,end,txt,y,size=16)=>label(txt,(edges[start]+edges[end])/2,y,size,'#fff',true,'center');
   for (const [a,b,title,sub] of columnGroups()){
