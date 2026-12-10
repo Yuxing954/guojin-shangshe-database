@@ -41,8 +41,8 @@
         period: row.quarter, x: index(row.quarter), value: row.rooms, change: row.yoyPct
       }));
       SiteCharts.drawPaired(el('le-chart'), points, {
-        mode: metric.value === 'rooms' ? 'value' : 'change', name:'在建客房',
-        unit:'间', changeUnit:'%', changeLabel:'同比', gap:1.1, precision:0, changePrecision:1
+        mode: { combo: 'combo', rooms: 'value', yoyPct: 'change' }[metric.value], name:'在建客房',
+        unit:'间', changeUnit:'%', changeLabel:'同比增速', gap:1.1, precision:0, changePrecision:1
       });
     }
     metric.addEventListener('change', render);
