@@ -3,6 +3,19 @@
   const el = id => document.getElementById(id);
   const card = el('le-construction');
   if (!card) return;
+  const focusCard = () => card.focus();
+  el('le-jump').addEventListener('click', focusCard);
+  if (new URLSearchParams(location.search).get('section') === 'le') {
+    const supply = card.closest('.hd-view');
+    if (supply.hidden) {
+      const ready = new MutationObserver(() => {
+        if (supply.hidden) return;
+        ready.disconnect();
+        requestAnimationFrame(focusCard);
+      });
+      ready.observe(supply, { attributes: true, attributeFilter: ['hidden'] });
+    } else requestAnimationFrame(focusCard);
+  }
   const metric = el('le-metric');
   const range = el('le-range');
   const format = number => number.toLocaleString('zh-CN');
