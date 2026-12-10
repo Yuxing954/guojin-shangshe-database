@@ -43,8 +43,10 @@ const rows=Array.from(universe.values(),old=>{
  r.growthNote=Number.isFinite(r.profit26)&&r.profit26<=0?'非正基数':'';
  r.inclusion=code==='600754.SH'?'手动纳入':yieldPct===null?'待核验':yieldPct>=3?'达标':'未达标';
  if(code==='1179.HK')r.inclusion='研究指定观察（非港股通）';
+ let payoutFraction=null;
  const assumption=payoutAssumptions[code];
  if(['600754.SH','600258.SH'].includes(code)){
+   payoutFraction=0.70;
    r.payout26=70;
    r.basis='用户指定研究假设：2026E现金分红率70%。';
  }else if(assumption){
@@ -52,6 +54,7 @@ const rows=Array.from(universe.values(),old=>{
    const profit=den??r.profit26;
    if(!(profit>0&&ann>=0&&lo>=0&&lo<=base&&base<=hi))throw Error(code+' 分红测算输入无效');
    const ratios=[lo,base,hi].map(amount=>Math.round(100*(ann+amount)/profit));
+   payoutFraction=(ann+base)/profit;
    r.payout26=ratios[1];
    r.basis=note+' 基准现金分红'+(ann+base).toFixed(2)+unit+' / Choice预测归母净利润'+profit.toFixed(2)+unit+'。';
    r.payoutRange=ratios[0]+'%–'+ratios[2]+'%';
@@ -60,6 +63,8 @@ const rows=Array.from(universe.values(),old=>{
    r.payout26=null;
    r.basis='未纳入本期研究预测。';
  }
+ r.yield26=Number.isFinite(payoutFraction)&&r.profit26>0&&r.cap>0&&r.market===r.profitCurrency
+   ? 100*payoutFraction*r.profit26/r.cap : null;
  return r;
 });
 const output={date,retrieved:'2026-12-10',source:'Choice MCP',receipt:'choice-input-20261209.json',rows};
