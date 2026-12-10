@@ -1,6 +1,6 @@
 
-async function selectOnly(page,id){const selected=await page.locator('[data-company][aria-pressed=true]').evaluateAll(es=>es.map(e=>e.dataset.company));if(!selected.includes(id))await page.click('[data-company='+id+']');for(const other of selected)if(other!==id)await page.click('[data-company='+other+']');await page.waitForFunction(id=>document.body.dataset.view==='company'&&document.querySelectorAll('[data-company][aria-pressed=true]').length===1&&document.querySelector('[data-company][aria-pressed=true]').dataset.company===id,id);}
-async function openAll(page){const u=new URL(page.url()),domestic=u.pathname.includes('company-database');u.searchParams.set('peers',domestic?'jinjiang,btg,hworld,atour':'marriott,hyatt,ihg,hilton');await page.goto(u.href);}
+async function selectOnly(page,id){if(!await page.locator('#company-picker').evaluate(e=>e.open))await page.locator('#company-picker>summary').click();const selected=await page.locator('[data-company][aria-pressed=true]').evaluateAll(es=>es.map(e=>e.dataset.company));if(!selected.includes(id))await page.click('[data-company='+id+']');for(const other of selected)if(other!==id)await page.click('[data-company='+other+']');await page.waitForFunction(id=>document.body.dataset.view==='company'&&document.querySelectorAll('[data-company][aria-pressed=true]').length===1&&document.querySelector('[data-company][aria-pressed=true]').dataset.company===id,id);}
+async function openAll(page){const u=new URL(page.url()),domestic=u.pathname.includes('company-database');u.searchParams.set('tab','operating');u.searchParams.set('peers',domestic?'jinjiang,btg,hworld,atour':'marriott,hyatt,ihg,hilton');await page.goto(u.href);}
 'use strict';
 const {openAnnotation,setChartLabel}=require('./chart-menu-helpers.cjs');
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),M=require('../scripts/domestic-hotels-model.js'),D=require('../scripts/site-data.js');
@@ -16,7 +16,7 @@ async function csv(page,selector){const event=page.waitForEvent('download');if(!
   // Hold the first data response to verify actions never flash above company cards.
   let releaseData;const dataGate=new Promise(resolve=>releaseData=resolve);
   await p.route('**/data/companies/domestic-hotels.json*',async route=>{await dataGate;await route.continue();});
-  await p.goto(base+'/company-database.html',{waitUntil:'domcontentloaded'});
+  await p.goto(base+'/company-database.html?tab=operating',{waitUntil:'domcontentloaded'});
   assert.equal(await p.locator('.oh-section-actions:visible').count(),0);
   assert.equal(await p.locator('#main > .oh-section-actions').count(),0);
   releaseData();await ready();await p.unroute('**/data/companies/domestic-hotels.json*');
@@ -47,7 +47,7 @@ async function csv(page,selector){const event=page.waitForEvent('download');if(!
   await p.selectOption('#oh-range','8');assert.equal((await p.evaluate(()=>domPlotData['dh-chart-0'])).rows.length,8);await more();await p.selectOption('#oh-period','2025Q4');assert.equal((await p.evaluate(()=>domPlotData['dh-chart-0'])).rows.at(-1).period,'25Q4');await p.selectOption('#oh-from','2020Q1');assert.equal(await p.locator('#oh-range').inputValue(),'custom');assert.equal((await p.evaluate(()=>domPlotData['dh-chart-0'])).rows.length,24);
   await p.click('#dh-reset');assert.equal(await p.locator('#oh-range').inputValue(),'12');assert.equal(await p.locator('#oh-kind').inputValue(),'全部');assert.equal(await p.locator('#oh-toolbar select:visible').count(),5);
   // Old URLs and workspace bookmarks migrate once; new explicit selections persist.
-  await p.goto(base+'/company-database.html?company=atour&kind='+encodeURIComponent('同店')+'&frequency='+encodeURIComponent('累计')+'&display=value&sampleView=2');await ready();
+  await p.goto(base+'/company-database.html?tab=operating&company=atour&kind='+encodeURIComponent('同店')+'&frequency='+encodeURIComponent('累计')+'&display=value&sampleView=2');await ready();
   assert.equal(await p.locator('#oh-kind').inputValue(),'全部');assert.equal(await p.locator('#oh-frequency').inputValue(),'单季度');assert.equal(await p.locator('#oh-display').inputValue(),'change');assert.equal(new URL(p.url()).searchParams.get('sampleView'),'3');
   await p.selectOption('#oh-kind','同店');await p.selectOption('#oh-frequency','累计');await p.selectOption('#oh-display','value');await p.reload();await ready();assert.equal(await p.locator('#oh-kind').inputValue(),'同店');assert.equal(await p.locator('#oh-frequency').inputValue(),'累计');assert.equal(await p.locator('#oh-display').inputValue(),'value');
   // Company switch preserves sample/period; defaults only company-specific dimensions.
@@ -67,13 +67,14 @@ async function csv(page,selector){const event=page.waitForEvent('download');if(!
   await p.click('[data-tab=operating]');await p.click('#dh-reset');await openAll(p);await ready();assert(p.url().includes('company-database.html'));assert.equal(await p.locator('#oh-kind').inputValue(),'全部');await p.selectOption('#oh-kind','同店');assert((await p.locator('#oh-content').innerText()).includes('仅累计披露'));assert.equal((await p.evaluate(()=>domPlotData['dh-chart-0'])).rows.at(-1).values[0].value,null);
   await p.locator('#dh-chart-0 svg').focus();await p.keyboard.press('End');const peers=await p.locator('.site-chart-tooltip:not([hidden])').innerText();for(const c of manifest.companies)assert(peers.includes(c.name));await p.keyboard.press('Escape');
   for(const width of [1440,1024,768,390,320]){
-   await p.setViewportSize({width,height:900});await p.goto(base+'/company-database.html?company=atour');await ready();await setChartLabel(p.locator('#dh-chart-0').locator('..').locator('[data-chart-labels]'),true);
+   await p.setViewportSize({width,height:900});await p.goto(base+'/company-database.html?tab=operating&company=atour');await ready();await setChartLabel(p.locator('#dh-chart-0').locator('..').locator('[data-chart-labels]'),true);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+width);
    assert(await p.locator('.oh-plot:visible').evaluateAll(hs=>hs.every(h=>h.scrollWidth<=h.clientWidth+1&&h.querySelector('svg').getBoundingClientRect().width<=h.clientWidth+1)),'chart overflow '+width);
    assert.equal(await p.locator('.oh-plot .site-chart-scroll').count(),0);
    await more();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'filter overflow '+width);
   }
-  const failed=await context.newPage();await failed.route('**/data/companies/domestic-hotels/jinjiang.json*',r=>r.fulfill({status:503,body:'unavailable'}));await failed.goto(base+'/company-database.html?company=jinjiang');await failed.locator('#oh-retry:not([hidden])').waitFor();await failed.unroute('**/data/companies/domestic-hotels/jinjiang.json*');await failed.click('#oh-retry');await failed.locator('#dh-chart-0 svg').waitFor({state:'attached'});
+  const failed=await context.newPage();await failed.route('**/data/companies/domestic-hotels/jinjiang.json*',r=>r.fulfill({status:503,body:'unavailable'}));await failed.goto(base+'/company-database.html?tab=operating&company=jinjiang');await failed.locator('#oh-retry:not([hidden])').waitFor();await failed.unroute('**/data/companies/domestic-hotels/jinjiang.json*');await failed.click('#oh-retry');await failed.locator('#dh-chart-0 svg').waitFor({state:'attached'});
   assert.deepEqual(errors,[]);console.log('PASS: all hotels / single-quarter / YoY default, visible direct-operated control, versioned links, deterministic company and cohort transitions, true missing periods and FX gaps, source/CSV7427, persistent detail filters, charts and labels, mobile widths, retry.');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
+

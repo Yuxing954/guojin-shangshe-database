@@ -741,6 +741,41 @@
       "aggregation": "stock"
     },
     {
+      "id": "rental_cost",
+      "name": "租金成本",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "personnel_cost",
+      "name": "人工成本",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "preopening_expense",
+      "name": "开业前费用",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "interest_expense",
+      "name": "利息费用",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "interest_income",
+      "name": "利息收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
       "id": "retail_gross_margin",
       "name": "零售毛利率",
       "unit": "%",
@@ -811,6 +846,27 @@
       "aggregation": "average"
     },
     {
+      "id": "franchise_ratio",
+      "name": "加盟酒店占比",
+      "unit": "%",
+      "category": "开店",
+      "aggregation": "average"
+    },
+    {
+      "id": "rd_ratio",
+      "name": "研发费用率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "finance_ratio",
+      "name": "财务费用率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
       "id": "roe_ttm",
       "name": "ROE（TTM/期初期末平均）",
       "unit": "%",
@@ -835,8 +891,8 @@
   "coverage": [
     {
       "companyId": "jinjiang",
-      "records": 3539,
-      "verified": 3539,
+      "records": 3705,
+      "verified": 3705,
       "periods": [
         "2019FY",
         "2019Q1",
@@ -881,8 +937,8 @@
     },
     {
       "companyId": "btg",
-      "records": 12472,
-      "verified": 3233,
+      "records": 12606,
+      "verified": 3367,
       "periods": [
         "2019FY",
         "2019Q1",
@@ -927,8 +983,8 @@
     },
     {
       "companyId": "atour",
-      "records": 2035,
-      "verified": 2035,
+      "records": 2100,
+      "verified": 2100,
       "periods": [
         "2021FY",
         "2021Q4",
@@ -957,8 +1013,8 @@
     },
     {
       "companyId": "hworld",
-      "records": 3112,
-      "verified": 3112,
+      "records": 3216,
+      "verified": 3216,
       "periods": [
         "2021FY",
         "2021Q4",

@@ -27,6 +27,9 @@ def build():
  superseded={i for r in verified for i in r.get('supersedes',[])}
  verified=[r for r in verified if r['id'] not in superseded]
  for r in verified:
+  if r.get('sourceId','').startswith('choice'):
+   r['sourceType']='Choice标准化接口'
+   if r.get('status')=='disclosed':r['status']='vendor'
   r['metric']={'parent_net_profit':'parent_profit','opened_hotels':'opened','pipeline_hotels':'pipeline'}.get(r['metric'],r['metric'])
   if r.get('scope')=='集团整体' and r.get('region') in ['全部','全球','集团整体']:r['scope']='全部';r['region']='集团整体'
   if r['periodBasis']=='期末' and r['period'].endswith('FY'):r['originalPeriod']=r['period'];r['period']=r['period'][:4]+'Q4'
@@ -49,6 +52,7 @@ def build():
  extra_metrics={'cost':'营业成本','income_tax':'所得税费用','minority_profit':'少数股东损益','investment_income':'投资收益','fair_value_gain':'公允价值变动收益','rd_expense':'研发费用','retail_gross_profit':'零售毛利润','hotel_gross_profit':'酒店毛利润','fcf':'自由现金流','net_margin':'归母净利率','sales_ratio':'销售费用率','admin_ratio':'管理费用率','ebitda_margin':'EBITDA利润率','unallocated':'未分配差额'}
  extra_metrics.update({'upfront_franchise_revenue':'前期加盟服务费收入','ongoing_franchise_labor_revenue':'持续加盟及劳务派遣收入','pretax_profit':'利润总额','short_debt':'短期借款','long_debt':'长期借款','inventories':'存货','right_of_use_assets':'使用权资产','lease_liabilities':'租赁负债','receivables':'应收账款','fixed_assets':'固定资产','construction_in_progress':'在建工程','goodwill':'商誉','dividends':'现金分红','buybacks':'股票回购'})
  extra_metrics.update({'eps_diluted':'摊薄每股收益（普通股）','restricted_cash':'受限现金','total_equity':'净资产合计','intangible_assets':'无形资产','system_turnover':'系统酒店营业额','fixed_depreciation':'固定资产折旧','intangible_amortization':'无形资产摊销','longterm_amortization':'长期待摊费用摊销','rou_amortization':'使用权资产摊销','operating_lease_rou_assets':'经营租赁使用权资产','finance_lease_rou_assets':'融资租赁使用权资产','operating_lease_liabilities_current':'经营租赁负债流动部分','operating_lease_liabilities_noncurrent':'经营租赁负债非流动部分','finance_lease_liabilities_current':'融资租赁负债流动部分','finance_lease_liabilities_noncurrent':'融资租赁负债非流动部分'})
+ extra_metrics.update({'rental_cost':'租金成本','personnel_cost':'人工成本','preopening_expense':'开业前费用','interest_expense':'利息费用','interest_income':'利息收入','net_profit':'净利润'})
  for k,v in extra_metrics.items():metrics.setdefault(k,{'id':k,'name':v,'unit':'%' if k.endswith(('margin','ratio')) else '百万元','category':'财务','aggregation':'average' if k.endswith(('margin','ratio')) else 'flow'})
  for k in ['short_debt','long_debt','inventories','right_of_use_assets','lease_liabilities','receivables','fixed_assets','construction_in_progress','goodwill']:
   metrics[k]['aggregation']='stock'
@@ -130,10 +134,24 @@ def build():
    for i in range(3):periods.append(previous_quarter(periods[-1]))
    if not all(p in group for p in periods):continue
    points=[group[p] for p in periods];v=dict(r);v.update(id=r['id']+'-ttm',periodBasis='滚动12个月',frequency='TTM',value=sum(p['value'] for p in points),status='derived',formula='sum(four observed quarters)',inputs=[p['id'] for p in points]);rows.append(v)
+ for r in list(rows):
+  if r['researchStatus']!='verified' or r['metric']!='closed' or r['periodBasis'] not in ['滚动12个月','全年累计']:continue
+  opening_period=str(int(r['period'][:4])-1)+(r['period'][4:] if r['periodBasis']=='滚动12个月' else 'Q4')
+  opening=[s for s in stocks if s['period']==opening_period and all(s.get(k)==r.get(k) for k in ['companyId','region','scope','mode'])]
+  if len(opening)!=1 or opening[0]['value']<=0:continue
+  v=dict(r);v.update(id=r['id']+'-exit-rate',metric='exit_rate',value=r['value']/opening[0]['value']*100,unit='%',status='derived',formula='closed / opening_hotels * 100',inputs=[r['id'],opening[0]['id']]);rows.append(v)
+ for r in stocks:
+  if r['mode']!='全部':continue
+  franchise=[s for s in stocks if s['mode']=='加盟' and all(s.get(k)==r.get(k) for k in ['companyId','period','scope','region'])]
+  if len(franchise)!=1 or r['value']<=0:continue
+  v=dict(r);v.update(id=r['id']+'-franchise-ratio',metric='franchise_ratio',value=franchise[0]['value']/r['value']*100,unit='%',status='derived',formula='franchise_hotels / total_hotels * 100',inputs=[franchise[0]['id'],r['id']]);rows.append(v)
+ metrics['franchise_ratio']={'id':'franchise_ratio','name':'加盟酒店占比','unit':'%','category':'开店','aggregation':'average'}
  consolidated=collections.defaultdict(list)
  for r in rows:
   if r['researchStatus']=='verified' and r['scope']=='全部' and r['mode']=='全部' and r['region']=='集团整体':consolidated[(r['companyId'],r['period'],r['periodBasis'],r['currency'])].append(r)
  ratio_specs={'gross_margin':('gross_profit','revenue',100),'net_margin':('parent_profit','revenue',100),'sales_ratio':('sales_expense','revenue',100),'admin_ratio':('admin_expense','revenue',100),'ebitda_margin':('ebitda','revenue',100),'adjusted_net_margin':('adjusted_profit','revenue',100),'deducted_net_margin':('deducted_profit','revenue',100),'capex_ratio':('capex','revenue',100),'fcf_margin':('fcf','revenue',100),'ocf_to_profit':('operating_cf','net_profit',1)}
+ ratio_specs.update(rd_ratio=('rd_expense','revenue',100),finance_ratio=('finance_expense','revenue',100))
+ for k,v in {'rd_ratio':'研发费用率','finance_ratio':'财务费用率'}.items():metrics[k]={'id':k,'name':v,'unit':'%','category':'财务','aggregation':'average'}
  for group in consolidated.values():
   by=collections.defaultdict(list)
   for r in group:by[r['metric']].append(r)

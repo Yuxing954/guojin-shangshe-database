@@ -11,6 +11,7 @@
   const scopes = {all:'全部',industry:'行业',companies:'公司'};
   const scope = directory ? (Object.hasOwn(scopes,params.get('scope')) ? params.get('scope') : 'all') : page==='industry.html' ? 'industry' : 'companies';
   const host = document.querySelector('[data-board-nav]');
+  if(host?.querySelector('[data-board-placeholder]'))host.replaceChildren();
   const industryDirectory = directory && scope === 'industry';
   const dialog = document.createElement('dialog');
   const picker = document.createElement('div');

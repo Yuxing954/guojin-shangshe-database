@@ -160,7 +160,7 @@
     $('oh-profile').innerHTML='<div><h2>'+esc(data.company.name)+'</h2><p>'+esc(data.company.english+' · '+data.company.ticker)+'</p></div>';
     if(state.tab==='details')details();else operating();
    }
-   if(token!==renderToken)return;$('oh-workspace').hidden=false;bindCharts();updateURL();CompanyWorkspace.enhance();$('oh-workspace').hidden=false;$('oh-workspace').removeAttribute('aria-busy');
+   if(token!==renderToken)return;if(['operating','details'].includes(state.tab)){const detail=document.createElement('button');detail.type='button';detail.dataset.tab='details';detail.textContent='经营数据明细';detail.onclick=()=>{state.tab='details';render();};$('oh-toolbar').append(detail);}$('oh-workspace').hidden=false;bindCharts();updateURL();CompanyWorkspace.enhance();$('oh-workspace').hidden=false;$('oh-workspace').removeAttribute('aria-busy');
   }catch(e){if(token!==renderToken)return;$('oh-status').textContent='数据读取失败：'+e.message;$('oh-retry').hidden=false;$('oh-content').innerHTML='';}
  }
  async function choose(id){
@@ -173,7 +173,7 @@
  }
  async function init(){
   try{
-   manifest=await D.json('data/companies/domestic-hotels.json?v=20261105q3');$('oh-tabs').innerHTML=HotelResearch.tabs.map(([id,label])=>'<button data-tab="'+id+'">'+label+'</button>').join('');normalize();
+   manifest=await D.json('data/companies/domestic-hotels.json?v=20261105q3');const researchQuarters=await HotelResearch.quarters().catch(()=>[]);manifest.quarters=[...new Set([...manifest.quarters,...researchQuarters])].sort();$('oh-tabs').innerHTML=HotelResearch.tabs.map(([id,label])=>'<button data-tab="'+id+'">'+label+'</button>').join('');normalize();
    {
     $('oh-companies').innerHTML=manifest.companies.map(c=>CompanyWorkspace.companyButton(c)).join('');
     document.querySelectorAll('[data-company]').forEach(b=>b.onclick=()=>{const id=b.dataset.company;if(state.peers.includes(id)){state.peers=state.peers.filter(x=>x!==id);}else state.peers.push(id);resetDimensions();choose(state.peers[0]);});

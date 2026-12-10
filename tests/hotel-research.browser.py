@@ -6,11 +6,14 @@ OUT=pathlib.Path(os.environ.get('SITE_SCREENSHOT_DIR','work/hotel-research-scree
 class Handler(http.server.SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=str(ROOT),**kw)
  def log_message(self,*a):pass
+ def copyfile(self,*a):
+  try:super().copyfile(*a)
+  except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError):pass # Browser may cancel an old render's data request.
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
 checks=[]
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch(channel='msedge',headless=True,timeout=20000,args=['--no-proxy-server'])
+  browser=p.chromium.launch(**({'channel':os.environ.get('BROWSER_CHANNEL','msedge')} if os.environ.get('BROWSER_CHANNEL','msedge')!='chromium' else {}),headless=True,timeout=20000,args=['--no-proxy-server'])
   page=browser.new_page(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write']);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   base=f'http://127.0.0.1:{server.server_port}/company-database.html'
   started=time.monotonic();page.goto(base,wait_until='domcontentloaded');page.locator('#hr-copy').wait_for();assert '26Q3' in page.locator('#oh-content').inner_text();load_seconds=time.monotonic()-started
