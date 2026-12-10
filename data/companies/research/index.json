@@ -1,0 +1,1026 @@
+{
+  "version": 2,
+  "companies": [
+    {
+      "id": "jinjiang",
+      "name": "锦江酒店",
+      "code": "600754.SH",
+      "aliases": [],
+      "sector": "酒店",
+      "market": "A股",
+      "coverage": "核心推荐",
+      "file": "data/companies/hotels/jinjiang.json",
+      "count": 1082,
+      "firstPeriod": "2016H1",
+      "lastPeriod": "2026H1",
+      "status": "已入库",
+      "valuationDate": "2026-09-08"
+    },
+    {
+      "id": "btg",
+      "name": "首旅酒店",
+      "code": "600258.SH",
+      "aliases": [],
+      "sector": "酒店",
+      "market": "A股",
+      "coverage": "核心推荐",
+      "file": "data/companies/hotels/btg.json",
+      "count": 2250,
+      "firstPeriod": "2017Q1",
+      "lastPeriod": "2026H1",
+      "status": "已入库",
+      "valuationDate": "2026-09-08"
+    },
+    {
+      "id": "atour",
+      "name": "亚朵集团",
+      "code": "ATAT.O",
+      "aliases": [
+        "ATAT.US"
+      ],
+      "sector": "酒店",
+      "market": "美股",
+      "coverage": "核心推荐",
+      "file": "data/companies/hotels/atour.json",
+      "count": 664,
+      "firstPeriod": "2019Q1",
+      "lastPeriod": "2026Q2",
+      "status": "已入库",
+      "valuationDate": "2026-09-08"
+    },
+    {
+      "id": "hworld",
+      "name": "华住集团-S",
+      "code": "1179.HK",
+      "aliases": [
+        "HTHT.US",
+        "HTHT.O"
+      ],
+      "sector": "酒店",
+      "market": "港股",
+      "coverage": "核心推荐",
+      "file": "data/companies/hotels/hworld.json",
+      "count": 760,
+      "firstPeriod": "2010Q1",
+      "lastPeriod": "2026Q2",
+      "status": "已入库",
+      "valuationDate": "2026-09-08"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "hotels",
+      "name": "期末酒店数",
+      "unit": "家",
+      "category": "规模",
+      "aggregation": "stock"
+    },
+    {
+      "id": "rooms",
+      "name": "期末客房数",
+      "unit": "间",
+      "category": "规模",
+      "aggregation": "stock"
+    },
+    {
+      "id": "pipeline",
+      "name": "待开业酒店数",
+      "unit": "家",
+      "category": "规模",
+      "aggregation": "stock"
+    },
+    {
+      "id": "opened",
+      "name": "新开酒店数",
+      "unit": "家",
+      "category": "拓店",
+      "aggregation": "flow"
+    },
+    {
+      "id": "closed",
+      "name": "退出酒店数",
+      "unit": "家",
+      "category": "拓店",
+      "aggregation": "flow"
+    },
+    {
+      "id": "to_pipeline",
+      "name": "开业转筹建",
+      "unit": "家",
+      "category": "拓店",
+      "aggregation": "flow"
+    },
+    {
+      "id": "net_opened",
+      "name": "净增酒店数",
+      "unit": "家",
+      "category": "拓店",
+      "aggregation": "flow"
+    },
+    {
+      "id": "adr",
+      "name": "ADR",
+      "unit": "元/间",
+      "category": "经营",
+      "aggregation": "average"
+    },
+    {
+      "id": "occ",
+      "name": "入住率",
+      "unit": "%",
+      "category": "经营",
+      "aggregation": "average"
+    },
+    {
+      "id": "revpar",
+      "name": "RevPAR",
+      "unit": "元/间",
+      "category": "经营",
+      "aggregation": "average"
+    },
+    {
+      "id": "revenue",
+      "name": "营业收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "hotel_revenue",
+      "name": "酒店业务收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "managed_revenue",
+      "name": "加盟及管理收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "leased_revenue",
+      "name": "直营收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "retail_revenue",
+      "name": "零售收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "retail_other_revenue",
+      "name": "零售及其他收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "other_revenue",
+      "name": "其他收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "operating_profit",
+      "name": "经营利润",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "net_profit",
+      "name": "净利润",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "parent_profit",
+      "name": "归母净利润",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "adjusted_profit",
+      "name": "经调整净利润",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "adjusted_ebitda",
+      "name": "经调整EBITDA",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "operating_cf",
+      "name": "经营现金流",
+      "unit": "百万元",
+      "category": "现金流",
+      "aggregation": "flow"
+    },
+    {
+      "id": "investing_cf",
+      "name": "投资现金流",
+      "unit": "百万元",
+      "category": "现金流",
+      "aggregation": "flow"
+    },
+    {
+      "id": "financing_cf",
+      "name": "融资现金流",
+      "unit": "百万元",
+      "category": "现金流",
+      "aggregation": "flow"
+    },
+    {
+      "id": "cash",
+      "name": "现金及受限现金",
+      "unit": "百万元",
+      "category": "现金流",
+      "aggregation": "stock"
+    },
+    {
+      "id": "debt",
+      "name": "债务",
+      "unit": "百万元",
+      "category": "现金流",
+      "aggregation": "stock"
+    },
+    {
+      "id": "gmv",
+      "name": "零售GMV",
+      "unit": "百万元",
+      "category": "零售",
+      "aggregation": "flow"
+    },
+    {
+      "id": "members",
+      "name": "会员数",
+      "unit": "百万人",
+      "category": "零售",
+      "aggregation": "stock"
+    },
+    {
+      "id": "hotel_cost",
+      "name": "酒店成本",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "retail_cost",
+      "name": "零售成本",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "sales_expense",
+      "name": "销售费用",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "admin_expense",
+      "name": "管理费用",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "monetary_funds",
+      "name": "货币资金",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "cash_equivalents",
+      "name": "现金及现金等价物",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "assets",
+      "name": "资产总额",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "liabilities",
+      "name": "负债总额",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "signed_hotels",
+      "name": "签约酒店数",
+      "unit": "家",
+      "category": "规模",
+      "aggregation": "stock"
+    },
+    {
+      "id": "signed_rooms",
+      "name": "签约客房数",
+      "unit": "间",
+      "category": "规模",
+      "aggregation": "stock"
+    },
+    {
+      "id": "mature_hotels",
+      "name": "成熟酒店样本数",
+      "unit": "家",
+      "category": "经营",
+      "aggregation": "stock"
+    },
+    {
+      "id": "finance_expense",
+      "name": "财务费用",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "parent_equity",
+      "name": "归母净资产",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "pretax_profit",
+      "name": "利润总额",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "project_revenue",
+      "name": "项目收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "project_cost",
+      "name": "项目成本",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "gross_profit",
+      "name": "毛利",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "gross_margin",
+      "name": "毛利率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "ebitda",
+      "name": "EBITDA",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "capex",
+      "name": "资本性支出",
+      "unit": "百万元",
+      "category": "现金流",
+      "aggregation": "flow"
+    },
+    {
+      "id": "product_share",
+      "name": "产品结构比例",
+      "unit": "%",
+      "category": "产品",
+      "aggregation": "average"
+    },
+    {
+      "id": "ownership",
+      "name": "受益持股比例",
+      "unit": "%",
+      "category": "股权",
+      "aggregation": "stock"
+    },
+    {
+      "id": "reported_growth",
+      "name": "披露同比",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "managed_share",
+      "name": "加盟管理收入占比",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "deducted_profit",
+      "name": "扣非归母净利润",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "cost",
+      "name": "营业成本",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "income_tax",
+      "name": "所得税费用",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "minority_profit",
+      "name": "少数股东损益",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "investment_income",
+      "name": "投资收益",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "fair_value_gain",
+      "name": "公允价值变动收益",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "rd_expense",
+      "name": "研发费用",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "retail_gross_profit",
+      "name": "零售毛利润",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "hotel_gross_profit",
+      "name": "酒店毛利润",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "fcf",
+      "name": "自由现金流",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "net_margin",
+      "name": "归母净利率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "sales_ratio",
+      "name": "销售费用率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "admin_ratio",
+      "name": "管理费用率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "ebitda_margin",
+      "name": "EBITDA利润率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "unallocated",
+      "name": "未分配差额",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "upfront_franchise_revenue",
+      "name": "前期加盟服务费收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "ongoing_franchise_labor_revenue",
+      "name": "持续加盟及劳务派遣收入",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "short_debt",
+      "name": "短期借款",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "long_debt",
+      "name": "长期借款",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "inventories",
+      "name": "存货",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "right_of_use_assets",
+      "name": "使用权资产",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "lease_liabilities",
+      "name": "租赁负债",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "receivables",
+      "name": "应收账款",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "fixed_assets",
+      "name": "固定资产",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "construction_in_progress",
+      "name": "在建工程",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "goodwill",
+      "name": "商誉",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "dividends",
+      "name": "现金分红",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "buybacks",
+      "name": "股票回购",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "eps_diluted",
+      "name": "摊薄每股收益（普通股）",
+      "unit": "元/股",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "restricted_cash",
+      "name": "受限现金",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "total_equity",
+      "name": "净资产合计",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "intangible_assets",
+      "name": "无形资产",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "system_turnover",
+      "name": "系统酒店营业额",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "fixed_depreciation",
+      "name": "固定资产折旧",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "intangible_amortization",
+      "name": "无形资产摊销",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "longterm_amortization",
+      "name": "长期待摊费用摊销",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "rou_amortization",
+      "name": "使用权资产摊销",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "flow"
+    },
+    {
+      "id": "operating_lease_rou_assets",
+      "name": "经营租赁使用权资产",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "finance_lease_rou_assets",
+      "name": "融资租赁使用权资产",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "operating_lease_liabilities_current",
+      "name": "经营租赁负债流动部分",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "operating_lease_liabilities_noncurrent",
+      "name": "经营租赁负债非流动部分",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "finance_lease_liabilities_current",
+      "name": "融资租赁负债流动部分",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "finance_lease_liabilities_noncurrent",
+      "name": "融资租赁负债非流动部分",
+      "unit": "百万元",
+      "category": "财务",
+      "aggregation": "stock"
+    },
+    {
+      "id": "retail_gross_margin",
+      "name": "零售毛利率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "retail_revenue_ratio",
+      "name": "零售收入占比",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "managed_revenue_ratio",
+      "name": "加盟管理收入占比",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "capex_ratio",
+      "name": "资本开支占收入",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "fcf_margin",
+      "name": "自由现金流率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "adjusted_net_margin",
+      "name": "经调整净利率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "deducted_net_margin",
+      "name": "扣非净利率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "leverage_ratio",
+      "name": "资产负债率",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "exit_rate",
+      "name": "退出率（沿用关闭定义）",
+      "unit": "%",
+      "category": "开店",
+      "aggregation": "average"
+    },
+    {
+      "id": "opening_rate",
+      "name": "开店率",
+      "unit": "%",
+      "category": "开店",
+      "aggregation": "average"
+    },
+    {
+      "id": "roe_ttm",
+      "name": "ROE（TTM/期初期末平均）",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "roa_ttm",
+      "name": "ROA（TTM/期初期末平均）",
+      "unit": "%",
+      "category": "财务",
+      "aggregation": "average"
+    },
+    {
+      "id": "ocf_to_profit",
+      "name": "经营现金流/净利润",
+      "unit": "倍",
+      "category": "财务",
+      "aggregation": "average"
+    }
+  ],
+  "coverage": [
+    {
+      "companyId": "jinjiang",
+      "records": 3539,
+      "verified": 3539,
+      "periods": [
+        "2019FY",
+        "2019Q1",
+        "2019Q2",
+        "2019Q3",
+        "2019Q4",
+        "2020FY",
+        "2020Q1",
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021FY",
+        "2021Q1",
+        "2021Q2",
+        "2021Q3",
+        "2021Q4",
+        "2022FY",
+        "2022Q1",
+        "2022Q2",
+        "2022Q3",
+        "2022Q4",
+        "2023FY",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024FY",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025FY",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "pending": 0
+    },
+    {
+      "companyId": "btg",
+      "records": 12472,
+      "verified": 3233,
+      "periods": [
+        "2019FY",
+        "2019Q1",
+        "2019Q2",
+        "2019Q3",
+        "2019Q4",
+        "2020FY",
+        "2020Q1",
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021FY",
+        "2021Q1",
+        "2021Q2",
+        "2021Q3",
+        "2021Q4",
+        "2022FY",
+        "2022Q1",
+        "2022Q2",
+        "2022Q3",
+        "2022Q4",
+        "2023FY",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024FY",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025FY",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "pending": 0
+    },
+    {
+      "companyId": "atour",
+      "records": 2035,
+      "verified": 2035,
+      "periods": [
+        "2021FY",
+        "2021Q4",
+        "2022FY",
+        "2022Q4",
+        "2023FY",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024FY",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025FY",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "pending": 0
+    },
+    {
+      "companyId": "hworld",
+      "records": 3112,
+      "verified": 3112,
+      "periods": [
+        "2021FY",
+        "2021Q4",
+        "2022FY",
+        "2022Q1",
+        "2022Q2",
+        "2022Q3",
+        "2022Q4",
+        "2023FY",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024FY",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025FY",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "pending": 0
+    }
+  ],
+  "parts": {
+    "jinjiang": {
+      "verified": "data/companies/research/jinjiang-verified.json",
+      "transcribed": []
+    },
+    "btg": {
+      "verified": "data/companies/research/btg-verified.json",
+      "transcribed": [
+        "data/companies/workbook-disclosures/btg/001.json",
+        "data/companies/workbook-disclosures/btg/002.json",
+        "data/companies/workbook-disclosures/btg/003.json",
+        "data/companies/workbook-disclosures/btg/004.json",
+        "data/companies/workbook-disclosures/btg/006.json",
+        "data/companies/workbook-disclosures/btg/007.json",
+        "data/companies/workbook-disclosures/btg/008.json",
+        "data/companies/workbook-disclosures/btg/009.json",
+        "data/companies/workbook-disclosures/btg/010.json",
+        "data/companies/workbook-disclosures/btg/011.json",
+        "data/companies/workbook-disclosures/btg/012.json",
+        "data/companies/workbook-disclosures/btg/017.json",
+        "data/companies/workbook-disclosures/btg/018.json",
+        "data/companies/workbook-disclosures/btg/019.json",
+        "data/companies/workbook-disclosures/btg/020.json"
+      ]
+    },
+    "atour": {
+      "verified": "data/companies/research/atour-verified.json",
+      "transcribed": []
+    },
+    "hworld": {
+      "verified": "data/companies/research/hworld-verified.json",
+      "transcribed": []
+    }
+  }
+}

@@ -2,6 +2,7 @@
   'use strict';
   const D=SiteData,esc=D.esc,$=id=>document.getElementById(id),cache=new Map();let request=0;
   const modules={
+    'hotel-research':{name:'酒店研究工作台',files:['data/companies/research/notes.json'],docs:['docs/hotel-research-workspace.md']},
     'hotel-le':{name:'酒店在建客房（LE）',files:['data/hotel-le-quarterly.json'],docs:[]},
     recruitment:{name:'企业招聘',files:['data/recruitment/observations.json'],docs:['docs/recruitment.md']},
     tools:{name:'投研工具',files:['data/research-tools.json'],docs:['docs/research-tools.md']},
@@ -39,6 +40,7 @@
     if(id==='tourism')out.push(...(a.notes||[]),...(values[1]?.notes||[]),'客群与季节：年龄占比以国内游客为分母，18岁以下为原图两档相加；境外占比以全部游客为分母。占比变动用百分点，人数同比根据两年同月舍入值测算。年度年龄及客源结构不填入12月单月。','公司竞争：七家湖北籍省际游轮企业样本，省际非跨夜另列，不相加。宜昌交运份额沿用官方披露，其他企业份额以公司客运量除行业总量测算；较行业增速为公司测算同比减行业披露同比。排名仅纳入有值企业，缺失不补零，基期非正不算同比。','分析CSV包含当前与基期来源、计算输入和行业分母来源。季节图不对年度累计年龄结构求均值，趋势不跨缺期连线。');
     if(id==='hotel-le')out.push(...(a.notes||[]));
     if(id==='hotel-hci')out.push(...(a.notes||[]));
+    if(id==='hotel-research')out.push(...(a.notes||[]));
     if(id==='dining')out.push(...(a.notes||[]));
     if(id==='travel'){out.push(...(a.notes||[]));for(const d of a.outbound?.destinations||[])out.push(d.name+'：'+(d.coverage.start?d.coverage.start+'—'+d.coverage.end+'，'+d.coverage.count+'个月':d.status));for(const i of a.issues||[])out.push(i.locator+'：'+i.message);}
     if(id==='recruitment')out.push(...(a.notes||[]));
@@ -71,6 +73,7 @@
   }
   addEventListener('hashchange',render);render();
 })();
+
 
 
 

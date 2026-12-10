@@ -6,7 +6,7 @@
  const colors=['#346b9f','#b08a4c','#38877d','#93669c'],cache=new Map(),evidence=new Map(),charts=new Map(),labelStates=new Map();
  const state={
   company:params.get('company')||params.get('db')||'jinjiang',
-  tab:saved?(params.get('tab')||'operating'):'operating',
+  tab:params.get('tab')||'overview',
   kind:saved?(params.get('kind')||'全部'):'全部',
   frequency:saved?(params.get('frequency')||'单季度'):'单季度',
   from:saved?params.get('from'):'',to:saved?params.get('to'):'',
@@ -26,11 +26,11 @@
  function cell(r,i){return '<td>'+value(r,i)+'<small class="'+(r?.change<0?'oh-negative':'')+'">'+M.growth(r?.change,i===2)+'</small>'+source(r)+'</td>';}
  function resetDimensions(){state.region='';state.category='';state.mode='合计';state.currency='CNY';state.detailCategory='*';state.detailMode='*';state.page=1;}
  function normalize(){
-  state.peers=[...new Set(state.peers)].filter(id=>manifest.companies.some(c=>c.id===id));comparison=state.peers.length>1;document.body.dataset.view=comparison?'comparison':'company';$('oh-tabs').hidden=comparison;if(comparison)state.tab='operating';
+  state.peers=[...new Set(state.peers)].filter(id=>manifest.companies.some(c=>c.id===id));comparison=state.peers.length>1;document.body.dataset.view=comparison?'comparison':'company';$('oh-tabs').hidden=false;
   if(!['同店','全部'].includes(state.kind))state.kind='全部';
   if(!['单季度','累计'].includes(state.frequency))state.frequency='单季度';
   if(!['change','value'].includes(state.display))state.display='change';
-  if(!['operating','details'].includes(state.tab))state.tab='operating';
+  if(!['overview','operating','financial','segments','expansion','returns','research-details','details'].includes(state.tab))state.tab='overview';
   if(!['8','12','20','all','custom'].includes(state.range))state.range='12';
   if(!manifest.quarters.includes(state.to))state.to=manifest.quarters.at(-1);
   if(state.range!=='custom'){const qs=manifest.quarters.filter(q=>q<=state.to);state.from=state.range==='all'?qs[0]:qs.slice(-Number(state.range))[0];}
@@ -79,7 +79,7 @@
  }
  function updateURL(){
   CompanyWorkspace.mountActions();
-  const u=new URL(location.href);u.search='';
+  const u=new URL(location.href);const hr=[...u.searchParams].filter(([k])=>k.startsWith('hr-'));u.search='';for(const [k,v] of hr)u.searchParams.set(k,v);u.searchParams.set('tab',state.tab);
   for(const k of ['company','kind','frequency','from','to','display','range'])u.searchParams.set(k,state[k]);
   u.searchParams.set('sampleView','3');u.searchParams.set('peers',state.peers.join(','));
   if(!comparison){u.searchParams.set('tab',state.tab);for(const k of ['region','category','currency'])if(state[k])u.searchParams.set(k,state[k]);u.searchParams.set('operation',state.mode);if(state.query)u.searchParams.set('q',state.query);}
@@ -153,7 +153,8 @@
   const token=++renderToken;
   try{
    normalize();evidence.clear();charts.clear();$('oh-status').textContent='';$('oh-retry').hidden=true;
-   if(comparison)await compare(token);
+   if(!['operating','details'].includes(state.tab)){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===state.tab));$('oh-profile').innerHTML='<div><h2>'+esc(manifest.companies.filter(c=>state.peers.includes(c.id)).map(c=>c.name).join(' · '))+'</h2></div>';await HotelResearch.render(state,()=>token===renderToken);}
+   else if(comparison)await compare(token);
    else{
     document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===state.tab));
     $('oh-profile').innerHTML='<div><h2>'+esc(data.company.name)+'</h2><p>'+esc(data.company.english+' · '+data.company.ticker)+'</p></div>';
@@ -172,7 +173,7 @@
  }
  async function init(){
   try{
-   manifest=await D.json('data/companies/domestic-hotels.json?v=20261105q3');normalize();
+   manifest=await D.json('data/companies/domestic-hotels.json?v=20261105q3');$('oh-tabs').innerHTML=HotelResearch.tabs.map(([id,label])=>'<button data-tab="'+id+'">'+label+'</button>').join('');normalize();
    {
     $('oh-companies').innerHTML=manifest.companies.map(c=>CompanyWorkspace.companyButton(c)).join('');
     document.querySelectorAll('[data-company]').forEach(b=>b.onclick=()=>{const id=b.dataset.company;if(state.peers.includes(id)){state.peers=state.peers.filter(x=>x!==id);}else state.peers.push(id);resetDimensions();choose(state.peers[0]);});
@@ -184,3 +185,5 @@
  }
  $('oh-retry').onclick=()=>{cache.clear();init();};$('oh-close').onclick=()=>$('oh-evidence').close();document.addEventListener('click',e=>{const b=e.target.closest('[data-source]');if(b)showSource(b.dataset.source);});init();
 })();
+
+
