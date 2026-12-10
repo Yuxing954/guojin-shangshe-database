@@ -65,6 +65,20 @@ const rows=Array.from(universe.values(),old=>{
  }
  r.yield26=Number.isFinite(payoutFraction)&&r.profit26>0&&r.cap>0&&r.market===r.profitCurrency
    ? 100*payoutFraction*r.profit26/r.cap : null;
+ r.payout27=null;
+ r.yield27=null;
+ if(r.payout26!==null && r.profit27>0 && r.profit26>0 && r.market===r.profitCurrency){
+   let fraction27=0.70;
+   r.basis27='研究假设：2027E延续2026E的70%分红率。';
+   if(assumption){
+     const plan=assumption.forecast27;
+     const profit27InPlanCurrency=(assumption.den??r.profit26)*r.profit27/r.profit26;
+     fraction27=plan.method==='cash'?plan.value/profit27InPlanCurrency:plan.value;
+     r.basis27=plan.note+' 基准现金分红'+(fraction27*profit27InPlanCurrency).toFixed(2)+assumption.unit+' / 预计归母净利润'+profit27InPlanCurrency.toFixed(2)+assumption.unit+'。';
+   }
+   r.payout27=Math.round(100*fraction27);
+   r.yield27=r.cap>0?100*fraction27*r.profit27/r.cap:null;
+ }
  return r;
 });
 const output={date,retrieved:'2026-12-10',source:'Choice MCP',receipt:'choice-input-20261209.json',rows};
