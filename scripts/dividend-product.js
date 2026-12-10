@@ -1,8 +1,8 @@
 'use strict';
 const el=id=>document.getElementById(id);
-const headers=['公司','基准总市值（亿/原币）','股息率TTM','2023分红比例','2024分红比例','2025分红比例','市净率PB','近10日涨跌','2026E归母净利（亿）','2027E归母净利（亿）','2026E PE（倍）','2027E PE（倍）','2028E PE（倍）','2026E现金分红率（研究预测）','2027E归母净利同比'];
+const headers=['公司','基准总市值（亿/原币）','股息率TTM','2023分红比例','2024分红比例','2025分红比例','市净率PB','近10日涨跌','2026E归母净利（亿）','2027E归母净利（亿）','2028E归母净利（亿）','2026E PE（倍）','2027E PE（倍）','2028E PE（倍）','2026E现金分红率（研究预测）','2027E归母净利同比'];
 const choice=()=>snapshot?.source==='Choice MCP';
-function columnGroups(){return [[0,1,'公司 / 代码'],[1,2,'基准总市值',snapshot.date.slice(5)+' · 亿'],[2,3,'股息率','TTM'],[3,6,'现金分红比例',['2023','2024','2025']],[6,7,'市净率','PB'],[7,8,'股价涨跌','近10日'],[8,10,choice()?'Choice 一致预测归母净利（亿）':'Wind 一致预测归母净利（亿）',['2026E','2027E']],[10,13,choice()?'Choice 预测 PE（倍）':'Choice 预测 PE（倍）',['2026E','2027E','2028E']],...(choice()?[[13,14,'分红率','2026E预测'],[14,15,'利润增速','2027E']]:[])];}
+function columnGroups(){return [[0,1,'公司 / 代码'],[1,2,'基准总市值',snapshot.date.slice(5)+' · 亿'],[2,3,'股息率','TTM'],[3,6,'现金分红比例',['2023','2024','2025']],[6,7,'市净率','PB'],[7,8,'股价涨跌','近10日'],[8,11,choice()?'Choice 一致预测归母净利（亿）':'Wind 一致预测归母净利（亿）',['2026E','2027E','2028E']],[11,14,'Choice 预测 PE（倍）',['2026E','2027E','2028E']],...(choice()?[[14,15,'分红率','2026E预测'],[15,16,'利润增速','2027E']]:[])];}
 let snapshot, universe=[], shown=[], active=[], version=0;
 const minYield=3;
 const byYield=(a,b)=>b.yieldPct-a.yieldPct||a.code.localeCompare(b.code);
@@ -10,7 +10,7 @@ const isAshare=row=>/^(?:\d{6})(?:\.(?:SH|SZ|BJ))?$/.test(row.code);
 
 function configureColumns(){
  const samples=universe.map(cells);
- active=choice()?headers.map((_,i)=>i):headers.slice(0,13).map((_,i)=>i).filter(i=>samples.filter(row=>row[i]==='—'||row[i]==='待核实').length*2<=samples.length);
+ active=choice()?headers.map((_,i)=>i):headers.slice(0,14).map((_,i)=>i).filter(i=>i!==10&&samples.filter(row=>row[i]==='—'||row[i]==='待核实').length*2<=samples.length);
  const head=el('report').tHead;head.replaceChildren();
  const top=head.insertRow(), bottom=head.insertRow();
  const add=(row,title,span,down)=>{
@@ -84,7 +84,7 @@ function cells(r){
  const amount=(n,currency)=>Number.isFinite(n)?fmt(n)+' '+currency:'—';
  return [r.name+' '+r.code,amount(r.cap,r.market),fmt(r.yieldPct,'%'),
   ...[r.ratio23,r.ratio24,r.ratio25].map(n=>fmt(n,'%')),fmt(r.pb),fmt(r.change,'%'),
-  amount(r.profit26,r.profitCurrency),amount(r.profit27,r.profitCurrency),...r.pe.map(n=>Number.isFinite(n)?fmt(n):'N/A'),fmt(r.payout26,'%'),Number.isFinite(r.growth27)?fmt(r.growth27,'%'):(r.growthNote||'N/A')];
+  amount(r.profit26,r.profitCurrency),amount(r.profit27,r.profitCurrency),amount(r.profit28,r.profitCurrency),...r.pe.map(n=>Number.isFinite(n)?fmt(n):'N/A'),fmt(r.payout26,'%'),Number.isFinite(r.growth27)?fmt(r.growth27,'%'):(r.growthNote||'N/A')];
 }
 function sector(r){return r.sector || ({'002867':'珠宝零售','600729':'百货零售','605098':'教育服务'}[r.code] || '其他');}
 function draw(){
@@ -94,7 +94,7 @@ function draw(){
  for(const r of shown){
   const row=body.insertRow();
   const values=cells(r);
-  for(const i of active){const value=values[i];const td=row.insertCell();td.textContent=i===0?r.name:value;if(i===13)td.title=r.basis||'';if(i===2)td.className='div-yield';if(i===0){const code=document.createElement('small');code.textContent=r.code;td.append(code);}}
+  for(const i of active){const value=values[i];const td=row.insertCell();td.textContent=i===0?r.name:value;if(i===14)td.title=r.basis||'';if(i===2)td.className='div-yield';if(i===0){const code=document.createElement('small');code.textContent=r.code;td.append(code);}}
 
  }
  el('foot').textContent=choice()?'Choice MCP · 分红率预测为研究假设；缺失项见 CSV。':'来源：Choice MCP，Wind（预测归母净利润）。';
@@ -138,7 +138,7 @@ function paint() {
     groups.get(name).push(r);
   }
   const pad = 42, blue = '#104f87', ink = '#173f60';
-  const widths = [137,137,110,80,80,80,85,106,132,132,80,80,80,115,106];
+  const widths = [137,137,110,80,80,80,85,106,132,132,132,80,80,80,115,106];
   const edges = [pad];
   widths.forEach((w,i)=>edges.push(edges.at(-1)+(active.includes(i)?w:0)));
   const W=edges.at(-1)+pad;
@@ -189,7 +189,7 @@ function paint() {
     for(const r of rows){
       const values=cells(r);
       box(edges[2],y,edges[3]-edges[2],64,'#fbf3dc');
-      box(edges[10],y,edges[13]-edges[10],64,'#edf5fb');
+      box(edges[11],y,edges[14]-edges[11],64,'#edf5fb');
       label(r.name,pad+10,y+22,19,ink,true);
       label(r.code,pad+10,y+45,14,'#647b8c');
       for(const i of active.slice(1)){
