@@ -41,7 +41,7 @@ const rows=Array.from(universe.values(),old=>{
  r.pe=[26,27,28].map(y=>r.cap>0&&r['profit'+y]>0&&market===r.profitCurrency?r.cap/r['profit'+y]:null);
  r.growth27=r.profit26>0&&Number.isFinite(r.profit27)?100*(r.profit27/r.profit26-1):null;
  r.growthNote=Number.isFinite(r.profit26)&&r.profit26<=0?'非正基数':'';
- r.inclusion=code==='600754.SH'?'手动纳入':yieldPct===null?'待核验':yieldPct>=3?'达标':'未达标';
+ r.inclusion=['600754.SH','9987.HK'].includes(code)?'手动纳入':yieldPct===null?'待核验':yieldPct>=3?'达标':'未达标';
  if(code==='1179.HK')r.inclusion='研究指定观察（非港股通）';
  let payoutFraction=null;
  const assumption=payoutAssumptions[code];
