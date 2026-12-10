@@ -95,9 +95,11 @@ const server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'
     assert.ok(expected>0);assert.equal(await page.locator('#prediction-list .pm-event').count(),expected);
     assert.match(await page.locator('#prediction-focus').innerText(),/维持不变/);
     await page.locator('.prediction-more-tools > summary').click();const predictionDownload=page.waitForEvent('download');await page.locator('#prediction-download').click();assert.match(fs.readFileSync(await (await predictionDownload).path(),'utf8'),/英文原文/);
+    const cme=JSON.parse(fs.readFileSync(path.join(root,'data/gold-jewelry/macro.json'),'utf8'));
+    const full=cme.fedwatchTables.at(-1);
+    await page.clock.setFixedTime(new Date(full.retrievedAt));
     await page.locator('[data-view="fedwatch"]').click();await page.waitForSelector('.fedwatch-kpi');
     assert.equal(await page.locator('.fedwatch-kpi').count(),3);assert.match(await page.locator('#fedwatch-status').innerText(),/获取/);
-    const full=JSON.parse(fs.readFileSync(path.join(root,'data/gold-jewelry/macro.json'),'utf8')).fedwatchTables.at(-1);
     await page.locator('.fedwatch-full-details>summary').click();assert.equal(await page.locator('.fedwatch-matrix tbody tr').count(),full.rows.length);
     assert.equal(await page.locator('.fedwatch-futures thead th').count(),full.futures.length);
     assert.doesNotMatch(await page.locator('#fedwatch-status').innerText(),/未提供/);assert.match(await page.locator('#fedwatch-status').innerText(),/获取/);
@@ -111,13 +113,15 @@ const server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'
     const wholeCsv=fs.readFileSync(await (await wholeDownload).path(),'utf8');
     assert.equal(wholeCsv.split('\r\n').length,1+full.rows.length*full.columns.length+full.futures.length);
     for(const future of full.futures){assert.ok(wholeCsv.includes('"'+future.contract+'","'+future.contractMonth+'"'));assert.ok(wholeCsv.includes('"'+future.rawPrice+'"'));}assert.ok(wholeCsv.includes(full.retrievedAt));
-    await page.locator('[data-fedwatch-meeting="2027-10-27"]').click();assert.equal(await page.locator('#fedwatch-meeting').inputValue(),'2027-10-27');
-    const history=JSON.parse(fs.readFileSync(path.join(root,'data/gold-jewelry/macro.json'),'utf8')).meetings.find(m=>m.meetingDate==='2027-10-27').snapshots;
+    const laterMeeting=full.rows.at(-1).meetingDate;
+    await page.locator('[data-fedwatch-meeting="'+laterMeeting+'"]').click();assert.equal(await page.locator('#fedwatch-meeting').inputValue(),laterMeeting);
+    const history=cme.meetings.find(m=>m.meetingDate===laterMeeting).snapshots;
     const previous=history.filter(s=>s.retrievedAt&&s.retrievedAt!==full.retrievedAt).at(-1);
     assert.equal(await page.locator('#fedwatch-compare').inputValue(),previous?.retrievedAt||'');assert.equal(await page.locator('.fedwatch-range').count(),full.columns.length);
     for(const width of [1512,768,390]){await page.setViewportSize({width,height:1000});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
     await page.setViewportSize({width:1512,height:1100});
-    await page.locator('#fedwatch-meeting').selectOption('2026-12-09');assert.match(await page.locator('#fedwatch-content').innerText(),/2026-12-09/);
+    const firstMeeting=full.rows[0].meetingDate;
+    await page.locator('#fedwatch-meeting').selectOption(firstMeeting);assert.ok((await page.locator('#fedwatch-content').innerText()).includes(firstMeeting));
     await page.locator('[data-macro-section=china]').click();await ready();assert.ok(await page.locator('#kpi-grid').isVisible());
     await page.route('**/data/macro/automatic-series.json',r=>r.fulfill({status:503,body:'unavailable'}));await page.goto(base+'/macro.html');await ready();assert.match(await page.locator('#data-warning').innerText(),/补充历史读取失败/);assert.ok(await page.locator('#retry').isVisible());await page.unroute('**/data/macro/automatic-series.json');await page.locator('#retry').click();await page.waitForFunction(()=>document.querySelectorAll('#metric-list .macro-item').length===17);await page.locator('#data-warning').waitFor({state:'hidden'});
     await page.route('**/data/macro/catalog.json',r=>r.fulfill({status:503,body:'unavailable'}));await page.goto(base+'/macro.html');await page.waitForFunction(()=>document.querySelector('#load-state').textContent.includes('读取失败'));assert.ok(await page.locator('#indicators').isHidden());assert.ok(await page.locator('#skeleton').isHidden());
