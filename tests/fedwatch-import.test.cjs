@@ -18,7 +18,7 @@ test('compares meeting dates with the FOMC local calendar including the meeting 
   const first=r.tables[1].rows[2];
   for(const date of ['2026/10/21','2026/10/22']){
     first[0]=date;
-    assert.doesNotThrow(()=>I.parse(r,Date.parse(r.retrievedAt)));
+    assert.doesNotThrow(()=>I.merge(prior(),r,Buffer.from(JSON.stringify(r)),Date.parse(r.retrievedAt)));
   }
   first[0]='2026/10/20';
   assert.throws(()=>I.parse(r,Date.parse(r.retrievedAt)),/meeting_date/);
