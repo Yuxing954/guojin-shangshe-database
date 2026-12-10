@@ -24,11 +24,12 @@ function quote(key,code,metric){
 const universe=new Map([...prior.rows,...extras].map(r=>[r.code,r]));
 const rows=Array.from(universe.values(),old=>{
  const {code,name,sector}=old,hk=code.endsWith('.HK'),m=hk?'hm':'amarket',market=hk?'HKD':'CNY';
- const yieldPct=hk?null:field('ay',code,date);
+ const hkData=hk?require('../'+dir+'choice-hk-20261209.json').rows.find(x=>norm(x.EM_CODE)===norm(code)):null;
+ const yieldPct=hk?hkData['股息率(TTM)']:field('ay',code,date);
  const r={code,name,sector,market,southbound:old.southbound??null,yieldPct,yieldAsOf:yieldPct===null?'':date+' 收盘',
- cap:quote(m,code,'总市值'),pb:quote(m,code,'市净率PB'),change:field(hk?'hc':'ach',code,'2026-11-25至2026-12-09'),profitCurrency:hk?null:'CNY'};
+ cap:hk?require('../'+dir+'choice-hk-cap-20261209.json').rows.find(x=>norm(x.EM_CODE)===norm(code)).cap/1e8:quote(m,code,'总市值'),pb:quote(m,code,'市净率PB'),change:field(hk?'hc':'ach',code,'2026-11-25至2026-12-09'),profitCurrency:market};
  for(const y of [23,24,25])r['ratio'+y]=field(hk?'hr':'aratios',code,'20'+y);
- for(const [i,k] of ['aprofit','a2','a3'].entries())r['profit'+(26+i)]=hk?null:field(k,code,date+'(日)');
+ for(const [i,k] of ['aprofit','a2','a3'].entries())r['profit'+(26+i)]=hk?(Number.isFinite(hkData['profit'+(26+i)])?hkData['profit'+(26+i)]/1e8:null):field(k,code,date+'(日)');
  r.pe=[26,27,28].map(y=>r.cap>0&&r['profit'+y]>0&&market===r.profitCurrency?r.cap/r['profit'+y]:null);
  r.growth27=r.profit26>0&&Number.isFinite(r.profit27)?100*(r.profit27/r.profit26-1):null;
  r.growthNote=Number.isFinite(r.profit26)&&r.profit26<=0?'非正基数':'';
@@ -45,3 +46,4 @@ const rows=Array.from(universe.values(),old=>{
 });
 const output={date,retrieved:'2026-12-10',source:'Choice MCP',receipt:'choice-input-20261209.json',rows};
 fs.writeFileSync(dir+date+'.json',JSON.stringify(output,null,2)+'\n');
+
