@@ -87,7 +87,6 @@ const server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'
     for(const width of [1920,1440,1024,768,390]){await page.setViewportSize({width,height:1000});await page.waitForTimeout(250);await checkCardGeometry();}
     const cme=JSON.parse(fs.readFileSync(path.join(root,'data/gold-jewelry/macro.json'),'utf8'));
     const full=cme.fedwatchTables.at(-1);
-    await page.clock.setFixedTime(new Date(full.retrievedAt));
     await page.goto(base+'/macro.html?country=CN&indicator=cn-cpi&comparison=cn-ppi&years=1');await ready();assert.equal(new URL(page.url()).searchParams.has('comparison'),false);
     if(out)await page.screenshot({path:path.join(out,'宏观核心指标-手机.png'),fullPage:true});
     await page.locator('[data-macro-section=forecasts]').click();await page.locator('[data-view="predictions"]').click();await page.waitForFunction(()=>document.querySelector('#prediction-list .pm-event'));assert.ok(requests.some(url=>url.includes('predictions.json')));
@@ -98,6 +97,9 @@ const server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'
     assert.ok(expected>0);assert.equal(await page.locator('#prediction-list .pm-event').count(),expected);
     assert.match(await page.locator('#prediction-focus').innerText(),/维持不变/);
     await page.locator('.prediction-more-tools > summary').click();const predictionDownload=page.waitForEvent('download');await page.locator('#prediction-download').click();assert.match(fs.readFileSync(await (await predictionDownload).path(),'utf8'),/英文原文/);
+    await page.clock.setFixedTime(new Date(full.retrievedAt));
+    await page.goto(base+'/macro.html');await ready();
+    await page.locator('[data-macro-section=forecasts]').click();
     await page.locator('[data-view="fedwatch"]').click();await page.waitForSelector('.fedwatch-kpi');
     assert.equal(await page.locator('.fedwatch-kpi').count(),3);assert.match(await page.locator('#fedwatch-status').innerText(),/获取/);
     await page.locator('.fedwatch-full-details>summary').click();assert.equal(await page.locator('.fedwatch-matrix tbody tr').count(),full.rows.length);
