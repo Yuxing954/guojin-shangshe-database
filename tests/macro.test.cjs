@@ -117,3 +117,18 @@ test('officially unpublished October remains absent and comparisons cannot bridg
     assert.ok(s.series[id].coverage.unpublishedPeriods[0].sourceUrl.startsWith('https://www.bls.gov/'));
   }
 });
+
+test('official retail release stays on the dashboard when Choice history ends a month earlier',()=>{
+  const c=structuredClone(catalog),s=structuredClone(snapshot);
+  const automatic={version:1,publicRedistributionApproved:true,series:{'cn-retail':{
+    status:'ready',spec:{frequency:'monthly',kind:'rate',unit:'%'},sourceUrl:'https://choicew2z.eastmoney.com/',
+    observations:[{period:'2026-09',value:1.1}],checkedAt:'2026-10-20'
+  }}};
+  M.mergeConsumption(c,s,require('../data/consumption-macro/observations.json'));
+  M.mergeAutomatic(c,s,automatic);
+  const spec=c.series.find(r=>r.id==='cn-retail'),series=s.series['cn-retail'];
+  const october=M.rows(series).find(r=>r.period==='2026-10');
+  assert.equal(october.value,0.4);assert.equal(october.releaseDate,'2026-11-16');
+  assert.match(october.sourceUrl,/stats\.gov\.cn/);
+  assert.match(M.csv(spec,series,{name:'国家统计局',url:october.sourceUrl}),/2026-10[^\r\n]*0\.4[^\r\n]*1965839/);
+});

@@ -119,14 +119,28 @@
     if(feed?.version!==1||!feed.series||feed.publicRedistributionApproved!==true)throw new Error('自动数据格式或授权错误');
     for(const [id,data] of Object.entries(feed.series)){
       const spec=catalog.series.find(s=>s.id===id);if(!spec||!rows(data).length)continue;
-      const previous=new Map(rows(snapshot.series[id]).map(r=>[r.period,r]));
-      const observations=rows(data).map(r=>{const known=previous.get(r.period);return {...r,releaseDate:r.releaseDate||(known?.value===r.value?known.releaseDate:null),originalSourceUrl:known?.value===r.value?known.sourceUrl:null};});
+      const disclosed=snapshot.series[id];
+      const retailYoy=id==='cn-retail'&&disclosed?.reusedFrom==='data/consumption-macro/observations.json'&&data.spec?.kind==='rate'&&data.spec?.unit==='%'&&data.spec?.frequency==='monthly';
+      const previous=new Map(rows(disclosed).map(r=>[r.period,r]));
+      const observations=rows(data).map(r=>{const known=previous.get(r.period),same=known&&(retailYoy?known.officialYoy:known.value)===r.value;return {...r,releaseDate:r.releaseDate||(same?known.releaseDate:null),originalSourceUrl:same?known.sourceUrl:null};});
       if(data.spec){
         const frequencyChanged=data.spec.frequency&&data.spec.frequency!==spec.frequency;
         Object.assign(spec,data.spec);
         if(frequencyChanged&&!Object.hasOwn(data.spec,'staleDays'))spec.staleDays={annual:800,quarterly:180,monthly:100,daily:10}[spec.frequency];
       }
       snapshot.series[id]={...data,observations};
+      if(retailYoy){
+        const end=observations.at(-1).period;
+        const newer=rows(disclosed).filter(r=>r.period>end&&finite(r.officialYoy));
+        if(newer.length){
+          // Choice carries rates here; append only officially disclosed current-month rates.
+          for(const row of observations)row.sourceUrl=row.sourceUrl||data.sourceUrl;
+          for(const row of newer)observations.push({...row,value:row.officialYoy});
+          const latest=newer.at(-1);
+          Object.assign(snapshot.series[id],{sourceUrl:latest.sourceUrl,sourceOrganization:disclosed.sourceOrganization,
+            checkedAt:[data.checkedAt,disclosed.checkedAt].filter(Boolean).sort().at(-1)});
+        }
+      }
     }
     if(feed.cutoff>snapshot.cutoff)snapshot.cutoff=feed.cutoff;
     return snapshot;
