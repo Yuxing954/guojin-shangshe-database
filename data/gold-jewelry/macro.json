@@ -3,18 +3,43 @@
   "checkedAt": "2026-12-11",
   "policy": {
     "range": [
-      3.75,
-      4
+      4,
+      4.25
     ],
-    "decisionDate": "2026-09-16",
-    "sourceId": "fed-policy-20260916",
+    "decisionDate": "2026-12-09",
+    "sourceId": "fed-policy-20261209",
     "quality": "primary",
-    "unit": "%"
+    "unit": "%",
+    "announcedAt": "2026-12-09T14:00:00-05:00"
   },
+  "policyHistory": [
+    {
+      "range": [
+        3.75,
+        4
+      ],
+      "decisionDate": "2026-09-16",
+      "sourceId": "fed-policy-20260916",
+      "quality": "primary",
+      "unit": "%",
+      "announcedAt": "2026-09-16T14:00:00-04:00"
+    },
+    {
+      "range": [
+        3.75,
+        4
+      ],
+      "decisionDate": "2026-10-28",
+      "sourceId": "fed-policy-20261028",
+      "quality": "primary",
+      "unit": "%",
+      "announcedAt": "2026-10-28T14:00:00-04:00"
+    }
+  ],
   "projections": {
     "basis": "sep_year_end_midpoint",
-    "asOf": "2026-09-16",
-    "sourceId": "fed-sep-20260916",
+    "asOf": "2026-12-09",
+    "sourceId": "fed-sep-20261209",
     "quality": "primary",
     "points": [
       {
@@ -23,19 +48,47 @@
       },
       {
         "year": 2027,
-        "value": 4.1
+        "value": 4.6
       },
       {
         "year": 2028,
-        "value": 3.9
+        "value": 4.1
       },
       {
         "year": 2029,
         "value": 3.6
       }
     ],
-    "unit": "%"
+    "unit": "%",
+    "longerRun": 3.4
   },
+  "projectionsHistory": [
+    {
+      "basis": "sep_year_end_midpoint",
+      "asOf": "2026-09-16",
+      "sourceId": "fed-sep-20260916",
+      "quality": "primary",
+      "points": [
+        {
+          "year": 2026,
+          "value": 4.1
+        },
+        {
+          "year": 2027,
+          "value": 4.1
+        },
+        {
+          "year": 2028,
+          "value": 3.9
+        },
+        {
+          "year": 2029,
+          "value": 3.6
+        }
+      ],
+      "unit": "%"
+    }
+  ],
   "meetings": [
     {
       "meetingDate": "2026-10-28",
@@ -7140,6 +7193,28 @@
       },
       "sha256": "ecc0ecc1155f401ad746ac8d95675c3386fe13fdb461f42cc275052a219b0873",
       "retrieval": "browser_dom_excerpt",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "fed-policy-20261209",
+      "name": "美联储12月FOMC政策声明",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "quality": "primary",
+      "retrieval": "web_primary_checked",
+      "receiptType": "official_page_text_bundle",
+      "sha256": "a9054660b5c695c00e6e37aa5ca419b8a81812915836c6eb6ca366b2e6d69775",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "fed-sep-20261209",
+      "name": "美联储12月SEP表1",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+      "quality": "primary",
+      "retrieval": "web_primary_checked",
+      "receiptType": "official_page_text_bundle",
+      "sha256": "a9054660b5c695c00e6e37aa5ca419b8a81812915836c6eb6ca366b2e6d69775",
+      "publishedAt": "2026-12-09",
       "checkedAt": "2026-12-11"
     }
   ],
