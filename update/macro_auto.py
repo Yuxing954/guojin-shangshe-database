@@ -210,6 +210,8 @@ def merge_history(previous,result,spec,now):
     rows={r['period']:r for r in old};revisions=0
     for row in result['observations']:
         existing=rows.get(row['period'])
+        if spec['id']=='consumer-core-cpi' and existing and existing['value']==row['value'] and existing.get('provider')=='国家统计局' and existing.get('receiptSha256'):
+            row=existing
         if existing and existing['value']!=row['value']:revisions+=1
         if existing and existing['value']==row['value'] and existing.get('releaseDate'):row={**row,'releaseDate':existing['releaseDate']}
         rows[row['period']]=row
@@ -341,18 +343,22 @@ def main():
         raw=json.dumps(result,ensure_ascii=False).encode();digest=hashlib.sha256(raw).hexdigest()
         receipt_dir=ROOT/'.cache/macro-receipts';receipt_dir.mkdir(parents=True,exist_ok=True)
         (receipt_dir/(digest[:16]+'.json')).write_bytes(raw)
+        core_fallback=plan is not None and spec['id']=='consumer-core-cpi' and not full_history
         try:
-            return normalize(result,spec,args.cutoff)
+            normalized=normalize(result,spec,args.cutoff)
         except ValueError as exc:
-            if spec['id']!='consumer-core-cpi' or str(exc)!='No exact reviewed indicator' or plan is None:
+            if not core_fallback or str(exc)!='No exact reviewed indicator':
                 raise
-            from nbs_core_cpi import latest_release
-            row=latest_release(args.cutoff,receipt_dir)
-            return {'registryId':spec['id'],'consumerId':spec['consumerId'],'consumerMeasure':'value',
-                    'basis':spec['basis'],'sourceOrganization':spec['publisher'],'status':'ready',
-                    'spec':{'unit':spec['unit'],'kind':spec['kind'],'frequency':spec['frequency'],'definition':spec['originalName']},
-                    'provider':row['provider'],'sourceUrl':row['sourceUrl'],'receiptSha256':row['receiptSha256'],
-                    'observations':[row]}
+        else:
+            if not core_fallback or due.has_expected_period(spec,normalized['observations'],date.fromisoformat(args.cutoff)):
+                return normalized
+        from nbs_core_cpi import latest_release
+        row=latest_release(args.cutoff,receipt_dir)
+        return {'registryId':spec['id'],'consumerId':spec['consumerId'],'consumerMeasure':'value',
+                'basis':spec['basis'],'sourceOrganization':spec['publisher'],'status':'ready',
+                'spec':{'unit':spec['unit'],'kind':spec['kind'],'frequency':spec['frequency'],'definition':spec['originalName']},
+                'provider':row['provider'],'sourceUrl':row['sourceUrl'],'receiptSha256':row['receiptSha256'],
+                'observations':[row]}
     # The provider rate-limits a shared key; serialize requests and reuse duplicate queries.
     with ThreadPoolExecutor(max_workers=1) as pool:
         futures={pool.submit(task,s):s for s in entries}
