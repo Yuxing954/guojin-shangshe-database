@@ -14,6 +14,12 @@ const cases=[
  ['search.html','#resource-types'],['earnings.html','.ec-views']
 ];
 async function check(nav){
+ if(await nav.count() && !(await nav.isVisible()) && await nav.evaluate(e=>e.id==='sector-tabs'||e.getAttribute('aria-label')==='公司板块')){
+  const page=nav.page(),switcher=page.locator('[data-board-nav]'),trigger=switcher.getByRole('button');
+  assert(await switcher.getByRole('link').isVisible());await trigger.click();
+  const dialog=page.locator('dialog.board-dialog[open]');await dialog.waitFor();assert(await dialog.locator('a').count()>0);
+  await page.keyboard.press('Escape');assert(!(await dialog.isVisible()));assert(await trigger.evaluate(e=>e===e.ownerDocument.activeElement));return;
+ }
  await nav.waitFor({state:'visible',timeout:45000});assert.ok(await nav.evaluate(e=>e.classList.contains('site-subnav')));await nav.evaluate(e=>Promise.all(e.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));
  const items=nav.locator(':scope > button,:scope > a');assert.ok(await items.count()>=1);
  const values=await items.evaluateAll(items=>items.map(e=>{const s=getComputedStyle(e),selected=e.matches('.active,.on,.current,[aria-pressed=true],[aria-selected=true],[aria-current=page]');return {selected,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,radius:s.borderRadius,padding:s.padding,border:s.borderTopWidth,height:e.getBoundingClientRect().height,background:s.backgroundColor,color:s.color,shadow:s.boxShadow};}));
