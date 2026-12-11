@@ -128,7 +128,7 @@ test('official retail release stays on the dashboard when Choice history ends a 
   M.mergeAutomatic(c,s,automatic);
   const spec=c.series.find(r=>r.id==='cn-retail'),series=s.series['cn-retail'];
   const october=M.rows(series).find(r=>r.period==='2026-10');
-  assert.equal(october.value,0.4);assert.equal(october.releaseDate,'2026-11-16');
+  assert.equal(series.fetchedAt,null);assert.equal(october.value,0.4);assert.equal(october.releaseDate,'2026-11-16');
   assert.match(october.sourceUrl,/stats\.gov\.cn/);
   assert.match(M.csv(spec,series,{name:'国家统计局',url:october.sourceUrl}),/2026-10[^\r\n]*0\.4[^\r\n]*1965839/);
 });

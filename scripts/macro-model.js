@@ -63,7 +63,7 @@
     const list=rows(data);
     const header=['指标','国家','数据期间','数值','单位','频率','季调与口径','同比变化','环比变化','变化单位','发布日期','源数据库更新日','获取时间','原始来源','原始提供者','修订脚注','官方同比%'];
     return '\uFEFF'+[header,...list.map(r=>[spec.name,spec.country,r.period,r.value,spec.unit,frequency[spec.frequency],spec.adjustment,
-      compare(spec,list,r,'yoy'),compare(spec,list,r,'mom'),changeUnit(spec),r.releaseDate,data.datasetUpdatedAt,data.fetchedAt,r.sourceUrl||data.sourceUrl||source.url,data.sourceOrganization||source.name,(r.footnotes||[]).join('; '),r.officialYoy])].map(row=>row.map(csvCell).join(',')).join('\r\n');
+      compare(spec,list,r,'yoy'),compare(spec,list,r,'mom'),changeUnit(spec),r.releaseDate,data.datasetUpdatedAt,r.fetchedAt||data.fetchedAt,r.sourceUrl||data.sourceUrl||source.url,data.sourceOrganization||source.name,(r.footnotes||[]).join('; '),r.officialYoy])].map(row=>row.map(csvCell).join(',')).join('\r\n');
   }
   function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
   const groups=[
@@ -134,11 +134,13 @@
         const newer=rows(disclosed).filter(r=>r.period>end&&finite(r.officialYoy));
         if(newer.length){
           // Choice carries rates here; append only officially disclosed current-month rates.
-          for(const row of observations)row.sourceUrl=row.sourceUrl||data.sourceUrl;
+          for(const row of observations){
+            row.sourceUrl=row.sourceUrl||data.sourceUrl;
+            row.fetchedAt=row.fetchedAt||data.fetchedAt||null;
+          }
           for(const row of newer)observations.push({...row,value:row.officialYoy});
           const latest=newer.at(-1);
-          Object.assign(snapshot.series[id],{sourceUrl:latest.sourceUrl,sourceOrganization:disclosed.sourceOrganization,
-            checkedAt:[data.checkedAt,disclosed.checkedAt].filter(Boolean).sort().at(-1)});
+          snapshot.series[id]={...disclosed,spec:data.spec,observations,sourceUrl:latest.sourceUrl};
         }
       }
     }
