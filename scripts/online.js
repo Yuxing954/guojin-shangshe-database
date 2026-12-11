@@ -222,6 +222,12 @@
       frequency=next;brands=dataset;
       months=new Set([...brands.values()].flatMap(b=>[...b.records.keys()]).sort());
       const periods=[...months].reverse();
+      const parts=next==='quarter'?quarterMonths.get(periods[0]):null;
+      const partial=parts&&parts.length<3;
+      const categories=new Set([...brands.values()].map(b=>b.category));
+      SiteUI.asOf($('coverage'),partial?parts.at(-1):periods[0],[
+        partial?label(periods[0])+' · 非完整季度':'',brands.size+' 个样本品牌',categories.size+' 个品类'
+      ]);
       $('month').replaceChildren(...periods.map(t=>option(label(t),t)));
       if(anchor){
         const target=next==='quarter'?quarter(anchor):next==='month'?anchor.slice(0,7):anchor;
@@ -266,7 +272,7 @@
         quarterMonths.get(q).push(m);
       }
       const categories=[...new Set([...brands.values()].map(b=>b.category))].sort();
-      $('coverage').textContent=brands.size+' 个样本品牌 · '+categories.length+' 个品类 · 截至 '+[...months].sort().at(-1);
+
       $('category').replaceChildren(option('全部品类',''),...categories.map(x=>option(x)));
       if([...$('money-unit').options].some(o=>o.value===params.get('unit')))$('money-unit').value=params.get('unit');
       $('money-unit').onchange=()=>{selectBrand($('brand').value);render();};

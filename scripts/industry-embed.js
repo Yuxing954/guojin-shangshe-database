@@ -6,18 +6,16 @@
   // Preserve source/export controls while giving newer industry views the same header footprint.
   const sectorHeader=main.querySelector('.travel-head,.cruise-head,.dining-head');
   if(sectorHeader){
-    const meta=document.createElement('div'),asof=sectorHeader.querySelector('#asof'),actions=sectorHeader.querySelector('.travel-actions,.cruise-links,.dining-actions');
-    meta.className='industry-meta';
-    if(asof)meta.append(asof);
+    const actions=sectorHeader.querySelector('.travel-actions,.cruise-links,.dining-actions');
     if(actions){
       actions.classList.add('industry-meta-actions');
       const controls=main.querySelector('.travel-controls,.cruise-controls,.dining-toolbar');
-      if(controls)controls.append(actions);else meta.append(actions);
+      if(controls)controls.append(actions);else sectorHeader.after(actions);
     }
-    sectorHeader.replaceWith(meta);
+    sectorHeader.remove();
   }
   const header=main.querySelector('.hd-header,.hero,.portal-header'),stamp=document.getElementById('asof')||document.getElementById('checked');
-  if(header){if(stamp){header.before(stamp);stamp.classList.add('embedded-asof');}header.remove();}
+  if(header){if(stamp&&header.contains(stamp))header.before(stamp);header.remove();}
   document.querySelectorAll('.crumbs,[aria-label="行业板块"]').forEach(el=>el.remove());document.documentElement.classList.remove('industry-embedding');
   let pending=false,last='';
   function phase(){

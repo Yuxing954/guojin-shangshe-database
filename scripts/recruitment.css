@@ -1,6 +1,6 @@
 @layer page {
   .recruitment-main {font-variant-numeric:tabular-nums}
-  #asof,#export-status,.recruitment-note,.recruitment-toolbar,.recruitment-matrix-heading label {color:var(--site-muted);font-size:13px}
+  #export-status,.recruitment-note,.recruitment-toolbar,.recruitment-matrix-heading label {color:var(--site-muted);font-size:13px}
   #export-status:empty {display:none}
   .recruitment-panel {min-width:0;background:var(--site-surface);border:1px solid var(--site-line);border-radius:var(--site-radius)}
   .recruitment-toolbar,.recruitment-chart-actions,.recruitment-matrix-heading,.shot-toolbar,

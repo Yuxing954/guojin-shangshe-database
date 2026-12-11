@@ -12,7 +12,9 @@
     if(!Array.isArray(base?.records)&&!Array.isArray(work?.records))return null;
     const records=new Map((base?.records||[]).map(r=>[r.id,r]));
     for(const record of work?.records||[])records.set(record.id,record);
-    return {...base,records:[...records.values()],incomplete:!Array.isArray(base?.records)||!Array.isArray(work?.records)};
+    const versions=[base,work].filter(v=>Array.isArray(v?.records)).map(v=>v.indexUpdatedAt||v.generatedAt)
+      .filter(v=>v&&Number.isFinite(Date.parse(v))).sort((a,b)=>Date.parse(a)-Date.parse(b));
+    return {...base,indexUpdatedAt:versions.at(-1),records:[...records.values()],incomplete:!Array.isArray(base?.records)||!Array.isArray(work?.records)};
   }
   let libraryScope=params.get('scope')==='all'||params.get('state')==='awaiting_file'?'all':'archived',libraryFailed=false;
   function displaySource(value){return String(value||'').replace(/水[木母]调研纪要(?:\s*[-－·]?\s*2\.0)?/g,'').replace(/^[\s·|｜,，;；-]+|[\s·|｜,，;；-]+$/g,'').trim();}
@@ -52,7 +54,7 @@
     const sourceBodies=new Map(entries.filter(r=>r.kind==='all_views'&&M.topic(r)).map(r=>[M.topic(r),r.content]));
     $('count').textContent=briefs.length+' 条观点';
     $('briefs').innerHTML=briefs.map(r=>'<article class="research-brief"><div class="portal-research-meta"><span class="portal-tag">'+D.esc(M.sectors.find(s=>s[0]===r.sector)?.[1]||r.sector)+'</span><time datetime="'+D.esc(briefPublished(r))+'">'+D.esc('原文发布：'+M.publicationTime(briefPublished(r)))+'</time></div><h2>'+D.esc(r.title)+'</h2><p>'+D.esc(r.conclusion)+'</p><ul class="brief-evidence">'+r.evidence.map(e=>'<li>'+D.esc(e.text)+'</li>').join('')+'</ul>'+(r.boundary?'<p class="brief-boundary"><strong>分歧 / 边界</strong> '+D.esc(r.boundary)+'</p>':'')+'<div class="brief-watch" aria-label="后续验证指标">'+r.watch.map(w=>'<span>'+D.esc(w)+'</span>').join('')+'</div><div class="brief-sources">'+r.sources.map(s=>'<a href="'+D.esc(L.topicHref(s))+'">阅读原文：'+D.esc(M.recoverTitle(s.title,sourceBodies.get(M.topic(s))))+' · '+D.esc('发布 '+M.publicationTime(s.publishedAt||s.date))+' →</a>').join('')+'</div></article>').join('')||'<div class="portal-empty"><p>'+(invalid?'开始日期不能晚于结束日期':'这个范围暂无已整理摘要')+'</p><button class="portal-button" data-go-kind="views">查看观点原文</button></div>';
-    $('freshness').textContent='最近整理 '+(briefData.updatedAt||'暂无');
+    SiteUI.asOf($('freshness'),briefData.updatedAt,[],'最近整理');
   }
   function render(){
     const f=filters(),invalid=f.from&&f.to&&f.from>f.to;
@@ -92,7 +94,10 @@
     $('source-note').textContent=kind==='minutes'?'':archive.has(kind)?'全部历史':loadedRecent.has(kind)?'近期完整列表':'近期列表';$('source-note').hidden=!$('source-note').textContent;
     if(kind==='minutes')$('library-stats').innerHTML='<span>原件已归档 '+filtered.filter(r=>r.library&&L.hasStoredOriginal(r.library)).length+'</span><span>可读摘要 / 文字 '+filtered.filter(r=>r.library?.processing.textAvailable||M.format(r)==='text').length+'</span><span>待获取原件 '+filtered.filter(r=>r.library?.processing.status==='awaiting_file'||!r.library&&r.state).length+'</span><span>录音 '+filtered.filter(r=>M.format(r)==='audio').length+'</span>';
     const latest=entries.filter(r=>r.kind===kind).map(r=>kind==='minutes'?r.date:M.publicationTime(r.published)).sort().at(-1);
-    $('freshness').textContent=kind==='minutes'&&(library.indexUpdatedAt||batch)?'纪要更新 '+(library.indexUpdatedAt||batch.date):latest?(kind==='minutes'?'最新内容 ':'最新发布 ')+latest+(kind==='minutes'?'':'（北京时间）'):'暂无已收录内容';
+    const updated=kind==='minutes'&&(library.indexUpdatedAt||batch?.date);
+    if(updated)SiteUI.asOf($('freshness'),SiteUI.date(updated).slice(0,10),[],'索引更新');
+    else if(latest)SiteUI.asOf($('freshness'),latest,kind==='minutes'?[]:['北京时间'],kind==='minutes'?'最新内容':'最新发布');
+    else $('freshness').textContent='暂无已收录内容';
     $('freshness').title='最近同步 '+(sync.syncedAt||'尚无同步记录').slice(0,19).replace('T',' ');
     $('ranges').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===range)));
     $('clear').disabled=!f.q&&!f.sector&&!f.format&&!f.state&&!f.from&&!f.to&&$('sort').value==='desc';

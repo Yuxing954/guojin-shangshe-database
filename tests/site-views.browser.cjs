@@ -21,7 +21,17 @@ const server=http.createServer((req,res)=>{
     const shot=async name=>{if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,name+'.png')});}};
     const open=async file=>page.goto(origin+'/'+file,{waitUntil:'domcontentloaded'});
     const panel=key=>page.frameLocator('#panel-'+key);
-    const ready=key=>page.locator('#panel-'+key+'[data-state=ready]').waitFor({state:'visible'});
+    const ready=async key=>{
+      await page.locator('#panel-'+key+'[data-state=ready]').waitFor({state:'visible'});
+      const stamp=panel(key).locator('#asof.dashboard-asof');
+      await stamp.locator('.dashboard-asof-value').waitFor({state:'visible'});
+      const row=await stamp.evaluate(el=>{
+        const rect=el.getBoundingClientRect(),value=el.querySelector('.dashboard-asof-value');
+        return [el.querySelector('.dashboard-asof-label').textContent,rect.left,rect.height,
+          getComputedStyle(el).marginBottom,getComputedStyle(value).fontWeight];
+      });
+      assert.deepEqual(row,['数据截至',0,28,'16px','600'],key+' reporting date');
+    };
     const search=page.locator('.site-launcher input');
     await open('boards.html?scope=industry');
     assert.deepEqual(await page.locator('.site-nav nav a').allTextContents(),['行业数据','线上数据','宏观数据','重点公司','观点纪要','实时行情']);
@@ -74,6 +84,11 @@ const server=http.createServer((req,res)=>{
       });
       assert.deepEqual(geometry,{overflow:false,clipped:false,covered:false},'travel at '+width);
     }
+    const noteButton=travel.locator('#asof .dashboard-asof-toggle'),notes=travel.locator('#asof-notes');
+    assert.equal(await notes.isVisible(),false);await noteButton.press('Enter');
+    assert.equal(await notes.isVisible(),true);assert.equal(await noteButton.getAttribute('aria-expanded'),'true');
+    await noteButton.press('Space');assert.equal(await notes.isVisible(),false);
+    assert.equal((await travel.locator('#asof').boundingBox()).height,28);
     await page.locator('.site-launch').click();await page.locator('.site-remove-saved').click();
     assert.equal(await page.locator('.site-saved a').count(),0);await search.press('Escape');
     await open('boards.html?scope=industry&token=private&password=private');
@@ -86,8 +101,11 @@ const server=http.createServer((req,res)=>{
     await page.setViewportSize({width:1440,height:940});
     await open('industry.html?panelSector=hotel#hotel');await ready('hotel');
     const hotel=panel('hotel'),week=hotel.locator('#week-select');
+    const cutoff=await hotel.locator('#asof .dashboard-asof-value').textContent();
+    assert.match(cutoff,/^\d{4}-\d{2}-\d{2}$/);
     assert.ok(await hotel.locator('#week-next').isDisabled());
     await hotel.locator('#week-prev').click();const selected=await week.inputValue();
+    assert.equal(await hotel.locator('#asof .dashboard-asof-value').textContent(),cutoff);
     assert.notEqual(selected,'latest');await hotel.locator('#core-kpis [data-reading=occupancy_rate]').click();
     await page.waitForFunction(()=>{const p=new URLSearchParams(new URLSearchParams(location.search).get('panelView'));return p.get('metric')==='occupancy_rate'&&p.get('week')!=='latest';});
     await page.reload();await ready('hotel');assert.equal(await week.inputValue(),selected);

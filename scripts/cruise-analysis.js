@@ -7,12 +7,12 @@
  const card=(title,value,unit,delta)=>'<article class="cruise-kpi"><h2>'+title+'</h2><strong>'+fmt(value)+'<small>'+unit+'</small></strong><p>'+delta+'</p></article>';
  const panel=(title,id,extra='')=>'<article class="cruise-panel board-panel" data-chart-values-default><div class="ca-panel-head"><h2>'+title+'</h2>'+extra+'</div><div class="ca-chart" id="'+id+'"></div></article>';
  function controls(){return '<div class="ca-controls"><label>分析月份<select id="ca-period">'+model.periods.map(p=>'<option'+(p===period?' selected':'')+'>'+p+'</option>').join('')+'</select></label>'+(view==='operators'?'<label>船公司<select id="ca-company">'+model.details.companyLabels.map((n,i)=>'<option value="'+i+'"'+(i===company?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>':'')+'<label>趋势范围<select id="ca-window">'+[['12','近12个月'],['24','近24个月'],['all','全部已收录']].map(([v,n])=>'<option value="'+v+'"'+(v===count?' selected':'')+'>'+n+'</option>').join('')+'</select></label><button id="ca-export">导出分析 CSV</button><span class="ca-sources">'+a(model.sourceById.get(model.at(period).detail?.sourceId)?.url,'当月官方原文')+' · <a href="data-notes.html#tourism" target="_blank" rel="noopener">口径</a></span></div>';}
- function header(){if(view==='overview')return;SiteUI.asOf($('asof'),period,[view==='audience'?'客群与季节':'公司竞争','结构：官方月报 / 行业总量：原披露及转引']);}
+ function header(){if(view==='overview')return;SiteUI.asOf($('asof'),model.periods.at(-1),['结构取自官方月报','行业总量含转引数据']);}
  function applyView(save=true){
   document.querySelectorAll('[data-cruise-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cruiseView===view)));
   $('cruise-overview').hidden=view!=='overview';$('cruise-analysis').hidden=view==='overview';$('export').hidden=view!=='overview';$('runtime-csv').hidden=view!=='overview';
   if(save){const p=new URLSearchParams(location.hash.slice(1));p.set('view',view);history.replaceState(null,'','#'+p);}
-  if(view!=='overview'){render();header();}else dispatchEvent(new Event('resize'));
+  if(view!=='overview')render();else dispatchEvent(new Event('resize'));
  }
  function chart(id,rows,options){SiteCharts.drawPaired($(id),rows,{width:Math.max(280,$(id).clientWidth),precision:2,changePrecision:2,...options});}
  function audience(){
@@ -41,7 +41,7 @@
   $('ca-ranking').onclick=e=>{const b=e.target.closest('[data-company]');if(b){company=+b.dataset.company;render();}};
  }
  function render(){
-  if(view==='overview')return;if(!model){$('cruise-analysis').innerHTML='<div class="cruise-panel" role="status">正在读取分析数据…</div>';return;}
+  if(view==='overview')return;if(!model){$('asof').textContent='正在读取分析数据…';$('cruise-analysis').innerHTML='<div class="cruise-panel" role="status">正在读取分析数据…</div>';return;}
   document.querySelectorAll('#ca-panels .ca-chart').forEach(c=>{const input=c.closest('article').querySelector('[data-value-kind="value"]');if(input)labelState.set(c.id,input.checked);});
   $('cruise-analysis').innerHTML=controls()+'<div id="ca-kpis" class="cruise-kpis ca-kpis"></div><div id="ca-panels" class="ca-panels"></div>';
   if(view==='audience')audience();else operators();header();
@@ -49,7 +49,7 @@
   $('ca-period').onchange=e=>{period=e.target.value;render();};$('ca-window').onchange=e=>{count=e.target.value;render();};if($('ca-company'))$('ca-company').onchange=e=>{company=+e.target.value;render();};
   $('ca-export').onclick=()=>{const u=URL.createObjectURL(new Blob([model.csv(period,view,company,count)],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=u;link.download='三峡游轮_'+view+'_'+period+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  }
- async function load(){try{const [core,details]=await Promise.all([SiteData.json('data/tourism/three-gorges-cruises.json'),SiteData.json('data/tourism/three-gorges-details.json')]);model=M.create(core,details);if(!model.periods.length)throw Error('empty');period=model.periods.at(-1);if(view!=='overview')render();}catch{if(view!=='overview'){$('cruise-analysis').innerHTML='<div class="cruise-panel" role="alert">分析数据暂时无法读取。<button id="ca-retry">重试</button></div>';$('ca-retry').onclick=load;}}}
+ async function load(){try{const [core,details]=await Promise.all([SiteData.json('data/tourism/three-gorges-cruises.json'),SiteData.json('data/tourism/three-gorges-details.json')]);model=M.create(core,details);if(!model.periods.length)throw Error('empty');period=model.periods.at(-1);if(view!=='overview')render();}catch{if(view!=='overview'){SiteUI.asOf($('asof'),null);$('cruise-analysis').innerHTML='<div class="cruise-panel" role="alert">分析数据暂时无法读取。<button id="ca-retry">重试</button></div>';$('ca-retry').onclick=load;}}}
  document.querySelectorAll('[data-cruise-view]').forEach(b=>b.onclick=()=>{view=b.dataset.cruiseView;applyView();if(!model)load();});
  addEventListener('hashchange',()=>{const v=new URLSearchParams(location.hash.slice(1)).get('view');view=['audience','operators'].includes(v)?v:'overview';applyView(false);});
  addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{if(model&&view!=='overview')render();},200);});

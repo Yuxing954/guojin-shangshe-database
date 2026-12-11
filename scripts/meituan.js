@@ -24,6 +24,8 @@
     series: Object.hasOwn(channels, params.get('mtSeries')) ? params.get('mtSeries') : 'flash'};
   const selectedRows = () => rows.filter(r => state.scope === 'all' || !r.forecast);
   const source = $('mt-source');
+  const citation = source.dataset.source + ' · ' + source.dataset.published;
+  const latestEstimate = rows.filter(r => !r.forecast).at(-1)?.month;
   for (const row of rows) {
     if (row.forecast) row.tr.classList.add('mt-forecast');
     const button = document.createElement('button');
@@ -35,7 +37,16 @@
   }
   function setMonths() {
     const visible = selectedRows();
-    if (!visible.some(r => r.month === state.month)) state.month = visible.filter(r => !r.forecast).at(-1)?.month || visible.at(-1).month;
+    const forecasts = visible.filter(r => r.forecast);
+    const start = forecasts[0]?.month, end = forecasts.at(-1)?.month;
+    let forecastRange = '';
+    if (start) {
+      const sameYear = [start, end].every(month => month.slice(0, 4) === latestEstimate?.slice(0, 4));
+      const label = month => sameYear ? Number(month.slice(-2)) + '月' : SiteUI.periodLabel(month);
+      forecastRange = '预测 ' + (start === end ? label(start) : label(start) + '–' + label(end));
+    }
+    SiteUI.asOf($('asof'), latestEstimate, ['专家测算', forecastRange, source.dataset.source + ' · 发布于 ' + source.dataset.published]);
+    if (!visible.some(r => r.month === state.month)) state.month = latestEstimate || visible.at(-1).month;
     $('mt-scope').value = state.scope;
     $('mt-month').replaceChildren(...visible.map(r => new Option(r.label, r.month)));
     for (const row of rows) row.tr.hidden = !visible.includes(row);
@@ -78,7 +89,7 @@
     });
     SiteCharts.drawPaired($('mt-chart'), points, {
       name: channels[state.series] + '日均单量', unit:'万单', mode:'value', precision:0,
-      source:'商业分析家 · 2026-11-28', basis:'专家访谈测算，E 为预测', trimEmpty:false,
+      source:citation, basis:'专家访谈测算，E 为预测', trimEmpty:false,
       valueStyle: mix ? 'line' : 'bar', legend: 'series', layout: 'spacious'
     });
     // Keep forecasts distinguishable even when the axis has to drop labels on narrow screens.
@@ -102,7 +113,7 @@
   $('mt-export').onclick = () => downloadCsv(selectedRows().map(r=>({
     月份:r.month,口径:r.forecast?'预测':'专家测算','餐饮外卖日均单量（万单）':r.food,'餐饮外卖UE（元）':r.foodUE,
     '闪购日均单量（万单）':r.flash,'小象超市（万单）':r.elephant,'其他闪购（万单）':r.other,'闪购UE（元）':r.flashUE,
-    来源:'商业分析家 · 2026-11-28',原文:document.querySelector('.mt-controls a').href
+    来源:citation,原文:document.querySelector('.mt-controls a').href
   })),'美团外卖与闪购_2026_'+(state.scope==='all'?'含预测':'专家测算')+'.csv');
   setMonths();renderReading();chart();
 })();

@@ -27,7 +27,8 @@ function trend(){
 function draw(){
  if(!data)return;
  try{model=M.report(data,$('national-month').value,$('national-basis').value,$('national-window').value);
- $('national-status').textContent=warning||model.label+' · 名义增速'+(model.source?.publishedAt?' · 发布 '+model.source.publishedAt:' · 发布日期未提供');
+ if(warning)$('national-status').textContent=warning;
+ else SiteUI.asOf($('national-status'),model.label,['名义增速',model.source?.publishedAt?'发布 '+model.source.publishedAt:'发布日期未提供'],'统计期');
  $('national-status').classList.toggle('error',Boolean(warning));
  $('national-source').href=safe(model.source?.url)||'data-notes.html#national-retail';$('national-source').textContent=model.source?.licensedChoice?'Choice 转引 ↗':'国家统计局 ↗';
  const names=['社零同比','除汽车同比','商品零售同比','餐饮收入同比'];

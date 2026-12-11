@@ -34,10 +34,12 @@
   // Metadata uses full years; compact chart labels remain independent.
   function periodLabel(value){
     const text=String(value??'').trim();let m;
+    if(/^\d{4}$/.test(text))return text+'年';
+    if((m=text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(\s.*)?$/)))return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0')+(m[4]||'');
     if((m=text.match(/^(\d{4})-?W(\d{1,2})$/i)))return m[1]+'年第'+Number(m[2])+'周';
     if((m=text.match(/^(\d{4})-?Q([1-4])$/i)))return m[1]+'年第'+m[2]+'季度';
     if((m=text.match(/^(\d{4})-?H([12])$/i)))return m[1]+'年'+(m[2]==='1'?'上':'下')+'半年';
-    if((m=text.match(/^(\d{4})-(\d{1,2})$/)))return m[1]+'年'+Number(m[2])+'月';
+    if((m=text.match(/^(\d{4})[-/M](\d{1,2})$/i)))return m[1]+'年'+Number(m[2])+'月';
     return text;
   }
   function asOf(element,value,details=[],label='数据截至'){
@@ -46,10 +48,21 @@
     element.classList.add('dashboard-asof');
     const primary=span('dashboard-asof-primary','');
     primary.append(span('dashboard-asof-label',label),span('dashboard-asof-value',periodLabel(value)||'暂无数据'));
-    const nodes=[primary];
-    for(const detail of details.filter(v=>v!==null&&v!==undefined&&v!=='')){
-      const item=span('dashboard-asof-item',''),separator=span('dashboard-asof-separator','｜');separator.setAttribute('aria-hidden','true');
-      item.append(separator,span('dashboard-asof-detail',periodLabel(detail)));nodes.push(item);
+    const nodes=[primary],notes=details.filter(v=>v!==null&&v!==undefined&&v!=='');
+    if(notes.length){
+      const group=span('dashboard-asof-details','');
+      // Narrow views keep the same first line even for long source notes.
+      if(element.id&&(element.id==='asof'||notes.length>1)){
+        const toggle=element.querySelector('.dashboard-asof-toggle')||doc.createElement('button');
+        toggle.type='button';toggle.className='dashboard-asof-toggle';toggle.textContent=element.id==='asof'?'口径':'详情';
+        group.id=element.id+'-notes';
+        toggle.setAttribute('aria-controls',group.id);
+        toggle.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded')||'false');
+        toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+        nodes.push(toggle);
+      }
+      for(const detail of notes)group.append(span('dashboard-asof-detail',periodLabel(detail)));
+      nodes.push(group);
     }
     element.replaceChildren(...nodes);
   }

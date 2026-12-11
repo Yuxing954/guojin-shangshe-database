@@ -6,7 +6,9 @@ const { chromium } = require('playwright');
 const L = require('../scripts/research-library-model.js');
 const root = path.resolve(__dirname, '..');
 const library = JSON.parse(fs.readFileSync(path.join(root, 'data/research/library.json'), 'utf8').replace(/^\uFEFF/, ''));
-const archived = library.records.filter(r => L.matches(r, {scope: 'archived'}));
+const work = JSON.parse(fs.readFileSync(path.join(root, 'data/research/work-minutes.json'), 'utf8'));
+const merged = new Map([...library.records, ...work.records].map(record => [record.id, record]));
+const archived = [...merged.values()].filter(r => L.matches(r, {scope: 'archived'}));
 assert(archived.length > 0, 'Fixture must contain archived minutes');
 const server = http.createServer((req, res) => {
   const file = path.resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
@@ -33,6 +35,9 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-kind="minutes"]').click();
     await page.waitForFunction(value => document.querySelector('#count').textContent === value, count);
     assert(requests.some(url => url.includes('/data/research/library.json')));
+    assert(requests.some(url => url.includes('/data/research/work-minutes.json')));
+    const version = [library,work].map(d=>d.indexUpdatedAt||d.generatedAt).sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1);
+    assert.equal(await page.locator('#freshness .dashboard-asof-value').textContent(),require('../scripts/site-ui.js').date(version).slice(0,10));
     assert(!requests.some(url => url.includes('/data/research/recent.json')), 'Minutes should not require full market history');
     assert.equal(await page.locator('#recent-more').isVisible(), false);
     assert.equal(await page.locator('.minute-table tbody tr').count(), Math.min(20, archived.length));
@@ -70,3 +75,4 @@ const server = http.createServer((req, res) => {
     await new Promise(resolve => server.close(resolve));
   }
 })().catch(e => { console.error(e); process.exitCode = 1; });
+

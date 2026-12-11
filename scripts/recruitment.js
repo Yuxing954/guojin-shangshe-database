@@ -111,7 +111,7 @@
      data=await SiteData.json('data/recruitment/observations.json');
      if (!Array.isArray(data.rows) || !data.rows.length) throw Error('empty');
      $('dashboard').hidden=false;
-     $('asof').textContent = data.region+' · '+data.rows[0].month+'—'+data.rows.at(-1).month+' · 周度合并月度 · '+data.source;
+     SiteUI.asOf($('asof'),data.rows.at(-1).month,[data.region+' · 周度合并月度',data.source]);
      const years=[...new Set(data.rows.map(r=>r.month.slice(0,4)))].sort().reverse();
      $('year').replaceChildren(new Option('全部年份','all'),...years.map(y=>new Option(y,y)));
      const params=new URLSearchParams(location.search);

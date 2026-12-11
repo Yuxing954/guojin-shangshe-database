@@ -24,10 +24,14 @@
   function series(region, segment) { return seriesCache.get(region + '|' + segment) || []; }
   function calendar(range) { return M.windowRows(weekly, state.week, range || state.window); }
   function hasValues(r, fields) { return fields.some(function (f) { return M.metric(r, f) != null; }); }
+  function hasSupply(p) {
+    return hasValues(ix.supply15?.get('全国|' + p.period_id), ['hotel_count','room_count','chain_room_count']) ||
+      hasValues(row('全国', '全部', p.period_id), ['hotel_count_15plus','room_count_15plus']);
+  }
   function availableWeeks() {
     if (state.view === 'overview') return weekly.filter(function (p) { return hasValues(row(state.region, '全部', p.period_id), ['adr','occupancy_rate','revpar']); });
     if (state.view === 'cities') return weekly.filter(function (p) { return regions.some(function (r) { return r !== '全国' && hasValues(row(r, '全部', p.period_id), ['adr','occupancy_rate','revpar']); }); });
-    return weekly.filter(function (p) { return hasValues(row('全国', '全部', p.period_id), ['hotel_count_15plus','room_count_15plus']) || (data.group && GROUPS.some(function (g) { return hasValues(ix.group.get(g + '|全国|' + p.period_id), ['stay_adr','hotel_count','room_count']); })); });
+    return weekly.filter(function (p) { return hasSupply(p) || (data.group && GROUPS.some(function (g) { return hasValues(ix.group.get(g + '|全国|' + p.period_id), ['stay_adr','hotel_count','room_count']); })); });
   }
   function bindPeriodSteps(allowed) {
     const index=allowed.findIndex(p=>p.period_id===state.week);
@@ -44,6 +48,9 @@
   }
   function selectionOptions() {
     var allowed = availableWeeks(), before = state.week;
+    // A group-only week is selectable, but does not extend the national supply series.
+    var latest = state.view === 'structure' ? allowed.findLast(hasSupply) : allowed.at(-1);
+    SiteUI.asOf($('asof'), latest?.end_date, []);
     if (!allowed.length) allowed = weekly;
     if (!allowed.some(function (p) { return p.period_id === state.week; })) {
       var earlier = allowed.filter(function (p) { return p.period_id <= state.week; });
@@ -74,9 +81,6 @@
     document.querySelector('.hd-toolbar').hidden=view==='annual'||view==='monthly';
     $('region-filter').hidden=view!=='overview';
     $('selection-note').hidden=true;
-    $('asof').hidden=view==='monthly';
-    if(view==='annual'){if(!$('asof').dataset.weeklyMarkup)$('asof').dataset.weeklyMarkup=$('asof').innerHTML;SiteUI.asOf($('asof'),'2025-12-31',[]);}
-    else if($('asof').dataset.weeklyMarkup){$('asof').innerHTML=$('asof').dataset.weeklyMarkup;delete $('asof').dataset.weeklyMarkup;}
     document.querySelector('#dashboard > .hd-footer').hidden=view==='annual'||view==='monthly';
     state.view = view;
     $('weekly-export').hidden = view !== 'overview';
@@ -447,7 +451,6 @@
     if (META[saved.get('metric')]) state.metric = saved.get('metric');
     if (['combo', 'value', 'change'].includes(saved.get('mode'))) state.mode = saved.get('mode');
     if (periods.has(saved.get('base'))) state.base = saved.get('base');
-    SiteUI.asOf($('asof'), latest.end_date, []);
     $('week-select').innerHTML = option('latest', '最新周 · ' + M.weekLabel(latestWeek)) + Array.from(periods.values()).reverse().map(function (r) { return option(r.period_id, M.weekLabel(r.period_id)); }).join('');
     $('week-select').value = followLatest ? 'latest' : state.week; $('region-select').innerHTML = regions.map(function (r) { return option(r, r); }).join(''); $('history-start').value = state.window;
     compareOptions(); $('dashboard').hidden = false;
@@ -499,7 +502,7 @@
   ];
   extra.forEach(function (source) { blankTable(source.table, '正在读取' + source.label + '数据…', source.cols); });
   var primary = fetchRows('hotel_industry_weekly.csv').then(init).catch(function (e) {
-    $('asof').textContent = '经营数据读取失败'; $('load-error').hidden = false;
+    SiteUI.asOf($('asof'), null, []); $('load-error').hidden = false;
     $('load-error').textContent = '经营数据暂时无法读取。';
     var button = document.createElement('button'); button.textContent = '重试'; button.onclick = function () { location.reload(); }; $('load-error').appendChild(button);
     throw e;

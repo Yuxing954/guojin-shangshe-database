@@ -2,6 +2,10 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const M=require('../scripts/dutyfree-holidays.js');
+assert.equal(M.holidayEnd({year:2024,holiday:'元旦',period:'12.30-1.1'}),'2024-01-01');
+assert.equal(M.holidayEnd({year:2026,holiday:'国庆',period:'10.1-10.7'}),'2026-10-07');
+assert.equal(M.holidayEnd({year:2026,holiday:'春节',period:'2.31'}),'2026年春节');
+assert.equal(M.holidayEnd(null),null);
 const d=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/dutyfree/holidays.json'),'utf8'));
 const full=M.filter(d.records,'全部','全部');
 assert.equal(full.length,35);
@@ -74,8 +78,8 @@ console.log('Holiday data, missing-value handling, period separation and filters
 // Exercise the actual browser download handler with a minimal DOM and Blob capture.
 (async()=>{
   const vm=require('node:vm'),elements=new Map();let downloaded,downloadName;
-  const element=id=>{if(!elements.has(id))elements.set(id,{parentElement:{},value:'combo'});return elements.get(id);};
-  const context={SiteCharts:{paired:()=>({html:''})},window:{},document:{getElementById:element,createElement:()=>({click(){downloadName=this.download;}})},location:{pathname:'/industry.html',hash:'#dutyfree'},addEventListener(){},fetch:async()=>({ok:true,json:async()=>d}),Blob,URL:{createObjectURL(blob){downloaded=blob;return 'blob:test';},revokeObjectURL(){}},setTimeout(){},console};
+  const element=id=>{if(!elements.has(id))elements.set(id,{parentElement:{},value:'combo',classList:{contains:()=>false}});return elements.get(id);};
+  const context={SiteCharts:{paired:()=>({html:'',points:[]})},window:{},document:{getElementById:element,createElement:()=>({click(){downloadName=this.download;}})},location:{pathname:'/industry.html',hash:'#dutyfree'},addEventListener(){},fetch:async()=>({ok:true,json:async()=>d}),Blob,URL:{createObjectURL(blob){downloaded=blob;return 'blob:test';},revokeObjectURL(){}},setTimeout(){},console};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../scripts/dutyfree-holidays.js'),'utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
   element('dh-holiday').onchange({target:{value:'春节'}});element('dh-year').onchange({target:{value:'2026'}});element('dh-download').onclick();

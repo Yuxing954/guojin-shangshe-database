@@ -162,9 +162,13 @@
     var matching = state.rows.filter(function (r) { return r.holiday_id === holiday && r.dimension === dimension; });
     var selected = selectedRecords();
     $('period-note').textContent = periodText(holiday, dimension);
-    var baselineYear = (matching[0] && matching[0].baseline_year) || '';
-    var coverage = holidayInfo(holiday), sheet = coverage && coverage.sheets && coverage.sheets[dimension === 'hotel_tier' ? '分档位' : '分线级'];
-    SiteUI.asOf($('asof'), sheet && sheet.currentEnd, [((matching[0] && matching[0].current_year) || '') + '年' + holidayNames[holiday], '对标' + baselineYear + '年']);
+    var latest = selected.filter(function (r) {
+      return r.current_date && ['revpar','adr','occupancy_rate'].some(function (field) { return M.metric(r, field) != null; });
+    }).sort(function (a,b) { return a.current_date.localeCompare(b.current_date); }).at(-1);
+    SiteUI.asOf($('asof'), latest?.current_date, [
+      latest?.current_year && latest.current_year + '年' + holidayNames[holiday],
+      latest?.baseline_year && '对标' + latest.baseline_year + '年'
+    ]);
     renderHolidayOverview(dimension);
     renderKpis(selected);
     $('holiday-metric-select').value = state.metric;
@@ -237,7 +241,7 @@
   }
   Promise.all([fetch('data/hotel_holiday_daily.csv', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }), fetch('data/hotel-holiday-import-record.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })])
     .then(function (result) { init(M.csv(result[0]), result[1]); })
-    .catch(function (error) { $('load-error').hidden = false; $('load-error').textContent = '假期数据暂时无法读取：' + error.message; });
+    .catch(function (error) { SiteUI.asOf($('asof'),null,[]); $('load-error').hidden = false; $('load-error').textContent = '假期数据暂时无法读取：' + error.message; });
 })();
 
 
