@@ -14,7 +14,7 @@ try{
  ['hotel-groups.html#view=groups&type=weekly','weekly'],['company-database.html?company=atour&tab=operating','quarter'],
  ['domestic-hotel-comparison.html','quarter'],['overseas-hotels.html?company=marriott&tab=operating','quarter'],
  ['overseas-hotel-comparison.html','quarter'],['regional-retail.html','quarter'],
- ['macro.html?view=indicators','quarter'],['cruise-dashboard.html','monthly']
+ ['macro.html?country=CN&indicator=cn-cpi','monthly'],['cruise-dashboard.html','monthly']
 
  ];
  for(const [url,type]of cases.slice(Number(process.env.AXIS_CASE_START||0))){await p.goto(base+'/'+url,{waitUntil:'domcontentloaded'});await p.locator('.site-period-tick:visible').first().waitFor({state:'attached',timeout:45000});await p.waitForFunction(()=>[...document.querySelectorAll('.site-period-tick')].filter(e=>e.getBoundingClientRect().width>0).length>1);const labels=await p.locator('.site-period-tick:visible').allTextContents();assert(labels.some(t=>types[type].test(t)),url+' '+JSON.stringify(labels));assert(labels.every(t=>!/^\d{4}(?:[-/年QW]|$)/.test(t)&&!/^\d{2}-\d{2}$/.test(t)&&!/^\d{2}M0\d/.test(t)),url+' long/mixed date');console.log('PASS axis '+url+' '+labels.slice(-4).join(','));if(url.startsWith('regional-retail'))assert.deepEqual(await p.evaluate(()=>[RegionalRetailCharts.axisLabel({period:'2026-09'},'quarterly'),RegionalRetailCharts.axisLabel({period:'2026-09'},'monthly')]),['26Q3','26M9']);

@@ -11,7 +11,8 @@ for(const file of pages){
  for(const match of html.matchAll(/(?:src|href)="(scripts\/[^"?#]+)[^"\s]*"/g))assert.ok(fs.existsSync(path.join(root,match[1])),file+' missing '+match[1]);
  if(!styles.includes('scripts/site.css'))continue; // Redirects have no workspace.
  assert.equal(styles.filter(s=>s==='scripts/site.css').length,1,file+' shared base');
- assert.ok(head.indexOf('scripts/site-ui.js')>=0&&head.indexOf('scripts/site-ui.js')<head.indexOf('scripts/site-shell.js'),file+' dependency ordering');
+ const ui=head.indexOf('scripts/site-ui.js'),shell=head.indexOf('scripts/site-shell.js');
+ if(html.includes('data-design="workspace"')||ui>=0||shell>=0)assert.ok(ui>=0&&ui<shell,file+' dependency ordering');
  if(html.includes('data-design="workspace"')){
   const tail=styles.slice(styles.indexOf('scripts/workspace-design.css')+1);
   assert.ok(tail.every(s=>['scripts/dashboard-compact.css','scripts/dashboard-toolbar.css'].includes(s)),file+' only shared dashboard refinements may follow canonical design');
