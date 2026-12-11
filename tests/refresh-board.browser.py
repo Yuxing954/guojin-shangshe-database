@@ -40,6 +40,7 @@ with sync_playwright() as pw:
         data=download('#download')
         assert len(data)==page.locator('tbody tr').count() and all(x['状态']=='待更新' for x in data)
     page.locator('#reset').click()
+    assert page.locator('#q').input_value()==''
     page.locator('.watch-next [data-next]').first.click()
     assert 'next=' in page.url and page.locator('tbody tr').count()>0
     page.locator('#reset').click()

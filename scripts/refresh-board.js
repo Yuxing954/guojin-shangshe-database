@@ -74,7 +74,7 @@
   function render(){
     if(!index)return;
     for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===s.tab));
-    for(const k of filters)if($(k).value!==s[k])$(k).value=s[k];
+    for(const k of filters)if($(k).value!==(s[k]||''))$(k).value=s[k]||'';
     $('reset').hidden=![...filters,'next','sort'].some(k=>s[k]);
     $('reset').textContent=s.next?'取消 '+brief(s.next):'重置';
     remember();pulse();
