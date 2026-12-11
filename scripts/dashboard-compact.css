@@ -144,5 +144,31 @@ body.site-page.macro-hub[data-design=workspace][data-dashboard-density=compact] 
  body.site-page.macro-hub[data-design=workspace][data-dashboard-density=compact] #indicators #kpi-grid{--macro-card-height:248px}
  body.site-page.macro-hub[data-design=workspace][data-dashboard-density=compact] #indicators #kpi-grid .macro-kpi{grid-template-rows:36px 20px 42px 40px 36px minmax(0,1fr)}
 }
+/* Card actions link each latest reading to its chart. Decorative history
+   stays inside the reading's own container and never covers narrow text. */
+.site-page .site-reading{position:relative;container-type:inline-size;isolation:isolate}
+.site-page .site-reading .site-reading-hit{
+ position:absolute;inset:-1px;z-index:1;width:auto;height:auto;min-width:0;margin:0;
+ border:1px solid transparent;border-radius:inherit;background:transparent;box-shadow:none;padding:0;
+}
+.site-page .site-reading .site-reading-hit:hover{border-color:#96b9d6;background:#246fa007}
+.site-page .site-reading .site-reading-hit[aria-pressed=true]{border-color:var(--site-accent);box-shadow:inset 0 0 0 .5px var(--site-accent)}
+.site-reading .site-history-mark{display:none;pointer-events:none;color:#719fc2}
+@container (min-width:286px){
+ .site-reading .site-history-mark{display:block;position:absolute;right:18px;top:50%;transform:translateY(-50%);width:27%;max-width:118px;height:46px}
+ .site-reading .site-reading-hit[aria-pressed=true]+.site-history-mark{color:var(--site-accent)}
+}
 
-
+/* In a narrow frame the reading, YoY and basis fit on two aligned rows. */
+@media(max-width:740px){
+ body.site-page[data-dashboard-density=compact] :is(#domestic-period-kpis,#view-monthly .kpis:has(.dutyfree-kpi)){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin-bottom:14px!important}
+ body.site-page[data-design=workspace][data-dashboard-density=compact] :is(#domestic-period-kpis,#view-monthly) .site-reading{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px!important;align-items:center;
+  min-height:0!important;padding:10px 12px!important;text-align:left;
+ }
+ body.site-page[data-design=workspace][data-dashboard-density=compact] :is(#domestic-period-kpis,#view-monthly) .site-reading>strong{grid-column:2;grid-row:1;margin:0!important;text-align:right;font-size:21px!important;line-height:28px!important}
+ body.site-page[data-design=workspace][data-dashboard-density=compact] :is(#domestic-period-kpis,#view-monthly) .site-reading>strong :is(small,em){font-size:12px!important;margin-left:4px}
+ .site-reading .site-history-mark{display:none}
+ #domestic-period-kpis .site-reading p:last-of-type{grid-column:1;grid-row:2;font-size:12px!important}
+ #domestic-period-kpis .site-reading p:first-of-type,.dutyfree-kpi.site-reading>small{grid-column:2;grid-row:2;text-align:right}
+}

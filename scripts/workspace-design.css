@@ -7,7 +7,7 @@
 }
 body.site-page[data-design=workspace][data-design]{
  font-family:var(--ui-font)!important;
- --site-accent:#215d91;--site-soft:#edf3f8;--hd-accent:var(--site-accent);--gj-accent:var(--site-accent);
+ --hd-accent:var(--site-accent);--gj-accent:var(--site-accent);
  --industry-font:var(--ui-font);--industry-gap:var(--ui-gap);--macro-gap:var(--ui-gap);
  --industry-radius:var(--ui-radius);--macro-radius:var(--ui-radius);
  --ic-border:var(--site-line);--ic-muted:var(--site-muted);

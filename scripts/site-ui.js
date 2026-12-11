@@ -1,7 +1,15 @@
 (function(root){
   'use strict';
   const navigation=[['industry','boards.html?scope=industry','行业数据','chart'],['online','online.html','线上数据','store'],['macro','macro.html?view=indicators','宏观数据','globe'],['companies','boards.html?scope=companies','重点公司','building'],['research','research.html','观点纪要','document'],['quotes','quotes.html','实时行情','trend']];
+  const boardGroups = [
+    ['industry','酒店与出行','industry.html',[['酒店','hotel','RevPAR ADR OCC 饭店协会'],['旅游','travel','出入境'],['三峡游轮','tourism','游轮客运']]],
+    ['industry','消费与服务','industry.html',[['免税','dutyfree','海南 韩国'],['餐饮','dining','餐饮消费'],['美团','meituan','外卖 闪购 小象超市'],['企业招聘','recruitment','人力资源']]],
+    ['companies','国内酒店','company-database.html',[['锦江酒店','jinjiang'],['首旅酒店','btg','如家'],['华住集团','hworld','华住 H World'],['亚朵集团','atour'],['国内酒店同业对比','domestic-comparison','国内酒店同行比较 锦江 首旅 华住 亚朵','company-database.html?peers=jinjiang,btg,hworld,atour']]],
+    ['companies','海外酒店','overseas-hotels.html',[['万豪国际','marriott'],['希尔顿','hilton'],['凯悦酒店','hyatt'],['洲际酒店集团','ihg'],['海外酒店同业对比','overseas-comparison','海外酒店同行比较 万豪 希尔顿 凯悦 洲际','overseas-hotels.html?peers=marriott,hilton,hyatt,ihg']]]
+  ];
+  function boardHref(type,path,id,href){return href ?? (type==='industry'?path+'?panelSector='+id+'#'+id:path+'?company='+id);}
   const pages={
+    'meituan.html':['industry','美团'],'recruitment.html':['industry','企业招聘'],
     'online.html':['online','抖音品牌销售'],
     'boards.html':['tools','看板导航'],
     'tools.html':['tools','投研工具'],
@@ -45,6 +53,20 @@
     }
     element.replaceChildren(...nodes);
   }
-  const api={navigation,pages,route,request,date,save,debounce,periodLabel,asOf};if(typeof module==='object'&&module.exports)module.exports=api;else root.SiteUI=api;
+  // Miniature history is decorative; exact values and units remain in the linked chart.
+  function historyMark(card,values){
+    card.querySelector('.site-history-mark')?.remove();
+    const series=values.slice(-24),valid=series.filter(Number.isFinite);
+    if(valid.length<2)return;
+    const lo=Math.min(...valid),span=Math.max(...valid)-lo;
+    let path='',pen='M',last;
+    series.forEach((n,i)=>{
+      if(!Number.isFinite(n)){pen='M';return;}
+      const x=3+98*i/(series.length-1),y=span?34-29*(n-lo)/span:20;
+      path+=pen+x.toFixed(1)+' '+y.toFixed(1);pen='L';last=[x,y];
+    });
+    card.insertAdjacentHTML('beforeend','<svg class="site-history-mark" viewBox="0 0 104 40" aria-hidden="true" focusable="false"><path d="'+path+'" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="3" fill="currentColor"/></svg>');
+  }
+  const api={historyMark,navigation,pages,boardGroups,boardHref,route,request,date,save,debounce,periodLabel,asOf};if(typeof module==='object'&&module.exports)module.exports=api;else root.SiteUI=api;
 })(typeof window==='object'?window:globalThis);
 

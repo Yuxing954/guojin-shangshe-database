@@ -3,10 +3,10 @@
 <head><script src="scripts/chart-annotations.js?v=20261025annotations1"></script><script src="scripts/chart-period.js?v=20261022dates"></script><script>if(window.parent!==window&&new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("industry-embedding");</script><style>html.industry-embedding body{visibility:hidden!important}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>酒店 · 零售&amp;社服数据库</title><script defer src="scripts/site-ui.js?v=20261106researchtools1"></script>
-  <link rel="stylesheet" href="scripts/site.css?v=20261025retailservice2">
-  <link rel="stylesheet" href="scripts/hotel-dashboard.css?v=20261113tiers">
-  <script defer src="scripts/site-shell.js?v=20261106researchtools2"></script>
+  <title>酒店 · 零售&amp;社服数据库</title><script defer src="scripts/site-ui.js?v=20261211desk"></script>
+  <link rel="stylesheet" href="scripts/site.css?v=20261211desk">
+  <link rel="stylesheet" href="scripts/hotel-dashboard.css?v=20261211desk">
+  <script defer src="scripts/site-shell.js?v=20261211desk"></script>
   <script defer src="scripts/hotel-metrics.js?v=20261017groupcompare"></script>
   <script defer src="scripts/hotel-excel-export.js?v=20261017"></script>
   <script defer src="scripts/hotel-annual.js?v=20261113redesign"></script>
@@ -15,10 +15,10 @@
   <script defer src="scripts/hotel-curve-picker.js?v=20261204compact2"></script>
   <script defer src="scripts/hotel-month-readout.js?v=20261208monthyoy"></script>
   <script defer src="scripts/hotel-monthly.js?v=20261208net"></script>
-  <script defer src="scripts/hotel-dashboard.js?v=20261204state"></script>
-<link rel="stylesheet" href="scripts/resource-search.css?v=20261010-unified"><link rel="stylesheet" href="scripts/site-charts.css?v=20261025annotations1"><link rel="stylesheet" href="scripts/industry-embed.css?v=20261014viewfit"><link rel="stylesheet" href="scripts/site-install.css?v=20261014home"><link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean"><script src="scripts/site-charts.js?v=20261208monthyoy"></script><script defer src="scripts/industry-embed.js?v=20261024asof"></script><link rel="manifest" href="site.webmanifest?v=20261025retailservice2"><meta name="theme-color" content="#4d58a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零售&amp;社服数据库"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png?v=20261025retailservice2"><script defer src="scripts/site-install.js?v=20261014home"></script><script defer src="scripts/hotel-group-entry.js?v=20261017groups"></script><link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/hotel-hci.css?v=20261026"><script defer src="scripts/hotel-hci.js?v=20261026"></script><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261111"><link rel="stylesheet" href="scripts/hotel-curve-picker.css?v=20261204compact2"><link rel="stylesheet" href="scripts/hotel-opening-charts.css?v=20261208months"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261111visual">
+  <script defer src="scripts/hotel-dashboard.js?v=20261211desk"></script>
+<link rel="stylesheet" href="scripts/resource-search.css?v=20261010-unified"><link rel="stylesheet" href="scripts/site-charts.css?v=20261025annotations1"><link rel="stylesheet" href="scripts/industry-embed.css?v=20261014viewfit"><link rel="stylesheet" href="scripts/site-install.css?v=20261014home"><link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean"><script src="scripts/site-charts.js?v=20261208monthyoy"></script><script defer src="scripts/industry-embed.js?v=20261024asof"></script><link rel="manifest" href="site.webmanifest?v=20261025retailservice2"><meta name="theme-color" content="#4d58a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零售&amp;社服数据库"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png?v=20261025retailservice2"><script defer src="scripts/site-install.js?v=20261014home"></script><script defer src="scripts/hotel-group-entry.js?v=20261017groups"></script><link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/hotel-hci.css?v=20261026"><script defer src="scripts/hotel-hci.js?v=20261026"></script><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261211desk"><link rel="stylesheet" href="scripts/hotel-curve-picker.css?v=20261204compact2"><link rel="stylesheet" href="scripts/hotel-opening-charts.css?v=20261208months"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
 
-<link rel="stylesheet" href="scripts/dashboard-compact.css?v=20261113compact3">
+<link rel="stylesheet" href="scripts/dashboard-compact.css?v=20261211desk">
 
 <style>
 #hm-charts .site-chart-legend{display:none}
@@ -45,10 +45,14 @@
     <button type="button" class="hd-tab" data-view="cities" aria-pressed="false">城市对比</button>
 </nav>
     <div class="hd-toolbar board-filters">
-      <label>数据周 <select id="week-select"></select></label>
+      <div class="hd-week-nav" role="group" aria-label="数据周">
+        <button type="button" id="week-prev" aria-label="上一可用周" title="上一可用周"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <select id="week-select" aria-label="数据周"></select>
+        <button type="button" id="week-next" aria-label="下一可用周" title="下一可用周"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
       <label id="region-filter">地区 <select id="region-select"></select></label>
       <button type="button" class="hd-tab" id="weekly-export" aria-haspopup="dialog">导出数据</button>
-      <div class="hd-display-control"><span>周度指标显示</span><div class="hd-switch" id="mode-switch" aria-label="周度指标显示"><button type="button" data-mode="combo" class="active" aria-pressed="true">数值＋同比</button><button type="button" data-mode="change" aria-pressed="false">仅同比</button><button type="button" data-mode="value" aria-pressed="false">仅数值</button></div></div>
+      <div class="hd-display-control"><div class="hd-switch" id="mode-switch" aria-label="周度指标显示"><button type="button" data-mode="combo" class="active" aria-pressed="true">数值＋同比</button><button type="button" data-mode="change" aria-pressed="false">仅同比</button><button type="button" data-mode="value" aria-pressed="false">仅数值</button></div></div>
       <details class="hd-compare"><summary>同比口径与错期</summary><div class="hd-compare-body">
         <label>比较基周 <select id="compare-select"></select></label>
         <p>默认同周号 · 未调整节假日错期</p>
@@ -62,7 +66,7 @@
       <div class="hd-kpis board-kpis" id="core-kpis"></div>
 
       <div class="hd-card board-panel" data-chart-values-default data-chart-change-default data-chart-label-menu>
-        <div class="hd-card-head board-panel-head"><h2>经营走势</h2><p class="hd-chart-caption" id="trend-caption"></p></div>
+        <div class="hd-card-head board-panel-head"><h2>经营走势</h2><span id="trend-week" class="hd-trend-week"></span><p class="hd-chart-caption" id="trend-caption"></p></div>
         <div class="hd-chart-controls">
           <div class="hd-switch" id="metric-switch" aria-label="经营指标"><button type="button" data-metric="revpar" class="active" aria-pressed="true">RevPAR</button><button type="button" data-metric="occupancy_rate" aria-pressed="false">OCC</button><button type="button" data-metric="adr" aria-pressed="false">ADR</button></div>
           <label>范围 <select id="history-start"><option value="12">最近12周</option><option value="13">近3个月</option><option value="26">近半年</option><option value="52">近1年</option><option value="156">近3年</option><option value="all">全部历史</option></select></label>

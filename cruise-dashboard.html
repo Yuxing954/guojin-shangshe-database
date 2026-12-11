@@ -3,16 +3,16 @@
 <head><script src="scripts/chart-annotations.js?v=20261025annotations1"></script><script src="scripts/chart-period.js?v=20261022dates"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>三峡游轮 · 零售&amp;社服数据库</title>
-<link rel="stylesheet" href="scripts/site.css?v=20261025retailservice2">
-<link rel="stylesheet" href="scripts/site-charts.css?v=20261025annotations1">
+<link rel="stylesheet" href="scripts/site.css?v=20261211desk">
+<link rel="stylesheet" href="scripts/site-charts.css?v=20261211terminal2">
 <link rel="stylesheet" href="scripts/industry-embed.css?v=20261023scroll">
-<link rel="stylesheet" href="scripts/cruise-dashboard.css?v=20261023details">
+<link rel="stylesheet" href="scripts/cruise-dashboard.css?v=20261211desk">
 <link rel="stylesheet" href="scripts/cruise-analysis.css?v=20261023analysis">
-<script defer src="scripts/site-ui.js?v=20261106researchtools1"></script>
+<script defer src="scripts/site-ui.js?v=20261211desk"></script>
 <script defer src="scripts/site-data.js?v=20261022dates"></script>
-<script defer src="scripts/site-shell.js?v=20261106researchtools2"></script>
+<script defer src="scripts/site-shell.js?v=20261211desk"></script>
 <script defer src="scripts/site-charts.js?v=20261025annotations1"></script>
-<script defer src="scripts/cruise-dashboard.js?v=20261024asof"></script>
+<script defer src="scripts/cruise-dashboard.js?v=20261211desk"></script>
 <script defer src="scripts/cruise-details.js?v=20261023details"></script>
 <script defer src="scripts/cruise-analysis-model.js?v=20261023analysis"></script>
 <script defer src="scripts/cruise-analysis.js?v=20261024asof"></script>
@@ -23,9 +23,9 @@
 <link rel="stylesheet" href="scripts/site-install.css?v=20261014home">
 <script defer src="scripts/site-install.js?v=20261017disabled"></script>
 <link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean">
-<link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261111"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261111visual">
+<link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261211desk"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
 
-<link rel="stylesheet" href="scripts/dashboard-compact.css?v=20261113compact2">
+<link rel="stylesheet" href="scripts/dashboard-compact.css?v=20261211desk">
 </head>
 <body data-dashboard-density="compact" data-design="workspace" class="site-page cruise-page" data-site-section="industry">
 <main class="site-main">
@@ -34,10 +34,11 @@
 <section id="dashboard" hidden>
 <nav class="cruise-tabs" aria-label="三峡游轮子看板"><button data-cruise-view="overview" aria-pressed="true">运行总览</button><button data-cruise-view="audience" aria-pressed="false">客群与季节</button><button data-cruise-view="operators" aria-pressed="false">公司竞争</button></nav>
 <div id="cruise-overview">
-<div class="cruise-controls"><label>期间 <select id="year"><option value="all">全部年份</option><option>2026</option><option>2025</option><option>2024</option></select></label><label>口径 <select id="scope"><option value="monthly">当月</option><option value="ytd">年初累计</option></select></label></div>
+<div class="cruise-controls"><label>期间 <select id="year"><option value="all">全部年份</option><option>2026</option><option>2025</option><option>2024</option></select></label><label>口径 <select id="scope"><option value="monthly">当月</option><option value="ytd">年初累计</option></select></label>
+<label>图表区间 <select id="cruise-window" aria-controls="charts"><option value="6">近6个月</option><option value="12" selected>近12个月</option><option value="24">近24个月</option><option value="all">全部月份</option></select></label></div>
 <div id="kpis" class="cruise-kpis"></div>
 <div id="charts" class="cruise-charts"></div>
-<section class="cruise-panel"><h2>月度明细</h2><div class="cruise-table-wrap" tabindex="0"><table id="monthly-table"></table></div></section>
+<section class="cruise-panel"><div class="cruise-month-head"><h2>月度明细</h2><span id="cruise-count"></span></div><div class="cruise-table-wrap" tabindex="0"><table id="monthly-table"></table></div></section>
 <div id="cruise-details" aria-live="polite"></div>
 </div>
 <section id="cruise-analysis" hidden></section>
