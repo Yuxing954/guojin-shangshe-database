@@ -12,5 +12,20 @@
   document.querySelectorAll('[aria-label="重点公司栏目"] a').forEach(a=>{const p=new URL(a.href).pathname.split('/').pop(),href=safe(saved[p],p);if(href&&p!==page&&p!=='company-database.html')a.href=href;a.addEventListener('click',remember);});
  });
  document.addEventListener('keydown',e=>{const b=e.target.closest('[data-db-company],[data-company],[data-hr-panel],[data-tab]');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const items=[...b.parentElement.querySelectorAll('button')],i=items.indexOf(b),n=e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowRight'?1:-1)+items.length)%items.length;e.preventDefault();items[n].focus();items[n].click();});
+ // Popup filters and the company picker remain open for multiple choices.
+ function dismissMenus(event) {
+  const escape = event.type === 'keydown';
+  if (escape && event.key !== 'Escape') return;
+  const selectors = escape ? '#company-picker[open],.hr-popup[open]' : '.hr-popup[open]';
+  document.querySelectorAll(selectors).forEach(menu => {
+   if (!escape && menu.contains(event.target)) return;
+   menu.open = false;
+   if (escape) menu.querySelector('summary')?.focus();
+  });
+ }
+ document.addEventListener('pointerdown', dismissMenus);
+ document.addEventListener('keydown', dismissMenus);
+ document.addEventListener('focusin', dismissMenus);
  window.addEventListener('pagehide',remember);
 })();
+

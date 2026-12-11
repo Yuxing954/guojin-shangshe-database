@@ -2,7 +2,7 @@
  'use strict';
  const $=id=>document.getElementById(id),D=SiteData,M=OverseasHotelModel,esc=D.esc,params=new URLSearchParams(location.search),cache=new Map(),sheetCache=new Map();
  let comparisonPage=false;
- const state={company:(comparisonPage?params.get('backCompany'):params.get('company'))||'marriott',tab:comparisonPage?'comparison':params.get('tab')||'overview',mode:params.get('mode')||'单季度',quarter:params.get('quarter')||'',region:params.get('region')||'全球',financeRegion:params.get('financeRegion')||'集团',detailKind:params.get('kind')||'operating',sheet:params.get('sheet')||'经营明细',page:1,query:params.get('q')||'',brandView:params.get('brand')||'scale',from:params.get('from')||'',peers:params.has('peers')?params.get('peers').split(',').filter(Boolean):[params.get('company')||params.get('backCompany')||'marriott'],peerRegion:params.get('peerRegion')||'全球',peerMetric:params.get('peerMetric')||'all',peerDisplay:params.get('peerDisplay')||'change',researchMetric:params.get('researchMetric')||'营业收入',financePeriod:params.get('financePeriod')||'latest',opDisplay:params.get('opDisplay')==='value'?'value':'change'};
+ const state={researchDisplay:params.get('researchDisplay')==='change'?'change':'value',company:(comparisonPage?params.get('backCompany'):params.get('company'))||'marriott',tab:comparisonPage?'comparison':params.get('tab')||'overview',mode:params.get('mode')||'单季度',quarter:params.get('quarter')||'',region:params.get('region')||'全球',financeRegion:params.get('financeRegion')||'集团',detailKind:params.get('kind')||'operating',sheet:params.get('sheet')||'经营明细',page:1,query:params.get('q')||'',brandView:params.get('brand')||'scale',from:params.get('from')||'',peers:params.has('peers')?params.get('peers').split(',').filter(Boolean):[params.get('company')||params.get('backCompany')||'marriott'],peerRegion:params.get('peerRegion')||'全球',peerMetric:params.get('peerMetric')||'all',peerDisplay:params.get('peerDisplay')||'change',researchMetric:params.get('researchMetric')||'营业收入',financePeriod:params.get('financePeriod')||'latest',opDisplay:params.get('opDisplay')==='value'?'value':'change'};
  let manifest,data,token=0,compareRun=0,evidence=new Map();const labelStates=new Map(),metricNames=['RevPAR','ADR','OCC'],companyColors=['#346b9f','#b08a4c','#38877d','#93669c'];
  const safeURL=u=>D.link(u);
  function displayCell(v,f=''){if(!M.finite(v))return v??'';let text=f.includes('%')?M.fmt(v*100,1)+'%':M.fmt(v,f.includes('0.00')?2:f.includes('0.0')?1:0);return text+(f.includes(' pp')?' pp':'');}
@@ -18,7 +18,7 @@
  function updateURL(){
   CompanyWorkspace.mountActions();
   const u=new URL(location.href),keys=comparisonPage?['tab','researchMetric','financePeriod','financeRegion','mode','quarter','from','peerRegion','peerMetric','peerDisplay']:['company','tab','researchMetric','mode','quarter','region','financeRegion','financePeriod','from','opDisplay'];
-  for(const k of keys)u.searchParams.set(k,state[k]);u.searchParams.set('peers',state.peers.join(','));u.searchParams.set('company',state.peers[0]||'');
+  u.searchParams.set('researchDisplay',state.researchDisplay);for(const k of keys)u.searchParams.set(k,state[k]);u.searchParams.set('peers',state.peers.join(','));u.searchParams.set('company',state.peers[0]||'');
   if(!comparisonPage){u.searchParams.set('kind',state.detailKind);if(state.detailKind==='raw')u.searchParams.set('sheet',state.sheet);else u.searchParams.delete('sheet');if(state.tab==='brands')u.searchParams.set('brand',state.brandView);else u.searchParams.delete('brand');if(state.tab==='details'&&state.query)u.searchParams.set('q',state.query);else u.searchParams.delete('q');}
   history.replaceState(null,'',u);window.HotelWorkspace?.remember();
  }
@@ -106,44 +106,219 @@
   for(const group of groups.values())for(const year of new Set(group.map(r=>r.period.slice(0,4))))for(const [suffix,count] of [['H1',2],['9M',3],['FY',4]]){const period=year+suffix;if(result.some(r=>r.period===period&&r.region===group[0].region&&r.metric===group[0].metric))continue;const inputs=Array.from({length:count},(_,i)=>group.filter(r=>r.period===year+'Q'+(i+1)));if(inputs.some(a=>a.length!==1||!M.finite(a[0].value)))continue;const rr=inputs.map(a=>a[0]);result.push({...rr[0],id:rr[0].id+'-sum-'+period,period,value:rr.reduce((n,r)=>n+r.value,0),method:'计算：同口径完整单季相加',where:rr.map(r=>r.period+' '+r.where).join('；'),note:rr.map(r=>r.period+' '+r.source).join('；'),inputRecords:JSON.stringify(rr.map(r=>({id:r.id,period:r.period,value:r.value,source:r.source,where:r.where})))});}
   return result;
  }
+ const marginInputs = new Map([['归母净利率','归母净利润'], ['营业利润率','营业利润']]);
+ const tone = value => value > 0 ? 'up' : value < 0 ? 'down' : '';
+ function reportLabel(value) {
+  return value.replace(/^\d{2}(\d{2})/, '$1').replace('9M', 'Q1-3');
+ }
+ function researchSelect(id, label, values, current) {
+  return '<label>' + label + '<select id="' + id + '">' + values.map(value =>
+   '<option value="' + esc(value) + '"' + (value === current ? ' selected' : '') + '>' +
+   esc(reportLabel(value)) + '</option>').join('') + '</select></label>';
+ }
+ function evidenceButton(record, content, label) {
+  if (!record) return content;
+  evidence.set(record.id, record);
+  return '<button type="button" class="or-evidence" data-source="' + esc(record.id) +
+   '" title="查看来源与口径" aria-label="' + esc(label + '，查看来源与口径') + '">' + content + '</button>';
+ }
+ function financialReading(company, metric, period, at) {
+  const numerator = marginInputs.get(metric);
+  if (!numerator) {
+   const raw = at(company, metric, period);
+   const change = M.financialChange(company.finance, raw);
+   return {
+    value: raw?.value ?? null, change: change?.percent ?? null,
+    direction: change?.delta, label: change?.label.replace(/^同比\s*/, '') || '',
+    record: raw && {...raw, id: company.company.id + '-' + raw.id, comparison: change}
+   };
+  }
+  const ratio = date => {
+   const profit = at(company, numerator, date);
+   const revenue = at(company, '营业收入', date);
+   if (!M.finite(profit?.value) || !M.finite(revenue?.value) || !revenue.value || profit.unit !== revenue.unit) return null;
+   return 100 * profit.value / revenue.value;
+  };
+  const value = ratio(period);
+  const prior = ratio(M.previous(period));
+  const change = M.finite(value) && M.finite(prior) ? value - prior : null;
+  const input = at(company, numerator, period);
+  const denominator = at(company, '营业收入', period);
+  return {
+   value, change, direction: change,
+   label: M.finite(change) ? (change>0?'+':'') + M.fmt(change,2) + 'pct' : '',
+   record: M.finite(value) ? {
+    ...input, id: company.company.id + '-' + input.id + '-margin', metric, value, unit: '%',
+    method: '计算', where: numerator + ' · ' + input.where + '；营业收入 · ' + denominator.where,
+    note: numerator + ' ÷ 营业收入 × 100% = ' + M.fmt(input.value) + ' ÷ ' + M.fmt(denominator.value) +
+     ' × 100%（' + input.unit + '）' + (input.note ? '。' + input.note : '')
+   } : null
+  };
+ }
+ function financePanel(all, metrics, period, at) {
+  const choices = [...metrics, ...Array.from(marginInputs.keys()).filter(metric =>
+   metrics.includes(marginInputs.get(metric)) && metrics.includes('营业收入'))];
+  if (state.tab === 'overview') choices.push(...metricNames);
+  if (!choices.includes(state.researchMetric)) state.researchMetric = choices[0] || '营业收入';
+  const headings = ['指标 / 同比', ...all.map(d => d.company.name)];
+  const matrix = choices.filter(metric => !metricNames.includes(metric)).map(metric => {
+   const active = state.researchMetric === metric;
+   const cells = all.map(d => {
+    const reading = financialReading(d, metric, period, at);
+    const formatted = M.fmt(reading.value) + (marginInputs.has(metric) && M.finite(reading.value) ? '%' : '');
+    const change = reading.label ? '<span class="or-yoy ' + tone(reading.direction) + '">' + esc(reading.label) + '</span>' : '';
+    return '<td>' + evidenceButton(reading.record, formatted + change,
+     [d.company.name, metric, formatted, reading.label].join(' ')) + '</td>';
+   }).join('');
+   return '<tr' + (active ? ' class="or-current"' : '') + '><td><button type="button" data-research-metric="' +
+    esc(metric) + '" aria-pressed="' + active + '" title="查看' + esc(metric) + '趋势">' + esc(metric) + '</button></td>' + cells + '</tr>';
+  });
+  const chartModes = [['value','数值'],['change','同比']].map(([key,text]) =>
+   '<button type="button" data-research-display="' + key + '" aria-pressed="' +
+   (state.researchDisplay === key) + '">' + text + '</button>').join('');
+  return '<div class="or-analysis"><article class="oh-block or-matrix">' +
+   '<div class="oh-block-head"><h3>同报告期财务 · ' + esc(reportLabel(period)) + '</h3><small>百万美元 / %</small></div>' +
+   table(headings, matrix, 'or-finance') + '</article>' +
+   '<article class="oh-block or-trends"><div class="oh-block-head">' +
+   '<select id="oh-trend-metric" aria-label="趋势指标">' + option(choices, state.researchMetric) + '</select>' +
+   '<div class="site-segment or-display" role="group" aria-label="趋势显示">' + chartModes + '</div></div>' +
+   '<div id="oh-research-trend" class="oh-plot"></div></article></div>';
+ }
+ function researchTrend(all, at, period) {
+  const host = $('oh-research-trend');
+  if (!host) return;
+  const quarterly = /Q[1-4]$/.test(period);
+  const dates = quarterly ? M.range(manifest.quarters, state.from, period) :
+   Array.from({length: Number(period.slice(0,4)) - Number(state.from.slice(0,4)) + 1},
+    (_,i) => (Number(state.from.slice(0,4)) + i) + period.slice(4));
+  const metric = state.researchMetric;
+  const margin = marginInputs.has(metric);
+  const operatingIndex = metricNames.indexOf(metric);
+  const history = operatingIndex >= 0 ? M.comparisonRows(all, M.range(manifest.quarters,state.from,state.quarter), {
+   mode:state.mode, region:'全球', metric:operatingIndex
+  }) : dates.map(p => ({
+   period: p,
+   values: all.map(d => {
+    const reading = financialReading(d, metric, p, at);
+    return {name:d.company.name, value:reading.value, change:reading.change};
+   })
+  }));
+  const colors = all.map(d => companyColors[manifest.companies.findIndex(c => c.id === d.company.id)]);
+  SiteCharts.drawPaired(host, history, {
+   name: metric, unit: margin || operatingIndex === 2 ? '%' : operatingIndex >= 0 ? '美元' : '百万美元',
+   changeUnit: margin || operatingIndex === 2 ? 'pct' : '%', layout:'spacious',
+   mode: state.researchDisplay, valueStyle: 'line', legend:'series', gap:1.5,
+   trimEmpty:false, colors, basis:operatingIndex >= 0 ? '全球 · ' + state.mode : state.financeRegion, source:'公司公告及财务报表'
+  });
+  bind('oh-trend-metric', value => state.researchMetric = value);
+  $('oh-content').querySelectorAll('[data-research-metric]').forEach(button => {
+   button.onclick = () => { state.researchMetric = button.dataset.researchMetric; render(); };
+  });
+  $('oh-content').querySelectorAll('[data-research-display]').forEach(button => {
+   button.onclick = () => { state.researchDisplay = button.dataset.researchDisplay; render(); };
+  });
+ }
+ function operatingPanel(all) {
+  const rows = all.map(d => {
+   const row = d.operating.find(r => r.quarter === state.quarter && r.mode === state.mode && r.region === '全球');
+   const cells = metricNames.map((metric,i) => {
+    const delta = row?.changes[i];
+    const amount = M.fmt(row?.values[i], i === 2 ? 1 : 2);
+    const change = M.growth(delta,i === 2).replace(' pp','pct');
+    return '<td>' + amount + '</td><td class="' + tone(delta) + '">' + change + '</td>';
+   }).join('');
+   const record = row && {...row, id:d.company.id + '-' + row.id};
+   return '<tr><td>' + esc(d.company.name) + '</td>' + cells + '<td>' +
+    evidenceButton(record,esc(row?.originalRegion || '—'),d.company.name + ' 全球经营数据') + '</td></tr>';
+  });
+  return '<article class="oh-block or-operating"><div class="oh-block-head"><h3>全球经营 · ' +
+   esc(reportLabel(state.quarter)) + '</h3><div class="or-periods">' +
+   researchSelect('oh-period','截至季度',[...manifest.quarters].reverse(),state.quarter) +
+   select('oh-mode','口径',['单季度','年初累计'],state.mode) + '</div></div>' +
+   table(['集团','RevPAR（美元）','同比','ADR（美元）','同比','OCC（%）','同比变化','统计范围 / 来源'],rows) + '</article>';
+ }
+ function scalePanel(all,snapshot) {
+  const entries = all.map(d => {
+   const s = snapshot(d);
+   const total = s?.brandScale?.find(r => /^(Grand Total|Total system|System-wide|Global system size)$/.test(r.label));
+   const pipeline = s?.capital?.find(r => /开发规模/.test(r.section));
+   const fields = Object.fromEntries(pipeline?.fields || []);
+   const scaleURL = total?.source || s?.source;
+   const pipelineURL = pipeline?.source || s?.source;
+   const disclosure = (v,k) => v == null ? '—' : esc(displayCell(v,pipeline?.formats?.[k]));
+   const link = (url,label) => direct(url,label) || esc(label);
+   const growth = fields['净增房同比'];
+   return '<tr><td>' + esc(d.company.name) + '</td><td>' + M.fmt(total?.properties,0) + '</td>' +
+    '<td>' + M.fmt(total?.rooms,0) + '</td><td class="' + tone(growth) + '">' +
+    disclosure(growth,'净增房同比') + '</td><td>' + disclosure(fields['管线酒店或物业'],'管线酒店或物业') +
+    '</td><td>' + disclosure(fields['管线房间'],'管线房间') + '</td><td>' +
+    (total ? link(scaleURL,total.label) : '—') + (pipeline ? '<small>' +
+     link(pipelineURL,fields['提示'] || '开发管线') + '</small>' : '') + '</td></tr>';
+  });
+  return '<article class="oh-block or-scale"><h3>开业规模与开发管线 · ' + esc(reportLabel(state.quarter)) +
+   '</h3>' + table(['集团','酒店或物业数','客房数','净增房同比','管线酒店或物业','管线房间','统计范围 / 来源'],entries) + '</article>';
+ }
+
  async function researchPeers(){
   const run=++compareRun,all=(await Promise.all(state.peers.map(id=>loadCompany(manifest.companies.find(c=>c.id===id))))).map(d=>({...d,finance:researchFinance(d.finance)}));if(run!==compareRun)return;
-  const periods=[...new Set([state.quarter,...all.flatMap(d=>d.finance.map(r=>r.period))])].sort().reverse(),period=periods.includes(state.financePeriod)?state.financePeriod:state.quarter,region=state.financeRegion||'集团';
-  const financial=all.flatMap(d=>d.finance.map(r=>({...r,id:d.company.id+'-'+r.id}))),rows=financial.filter(r=>r.region===region),metrics=[...new Set(rows.map(r=>r.metric))];
-  const at=(d,m,p=period)=>{const a=d.finance.filter(r=>r.metric===m&&r.region===region&&r.period===p);return a.length===1?a[0]:null;};
-  const snapshot=d=>d.snapshotPeriod===state.quarter?d:(Array.isArray(d.historicalSnapshots)?d.historicalSnapshots.find(s=>[s.period,s.snapshotPeriod].includes(state.quarter)):null);
+  const financial = all.flatMap(d => d.finance.map(r => ({...r,id:d.company.id+'-'+r.id})));
+  const periods = [...new Set([state.quarter, ...financial.map(r => r.period)])]
+   .sort((a,b) => M.periodRank(b) - M.periodRank(a) || b.localeCompare(a));
+  const period = periods.includes(state.financePeriod) ? state.financePeriod : state.quarter;
+  const regions = [...new Set(financial.map(r => r.region))];
+  if (!regions.includes(state.financeRegion)) state.financeRegion = '集团';
+  const region = state.financeRegion;
+  const rows = financial.filter(r => r.region === region);
+  const metrics = [...new Set(rows.map(r => r.metric))];
+  const at = (d,m,p=period) => {
+   const matches = d.finance.filter(r => r.metric === m && r.region === region && r.period === p);
+   return matches.length === 1 ? matches[0] : null;
+  };
+  const snapshot = d => {
+   if (d.snapshotPeriod === state.quarter) return d;
+   if (Array.isArray(d.historicalSnapshots)) return d.historicalSnapshots.find(s=>[s.period,s.snapshotPeriod].includes(state.quarter));
+   return d.historicalSnapshots?.[state.quarter];
+  };
+  const hasFinance = ['overview','financial','segments','returns'].includes(state.tab);
+  const starts = manifest.quarters.filter(q => M.periodRank(q) <= M.periodRank(period));
+  if (hasFinance && starts.length && !starts.includes(state.from)) state.from = starts.slice(-8)[0];
   const inWindow=p=>/Q[1-4]$/.test(period)?/Q[1-4]$/.test(p)&&p>=state.from&&p<=period:p.endsWith(period.slice(4))&&p.slice(0,4)>=state.from.slice(0,4)&&p.slice(0,4)<=period.slice(0,4);
-  const headers=['指标 · '+period.slice(2),...all.map(d=>d.company.name)];
-  $('oh-toolbar').innerHTML=periodTools()+select('oh-fin-period','财务报告期',periods,period)+select('oh-fin-region','财务范围',[...new Set(financial.map(r=>r.region))],region)+'<button id="oh-export-view">导出当前筛选</button>';
-  bindPeriods();bind('oh-fin-period',v=>state.financePeriod=v);bind('oh-fin-region',v=>state.financeRegion=v);
-  let html='',exports=rows.filter(r=>inWindow(r.period));
-  if(['overview','financial','segments','returns'].includes(state.tab)){
-   html='<article class="oh-block"><h3>同报告期财务 · '+esc(period.slice(2))+' · 百万美元</h3>'+table(headers,metrics.map(m=>'<tr><td><button data-research-metric="'+esc(m)+'">'+esc(m)+'</button></td>'+all.map(d=>{const r=at(d,m),ch=M.financialChange(d.finance,r);return '<td>'+M.fmt(r?.value,2)+'<small>'+esc(ch?.label||'—')+'</small>'+(r?source({...r,id:d.company.id+'-'+r.id}):'')+'</td>';}).join('')+'</tr>'))+'</article>';
-   html+='<article class="oh-block"><h3>盈利能力 · '+esc(period.slice(2))+'</h3>'+table(headers,['归母净利率','营业利润率'].map((m,i)=>'<tr><td>'+m+'</td>'+all.map(d=>{const a=at(d,i?'营业利润':'归母净利润'),b=at(d,'营业收入');return '<td>'+(M.finite(a?.value)&&M.finite(b?.value)&&b.value!==0?M.fmt(a.value/b.value*100,2)+'%':'—')+'</td>';}).join('')+'</tr>'))+'</article><article class="oh-block"><h3>'+esc(state.researchMetric)+'历史趋势</h3><div id="oh-research-trend"></div></article>';
+  const filters = [];
+  if (hasFinance) {
+   filters.push(researchSelect('oh-fin-period','报告期',periods,period),
+    researchSelect('oh-fin-region','范围',regions,region),
+    researchSelect('oh-from','趋势起点',starts,state.from));
   }
+  if (['brands','returns'].includes(state.tab)) {
+   filters.push(researchSelect('oh-period',state.tab==='brands'?'规模截至':'回报截至',[...manifest.quarters].reverse(),state.quarter));
+  }
+  $('oh-toolbar').innerHTML = '<div class="or-filters">' + filters.join('') +
+   '</div><button id="oh-export-view">导出当前筛选</button>';
+  bind('oh-fin-period',v=>state.financePeriod=v);
+  bind('oh-fin-region',v=>state.financeRegion=v);
+  let html = hasFinance ? financePanel(all, metrics, period, at) : '';
+  let exports = rows.filter(r=>inWindow(r.period));
+  if(state.tab==='overview') html += operatingPanel(all);
   if(['overview','brands'].includes(state.tab)){
-   const totals=all.map(d=>{const s=snapshot(d);return s?.brandScale?.find(r=>/^(Grand Total|Total system|System-wide|Global system size)$/.test(r.label));});
-   html+='<article class="oh-block"><h3>开业规模 · '+esc(state.quarter.slice(2))+'</h3>'+table(['指标',...all.map(d=>d.company.name)],['酒店或物业数','客房数'].map((m,i)=>'<tr><td>'+m+'</td>'+totals.map(r=>'<td>'+M.fmt(i?r?.rooms:r?.properties,0)+(r?'<small>'+esc(r.label)+'</small>'+direct(r.source):'')+'</td>').join('')+'</tr>'))+'</article>';
-   html+='<article class="oh-block"><h3>开发管线 · '+esc(state.quarter.slice(2))+'</h3>'+table(['集团','指标','披露值','口径 / 来源'],all.flatMap(d=>(snapshot(d)?.capital||[]).filter(r=>/开发规模/.test(r.section)).flatMap(r=>r.fields.filter(([k])=>/管线|净增房/.test(k)).map(([k,v])=>'<tr><td>'+esc(d.company.name)+'</td><td>'+esc(k)+'</td><td>'+esc(v==null?'—':displayCell(v,r.formats?.[k]))+'</td><td>'+esc(r.fields.find(([k])=>k==='提示')?.[1]||'')+direct(r.source)+'</td></tr>'))))+'</article>';
+   html += scalePanel(all,snapshot);
    exports=all.flatMap(d=>{const s=snapshot(d);return [...(s?.brandScale||[]).map(r=>({...r,companyId:d.company.id})),...(s?.capital||[]).filter(r=>/开发规模/.test(r.section)).map(r=>({...r,companyId:d.company.id}))];});
   }
-  if(state.tab==='overview')html='<article class="oh-block"><h3>经营数据 · '+esc(state.quarter.slice(2))+'</h3>'+table(['集团','RevPAR · 美元','ADR · 美元','OCC · %','口径 / 来源'],all.map(d=>{const r=d.operating.find(r=>r.quarter===state.quarter&&r.mode===state.mode&&r.region==='全球');return '<tr><td>'+esc(d.company.name)+'</td>'+[0,1,2].map(i=>'<td>'+M.fmt(r?.values[i])+'<small>'+M.growth(r?.changes[i],i===2)+'</small></td>').join('')+'<td>'+esc(r?.note||'全球 · '+state.mode)+(r?source({...r,id:d.company.id+'-'+r.id}):'')+'</td></tr>';}))+'</article>'+html;
   if(state.tab==='returns')html+='<article class="oh-block"><h3>股东回报快照 · 实际披露期间</h3>'+table(['集团','项目','披露值','来源'],all.flatMap(d=>(snapshot(d)?.capital||[]).filter(r=>/实际/.test(r.section)).flatMap(r=>r.fields.map(([k,v])=>'<tr><td>'+esc(d.company.name)+'</td><td>'+esc(k)+'</td><td>'+esc(v??'—')+'</td><td>'+direct(r.source)+'</td></tr>'))))+'</article>';
   if(state.tab==='details'){html='<article class="oh-block"><h3>财务明细 · 所选公司</h3>'+table(['公司','报告期','范围','指标','数值','单位','来源'],financial.map(r=>'<tr><td>'+esc(r.company)+'</td><td>'+esc(r.period.slice(2))+'</td><td>'+esc(r.region)+'</td><td>'+esc(r.metric)+'</td><td>'+M.fmt(r.value,2)+'</td><td>'+esc(r.unit)+'</td><td>'+source(r)+'</td></tr>'))+'</article>';exports=financial;}
   if(state.tab==='overview')exports=[...rows.filter(r=>inWindow(r.period)),...exports,...all.flatMap(d=>d.operating.filter(r=>r.quarter===state.quarter&&r.mode===state.mode&&r.region==='全球'))];
   if(state.tab==='returns')exports=[...exports,...all.flatMap(d=>(snapshot(d)?.capital||[]).filter(r=>/实际/.test(r.section)).map(r=>({...r,companyId:d.company.id})))];
   exports=exports.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v&&typeof v==='object'?JSON.stringify(v):v])));
   $('oh-content').innerHTML=html;$('oh-export-view').onclick=()=>D.downloadCsv(exports,'海外酒店_研究筛选.csv',[...new Set(exports.flatMap(Object.keys))]);
-  if($('oh-research-trend')){const ps=[...new Set(rows.map(r=>r.period))].filter(inWindow).sort();SiteCharts.drawPaired($('oh-research-trend'),ps.map(p=>({period:p.slice(2),values:all.map(d=>({name:d.company.name,value:at(d,state.researchMetric,p)?.value??null,change:M.financialChange(d.finance,at(d,state.researchMetric,p))?.percent??null}))})),{name:state.researchMetric,unit:'百万美元',mode:'value',valueStyle:'line',legend:'series',gap:1.5,trimEmpty:false,colors:companyColors});}
-  $('oh-content').querySelectorAll('[data-research-metric]').forEach(b=>b.onclick=()=>{state.researchMetric=b.dataset.researchMetric;render();});
+  bindPeriods();
+  researchTrend(all,at,period);
   const title=document.querySelector('[data-board-nav] strong');if(title)title.textContent=all.length>1?'海外酒店同业对比':all[0].company.name;
  }
 
- function render(){const current=++token;++compareRun;CompanyWorkspace.begin();if(!manifest||!comparisonPage&&!data)return;normalize();evidence=new Map();updateURL();const c=data?.company;$('oh-profile').innerHTML=state.tab==='comparison'?'<div><h2>'+esc(manifest.companies.filter(c=>state.peers.includes(c.id)).map(c=>c.name).join(' · '))+'</h2><p>'+esc(state.peerRegion+' · '+state.mode)+'</p></div>':'<div><h2>'+esc(c.name)+'</h2><p>'+esc(c.englishName+' · '+c.ticker)+'</p></div><span class="oh-tag">'+esc(state.from+'—'+state.quarter)+'</span>';document.querySelectorAll('[data-tab]').forEach(b=>{const yes=b.dataset.tab===state.tab||(state.tab==='comparison'&&b.dataset.tab==='operating');b.setAttribute('aria-selected',String(yes));});const fn=state.tab==='overview'||state.tab==='returns'||comparisonPage&&state.tab!=='comparison'?researchPeers:({operating,comparison,financial,segments:financial,brands,profile,details}[state.tab]||operating);Promise.resolve(fn()).then(()=>{if(current!==token)return;updateURL();CompanyWorkspace.enhance();$('oh-workspace').removeAttribute('aria-busy');}).catch(()=>{if(current===token)showError();});}
+ function render(){const current=++token;++compareRun;CompanyWorkspace.begin();if(!manifest||!comparisonPage&&!data)return;normalize();evidence=new Map();updateURL();const c=data?.company;const heading=document.querySelector('[data-board-nav] strong');if(heading)heading.textContent=comparisonPage?'海外酒店同业对比':c.name;$('oh-profile').innerHTML=state.tab==='comparison'?'<div><h2>'+esc(manifest.companies.filter(c=>state.peers.includes(c.id)).map(c=>c.name).join(' · '))+'</h2><p>'+esc(state.peerRegion+' · '+state.mode)+'</p></div>':'<div><h2>'+esc(c.name)+'</h2><p>'+esc(c.englishName+' · '+c.ticker)+'</p></div><span class="oh-tag">'+esc(state.from+'—'+state.quarter)+'</span>';document.querySelectorAll('[data-tab]').forEach(b=>{const yes=b.dataset.tab===state.tab||(state.tab==='comparison'&&b.dataset.tab==='operating');b.setAttribute('aria-selected',String(yes));});const fn=state.tab==='overview'||state.tab==='returns'||comparisonPage&&state.tab!=='comparison'?researchPeers:({operating,comparison,financial,segments:financial,brands,profile,details}[state.tab]||operating);Promise.resolve(fn()).then(()=>{if(current!==token)return;updateURL();CompanyWorkspace.enhance();$('oh-workspace').removeAttribute('aria-busy');}).catch(()=>{if(current===token)showError();});}
  function showError(){ $('oh-workspace').removeAttribute('aria-busy');$('oh-status').textContent='数据读取失败，请重试。';$('oh-retry').hidden=false;}
  async function loadCompany(c){if(!cache.has(c.id)){const pending=D.json(c.file).catch(error=>{cache.delete(c.id);throw error;});cache.set(c.id,pending);}return cache.get(c.id);}
  async function choose(id){if(!state.peers.length){++token;++compareRun;data=null;state.company='';state.tab='operating';comparisonPage=false;evidence.clear();document.body.dataset.view='empty';document.querySelectorAll('[data-company]').forEach(b=>b.setAttribute('aria-pressed','false'));updateURL();CompanyWorkspace.clearSelection();$('oh-retry').hidden=true;$('oh-status').textContent='请选择公司';return;}++compareRun;const current=++token,c=manifest.companies.find(c=>c.id===id)||manifest.companies[0];$('oh-workspace').setAttribute('aria-busy','true');if($('oh-workspace').hidden)$('oh-status').textContent='正在读取数据…';$('oh-retry').hidden=true;try{const result=await loadCompany(c);if(current!==token)return;data=result;state.company=c.id;state.page=1;document.querySelectorAll('[data-company]').forEach(b=>b.setAttribute('aria-pressed',String(state.peers.includes(b.dataset.company))));$('oh-profile').innerHTML='<div><h2>'+esc(c.name)+'</h2><p>'+esc(c.englishName+' · '+c.ticker)+'</p></div><span class="oh-tag">'+esc(manifest.quarters[0]+'—'+manifest.quarters.at(-1))+'</span>';$('oh-status').textContent='';$('oh-workspace').hidden=false;render();}catch(e){if(current===token)showError();}}
- async function init(){try{manifest=await D.json('data/companies/overseas-hotels.json');if(comparisonPage){$('oh-retry').hidden=true;$('oh-workspace').hidden=false;render();return;}$('oh-companies').innerHTML=manifest.companies.map(c=>CompanyWorkspace.companyButton(c)).join('');document.querySelectorAll('[data-company]').forEach(b=>b.onclick=()=>{const id=b.dataset.company;if(state.peers.includes(id)){state.peers=state.peers.filter(x=>x!==id);}else state.peers.push(id);choose(state.peers[0]);});state.peers=state.peers.filter(id=>manifest.companies.some(c=>c.id===id));await choose(state.peers[0]);}catch(e){showError();}}
+ async function init(){try{manifest=await D.json('data/companies/overseas-hotels.json');if(!params.has('peers')&&!params.has('company')&&!params.has('backCompany'))state.peers=manifest.companies.map(c=>c.id);if(comparisonPage){$('oh-retry').hidden=true;$('oh-workspace').hidden=false;render();return;}$('oh-companies').innerHTML=manifest.companies.map(c=>CompanyWorkspace.companyButton(c)).join('');document.querySelectorAll('[data-company]').forEach(b=>b.onclick=()=>{const id=b.dataset.company;if(state.peers.includes(id)){state.peers=state.peers.filter(x=>x!==id);}else state.peers.push(id);choose(state.peers[0]);});state.peers=state.peers.filter(id=>manifest.companies.some(c=>c.id===id));await choose(state.peers[0]);}catch(e){showError();}}
  if($('oh-tabs'))$('oh-tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){state.tab=b.dataset.tab;state.page=1;render();}};$('oh-retry').onclick=()=>comparisonPage?init():manifest?choose(state.company):init();$('oh-close').onclick=()=>$('oh-evidence').close();
  $('oh-content').onclick=e=>{const b=e.target.closest('[data-source]');if(!b)return;const r=evidence.get(b.dataset.source);if(!r)return;$('oh-evidence-body').innerHTML=table(['项目','内容'],[['公司',r.company],['报告期',r.period],['地区',r.region],['口径',r.mode||r.basis],['披露或测算',r.method],['原文定位',r.where],['工作簿定位',r.workbookCell],['详细口径',r.note],['上年同期',r.comparison?M.fmt(r.comparison.base.value)+' '+r.unit+' · '+r.comparison.base.period:null],['同比计算',r.comparison?(r.comparison.percent===null?r.comparison.label:'(本期 ÷ 上年同期 − 1) × 100 = '+M.growth(r.comparison.percent)):null]].filter(x=>x[1]).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>'),'oh-profile-table')+'<p>'+direct(r.source)+'</p>';$('oh-evidence').showModal();};
  if($('oh-export-all'))$('oh-export-all').onclick=async()=>{const b=$('oh-export-all');b.disabled=true;try{const all=await Promise.all(manifest.companies.map(loadCompany));const rows=all.flatMap(d=>[...d.operating.map(r=>({类别:'经营',集团:r.company,期间:r.period,范围:r.region,指标:'RevPAR / ADR / OCC',口径:r.mode,RevPAR:r.values[0],ADR:r.values[1],OCC:r.values[2],RevPAR同比:r.changes[0],ADR同比:r.changes[1],OCC变化pp:r.changes[2],金额:'',单位:'USD / % / pp',来源:r.source,定位:r.where})),...d.finance.map(r=>({类别:'财务',集团:r.company,期间:r.period,范围:r.region,指标:r.metric,口径:r.basis,金额:r.value,单位:r.unit,来源:r.source,定位:r.where})),...d.brandScale.map(r=>({类别:'品牌规模',集团:d.company.name,期间:r.period||d.snapshotPeriod||'2026Q2',范围:r.label,指标:'酒店数 / 房间数',酒店数:r.properties,房间数:r.rooms,来源:d.source})),...d.brandMetrics.map(r=>({类别:'品牌经营',集团:d.company.name,期间:r.period||d.snapshotPeriod||'2026Q2',范围:r.label,口径:r.basis,RevPAR:r.values[0],ADR:r.values[1],OCC:r.values[2],RevPAR同比:r.changes[0],ADR同比:r.changes[1],OCC变化pp:r.changes[2],来源:d.source})),...d.pipeline.map(r=>({类别:'开发管线',集团:d.company.name,期间:r.period||d.snapshotPeriod||'2026Q2',范围:r.label,酒店数:r.properties,房间数:r.rooms,来源:d.source})),...d.capital.flatMap(r=>r.fields.map(([k,v])=>({类别:'收费与资本',集团:d.company.name,范围:r.section,指标:k,金额:v,来源:r.source,定位:r.where}))) ]);D.downloadCsv(rows,'海外四大酒店集团_全部数据.csv',[...new Set(rows.flatMap(Object.keys))]);}catch(e){showError();}finally{b.disabled=false;}};init();

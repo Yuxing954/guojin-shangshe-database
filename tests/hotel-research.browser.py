@@ -18,6 +18,13 @@ try:
   base=f'http://127.0.0.1:{server.server_port}/company-database.html'
   started=time.monotonic();page.goto(base,wait_until='domcontentloaded');page.locator('#hr-copy').wait_for();assert '26Q3' in page.locator('#oh-content').inner_text();load_seconds=time.monotonic()-started
   assert load_seconds<30;assert page.locator('#hr-trend').inner_text().count('首旅酒店')==1
+  assert page.locator('#hr-trend svg').first.bounding_box()['y'] < page.locator('#hr-matrix').bounding_box()['y']
+  assert page.locator('#hr-reading .hr-reading-row').count()==4
+  page.locator('#hr-trend [data-hr-trend=revpar]').click()
+  assert 'RevPAR' in page.locator('#hr-reading').inner_text()
+  assert page.locator('#hr-matrix tr.hr-selected [data-hr-trend]').get_attribute('data-hr-trend')=='revpar'
+  page.locator('#hr-trend [data-hr-trend=revenue]').click()
+  checks.append('linked metric, trend, same-period peer bars and selected row')
   page.locator('#hr-copy').click();assert '归母净利润' in page.evaluate('navigator.clipboard.readText()');checks.append('clipboard TSV readback and four consolidated trend lines')
   assert page.locator('#oh-tabs button').count()==7;checks.append('seven tabs and latest common quarter')
   for width in [1440,1024,768,390]:
@@ -31,6 +38,7 @@ try:
   with page.expect_download() as info:page.locator('#hr-export').click()
   assert info.value.suggested_filename.endswith('.csv');checks.append('current CSV export')
   page.goto(base+'?sampleView=3&company=jinjiang&peers=jinjiang&tab=returns',wait_until='domcontentloaded');page.locator('#hr-bridge svg').wait_for();assert '未分配差额' in page.locator('#hr-bridge').inner_text();checks.append('profit bridge residual')
+  assert 'impairment_loss' not in page.locator('#hr-bridge').inner_text()
   page.screenshot(path=str(OUT/'jinjiang-bridge.png'),full_page=True)
   page.goto(base+'?sampleView=3&company=atour&peers=atour&tab=segments',wait_until='domcontentloaded');page.locator('#hr-copy').wait_for();assert '零售' in page.locator('#oh-content').inner_text();checks.append('Atour segments')
   assert '业务增量拆解' in page.locator('#oh-content').inner_text();page.set_viewport_size({'width':1440,'height':1000});page.screenshot(path=str(OUT/'atour-segments.png'),full_page=True)
@@ -38,6 +46,18 @@ try:
   page.locator('#hr-basis').select_option('滚动12个月');assert 'ROE' in page.locator('#oh-content').inner_text();checks.append('TTM recomputed ratios and average-equity ROE')
   page.goto(base+'?company=btg&peers=btg&tab=research-details',wait_until='domcontentloaded');page.locator('#hr-next').wait_for();page.locator('#hr-next').click();assert '第2/' in page.locator('#oh-content').inner_text();checks.append('detail pagination without truncation')
   page.locator('[data-tab="operating"]').click();page.locator('#dh-chart-0 svg').wait_for();checks.append('existing operating charts')
+  page.goto(base.replace('company-database.html','boards.html?scope=industry'))
+  page.locator('.board-grid a').first.wait_for()
+  assert page.locator('.board-grid a').count()==7
+  assert page.locator('.board-grid a svg use').count()==7
+  search=page.locator('.board-search input')
+  search.fill('RevPAR')
+  assert page.locator('.board-grid a').all_inner_texts()==['酒店']
+  page.reload()
+  assert search.input_value()=='RevPAR'
+  search.fill('查无此行业')
+  assert page.locator('.board-picker [role=status]').is_visible()
+  checks.append('industry launcher, business alias, reload and empty result')
   assert not errors,errors;browser.close()
  result={'passed':checks,'pageErrors':errors,'localFirstLoadSeconds':round(load_seconds,3),'note':'本地Edge首次加载，不代表正式站公网耗时'}
  (OUT.parent/'browser-results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8');print(json.dumps(result,ensure_ascii=False))

@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美团 · 行业数据</title>
 <link rel="stylesheet" href="scripts/site.css">
+<link rel="stylesheet" href="scripts/industry-embed.css?v=20261014viewfit">
+<script defer src="scripts/site-ui.js?v=boards1"></script>
+<script defer src="scripts/site-shell.js?v=boards1"></script>
 <style>
 body{margin:0;background:#f5f7fa;color:#20334a;font-family:system-ui,"Microsoft YaHei",sans-serif}main{max-width:1440px;margin:auto;padding:16px;box-sizing:border-box}
 section{background:white;border:1px solid #dae3ed;border-radius:12px;padding:clamp(14px,2vw,26px)}h1{font-size:22px;margin:0}p,footer{font-size:14px;color:#53677c;line-height:1.65}.scroll{overflow-x:auto}table{width:100%;min-width:700px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:10px;border-bottom:1px solid #e3e9ef}thead th{color:#345170;background:#f3f7fa}tbody th{text-align:left;white-space:nowrap}.volume{background:linear-gradient(90deg,#d7e8f4 var(--bar),transparent 0) left bottom/100% 3px no-repeat}footer{margin-top:16px}a{color:#23659a;margin-right:12px}
@@ -23,6 +26,7 @@ section{background:white;border:1px solid #dae3ed;border-radius:12px;padding:cla
 <footer>1–10月为专家测算，11–12月标 E 为预测。UE 按原表保留单值或区间。闪购日均单量含小象超市和其他闪购。<br>来源：商业分析家，2026年11月28日。<a href="https://mp.weixin.qq.com/s/qbNBqEsyBEwCJ1rG2j-Xkg" target="_blank" rel="noopener">微信原文</a><a href="https://docs.qq.com/doc/DQkVHUGRzWnFHVW5s" target="_blank" rel="noopener">腾讯文档</a></footer></section></main>
 <script>
 if (window.parent !== window) {
+  if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('industry-embedded');
   const main = document.querySelector('main');
   const report = () => parent.postMessage({type:'industry-panel',state:'ready',layoutReady:true,height:Math.ceil(main.getBoundingClientRect().height)},location.origin);
   new ResizeObserver(report).observe(main);

@@ -1,0 +1,211 @@
+/* The comparison matrix and its selected financial series share the first viewport. */
+#oh-workspace:has(.or-filters) {
+  container: overseas / inline-size;
+}
+#oh-toolbar:has(.or-filters) {
+  padding: 0;
+  margin-bottom: 16px;
+  border: 0;
+  background: transparent;
+}
+.or-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-width: 0;
+}
+.or-filters:empty {
+  display: none;
+}
+#oh-toolbar .or-filters label {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 6px;
+  white-space: nowrap;
+}
+#oh-toolbar .or-filters select {
+  width: 100px;
+  min-width: 0;
+}
+#oh-toolbar .or-filters #oh-fin-region {
+  width: 124px;
+}
+body.company-hub #oh-toolbar .or-filters + .oh-actions {
+  margin-left: auto;
+}
+.or-periods,
+.or-periods label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--site-muted);
+  font-size: var(--ui-small);
+}
+.or-periods {
+  gap: 10px;
+}
+#oh-content .or-scale .oh-table td:last-child {
+  white-space: normal;
+  min-width: 180px;
+  max-width: 320px;
+}
+.or-analysis {
+  display: grid;
+  grid-template-columns: minmax(530px, 1.07fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+#oh-content .or-analysis .oh-block,
+#oh-content .or-operating {
+  --ui-gap: 16px;
+  margin: 0;
+}
+#oh-content .or-operating {
+  margin-bottom: 16px;
+}
+.or-analysis .oh-block-head,
+.or-operating .oh-block-head {
+  margin-bottom: 12px;
+  min-height: 40px;
+}
+.or-display {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--site-soft);
+  border-radius: 8px;
+}
+.or-display button,
+.or-finance [data-research-metric],
+.or-evidence {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.or-display button {
+  color: var(--site-muted);
+  padding: 5px 14px;
+  border-radius: 6px;
+}
+.or-display [aria-pressed=true] {
+  color: var(--site-accent);
+  background: var(--site-surface);
+  font-weight: 600;
+}
+.or-analysis .or-finance {
+  color: var(--site-ink);
+  font-variant-numeric: tabular-nums;
+}
+.or-analysis .or-finance :is(th,td):first-child {
+  min-width: 104px;
+}
+.or-analysis .or-finance :is(th,td):not(:first-child) {
+  min-width: 90px;
+}
+.or-analysis .or-finance tbody .or-current td {
+  background: var(--site-soft);
+}
+.or-finance .or-current td:first-child {
+  box-shadow: inset 3px 0 0 var(--site-accent);
+}
+.or-finance [data-research-metric] {
+  display: block;
+  min-height: 32px;
+  width: 100%;
+  text-align: left;
+  color: var(--site-accent);
+}
+.or-finance [data-research-metric][aria-pressed=true] {
+  font-weight: 700;
+}
+.or-finance .or-evidence {
+  min-width: 100%;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.or-operating .or-evidence {
+  color: var(--site-accent);
+}
+.or-evidence:hover, .or-finance [data-research-metric]:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.or-finance .or-yoy {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--site-muted);
+}
+.or-trends .oh-block-head {
+  gap: 8px;
+}
+.or-trends #oh-trend-metric {
+  font-weight: 600;
+  min-width: 138px;
+}
+#oh-content .or-operating .oh-table td:last-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.or-operating td:last-child button {
+  text-align: right;
+}
+#oh-workspace:has(.or-filters) .oh-block a {
+  text-decoration: none;
+  margin-inline-start: 6px;
+}
+#oh-workspace:has(.or-filters) .oh-block a:hover {
+  text-decoration: underline;
+}
+@container overseas (max-width: 990px) {
+  .or-analysis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .or-trends {
+    grid-row: 1;
+  }
+  .or-filters {
+    gap: 8px 12px;
+  }
+}
+@container overseas (max-width: 680px) {
+  #oh-toolbar .or-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-basis: 100%;
+    gap: 8px;
+  }
+  #oh-toolbar .or-filters:empty {
+    display: none;
+  }
+  #oh-toolbar .or-filters label {
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  #oh-toolbar .or-filters select,
+  #oh-toolbar .or-filters #oh-fin-region {
+    width: 100%;
+    max-width: 100%;
+  }
+  .or-analysis .or-finance :is(th,td):first-child {
+    min-width: 92px;
+  }
+}
+@container overseas (max-width: 380px) {
+  #oh-content .or-analysis .oh-block {
+    --ui-gap: 12px;
+  }
+  .or-display button {
+    padding-inline: 10px;
+  }
+}
