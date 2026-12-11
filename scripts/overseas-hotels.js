@@ -2,7 +2,7 @@
  'use strict';
  const $=id=>document.getElementById(id),D=SiteData,M=OverseasHotelModel,esc=D.esc,params=new URLSearchParams(location.search),cache=new Map(),sheetCache=new Map();
  let comparisonPage=false;
- const state={researchDisplay:params.get('researchDisplay')==='change'?'change':'value',company:(comparisonPage?params.get('backCompany'):params.get('company'))||'marriott',tab:comparisonPage?'comparison':params.get('tab')||'overview',mode:params.get('mode')||'单季度',quarter:params.get('quarter')||'',region:params.get('region')||'全球',financeRegion:params.get('financeRegion')||'集团',detailKind:params.get('kind')||'operating',sheet:params.get('sheet')||'经营明细',page:1,query:params.get('q')||'',brandView:params.get('brand')||'scale',from:params.get('from')||'',peers:params.has('peers')?params.get('peers').split(',').filter(Boolean):[params.get('company')||params.get('backCompany')||'marriott'],peerRegion:params.get('peerRegion')||'全球',peerMetric:params.get('peerMetric')||'all',peerDisplay:params.get('peerDisplay')||'change',researchMetric:params.get('researchMetric')||'营业收入',financePeriod:params.get('financePeriod')||'latest',opDisplay:params.get('opDisplay')==='value'?'value':'change'};
+ const state={researchFocus:params.get('researchFocus')||'',researchDisplay:params.get('researchDisplay')==='change'?'change':'value',company:(comparisonPage?params.get('backCompany'):params.get('company'))||'marriott',tab:comparisonPage?'comparison':params.get('tab')||'overview',mode:params.get('mode')||'单季度',quarter:params.get('quarter')||'',region:params.get('region')||'全球',financeRegion:params.get('financeRegion')||'集团',detailKind:params.get('kind')||'operating',sheet:params.get('sheet')||'经营明细',page:1,query:params.get('q')||'',brandView:params.get('brand')||'scale',from:params.get('from')||'',peers:params.has('peers')?params.get('peers').split(',').filter(Boolean):[params.get('company')||params.get('backCompany')||'marriott'],peerRegion:params.get('peerRegion')||'全球',peerMetric:params.get('peerMetric')||'all',peerDisplay:params.get('peerDisplay')||'change',researchMetric:params.get('researchMetric')||((params.get('tab')||'overview')==='overview'?'RevPAR':'营业收入'),financePeriod:params.get('financePeriod')||'latest',opDisplay:params.get('opDisplay')==='value'?'value':'change'};
  let manifest,data,token=0,compareRun=0,evidence=new Map();const labelStates=new Map(),metricNames=['RevPAR','ADR','OCC'],companyColors=['#346b9f','#b08a4c','#38877d','#93669c'];
  const safeURL=u=>D.link(u);
  function displayCell(v,f=''){if(!M.finite(v))return v??'';let text=f.includes('%')?M.fmt(v*100,1)+'%':M.fmt(v,f.includes('0.00')?2:f.includes('0.0')?1:0);return text+(f.includes(' pp')?' pp':'');}
@@ -18,13 +18,19 @@
  function updateURL(){
   CompanyWorkspace.mountActions();
   const u=new URL(location.href),keys=comparisonPage?['tab','researchMetric','financePeriod','financeRegion','mode','quarter','from','peerRegion','peerMetric','peerDisplay']:['company','tab','researchMetric','mode','quarter','region','financeRegion','financePeriod','from','opDisplay'];
+  if (!comparisonPage || !state.peers.includes(state.researchFocus)) state.researchFocus = '';
+  if (state.researchFocus) u.searchParams.set('researchFocus', state.researchFocus);
+  else u.searchParams.delete('researchFocus');
   u.searchParams.set('researchDisplay',state.researchDisplay);for(const k of keys)u.searchParams.set(k,state[k]);u.searchParams.set('peers',state.peers.join(','));u.searchParams.set('company',state.peers[0]||'');
   if(!comparisonPage){u.searchParams.set('kind',state.detailKind);if(state.detailKind==='raw')u.searchParams.set('sheet',state.sheet);else u.searchParams.delete('sheet');if(state.tab==='brands')u.searchParams.set('brand',state.brandView);else u.searchParams.delete('brand');if(state.tab==='details'&&state.query)u.searchParams.set('q',state.query);else u.searchParams.delete('q');}
   history.replaceState(null,'',u);window.HotelWorkspace?.remember();
  }
  function historyTable(html){return '<details class="oh-history"><summary>季度数据</summary>'+html+'</details>';}
 
- function plotTools(key){return '<label class="site-value-option"><input type="checkbox" data-chart-labels data-label-key="'+key+'"'+(labelStates.get(key)!==false?' checked':'')+'>显示数值</label>';}
+ function plotTools(key){
+  const checked = labelStates.get(key) ?? !key.startsWith('peer-');
+  return '<label class="site-value-option"><input type="checkbox" data-chart-labels data-label-key="'+key+'"'+(checked?' checked':'')+'>显示数值</label>';
+ }
  function drawPlot(id,companies,quarters,index,{ids=companies.map(d=>d.company.id),mode=state.mode,region=state.region,display='change'}={}){
   const host=$(id),rows=M.comparisonRows(companies,quarters,{ids,mode,region,metric:index}),key=host.dataset.labelKey,colors=ids.map(id=>companyColors[manifest.companies.findIndex(c=>c.id===id)]),name=metricNames[index],chartOptions={name:name+' · '+region,unit:index===2?'%':'美元',precision:index===2?1:2,changeUnit:index===2?'pct':'%',changePrecision:1,mode:display,valueStyle:'line',colors,legend:'series',gap:1.5,trimEmpty:false};
   const draw=()=>CompanyWorkspace.plot(host,rows,chartOptions);draw();
@@ -146,7 +152,7 @@
   const denominator = at(company, '营业收入', period);
   return {
    value, change, direction: change,
-   label: M.finite(change) ? (change>0?'+':'') + M.fmt(change,2) + 'pct' : '',
+   label: M.finite(change) ? (change>0?'+':'') + M.fmt(change,Math.abs(change)<0.005 && change!==0 ? 3 : 2) + 'pct' : '',
    record: M.finite(value) ? {
     ...input, id: company.company.id + '-' + input.id + '-margin', metric, value, unit: '%',
     method: '计算', where: numerator + ' · ' + input.where + '；营业收入 · ' + denominator.where,
@@ -155,36 +161,105 @@
    } : null
   };
  }
- function financePanel(all, metrics, period, at) {
-  const choices = [...metrics, ...Array.from(marginInputs.keys()).filter(metric =>
-   metrics.includes(marginInputs.get(metric)) && metrics.includes('营业收入'))];
-  if (state.tab === 'overview') choices.push(...metricNames);
-  if (!choices.includes(state.researchMetric)) state.researchMetric = choices[0] || '营业收入';
-  const headings = ['指标 / 同比', ...all.map(d => d.company.name)];
-  const matrix = choices.filter(metric => !metricNames.includes(metric)).map(metric => {
+ function companyColor(id) {
+  return companyColors[manifest.companies.findIndex(c => c.id === id)];
+ }
+ function companyHeading({company}) {
+  const focused = company.id === state.researchFocus;
+  const label = focused ? '恢复所有公司趋势' : '单看' + company.name + '趋势';
+  return '<th scope="col"><button class="or-company" type="button" title="' + esc(label) + '" ' +
+   'aria-label="' + esc(label) + '" data-or-company="' + esc(company.id) + '" aria-pressed="' + focused + '">' +
+   '<i style="background:' + companyColor(company.id) + '"></i>' + esc(company.name) +
+   '<small>' + esc(company.ticker.split(' ').at(-1)) + '</small></button></th>';
+ }
+ function operatingReading(d, metric, date) {
+  const row = d.operating.find(r => r.quarter === date && r.mode === state.mode && r.region === '全球');
+  const i = metricNames.indexOf(metric);
+  const change = row?.changes[i];
+  return {
+   value:row?.values[i] ?? null, change, direction:change,
+   label:M.finite(change) ? M.growth(change,i===2).replace(' pp','pct') : '',
+   record:row && {...row,id:d.company.id + '-' + row.id}
+  };
+ }
+ function matrixReading(reading, company, metric, showChange) {
+  const percent = marginInputs.has(metric) || metric === 'OCC';
+  const formatted = M.fmt(reading.value, metric === 'OCC' ? 1 : 2) +
+   (percent && M.finite(reading.value) ? '%' : '');
+  const change = showChange && reading.label ?
+   '<span class="or-yoy ' + tone(reading.direction) + '">' + esc(reading.label) + '</span>' : '';
+  const missing = !M.finite(reading.value);
+  const label = [company.name, metric, formatted, showChange ? reading.label : ''].join(' ');
+  return '<td' + (missing ? ' class="or-missing" title="本期暂无可比披露"' : '') + '>' +
+   evidenceButton(reading.record, formatted + change, label) + '</td>';
+ }
+ function matrixRows(all, metrics, end, at) {
+  const single = all.length === 1;
+  return metrics.map(metric => {
    const active = state.researchMetric === metric;
+   const operating = metricNames.includes(metric);
+   const read = (d,p) => operating ? operatingReading(d,metric,p) : financialReading(d,metric,p,at);
    const cells = all.map(d => {
-    const reading = financialReading(d, metric, period, at);
-    const formatted = M.fmt(reading.value) + (marginInputs.has(metric) && M.finite(reading.value) ? '%' : '');
-    const change = reading.label ? '<span class="or-yoy ' + tone(reading.direction) + '">' + esc(reading.label) + '</span>' : '';
-    return '<td>' + evidenceButton(reading.record, formatted + change,
-     [d.company.name, metric, formatted, reading.label].join(' ')) + '</td>';
+    const reading = read(d,end);
+    const latest = matrixReading(reading,d.company,metric,!single);
+    if (!single) return latest;
+    const before = read(d,M.previous(end));
+    const prior = matrixReading(before,d.company,metric,false);
+    // A published OCC change can differ from the subtraction of rounded occupancy figures.
+    if (marginInputs.has(metric) || metric === 'OCC') {
+     return latest + prior + '<td colspan="2" class="' + tone(reading.direction) + '">' +
+      esc(reading.label || '—') + '</td>';
+    }
+    const compatible = operating || reading.record?.comparison?.base?.period === M.previous(end);
+    const delta = compatible && M.finite(reading.value) && M.finite(before.value) ? reading.value-before.value : null;
+    const difference = M.finite(delta) ? (delta > 0 ? '+' : '') + M.fmt(delta,2) : '—';
+    return latest + prior +
+     '<td class="' + tone(delta) + '">' + difference + '</td>' +
+     '<td class="' + tone(reading.direction) + '">' + esc(reading.label || '—') + '</td>';
    }).join('');
    return '<tr' + (active ? ' class="or-current"' : '') + '><td><button type="button" data-research-metric="' +
     esc(metric) + '" aria-pressed="' + active + '" title="查看' + esc(metric) + '趋势">' + esc(metric) + '</button></td>' + cells + '</tr>';
-  });
-  const chartModes = [['value','数值'],['change','同比']].map(([key,text]) =>
+  }).join('');
+ }
+ function financePanel(all, metrics, period, at) {
+  const margins = Array.from(marginInputs.keys()).filter(metric =>
+   metrics.includes(marginInputs.get(metric)) && metrics.includes('营业收入'));
+  const overview = state.tab === 'overview';
+  const choices = [...metrics, ...margins, ...(overview ? metricNames : [])];
+  if (!choices.includes(state.researchMetric)) state.researchMetric = choices[0] || '营业收入';
+  const single = all.length === 1;
+  const columns = single ? 5 : all.length + 1;
+  const heads = single ? '<th>指标</th><th>本期</th><th>去年同期</th><th>增减</th><th>同比</th>' :
+   '<th>指标 / 同比</th>' + all.map(companyHeading).join('');
+  const financialRows = matrixRows(all,metrics,period,at);
+  const operatingRows = overview ? '<tbody class="or-operating"><tr class="or-section"><th colspan="' + columns + '">' +
+   '<div class="or-periods"><b>全球经营</b><span>美元 / %</span>' +
+   researchSelect('oh-period','截至',[...manifest.quarters].reverse(),state.quarter) +
+   select('oh-mode','口径',['单季度','年初累计'],state.mode) + '</div></th></tr>' +
+   matrixRows(all,metricNames,state.quarter,at) + '</tbody>' : '';
+  const unavailable = all.filter(d => !metrics.some(m=>M.finite(at(d,m,period)?.value)));
+  const gap = unavailable.length ? '<div class="or-gap">' + esc(unavailable.map(d=>d.company.name).join('、')) +
+   ' · ' + esc(reportLabel(period)) + ' 暂无该口径财务数据</div>' : '';
+  const modes = [['value','数值'],['change','同比']].map(([key,text]) =>
    '<button type="button" data-research-display="' + key + '" aria-pressed="' +
    (state.researchDisplay === key) + '">' + text + '</button>').join('');
-  return '<div class="or-analysis"><article class="oh-block or-matrix">' +
-   '<div class="oh-block-head"><h3>同报告期财务 · ' + esc(reportLabel(period)) + '</h3><small>百万美元 / %</small></div>' +
-   table(headings, matrix, 'or-finance') + '</article>' +
-   '<article class="oh-block or-trends"><div class="oh-block-head">' +
-   '<select id="oh-trend-metric" aria-label="趋势指标">' + option(choices, state.researchMetric) + '</select>' +
-   '<div class="site-segment or-display" role="group" aria-label="趋势显示">' + chartModes + '</div></div>' +
-   '<div id="oh-research-trend" class="oh-plot"></div></article></div>';
+  const focused = all.find(d=>d.company.id===state.researchFocus);
+  const focus = focused ? '<button type="button" id="or-reset" title="恢复所有公司趋势">' +
+   esc(focused.company.name) + ' ×</button>' : '';
+  return '<div class="or-analysis"><article class="or-matrix">' +
+   '<div class="or-head"><h3>同报告期财务 · ' + esc(reportLabel(period)) + '</h3><small>百万美元 / %</small></div>' +
+   '<div class="or-scroll"><table class="or-finance"><thead><tr>' + heads + '</tr></thead>' +
+   '<tbody>' + financialRows + '</tbody><tbody class="or-margins">' + matrixRows(all,margins,period,at) +
+   '</tbody>' + operatingRows + '</table></div>' + gap + '</article>' +
+   '<article class="or-trends"><div class="or-head">' +
+   '<select id="oh-trend-metric" aria-label="趋势指标">' + option(choices,state.researchMetric) + '</select>' +
+   '<div class="site-segment or-display" role="group" aria-label="趋势显示">' + modes + '</div>' +
+   '<span data-chart-annotation-slot></span></div><div class="or-trend-meta">' + focus +
+   '<span id="or-series-context"></span></div><div id="oh-research-trend" class="oh-plot"></div></article></div>';
  }
- function researchTrend(all, at, period) {
+
+ function researchTrend(companies, at, period) {
+  const all = state.researchFocus ? companies.filter(d => d.company.id === state.researchFocus) : companies;
   const host = $('oh-research-trend');
   if (!host) return;
   const quarterly = /Q[1-4]$/.test(period);
@@ -203,7 +278,20 @@
     return {name:d.company.name, value:reading.value, change:reading.change};
    })
   }));
-  const colors = all.map(d => companyColors[manifest.companies.findIndex(c => c.id === d.company.id)]);
+  const colors = all.map(d => companyColor(d.company.id));
+  const scope = operatingIndex >= 0 ? '全球 · ' + state.mode : state.financeRegion;
+  const start = history[0]?.period;
+  const end = history.at(-1)?.period;
+  $('or-series-context').textContent = scope + (start ? '  ' + reportLabel(start) + ' – ' + reportLabel(end) : '');
+  const reset = $('or-reset');
+  if (reset) reset.onclick = () => { state.researchFocus = ''; render(); };
+  $('oh-content').querySelectorAll('[data-or-company]').forEach(button => {
+   button.onclick = () => {
+    const id = button.dataset.orCompany;
+    state.researchFocus = id === state.researchFocus ? '' : id;
+    render();
+   };
+  });
   SiteCharts.drawPaired(host, history, {
    name: metric, unit: margin || operatingIndex === 2 ? '%' : operatingIndex >= 0 ? '美元' : '百万美元',
    changeUnit: margin || operatingIndex === 2 ? 'pct' : '%', layout:'spacious',
@@ -218,25 +306,6 @@
    button.onclick = () => { state.researchDisplay = button.dataset.researchDisplay; render(); };
   });
  }
- function operatingPanel(all) {
-  const rows = all.map(d => {
-   const row = d.operating.find(r => r.quarter === state.quarter && r.mode === state.mode && r.region === '全球');
-   const cells = metricNames.map((metric,i) => {
-    const delta = row?.changes[i];
-    const amount = M.fmt(row?.values[i], i === 2 ? 1 : 2);
-    const change = M.growth(delta,i === 2).replace(' pp','pct');
-    return '<td>' + amount + '</td><td class="' + tone(delta) + '">' + change + '</td>';
-   }).join('');
-   const record = row && {...row, id:d.company.id + '-' + row.id};
-   return '<tr><td>' + esc(d.company.name) + '</td>' + cells + '<td>' +
-    evidenceButton(record,esc(row?.originalRegion || '—'),d.company.name + ' 全球经营数据') + '</td></tr>';
-  });
-  return '<article class="oh-block or-operating"><div class="oh-block-head"><h3>全球经营 · ' +
-   esc(reportLabel(state.quarter)) + '</h3><div class="or-periods">' +
-   researchSelect('oh-period','截至季度',[...manifest.quarters].reverse(),state.quarter) +
-   select('oh-mode','口径',['单季度','年初累计'],state.mode) + '</div></div>' +
-   table(['集团','RevPAR（美元）','同比','ADR（美元）','同比','OCC（%）','同比变化','统计范围 / 来源'],rows) + '</article>';
- }
  function scalePanel(all,snapshot) {
   const entries = all.map(d => {
    const s = snapshot(d);
@@ -248,14 +317,14 @@
    const disclosure = (v,k) => v == null ? '—' : esc(displayCell(v,pipeline?.formats?.[k]));
    const link = (url,label) => direct(url,label) || esc(label);
    const growth = fields['净增房同比'];
-   return '<tr><td>' + esc(d.company.name) + '</td><td>' + M.fmt(total?.properties,0) + '</td>' +
+   return '<tr><td><i class="or-company-dot" style="background:' + companyColor(d.company.id) + '"></i>' + esc(d.company.name) + '</td><td>' + M.fmt(total?.properties,0) + '</td>' +
     '<td>' + M.fmt(total?.rooms,0) + '</td><td class="' + tone(growth) + '">' +
     disclosure(growth,'净增房同比') + '</td><td>' + disclosure(fields['管线酒店或物业'],'管线酒店或物业') +
     '</td><td>' + disclosure(fields['管线房间'],'管线房间') + '</td><td>' +
     (total ? link(scaleURL,total.label) : '—') + (pipeline ? '<small>' +
      link(pipelineURL,fields['提示'] || '开发管线') + '</small>' : '') + '</td></tr>';
   });
-  return '<article class="oh-block or-scale"><h3>开业规模与开发管线 · ' + esc(reportLabel(state.quarter)) +
+  return '<article class="or-scale"><h3>开业规模与开发管线 · ' + esc(reportLabel(state.quarter)) +
    '</h3>' + table(['集团','酒店或物业数','客房数','净增房同比','管线酒店或物业','管线房间','统计范围 / 来源'],entries) + '</article>';
  }
 
@@ -298,7 +367,7 @@
   bind('oh-fin-region',v=>state.financeRegion=v);
   let html = hasFinance ? financePanel(all, metrics, period, at) : '';
   let exports = rows.filter(r=>inWindow(r.period));
-  if(state.tab==='overview') html += operatingPanel(all);
+
   if(['overview','brands'].includes(state.tab)){
    html += scalePanel(all,snapshot);
    exports=all.flatMap(d=>{const s=snapshot(d);return [...(s?.brandScale||[]).map(r=>({...r,companyId:d.company.id})),...(s?.capital||[]).filter(r=>/开发规模/.test(r.section)).map(r=>({...r,companyId:d.company.id}))];});
@@ -314,7 +383,7 @@
   const title=document.querySelector('[data-board-nav] strong');if(title)title.textContent=all.length>1?'海外酒店同业对比':all[0].company.name;
  }
 
- function render(){const current=++token;++compareRun;CompanyWorkspace.begin();if(!manifest||!comparisonPage&&!data)return;normalize();evidence=new Map();updateURL();const c=data?.company;const heading=document.querySelector('[data-board-nav] strong');if(heading)heading.textContent=comparisonPage?'海外酒店同业对比':c.name;$('oh-profile').innerHTML=state.tab==='comparison'?'<div><h2>'+esc(manifest.companies.filter(c=>state.peers.includes(c.id)).map(c=>c.name).join(' · '))+'</h2><p>'+esc(state.peerRegion+' · '+state.mode)+'</p></div>':'<div><h2>'+esc(c.name)+'</h2><p>'+esc(c.englishName+' · '+c.ticker)+'</p></div><span class="oh-tag">'+esc(state.from+'—'+state.quarter)+'</span>';document.querySelectorAll('[data-tab]').forEach(b=>{const yes=b.dataset.tab===state.tab||(state.tab==='comparison'&&b.dataset.tab==='operating');b.setAttribute('aria-selected',String(yes));});const fn=state.tab==='overview'||state.tab==='returns'||comparisonPage&&state.tab!=='comparison'?researchPeers:({operating,comparison,financial,segments:financial,brands,profile,details}[state.tab]||operating);Promise.resolve(fn()).then(()=>{if(current!==token)return;updateURL();CompanyWorkspace.enhance();$('oh-workspace').removeAttribute('aria-busy');}).catch(()=>{if(current===token)showError();});}
+ function render(){const current=++token;++compareRun;CompanyWorkspace.begin();if(!manifest||!comparisonPage&&!data)return;normalize();$('oh-workspace').dataset.orView=state.tab;evidence=new Map();updateURL();const c=data?.company;const heading=document.querySelector('[data-board-nav] strong');if(heading)heading.textContent=comparisonPage?'海外酒店同业对比':c.name;$('oh-profile').innerHTML=state.tab==='comparison'?'<div><h2>'+esc(manifest.companies.filter(c=>state.peers.includes(c.id)).map(c=>c.name).join(' · '))+'</h2><p>'+esc(state.peerRegion+' · '+state.mode)+'</p></div>':'<div><h2>'+esc(c.name)+'</h2><p>'+esc(c.englishName+' · '+c.ticker)+'</p></div><span class="oh-tag">'+esc(state.from+'—'+state.quarter)+'</span>';document.querySelectorAll('[data-tab]').forEach(b=>{const yes=b.dataset.tab===state.tab||(state.tab==='comparison'&&b.dataset.tab==='operating');b.setAttribute('aria-selected',String(yes));});const fn=state.tab==='overview'||state.tab==='returns'||comparisonPage&&state.tab!=='comparison'?researchPeers:({operating,comparison,financial,segments:financial,brands,profile,details}[state.tab]||operating);Promise.resolve(fn()).then(()=>{if(current!==token)return;updateURL();CompanyWorkspace.enhance();$('oh-workspace').removeAttribute('aria-busy');}).catch(()=>{if(current===token)showError();});}
  function showError(){ $('oh-workspace').removeAttribute('aria-busy');$('oh-status').textContent='数据读取失败，请重试。';$('oh-retry').hidden=false;}
  async function loadCompany(c){if(!cache.has(c.id)){const pending=D.json(c.file).catch(error=>{cache.delete(c.id);throw error;});cache.set(c.id,pending);}return cache.get(c.id);}
  async function choose(id){if(!state.peers.length){++token;++compareRun;data=null;state.company='';state.tab='operating';comparisonPage=false;evidence.clear();document.body.dataset.view='empty';document.querySelectorAll('[data-company]').forEach(b=>b.setAttribute('aria-pressed','false'));updateURL();CompanyWorkspace.clearSelection();$('oh-retry').hidden=true;$('oh-status').textContent='请选择公司';return;}++compareRun;const current=++token,c=manifest.companies.find(c=>c.id===id)||manifest.companies[0];$('oh-workspace').setAttribute('aria-busy','true');if($('oh-workspace').hidden)$('oh-status').textContent='正在读取数据…';$('oh-retry').hidden=true;try{const result=await loadCompany(c);if(current!==token)return;data=result;state.company=c.id;state.page=1;document.querySelectorAll('[data-company]').forEach(b=>b.setAttribute('aria-pressed',String(state.peers.includes(b.dataset.company))));$('oh-profile').innerHTML='<div><h2>'+esc(c.name)+'</h2><p>'+esc(c.englishName+' · '+c.ticker)+'</p></div><span class="oh-tag">'+esc(manifest.quarters[0]+'—'+manifest.quarters.at(-1))+'</span>';$('oh-status').textContent='';$('oh-workspace').hidden=false;render();}catch(e){if(current===token)showError();}}

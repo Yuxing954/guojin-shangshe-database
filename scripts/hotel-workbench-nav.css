@@ -83,3 +83,27 @@ body.site-page.company-hub .wb-tab-scroll #oh-tabs { min-width: max-content; mar
   .wb-head .board-switch { gap: 4px; }
   body.site-page.company-hub .wb-head #oh-companies { grid-template-columns: minmax(0,1fr); }
 }
+/* The company pages share one section rail. Keep the global menu unchanged. */
+.company-hub .wb-tab-scroll {
+  --site-soft: transparent;
+  --site-surface: transparent;
+  border-bottom: 1px solid #d7e1ec;
+  margin-bottom: 12px;
+}
+.company-hub .wb-head { margin-bottom: 6px; }
+.company-hub .wb-tab-scroll #oh-tabs { position: relative; }
+.company-hub .wb-tab-scroll #oh-tabs button { position: relative; }
+.company-hub .wb-tab-scroll #oh-tabs button[aria-selected=true]::after {
+  content: ""; position: absolute; bottom: -4px; left: 10px; right: 10px; height: 3px;
+  background: var(--site-accent); border-radius: 3px 3px 0 0;
+}
+.company-hub .wb-tab-scroll #oh-tabs button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.company-hub .wb-tab-scroll #oh-tabs button[aria-selected=true]:hover { text-decoration: none; }
+.company-hub .wb-tab-scroll { max-height: 44px; overflow-y: hidden; }
+.company-hub .wb-head .wb-markets { gap: 1px; }
+.company-hub .wb-head .wb-markets a { line-height: 34px; }
+@media(max-width:760px){
+  .company-hub .wb-head .wb-markets a { font-size: 13px; line-height: 36px; }
+  .wb-head #company-picker > summary { min-height: 36px; font-size: 13px; }
+  .company-hub .wb-tab-scroll { margin-bottom: 10px; }
+}
