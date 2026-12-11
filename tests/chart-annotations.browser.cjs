@@ -9,7 +9,8 @@ const cases=[
  ['dutyfree-dashboard.html','#hn-growth'],['dutyfree-dashboard.html#korea','#view-korea[data-status=ready] svg.site-paired-chart'],
  ['travel-dashboard.html','#domestic-quarter-trips svg'],['cruise-dashboard.html','#chart-passengers svg'],['macro.html','#primary-chart svg'],
  ['national-retail.html','#national-trend svg'],['regional-retail.html','#tier-trend svg.regional-chart'],
- ['company-database.html?company=atour','#dh-chart-0 svg'],['overseas-hotels.html?company=marriott','#oh-op-plot-0 svg'],['quotes.html','#chart svg.quotes-chart']];
+ ['company-database.html?company=atour','#hr-trend .hr-line-plot svg'],['overseas-hotels.html?company=marriott','#oh-research-trend svg'],
+ ['company-database.html?company=atour&tab=operating','#dh-chart-0 svg'],['overseas-hotels.html?company=marriott&tab=operating','#oh-op-plot-0 svg'],['quotes.html','#chart svg.quotes-chart']];
 for(const [file,ready]of cases){
  await p.setViewportSize({width:1440,height:1000});await p.goto(base+'/'+file);await p.locator(ready).first().waitFor({timeout:45000});await p.waitForFunction(()=>document.querySelector('.site-value-menu'));await p.waitForTimeout(300);
  const scope=p.locator('.site-chart-label-scope').filter({visible:true}).first();
