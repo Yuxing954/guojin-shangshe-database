@@ -101,6 +101,13 @@ const server=http.createServer((req,res)=>{
       assert.equal(new URL(page.url()).hash,'#'+key);
       assert.equal(await page.locator('#sector-tabs [aria-pressed=true]').count(),1);
       assert.equal(await panel(key).locator('.site-nav').count(),0);
+      if(key==='tourism'){
+        const series=JSON.parse(fs.readFileSync(path.join(root,'data/tourism/three-gorges-details.json'),'utf8')).records;
+        const headers=panel(key).locator('#age-table th[data-period]');
+        await headers.first().waitFor({state:'attached'});
+        assert.deepEqual(await headers.allTextContents(),series.map(row=>row.period));
+        assert.equal(await panel(key).locator('#company-table th[data-period]').count(),series.length);
+      }
     }
     assert.match(await hotel.locator('#trend-caption').textContent(),/ADR/);
     console.log('PASS hotel navigation, weekly selection, KPI linkage, seven cached sectors');

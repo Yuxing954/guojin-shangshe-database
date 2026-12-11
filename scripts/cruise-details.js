@@ -14,7 +14,15 @@
   requestAnimationFrame(()=>host.querySelectorAll('.cruise-history').forEach(w=>{w.scrollLeft=w.scrollWidth;}));
  }
  async function load(){
-  try{data=await SiteData.json('data/tourism/three-gorges-details.json');if(data.records?.length!==33)throw Error('invalid');render();}
+  try{
+   const snapshot=await SiteData.json('data/tourism/three-gorges-details.json');
+   const rows=snapshot.records;
+   if(!Array.isArray(rows)||!rows.length||!Array.isArray(snapshot.sources)||
+      !Array.isArray(snapshot.ageLabels)||!Array.isArray(snapshot.companyLabels)||
+      rows.some((r,i)=>!/^\d{4}-(0[1-9]|1[0-2])$/.test(r.period)||i>0&&r.period<=rows[i-1].period||
+        !Array.isArray(r.ages)||!Array.isArray(r.companies)||!r.origins||!r.evidence))throw Error('invalid');
+   data=snapshot;render();
+  }
   catch{host.innerHTML='<div role="alert" class="cruise-panel">游客结构与船公司数据暂时无法读取。<button id="details-retry">重试</button></div>';$('details-retry').onclick=load;}
  }
  $('year').addEventListener('change',render);load();

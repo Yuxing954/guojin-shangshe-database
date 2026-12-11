@@ -164,7 +164,7 @@ body.site-page.macro-hub[data-design=workspace][data-dashboard-density=compact] 
  body.site-page[data-dashboard-density=compact] :is(#domestic-period-kpis,#view-monthly .kpis:has(.dutyfree-kpi)){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin-bottom:14px!important}
  body.site-page[data-design=workspace][data-dashboard-density=compact] :is(#domestic-period-kpis,#view-monthly) .site-reading{
   display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px!important;align-items:center;
-  min-height:0!important;padding:10px 12px!important;text-align:left;
+  min-height:0!important;padding:14px!important;text-align:left;
  }
  body.site-page[data-design=workspace][data-dashboard-density=compact] :is(#domestic-period-kpis,#view-monthly) .site-reading>strong{grid-column:2;grid-row:1;margin:0!important;text-align:right;font-size:21px!important;line-height:28px!important}
  body.site-page[data-design=workspace][data-dashboard-density=compact] :is(#domestic-period-kpis,#view-monthly) .site-reading>strong :is(small,em){font-size:12px!important;margin-left:4px}

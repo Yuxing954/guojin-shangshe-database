@@ -9,7 +9,7 @@ const server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+decodeU
  const overflow=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' overflow');
  try{
  await page.setViewportSize({width:1440,height:1000});await page.goto(base+'/hotel-dashboard.html#view=annual');await ready();
- assert.deepEqual(await page.locator('.hd-tabs .hd-tab').allTextContents(),['经营概览','酒店供给','酒店集团','假期数据','饭店协会','城市对比']);
+ assert.deepEqual(await page.locator('.hd-tabs .hd-tab').allTextContents(),['经营概览','月度数据','酒店供给','酒店集团','假期数据','饭店协会','城市对比']);
  assert.equal(await page.locator('#annual-tabs button').count(),5);assert.equal(await page.locator('#annual-kpis .hd-stat').count(),4);
  assert.equal(await page.locator('#annual-charts article:visible').count(),4);assert.ok((await page.locator('#annual-history').textContent()).includes('37.47'));
  await page.selectOption('#annual-year','2021');assert.ok((await page.locator('#annual-kpis').textContent()).includes('2021年'));
