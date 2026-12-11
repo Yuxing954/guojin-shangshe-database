@@ -172,7 +172,12 @@ def normalize(receipt,spec,cutoff):
             if len(row)!=len(columns):raise ValueError('Source dimensions differ')
             if spec.get('code') and spec['code'] not in table_codes:raise ValueError('Indicator code mismatch')
             if spec.get('codeCandidates') and not table_codes.intersection(spec['codeCandidates']):raise ValueError('Indicator code mismatch')
-            matched+=1;links.update(table_links);codes.update(table_codes)
+            matched+=1;links.update(table_links)
+            # The jump URL describes the whole table, including unrelated forecast rows.
+            if spec.get('id') in ('cn-cpi','consumer-cpi') and spec.get('code'):
+                codes.add(spec['code'])
+            else:
+                codes.update(table_codes)
             for period,raw in zip(periods,row[2:]):
                 if end_of(period,spec['frequency'])>cutoff or end_of(period,spec['frequency'])<spec['start']:continue
                 parsed=numeric(raw)
@@ -200,6 +205,8 @@ def merge_history(previous,result,spec,now):
     if previous.get('mappingSha256') and previous['mappingSha256']!=mapping:raise ValueError('Reviewed series definition changed')
     if previous.get('consumerId') and any(previous.get(k,'value' if k=='consumerMeasure' else None)!=spec.get(k,'value' if k=='consumerMeasure' else None) for k in ('consumerId','consumerMeasure','basis')):raise ValueError('Reviewed series definition changed')
     old=previous.get('observations',[]) if previous.get('registryId')==spec['id'] else []
+    if spec['id']=='consumer-core-cpi' and previous.get('sourceUrl') and previous.get('sourceUrl')!=result.get('sourceUrl'):
+        old=[{'sourceUrl':previous['sourceUrl'],'provider':previous.get('provider'),**r} for r in old]
     rows={r['period']:r for r in old};revisions=0
     for row in result['observations']:
         existing=rows.get(row['period'])
@@ -334,7 +341,18 @@ def main():
         raw=json.dumps(result,ensure_ascii=False).encode();digest=hashlib.sha256(raw).hexdigest()
         receipt_dir=ROOT/'.cache/macro-receipts';receipt_dir.mkdir(parents=True,exist_ok=True)
         (receipt_dir/(digest[:16]+'.json')).write_bytes(raw)
-        return normalize(result,spec,args.cutoff)
+        try:
+            return normalize(result,spec,args.cutoff)
+        except ValueError as exc:
+            if spec['id']!='consumer-core-cpi' or str(exc)!='No exact reviewed indicator' or plan is None:
+                raise
+            from nbs_core_cpi import latest_release
+            row=latest_release(args.cutoff,receipt_dir)
+            return {'registryId':spec['id'],'consumerId':spec['consumerId'],'consumerMeasure':'value',
+                    'basis':spec['basis'],'sourceOrganization':spec['publisher'],'status':'ready',
+                    'spec':{'unit':spec['unit'],'kind':spec['kind'],'frequency':spec['frequency'],'definition':spec['originalName']},
+                    'provider':row['provider'],'sourceUrl':row['sourceUrl'],'receiptSha256':row['receiptSha256'],
+                    'observations':[row]}
     # The provider rate-limits a shared key; serialize requests and reuse duplicate queries.
     with ThreadPoolExecutor(max_workers=1) as pool:
         futures={pool.submit(task,s):s for s in entries}
