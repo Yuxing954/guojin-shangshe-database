@@ -44,7 +44,17 @@ const server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'
       await page.waitForFunction(()=>{const svg=document.querySelector('#primary-chart svg');return svg&&Math.abs(svg.viewBox.baseVal.width-svg.closest('#primary-chart').clientWidth)<3;});
       const layout=await page.locator('#primary-chart svg').evaluate(svg=>{
         const labels=[...svg.querySelectorAll('.site-value-label')].map(n=>({x:+n.getAttribute('x'),box:n.getBoundingClientRect()}));
-        const gaps=labels.slice(1).map((p,i)=>p.x-labels[i].x);
+        const ticks=[...svg.querySelectorAll('[data-chart-point]')].map(n=>({x:+n.getAttribute('cx'),title:n.textContent}));
+        // No October 2025 CPI was published. The October 2026 YoY has no denominator.
+        // For a gap spanning exactly Sep-Nov 2026, check its two calendar steps.
+        const gaps=labels.slice(1).map((p,i)=>{
+          const gap=p.x-labels[i].x;
+          const missing=new URL(location.href).searchParams.get('indicator')==='us-cpi'&&
+            ticks.some(t=>t.title.startsWith('2026-09')&&Math.abs(t.x-labels[i].x)<1)&&
+            ticks.some(t=>t.title.startsWith('2026-11')&&Math.abs(t.x-p.x)<12)&&
+            !ticks.some(t=>t.title.startsWith('2026-10'));
+          return missing&&gap>170?gap/2:gap;
+        });
         const overlap=labels.some((p,i)=>labels.some((q,j)=>i<j&&p.box.left<q.box.right&&q.box.left<p.box.right&&p.box.top<q.box.bottom&&q.box.top<p.box.bottom));
         return {width:svg.viewBox.baseVal.width,count:labels.length,gaps,overlap};
       });
@@ -70,7 +80,11 @@ const server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'
     await page.locator('[data-study=workspace]').click();await page.locator('#more-filters > summary').click();await page.locator('#frequency').selectOption('quarterly');assert.equal(await page.locator('#metric-list .macro-item').count(),2);
     await page.locator('#search').fill('不存在');await page.waitForFunction(()=>document.querySelector('#detail').textContent.includes('没有匹配'));assert.match(await page.locator('#detail').innerText(),/没有匹配/);assert.equal(await page.locator('#download-latest').isDisabled(),true);
     await page.locator('#reset-filters').click();await page.locator('#search').fill('社零');await page.waitForFunction(()=>document.querySelectorAll('#metric-list .macro-item').length===1);assert.equal(await page.locator('#metric-list .macro-item').count(),1);
-    const download=page.waitForEvent('download');await page.locator('#download-latest').click();const csv=fs.readFileSync(await (await download).path(),'utf8');assert.equal(csv.split('\r\n').length,2);assert.match(csv,/社零/);assert.ok(csv.includes(JSON.parse(fs.readFileSync(path.join(root,'data/macro/automatic-series.json'),'utf8')).series['cn-retail'].observations.at(-1).period));
+    const download=page.waitForEvent('download');await page.locator('#download-latest').click();const csv=fs.readFileSync(await (await download).path(),'utf8');assert.equal(csv.split('\r\n').length,2);assert.match(csv,/社零/);
+    const retailPeriod=['data/macro/automatic-series.json','data/history/public-latest.json']
+      .map(pathname=>JSON.parse(fs.readFileSync(path.join(root,pathname),'utf8')).series['cn-retail']?.observations.at(-1).period)
+      .filter(Boolean).sort().at(-1);
+    assert.ok(csv.includes(retailPeriod));
     await page.locator('[data-study=overview]').click();await page.locator('[data-kpi="cn-pmi"]').click();assert.equal(await page.locator('#search').inputValue(),'');assert.match(await page.locator('.macro-latest').innerText(),/点/);
     await page.locator('[data-study=workspace]').click();await page.locator('#reset-filters').click();await page.locator('[data-country="US"]').click();await ready();await page.locator('[data-study=workspace]').click();assert.equal(await page.locator('#metric-list .macro-item').count(),14);assert.equal(await page.locator('#comparison').count(),0);
     await page.locator('#more-filters > summary').click();await page.locator('#health').selectOption('attention');assert.equal(await page.locator('#metric-list [data-id="us-cpi"]').count(),0);

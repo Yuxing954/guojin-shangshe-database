@@ -14,9 +14,9 @@
     close:'M6 6 18 18M18 6 6 18'
   });
   const icon=key=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
-  const products=[['earnings.html',U.pages['earnings.html']],...Object.entries(U.pages).filter(([href])=>href.endsWith('-product.html')),['tools.html',['tools','投研工具']],['database-qr.html',['tools','数据库二维码']]];
+  const products=[['refresh.html',U.pages['refresh.html']],['company-history.html',U.pages['company-history.html']],['earnings.html',U.pages['earnings.html']],...Object.entries(U.pages).filter(([href])=>href.endsWith('-product.html')),['tools.html',['tools','投研工具']],['database-qr.html',['tools','数据库二维码']]];
   const isProduct=products.some(([href])=>href===page);
-  const productOpen=isProduct&&matchMedia('(min-width:761px)').matches;
+  const productOpen=isProduct&&!['refresh.html','company-history.html'].includes(page)&&matchMedia('(min-width:761px)').matches;
   const productLinks=products.map(([href,[,label]])=>'<a href="'+href+'"'+(page===href?' aria-current="page"':'')+'><span>'+label+'</span><span aria-hidden="true">↗</span></a>').join('');
   const nav=document.querySelector('body > .site-nav')||document.createElement('aside');nav.className='site-nav';
   nav.innerHTML='<a class="site-brand" href="industry.html" aria-label="国金证券 · 零售&amp;社服数据库"><img src="scripts/assets/brand/sinolink-mark.svg" width="32" height="32" alt=""><span class="site-brand-name"><b>零售&amp;社服数据库</b></span></a><nav aria-label="主要导航">'+U.navigation.map(([key,href,label,glyph])=>'<a href="'+href+'"'+(section===key?' class="current" aria-current="page"':'')+'>'+icon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav><div class="site-nav-bottom"><div class="site-resource-actions"><button type="button" class="site-resource-entry'+(isProduct?' current':'')+'" id="site-products-toggle" aria-expanded="'+productOpen+'" aria-controls="site-products-panel">'+icon('building')+'<span>产品</span><span class="site-product-chevron" aria-hidden="true">⌃</span></button><a class="site-resource-entry'+(page==='daily.html'?' current':'')+'" href="daily.html"'+(page==='daily.html'?' aria-current="page"':'')+'>'+icon('document')+'<span>日报</span></a></div><div class="site-products-panel" id="site-products-panel" role="region" aria-label="全部产品"'+(productOpen?'':' hidden')+'>'+productLinks+'</div></div>';
@@ -38,7 +38,7 @@
   const codes={jinjiang:'600754',btg:'600258',hworld:'HTHT 1179',atour:'ATAT',marriott:'MAR',hilton:'HLT',hyatt:'H',ihg:'IHG'};
   const sections=U.navigation.map(([id,href,name,glyph])=>({id,href,name,glyph,category:'主要栏目'}));
   const tools=Object.entries(U.pages).filter(([key,[group]])=>
-    group==='tools'&&key!=='boards.html'||['national-retail.html','regional-retail.html','daily.html','search.html'].includes(key)
+    group==='tools'&&key!=='boards.html'||['company-history.html','national-retail.html','regional-retail.html','daily.html','search.html'].includes(key)
   ).map(([href,[,name]])=>({href,name,category:href.endsWith('-product.html')?'研究产品':'数据与工具',glyph:'document'}));
   const entries=[...catalog,...sections,...tools];
   const root=new URL('.',location.href),storageKey='sinolink:views:'+root.pathname;
@@ -47,7 +47,7 @@
       const url=new URL(value,root),file=url.pathname.slice(root.pathname.length);
       if(!['http:','https:'].includes(url.protocol)||url.origin!==root.origin||!url.pathname.startsWith(root.pathname)||!Object.hasOwn(U.pages,file))return;
       url.username='';url.password='';
-      for(const key of [...url.searchParams.keys()])if(/token|passw|secret|credential|authorization|^auth$|api[_-]?key|signature|^code$/i.test(key))url.searchParams.delete(key);
+      for(const key of [...url.searchParams.keys()])if(!(url.pathname.endsWith('/company-history.html')&&key==='code'&&/^[A-Z0-9]{1,6}\.(SH|SZ|US|HK|BJ|N|O|L|OO)$/.test(url.searchParams.get(key)))&&/token|passw|secret|credential|authorization|^auth$|api[_-]?key|signature|^code$/i.test(key))url.searchParams.delete(key);
       if(/token=|passw|secret=|authorization=|api[_-]?key=/i.test(url.hash))url.hash='';
       return url;
     }catch{return;}
@@ -87,7 +87,7 @@
   const desk=document.createElement('div');
   desk.className='site-views';
   const actionBar='<div class="site-view-actions"><button type="button" data-view-save>'+icon('star')+'收藏视图</button><button type="button" data-view-copy>'+icon('link')+'复制链接</button></div>';
-  desk.innerHTML=actionBar+'<div class="site-saved"></div>';
+  desk.innerHTML='<a class="site-refresh-link" href="refresh.html"'+(page==='refresh.html'?' aria-current="page"':'')+'>'+icon('calendar')+'更新看板</a>'+actionBar+'<div class="site-saved"></div>';
   nav.querySelector('.site-nav-bottom').before(desk);
   const dialog=document.createElement('dialog');
   dialog.className='site-launcher';dialog.setAttribute('aria-label','快速查找');

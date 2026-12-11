@@ -12,6 +12,8 @@
     'meituan.html':['industry','美团'],'recruitment.html':['industry','企业招聘'],
     'online.html':['online','抖音品牌销售'],
     'boards.html':['tools','看板导航'],
+    'refresh.html':['tools','更新看板'],
+    'company-history.html':['companies','公司历史库'],
     'tools.html':['tools','投研工具'],
     'database-qr.html':['tools','数据库二维码'],
     'dividend-product.html':['tools','红利资产股息率跟踪'],

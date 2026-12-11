@@ -185,3 +185,5 @@ body.site-page.industry-hub .board-switch ~ #sector-tabs.hub-navigation,
   .board-grid a .board-icon { transition: none; }
   .board-grid a:is(:hover, :focus-visible, :active) .board-icon { transform: none; }
 }
+
+.board-index nav{flex-wrap:wrap}

@@ -65,10 +65,31 @@
     document.querySelector('.macro-overview').hidden=query;$('country-context').hidden=query;$('groups').hidden=!query;document.querySelector('.macro-search').hidden=!query;document.querySelector('.macro-list-panel').hidden=!query;
     $('workspace-heading').textContent=query?'指标查询':'趋势分析';$('download-latest').hidden=!query;
   }
+  // Fetch only the selected metric. The latest-release cards stay on the live snapshot.
+  let historyIndex;
+  const historyCache=new WeakMap(),historyRequests=new WeakMap();
+  function historical(spec,base){
+    if(!historyRequests.has(base)){
+      const request=(async()=>{
+        historyIndex??=read('data/history/public-index.json');
+        const index=await historyIndex;
+        if(index.version!==1||!Array.isArray(index.series))throw Error('历史目录格式错误');
+        const entry=index.series.find(s=>s.id===spec.id&&s.mode==='extend');
+        if(!entry)return base;
+        if(entry.path!=='data/history/public-'+spec.id+'.json')throw Error('历史路径错误');
+        const merged=M.mergeHistory(spec,base,entry,await read(entry.path));
+        historyCache.set(base,merged);
+        return merged;
+      })().catch(()=>{historyIndex=null;historyRequests.delete(base);return null;});
+      historyRequests.set(base,request);
+    }
+    return historyRequests.get(base);
+  }
   function drawDetailChart(){
     const host=$('primary-chart'),spec=catalog?.series.find(s=>s.id===state.id);
     if(!host||!spec||host.clientWidth<=0)return;
-    host.innerHTML=graph(spec,snapshot.series[spec.id]||{});
+    const base=snapshot.series[spec.id];
+    host.innerHTML=graph(spec,historyCache.get(base)||base||{});
     ResearchChart.attach(host,chartPoints);
   }
   function renderDetail(){
@@ -85,11 +106,28 @@
       '<div class="macro-detail-forecast">'+E.card(expectations,spec,latest)+'</div>'+
       (data.error?'<p class="macro-state">'+esc(data.error)+'</p>':'')+
       '<div id="primary-chart" class="macro-chart board-chart"></div>'+
-      '<div class="macro-trend-footer"><p class="macro-source-line">'+link(sourceUrl,data.provider?.includes('Choice')?data.sourceOrganization+' · Choice':source.name)+'<span>'+esc(spec.adjustment)+'</span>'+(latest.releaseDate?'<time>发布 '+esc(latest.releaseDate)+'</time>':'')+'</p><div><a href="data-notes.html#macro">数据说明</a><button id="download" class="macro-download">下载 CSV</button></div></div>';
+      '<div class="macro-trend-footer"><p class="macro-source-line">'+link(sourceUrl,data.latestProvider||(data.provider?.includes('Choice')?data.sourceOrganization+' · Choice':source.name))+'<span>'+esc(spec.adjustment)+'</span>'+(latest.releaseDate?'<time>发布 '+esc(latest.releaseDate)+'</time>':'')+'</p><div><a href="data-notes.html#macro">数据说明</a><button id="download" class="macro-download">下载 CSV</button></div></div>';
     $('quick-indicator').onchange=e=>selectMetric(e.target.value);
     $('years').value=String(state.years);
     $('years').onchange=e=>{state.years=+e.target.value;drawDetailChart();save();};
-    $('download').onclick=()=>download(M.csv(spec,data,source),spec.id+'.csv');
+    const detail=$('primary-chart'),button=$('download'),note=document.createElement('span');
+    $('detail').querySelector('.macro-source-line').append(note);
+    button.disabled=true;
+    historical(spec,data).then(merged=>{
+      if(detail!==$('primary-chart')||state.id!==spec.id)return;
+      button.disabled=false;
+      button.onclick=()=>download(M.csv(spec,merged||data,source),spec.id+'.csv');
+      if(!merged){
+        note.textContent='早期数据未加载，下载仅含现有快照。';
+        const retry=document.createElement('button');
+        retry.className='macro-download';retry.textContent='重试';retry.onclick=renderDetail;note.append(retry);
+      }else if(merged.history){
+        const entry=merged.history;
+        note.innerHTML=link(entry.sourceUrl,entry.start+' 起 · '+entry.provider);
+        if(entry.note)note.append(' '+entry.note);
+        if(!state.years||state.years===10)drawDetailChart();
+      }
+    });
     drawDetailChart();
   }
   function selectMetric(id){if(!D.directory(catalog,snapshot,state).some(s=>s.id===id)){state.q='';state.group='';state.frequency='';state.health='';}if(state.id!==id)state.mode='value';state.id=id;page=0;render();$('metric-title')?.setAttribute('tabindex','-1');$('metric-title')?.focus({preventScroll:true});}
@@ -143,7 +181,7 @@
     if(state.view==='fedwatch'){showView();return;}
     if(state.view==='predictions'){predictions=null;showView();return;}
     $('load-state').textContent='正在读取宏观数据…';$('retry').hidden=true;$('skeleton').hidden=false;$('data-warning').hidden=true;
-    const results=await Promise.allSettled([read('data/macro/catalog.json'),read('data/macro/snapshot.json'),read('data/consumption-macro/observations.json'),read('data/macro/automatic-series.json'),read('data/macro/expectations.json')]);
+    const results=await Promise.allSettled([read('data/macro/catalog.json'),read('data/macro/snapshot.json'),read('data/consumption-macro/observations.json'),read('data/macro/automatic-series.json'),read('data/macro/expectations.json'),read('data/history/public-latest.json')]);
     $('skeleton').hidden=true;
     if(results[0].status==='fulfilled'&&results[1].status==='fulfilled'){
       const nextCatalog=results[0].value,nextSnapshot=results[1].value;
@@ -159,6 +197,7 @@
         try{const c=structuredClone(catalog),copy=structuredClone(snapshot);M.mergeAutomatic(c,copy,results[3].value);catalog=c;snapshot=copy;}
         catch{warnings.push('补充历史核验未通过');}
       }else warnings.push('补充历史读取失败');
+      try{M.mergeLatest(catalog,snapshot,results[5].value);}catch{warnings.push('新增披露读取失败');}
       if(warnings.length){$('data-warning').textContent=warnings.join('；')+'。当前展示可用快照，部分指标及历史可能不完整。';$('data-warning').hidden=false;$('retry').hidden=false;}
       snapshot.expectations=expectations;
       const legacy=catalog.series.find(s=>s.country===state.country&&s.category===params.get('category')&&M.groupOf(s.id));

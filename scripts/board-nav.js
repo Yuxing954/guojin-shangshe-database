@@ -87,6 +87,9 @@
         if (key === scope) link.setAttribute('aria-current', 'page');
         nav.append(link);
       }
+      const archive=document.createElement('a');
+      archive.href='company-history.html';archive.textContent='公司历史库 ↗';
+      nav.append(archive);
       host.append(nav);
     }
     host.append(picker);

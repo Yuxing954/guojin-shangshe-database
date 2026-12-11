@@ -11,11 +11,605 @@
   "publisher": "国家统计局",
   "provider": "东方财富Choice",
   "source_url": "https://choicew2z.eastmoney.com/dataDisplay/macroEDB/#/index?macroids=EMM01013000",
-  "retrieved_date": "2026-12-02",
+  "retrieved_date": "2026-12-11",
   "release_date_status": "原始回执未提供，不以获取时间替代",
-  "amount_status": "最新累计金额未取得；2017年全年6107亿元为国家统计局公报直接披露值，其余期空值，不由增速倒推",
+  "amount_status": "2011—2017年全年完成额见各年国家统计局公报，其他期间仅列已核验金额，不由增速倒推",
   "scope": "住宿与餐饮合计；不含农户；不能等同酒店新增房量",
   "observations": [
+    {
+      "period_id": "2011-02",
+      "start_date": "2011-01-01",
+      "end_date": "2011-02-28",
+      "yoy_pct": 35.9,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-03",
+      "start_date": "2011-01-01",
+      "end_date": "2011-03-31",
+      "yoy_pct": 30.5,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-04",
+      "start_date": "2011-01-01",
+      "end_date": "2011-04-30",
+      "yoy_pct": 35.7,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-05",
+      "start_date": "2011-01-01",
+      "end_date": "2011-05-31",
+      "yoy_pct": 41.3,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-06",
+      "start_date": "2011-01-01",
+      "end_date": "2011-06-30",
+      "yoy_pct": 34.8,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-07",
+      "start_date": "2011-01-01",
+      "end_date": "2011-07-31",
+      "yoy_pct": 32.4,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-08",
+      "start_date": "2011-01-01",
+      "end_date": "2011-08-31",
+      "yoy_pct": 32.7,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-09",
+      "start_date": "2011-01-01",
+      "end_date": "2011-09-30",
+      "yoy_pct": 34.1,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-10",
+      "start_date": "2011-01-01",
+      "end_date": "2011-10-31",
+      "yoy_pct": 34.1,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-11",
+      "start_date": "2011-01-01",
+      "end_date": "2011-11-30",
+      "yoy_pct": 33.8,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2011-12",
+      "start_date": "2011-01-01",
+      "end_date": "2011-12-31",
+      "yoy_pct": 34.3,
+      "amount_cny_100m": 3916,
+      "amount_source_url": "https://www.stats.gov.cn/sj/tjgb/ndtjgb/qgndtjgb/202302/t20230206_1901955.html",
+      "release_date": null
+    },
+    {
+      "period_id": "2012-02",
+      "start_date": "2012-01-01",
+      "end_date": "2012-02-29",
+      "yoy_pct": 19.5,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-03",
+      "start_date": "2012-01-01",
+      "end_date": "2012-03-31",
+      "yoy_pct": 27.8,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-04",
+      "start_date": "2012-01-01",
+      "end_date": "2012-04-30",
+      "yoy_pct": 32.9,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-05",
+      "start_date": "2012-01-01",
+      "end_date": "2012-05-31",
+      "yoy_pct": 25.2,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-06",
+      "start_date": "2012-01-01",
+      "end_date": "2012-06-30",
+      "yoy_pct": 26.2,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-07",
+      "start_date": "2012-01-01",
+      "end_date": "2012-07-31",
+      "yoy_pct": 26.4,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-08",
+      "start_date": "2012-01-01",
+      "end_date": "2012-08-31",
+      "yoy_pct": 26.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-09",
+      "start_date": "2012-01-01",
+      "end_date": "2012-09-30",
+      "yoy_pct": 27.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-10",
+      "start_date": "2012-01-01",
+      "end_date": "2012-10-31",
+      "yoy_pct": 29.5,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-11",
+      "start_date": "2012-01-01",
+      "end_date": "2012-11-30",
+      "yoy_pct": 28.4,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2012-12",
+      "start_date": "2012-01-01",
+      "end_date": "2012-12-31",
+      "yoy_pct": 30.2,
+      "amount_cny_100m": 5102,
+      "amount_source_url": "https://www.stats.gov.cn/sj/tjgb/ndtjgb/qgndtjgb/202302/t20230206_1901956.html",
+      "release_date": null
+    },
+    {
+      "period_id": "2013-02",
+      "start_date": "2013-01-01",
+      "end_date": "2013-02-28",
+      "yoy_pct": 35.6,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-03",
+      "start_date": "2013-01-01",
+      "end_date": "2013-03-31",
+      "yoy_pct": 29.2,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-04",
+      "start_date": "2013-01-01",
+      "end_date": "2013-04-30",
+      "yoy_pct": 23.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-05",
+      "start_date": "2013-01-01",
+      "end_date": "2013-05-31",
+      "yoy_pct": 24.1,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-06",
+      "start_date": "2013-01-01",
+      "end_date": "2013-06-30",
+      "yoy_pct": 25.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-07",
+      "start_date": "2013-01-01",
+      "end_date": "2013-07-31",
+      "yoy_pct": 23.9,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-08",
+      "start_date": "2013-01-01",
+      "end_date": "2013-08-31",
+      "yoy_pct": 24.6,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-09",
+      "start_date": "2013-01-01",
+      "end_date": "2013-09-30",
+      "yoy_pct": 22.2,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-10",
+      "start_date": "2013-01-01",
+      "end_date": "2013-10-31",
+      "yoy_pct": 19.9,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-11",
+      "start_date": "2013-01-01",
+      "end_date": "2013-11-30",
+      "yoy_pct": 18.8,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2013-12",
+      "start_date": "2013-01-01",
+      "end_date": "2013-12-31",
+      "yoy_pct": 17.5,
+      "amount_cny_100m": 6001,
+      "amount_source_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1898455.html",
+      "release_date": null
+    },
+    {
+      "period_id": "2014-02",
+      "start_date": "2014-01-01",
+      "end_date": "2014-02-28",
+      "yoy_pct": 17.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-03",
+      "start_date": "2014-01-01",
+      "end_date": "2014-03-31",
+      "yoy_pct": 16.1,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-04",
+      "start_date": "2014-01-01",
+      "end_date": "2014-04-30",
+      "yoy_pct": 12.1,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-05",
+      "start_date": "2014-01-01",
+      "end_date": "2014-05-31",
+      "yoy_pct": 10.3,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-06",
+      "start_date": "2014-01-01",
+      "end_date": "2014-06-30",
+      "yoy_pct": 8.9,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-07",
+      "start_date": "2014-01-01",
+      "end_date": "2014-07-31",
+      "yoy_pct": 6.7,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-08",
+      "start_date": "2014-01-01",
+      "end_date": "2014-08-31",
+      "yoy_pct": 4.9,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-09",
+      "start_date": "2014-01-01",
+      "end_date": "2014-09-30",
+      "yoy_pct": 3.4,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-10",
+      "start_date": "2014-01-01",
+      "end_date": "2014-10-31",
+      "yoy_pct": 3.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-11",
+      "start_date": "2014-01-01",
+      "end_date": "2014-11-30",
+      "yoy_pct": 4.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2014-12",
+      "start_date": "2014-01-01",
+      "end_date": "2014-12-31",
+      "yoy_pct": 4.2,
+      "amount_cny_100m": 6237,
+      "amount_source_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1898704.html",
+      "release_date": null
+    },
+    {
+      "period_id": "2015-02",
+      "start_date": "2015-01-01",
+      "end_date": "2015-02-28",
+      "yoy_pct": -3.4,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-03",
+      "start_date": "2015-01-01",
+      "end_date": "2015-03-31",
+      "yoy_pct": -5.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-04",
+      "start_date": "2015-01-01",
+      "end_date": "2015-04-30",
+      "yoy_pct": -4.9,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-05",
+      "start_date": "2015-01-01",
+      "end_date": "2015-05-31",
+      "yoy_pct": -3.6,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-06",
+      "start_date": "2015-01-01",
+      "end_date": "2015-06-30",
+      "yoy_pct": -2.6,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-07",
+      "start_date": "2015-01-01",
+      "end_date": "2015-07-31",
+      "yoy_pct": 0.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-08",
+      "start_date": "2015-01-01",
+      "end_date": "2015-08-31",
+      "yoy_pct": 2.0,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-09",
+      "start_date": "2015-01-01",
+      "end_date": "2015-09-30",
+      "yoy_pct": 3.1,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-10",
+      "start_date": "2015-01-01",
+      "end_date": "2015-10-31",
+      "yoy_pct": 4.1,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-11",
+      "start_date": "2015-01-01",
+      "end_date": "2015-11-30",
+      "yoy_pct": 4.7,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2015-12",
+      "start_date": "2015-01-01",
+      "end_date": "2015-12-31",
+      "yoy_pct": 5.1,
+      "amount_cny_100m": 6504,
+      "amount_source_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899041.html",
+      "release_date": null
+    },
+    {
+      "period_id": "2016-02",
+      "start_date": "2016-01-01",
+      "end_date": "2016-02-29",
+      "yoy_pct": -9.5,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-03",
+      "start_date": "2016-01-01",
+      "end_date": "2016-03-31",
+      "yoy_pct": -8.2,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-04",
+      "start_date": "2016-01-01",
+      "end_date": "2016-04-30",
+      "yoy_pct": -9.3,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-05",
+      "start_date": "2016-01-01",
+      "end_date": "2016-05-31",
+      "yoy_pct": -10.3,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-06",
+      "start_date": "2016-01-01",
+      "end_date": "2016-06-30",
+      "yoy_pct": -9.8,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-07",
+      "start_date": "2016-01-01",
+      "end_date": "2016-07-31",
+      "yoy_pct": -10.5,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-08",
+      "start_date": "2016-01-01",
+      "end_date": "2016-08-31",
+      "yoy_pct": -9.4,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-09",
+      "start_date": "2016-01-01",
+      "end_date": "2016-09-30",
+      "yoy_pct": -9.8,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-10",
+      "start_date": "2016-01-01",
+      "end_date": "2016-10-31",
+      "yoy_pct": -8.8,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-11",
+      "start_date": "2016-01-01",
+      "end_date": "2016-11-30",
+      "yoy_pct": -8.7,
+      "amount_cny_100m": null,
+      "amount_source_url": null,
+      "release_date": null
+    },
+    {
+      "period_id": "2016-12",
+      "start_date": "2016-01-01",
+      "end_date": "2016-12-31",
+      "yoy_pct": -8.6,
+      "amount_cny_100m": 5947,
+      "amount_source_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899428.html",
+      "release_date": null
+    },
     {
       "period_id": "2017-02",
       "start_date": "2017-01-01",
