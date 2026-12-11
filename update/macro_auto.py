@@ -194,6 +194,8 @@ def normalize(receipt,spec,cutoff):
         'sourceUrl':sorted(links)[0],'receiptSha256':hashlib.sha256(json.dumps(receipt,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),
         'metric':spec.get('metric'), 'spec':{**{k:spec[k] for k in ('name','unit','kind','frequency','adjustment','combinedMonths','minValue','maxValue','staleDays') if k in spec},'definition':spec.get('adjustment',spec['originalName'])},
         'registryId':spec['id'],'coverage':coverage(list(observations.values()),spec)}
+    if spec['id'] in ('cn-cpi','consumer-cpi'):
+        result['receiptSha256']=hashlib.sha256(json.dumps(receipt,ensure_ascii=False).encode()).hexdigest()
     if spec.get('consumerId'):result.update(consumerId=spec['consumerId'],basis=spec['basis'],consumerMeasure=spec.get('consumerMeasure','value'))
     return result
 
