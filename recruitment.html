@@ -10,65 +10,16 @@
   <script defer src="scripts/site-data.js?v=20261022dates"></script>
   <script defer src="scripts/site-shell.js?v=1212release"></script>
   <script defer src="scripts/site-charts.js?v=1212a"></script>
-  <script defer src="scripts/recruitment.js?v=20261211stamp"></script>
+  <script defer src="scripts/recruitment.js?v=1212jobs"></script>
   <script defer src="scripts/industry-embed.js?v=20261211stamp"></script>
   <link rel="stylesheet" href="scripts/site.css?v=20261211watch">
   <link rel="stylesheet" href="scripts/site-charts.css?v=20261211terminal2">
-  <link rel="stylesheet" href="scripts/recruitment.css?v=20261211stamp">
+  <link rel="stylesheet" href="scripts/recruitment.css?v=1212jobs">
   <link rel="stylesheet" href="scripts/industry-embed.css?v=20261211stamp">
   <link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261211stamp">
 <link rel="stylesheet" href="scripts/terminal.css?v=1212release"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
 
 <link rel="manifest" href="site.webmanifest"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png"></head>
-<body class="site-page" data-design="workspace" data-site-section="industry">
-<main class="site-main recruitment-main">
-  <header class="portal-header"><h1>企业招聘</h1><a href="boards.html?scope=industry">行业目录</a></header>
-  <p id="asof" role="status">正在读取招聘数据…</p>
-  <div id="load-error" role="alert" hidden></div><button id="retry" hidden>重新读取</button>
-  <section id="dashboard" hidden>
-    <div class="recruitment-panel recruitment-toolbar">
-      <div>
-        <label>年份<select id="year"><option value="all">全部年份</option></select></label>
-        <label>区间<select id="range"><option value="12">近12个月</option><option value="24">近24个月</option><option value="all">全部月份</option></select></label>
-        <label>图表<select id="mode"><option value="combo">数值与同比</option><option value="value">数值</option><option value="change">仅同比</option></select></label>
-        <label>精度<select id="digits"><option value="1">1位小数</option><option value="2">2位小数</option></select></label>
-      </div>
-      <div><a href="data-notes.html#recruitment">来源与口径</a><a href="data/recruitment/monthly.csv" download>完整 CSV</a><button type="button" class="portal-button" id="export-rows">导出当前 CSV</button></div>
-    </div>
-    <p id="export-status" role="status" aria-live="polite"></p>
-    <div class="recruitment-charts">
-      <article class="recruitment-panel recruitment-chart-card" data-chart-dual-labels data-chart-change-default>
-        <div class="recruitment-chart-actions"><h2>新增招聘帖数</h2>
-          <div data-chart-value-controls><button type="button" data-preview="posts" aria-label="预览新增招聘帖数大图">放大</button><button type="button" data-png="posts" aria-label="下载新增招聘帖数高清 PNG">PNG</button></div>
-        </div>
-        <div id="posts-readout" class="recruitment-readout"></div>
-        <div id="posts-chart" class="recruitment-figure"></div>
-      </article>
-      <article class="recruitment-panel recruitment-chart-card" data-chart-dual-labels data-chart-change-default>
-        <div class="recruitment-chart-actions"><h2>招聘年均薪资</h2>
-          <div data-chart-value-controls><button type="button" data-preview="salary" aria-label="预览招聘年均薪资大图">放大</button><button type="button" data-png="salary" aria-label="下载招聘年均薪资高清 PNG">PNG</button></div>
-        </div>
-        <div id="salary-readout" class="recruitment-readout"></div>
-        <div id="salary-chart" class="recruitment-figure"></div>
-      </article>
-    </div>
-    <section class="recruitment-panel">
-      <div class="recruitment-matrix-heading">
-        <h2>月度数据</h2>
-        <div><label>对比月份<select id="month"></select></label><button type="button" id="weekly-toggle" aria-controls="weekly" aria-expanded="false">查看周度明细</button></div>
-      </div>
-      <div id="weekly" hidden>
-        <div class="recruitment-table" tabindex="0" aria-label="选中月份及去年同期的周度原始数据"><table id="weekly-table"></table></div>
-        <div class="recruitment-note"><span id="weekly-source"></span> · <a href="data/recruitment/observations.json" target="_blank" rel="noopener">源数据</a></div>
-      </div>
-      <div class="recruitment-table" tabindex="0" aria-label="企业招聘月度数据"><table id="matrix"></table></div>
-      <div class="recruitment-note">招聘帖数按周求和，年均薪资为各周招聘薪资的算术平均。上年同期周数可能不同。</div>
-    </section>
-  </section>
-</main>
-<dialog id="shot" aria-labelledby="shot-title">
-  <div class="shot-toolbar"><strong id="shot-title"></strong><div><button id="shot-save" type="button">下载高清 PNG</button><button id="shot-close" type="button" aria-label="关闭截图视图">关闭</button></div></div>
-  <article data-chart-dual-labels data-chart-change-default><div id="shot-chart" class="recruitment-figure"></div></article>
-</dialog>
-</body>
-</html>
+<body class="site-page" data-design="workspace" data-site-section="industry"><main class="site-main"><header class="recruitment-head hero"><h1>企业招聘</h1><a href="industry.html#recruitment">行业数据</a></header><p id="asof" role="status">正在读取招聘数据…</p><div id="load-error" role="alert" hidden></div><button id="retry" hidden>重新读取</button>
+<section id="dashboard" hidden><div class="recruitment-toolbar"><div><div class="recruitment-frequency" role="group" aria-label="数据频率"><button type="button" data-frequency="monthly" aria-pressed="true">月度</button><button type="button" data-frequency="weekly" aria-pressed="false">周度</button></div><label>年份 <select id="year"></select></label><label>图表 <select id="mode"><option value="combo">数值与同比</option><option value="value">数值</option><option value="change">仅同比曲线</option></select></label><label>图表范围 <select id="range"></select></label><label>小数位 <select id="digits"><option value="1">1位</option><option value="2">2位</option></select></label></div><div><a href="data-notes.html#recruitment">来源与口径</a><a id="csv" href="data/recruitment/monthly.csv" download>下载月度 CSV</a></div></div>
+<p id="export-status" role="status" aria-live="polite"></p><div id="kpis" class="recruitment-kpis"></div><div class="recruitment-charts"><article hidden id="companies-panel" class="recruitment-panel recruitment-chart-card" data-chart-dual-labels data-chart-change-default><div class="recruitment-chart-actions"><h2>新增招聘公司数</h2><div data-chart-value-controls><button type="button" data-preview="companies">截图视图</button><button type="button" data-png="companies">下载高清 PNG</button></div></div><div id="companies-chart" class="recruitment-figure"></div></article><article class="recruitment-panel recruitment-chart-card" data-chart-dual-labels data-chart-change-default><div class="recruitment-chart-actions"><h2>新增招聘帖数</h2><div data-chart-value-controls><button type="button" data-preview="posts">截图视图</button><button type="button" data-png="posts">下载高清 PNG</button></div></div><div id="posts-chart" class="recruitment-figure"></div></article><article class="recruitment-panel recruitment-chart-card" data-chart-dual-labels data-chart-change-default><div class="recruitment-chart-actions"><h2>招聘年均薪资</h2><div data-chart-value-controls><button type="button" data-preview="salary">截图视图</button><button type="button" data-png="salary">下载高清 PNG</button></div></div><div id="salary-chart" class="recruitment-figure"></div></article><article hidden id="index-panel" class="recruitment-panel recruitment-chart-card" data-chart-dual-labels data-chart-change-default><div class="recruitment-chart-actions"><h2>招聘指数</h2><div data-chart-value-controls><button type="button" data-preview="index">截图视图</button><button type="button" data-png="index">下载高清 PNG</button></div></div><div id="index-chart" class="recruitment-figure"></div></article></div><section class="recruitment-panel"><h2 id="matrix-title">月度数据</h2><div class="recruitment-table" tabindex="0" aria-label="企业招聘月度数据"><table id="matrix"></table></div></section></section></main><dialog id="shot" aria-labelledby="shot-title"><div class="shot-toolbar"><strong id="shot-title"></strong><div><button id="shot-save" type="button">下载高清 PNG</button><button id="shot-close" type="button" aria-label="关闭截图视图">关闭</button></div></div><article data-chart-dual-labels data-chart-change-default><div id="shot-chart" class="recruitment-figure"></div></article></dialog></body></html>
