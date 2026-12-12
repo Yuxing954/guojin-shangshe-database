@@ -174,8 +174,9 @@ def build(root, output):
         os.replace(pending,output)
 
 if __name__ == "__main__":
-    csv.field_size_limit(sys.maxsize)
+    csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
     args = parser.parse_args()
     build(Path(__file__).resolve().parents[1],args.output)
+

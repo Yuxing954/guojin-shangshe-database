@@ -24,13 +24,33 @@
   function series(region, segment) { return seriesCache.get(region + '|' + segment) || []; }
   function calendar(range) { return M.windowRows(weekly, state.week, range || state.window); }
   function hasValues(r, fields) { return fields.some(function (f) { return M.metric(r, f) != null; }); }
+  function hasSupply(p) {
+    return hasValues(ix.supply15?.get('全国|' + p.period_id), ['hotel_count','room_count','chain_room_count']) ||
+      hasValues(row('全国', '全部', p.period_id), ['hotel_count_15plus','room_count_15plus']);
+  }
   function availableWeeks() {
     if (state.view === 'overview') return weekly.filter(function (p) { return hasValues(row(state.region, '全部', p.period_id), ['adr','occupancy_rate','revpar']); });
     if (state.view === 'cities') return weekly.filter(function (p) { return regions.some(function (r) { return r !== '全国' && hasValues(row(r, '全部', p.period_id), ['adr','occupancy_rate','revpar']); }); });
-    return weekly.filter(function (p) { return hasValues(row('全国', '全部', p.period_id), ['hotel_count_15plus','room_count_15plus']) || (data.group && GROUPS.some(function (g) { return hasValues(ix.group.get(g + '|全国|' + p.period_id), ['stay_adr','hotel_count','room_count']); })); });
+    return weekly.filter(function (p) { return hasSupply(p) || (data.group && GROUPS.some(function (g) { return hasValues(ix.group.get(g + '|全国|' + p.period_id), ['stay_adr','hotel_count','room_count']); })); });
+  }
+  function bindPeriodSteps(allowed) {
+    const index=allowed.findIndex(p=>p.period_id===state.week);
+    for(const [id,offset] of [['week-prev',-1],['week-next',1]]){
+      const button=$(id),week=allowed[index+offset];
+      button.disabled=!week;
+      button.title=week?periodLabel(week):button.getAttribute('aria-label');
+      button.onclick=()=>{
+        if(!week)return;
+        $('week-select').value=week===allowed.at(-1)?'latest':week.period_id;
+        $('week-select').dispatchEvent(new Event('change',{bubbles:true}));
+      };
+    }
   }
   function selectionOptions() {
     var allowed = availableWeeks(), before = state.week;
+    // A group-only week is selectable, but does not extend the national supply series.
+    var latest = state.view === 'structure' ? allowed.findLast(hasSupply) : allowed.at(-1);
+    SiteUI.asOf($('asof'), latest?.end_date, []);
     if (!allowed.length) allowed = weekly;
     if (!allowed.some(function (p) { return p.period_id === state.week; })) {
       var earlier = allowed.filter(function (p) { return p.period_id <= state.week; });
@@ -43,6 +63,7 @@
     $('week-select').innerHTML = option('latest', '最新周 · ' + M.weekLabel(newest.period_id)) + allowed.slice().reverse().map(function (p) { return option(p.period_id, M.weekLabel(p.period_id)); }).join('');
     if (followLatest) state.week = newest.period_id;
     $('week-select').value = followLatest ? 'latest' : state.week;
+    bindPeriodSteps(allowed);
     compareOptions();
   }
   function baseWeek() { return state.base === 'auto' ? M.priorPeriod(periods.get(state.week)) : state.base; }
@@ -60,9 +81,6 @@
     document.querySelector('.hd-toolbar').hidden=view==='annual'||view==='monthly';
     $('region-filter').hidden=view!=='overview';
     $('selection-note').hidden=true;
-    $('asof').hidden=view==='monthly';
-    if(view==='annual'){if(!$('asof').dataset.weeklyMarkup)$('asof').dataset.weeklyMarkup=$('asof').innerHTML;SiteUI.asOf($('asof'),'2025-12-31',[]);}
-    else if($('asof').dataset.weeklyMarkup){$('asof').innerHTML=$('asof').dataset.weeklyMarkup;delete $('asof').dataset.weeklyMarkup;}
     document.querySelector('#dashboard > .hd-footer').hidden=view==='annual'||view==='monthly';
     state.view = view;
     $('weekly-export').hidden = view !== 'overview';
@@ -96,7 +114,7 @@
       var unit = isChange ? (field === 'occupancy_rate' ? '百分点' : '%') : meta.unit;
       var cls = isChange && main != null ? (main > 0 ? ' hd-positive' : main < 0 ? ' hd-negative' : ' hd-neutral') : '';
       if (v == null) return '';
-      return '<article class="board-stat hd-stat' + (i === 0 ? ' primary' : '') + '"><div class="hd-stat-label">' + meta.label + (isChange ? ' · ' + labelChange() : ' · 本周') + '</div><div class="hd-stat-value' + cls + '">' + (isChange && main > 0 ? '+' : '') + fmt(main, isChange ? 1 : 0) + '<small>' + unit + '</small></div><div class="hd-stat-change">' + (isChange ? '<span>本周</span>' + fmt(v, 0) + ' ' + meta.unit : change == null ? '基期缺失 · 暂无同比' : '<span>' + labelChange() + '</span>' + delta(change, field)) + '</div></article>';
+      return '<article class="board-stat hd-stat site-reading' + (i === 0 ? ' primary' : '') + '"><button type="button" class="site-reading-hit" aria-controls="main-chart" data-reading="'+field+'" aria-label="查看'+meta.label+'趋势"></button><div class="hd-stat-label">' + meta.label + (isChange ? ' · ' + labelChange() : ' · 本周') + '</div><div class="hd-stat-value' + cls + '">' + (isChange && main > 0 ? '+' : '') + fmt(main, isChange ? 1 : 0) + '<small>' + unit + '</small></div><div class="hd-stat-change">' + (isChange ? '<span>本周</span>' + fmt(v, 0) + ' ' + meta.unit : change == null ? '基期缺失 · 暂无同比' : '<span>' + labelChange() + '</span>' + delta(change, field)) + '</div></article>';
     }).join('');
     renderTrend(); renderSegments();
     var hasScale = hasValues(r, ['hotel_count_15plus','room_count_15plus']);
@@ -114,11 +132,22 @@
     fields.forEach(function (field) { var enabled = rows.some(function (p) { return M.metric(row(state.region, '全部', p.period_id), field) != null; }); $('metric-switch').querySelector('[data-metric="' + field + '"]').disabled = !enabled; });
     if ($('metric-switch').querySelector('[data-metric="' + state.metric + '"]').disabled) state.metric = fields.find(function (f) { return !$('metric-switch').querySelector('[data-metric="' + f + '"]').disabled; }) || 'adr';
     $('metric-switch').querySelectorAll('button').forEach(function (b) { var active = b.dataset.metric === state.metric; b.classList.toggle('active', active); b.setAttribute('aria-pressed', active); });
+    const selectedWeek=periods.get(state.week);
+    $('trend-week').textContent=selectedWeek?state.region+' · '+periodLabel(selectedWeek):'';
+    $('core-kpis').querySelectorAll('[data-reading]').forEach(button=>{
+      const field=button.dataset.reading;
+      button.setAttribute('aria-pressed',String(state.metric===field));
+      button.onclick=()=>$('metric-switch').querySelector('[data-metric="'+field+'"]').click();
+      SiteUI.historyMark(button.closest('article'),rows.map(p=>{
+        const current=row(state.region,'全部',p.period_id);
+        return state.mode==='change'?M.change(current,row(state.region,'全部',M.priorPeriod(p)),field):display(current,field);
+      }));
+    });
     var field = state.metric, meta = META[field], isChange = state.mode === 'change' && rows.some(function (p) { return M.change(row(state.region, '全部', p.period_id), row(state.region, '全部', M.priorPeriod(p)), field) != null; });
     var current = rows.map(function (r) { return { x: r.period_id, date: r.start_date + ' — ' + r.end_date,
       y: !isChange ? display(row(state.region, '全部', r.period_id), field) : M.change(row(state.region, '全部', r.period_id), row(state.region, '全部', M.priorPeriod(r)), field) }; });
     if(['combo','value','change'].includes(state.mode)){
-      const result=SiteCharts.drawPaired($('main-chart'),rows.map(r=>({period:r.period_id,x:Date.parse(r.start_date),value:display(row(state.region,'全部',r.period_id),field),change:M.change(row(state.region,'全部',r.period_id),row(state.region,'全部',M.priorPeriod(r)),field)})),{mode:state.mode,unit:meta.unit,changeUnit:field==='occupancy_rate'?'百分点':'%',changeLabel:labelChange(),name:meta.label,trimEmpty:true,precision:0,changePrecision:1,periodFormat:'week-short',gap:15*86400000});
+      const result=SiteCharts.drawPaired($('main-chart'),rows.map(r=>({period:r.period_id,x:Date.parse(r.start_date),value:display(row(state.region,'全部',r.period_id),field),change:M.change(row(state.region,'全部',r.period_id),row(state.region,'全部',M.priorPeriod(r)),field)})),{mode:state.mode,source:'酒店之家 · '+state.region+' · 周度',unit:meta.unit,changeUnit:field==='occupancy_rate'?'百分点':'%',changeLabel:labelChange(),name:meta.label,trimEmpty:true,precision:0,changePrecision:1,periodFormat:'week-short',gap:15*86400000});
       $('trend-caption').textContent=meta.label+' · '+(state.mode==='combo'?meta.unit+' / '+(field==='occupancy_rate'?'百分点':'%'):state.mode==='change'?(field==='occupancy_rate'?'百分点':'%'):meta.unit);$('history-note').textContent=result.points.length?result.points[0].text.split('\n')[0]+' — '+result.points.at(-1).text.split('\n')[0]:'';return;
     }
     var lines = [{ name: state.region + (!isChange ? ' · 本期绝对值' : ' · 同周同比'), color: COLORS[0], pts: current }];
@@ -181,7 +210,7 @@
     $('tier-value-panel').hidden = mode === 'change';
     $('tier-change-panel').hidden = mode === 'value';
     $('tier-chart-grid').classList.toggle('tier-single-chart', mode !== 'combo');
-    var common = {maxLabelPeriods:2,unit:meta.unit,changeUnit:changeUnit,changeLabel:'同周同比',colors:COLORS.slice(0,4),legend:'series',valueStyle:'line',trimEmpty:true,precision:0,changePrecision:1,periodFormat:'week-short',gap:15*86400000};
+    var common = {source:'酒店之家 · '+state.region+' · 分档次',maxLabelPeriods:2,unit:meta.unit,changeUnit:changeUnit,changeLabel:'同周同比',colors:COLORS.slice(0,4),legend:'series',valueStyle:'line',trimEmpty:true,precision:0,changePrecision:1,periodFormat:'week-short',gap:15*86400000};
     if (!hasValue && !hasChange) {
       $('segment-chart').innerHTML = '<div class="hd-empty">所选范围暂无分档次数据</div>';
       $('segment-change-chart').innerHTML = '<div class="hd-empty">所选范围暂无同比数据</div>';
@@ -291,7 +320,7 @@
         var current=getter(name,p.period_id), prior=getter(name,M.priorPeriod(p));
         return {name:name,color:COLORS[i],value:M.metric(current,field),change:M.change(current,prior,field)};
       })}; });
-      SiteCharts.drawPaired($(id),points,{mode:state.mode,unit:valueUnit(field),changeUnit:'%',changeLabel:'同比',name:id==='supply-tier-chart'?'分档次供给':'分房间规模供给',trimEmpty:true,maxLabelPeriods:6,precision:0,changePrecision:1,periodFormat:'week-short',gap:15*86400000});
+      SiteCharts.drawPaired($(id),points,{mode:state.mode,source:'酒店之家 · 周度供给',unit:valueUnit(field),changeUnit:'%',changeLabel:'同比',name:id==='supply-tier-chart'?'分档次供给':'分房间规模供给',trimEmpty:true,maxLabelPeriods:6,precision:0,changePrecision:1,periodFormat:'week-short',gap:15*86400000});
     }
     var range = weeks.length ? M.weekLabel(weeks[0].period_id)+' — '+M.weekLabel(weeks[weeks.length-1].period_id) : '暂无数据';
     $('supply-tier-caption').textContent='全国 · '+range+' · '+(tierField==='room_count_15plus'?'房间数量（间）':'酒店数量（家）');
@@ -422,7 +451,6 @@
     if (META[saved.get('metric')]) state.metric = saved.get('metric');
     if (['combo', 'value', 'change'].includes(saved.get('mode'))) state.mode = saved.get('mode');
     if (periods.has(saved.get('base'))) state.base = saved.get('base');
-    SiteUI.asOf($('asof'), latest.end_date, []);
     $('week-select').innerHTML = option('latest', '最新周 · ' + M.weekLabel(latestWeek)) + Array.from(periods.values()).reverse().map(function (r) { return option(r.period_id, M.weekLabel(r.period_id)); }).join('');
     $('week-select').value = followLatest ? 'latest' : state.week; $('region-select').innerHTML = regions.map(function (r) { return option(r, r); }).join(''); $('history-start').value = state.window;
     compareOptions(); $('dashboard').hidden = false;
@@ -474,7 +502,7 @@
   ];
   extra.forEach(function (source) { blankTable(source.table, '正在读取' + source.label + '数据…', source.cols); });
   var primary = fetchRows('hotel_industry_weekly.csv').then(init).catch(function (e) {
-    $('asof').textContent = '经营数据读取失败'; $('load-error').hidden = false;
+    SiteUI.asOf($('asof'), null, []); $('load-error').hidden = false;
     $('load-error').textContent = '经营数据暂时无法读取。';
     var button = document.createElement('button'); button.textContent = '重试'; button.onclick = function () { location.reload(); }; $('load-error').appendChild(button);
     throw e;

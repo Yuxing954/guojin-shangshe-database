@@ -1,17 +1,58 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>正在打开行业数据 · 零售&amp;社服数据库</title>
-  <script defer src="scripts/site-ui.js?v=20261212views"></script>
-  <script defer src="scripts/index-redirect.js?v=20261012"></script>
-<link rel="manifest" href="site.webmanifest?v=20261025retailservice2"><meta name="theme-color" content="#4d58a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="零售&amp;社服数据库"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png?v=20261025retailservice2"><script defer src="scripts/site-install.js?v=20261014home"></script></head>
-<body>
-  <main>
-    <p>正在打开行业数据…</p>
-    <p><a href="industry.html">如果页面没有自动跳转，请点击这里进入行业数据</a></p>
-  </main>
-</body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国金商社数据库 · 研究工作台</title>
+<link rel="icon" href="scripts/assets/brand/sinolink-mark.svg">
+<link rel="manifest" href="site.webmanifest?v=20261025retailservice2">
+<link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png?v=20261025retailservice2">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="国金商社数据库">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="scripts/desk-index.json" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="scripts/site.css">
+<link rel="stylesheet" href="scripts/site-charts.css">
+<link rel="stylesheet" href="scripts/desk.css">
+<link rel="stylesheet" href="scripts/site-install.css">
+<script defer src="scripts/site-ui.js?v=1212release"></script>
+<script defer src="scripts/index-redirect.js?v=1212a"></script>
+<script defer src="scripts/site-shell.js?v=1212release"></script>
+<script defer src="scripts/site-data.js"></script>
+<script defer src="scripts/site-charts.js?v=1212a"></script>
+<script defer src="scripts/refresh-model.js"></script>
+<script defer src="scripts/market-kline.js"></script>
+<script defer src="scripts/quotes/quotes-model.js?v=1212a"></script>
+<script defer src="scripts/desk.js?v=1212release"></script>
+<script defer src="scripts/site-install.js?v=20261014home"></script>
+<link rel="stylesheet" href="scripts/terminal.css?v=1212release">
+</head>
+<body class="site-page">
+<main class="desk">
+<header class="desk-mast"><div><h1>国金商社数据库</h1><small>GUOJIN CONSUMER &amp; SERVICES RESEARCH</small></div>
+<div><time id="today"></time><a id="health" href="refresh.html">数据更新看板</a></div></header>
+<noscript><a href="industry.html">行业数据</a></noscript>
+<div id="desk-state" role="status">正在读取研究数据…</div>
+<div id="desk-body" hidden>
+<section class="tape"><div class="section-head"><h2>市场概览</h2><span id="quote-note" role="status"></span><button id="update-quotes">刷新行情</button></div>
+<div id="benchmarks"></div><div id="movers"></div>
+<details id="valuation"><summary>行业表现与估值</summary><small>A 股样本等权涨跌幅 · 至少两家</small><div id="sector-changes"></div><h3>PE TTM 与历史分位</h3><div id="sector-pe"></div></details></section>
+<div class="focus-grid">
+<section class="pulse"><div class="section-head"><h2>行业景气</h2><select id="industry" aria-label="选择行业"></select><small>最新值 · 同比</small><a id="open-board">行业看板 ›</a></div>
+<div id="pulse-list"></div><div class="section-head trend-head"><b id="plot-title"></b><select id="window" aria-label="趋势区间"><option value="12">近 12 期</option><option value="24">近 24 期</option></select></div>
+<div id="pulse-chart" data-chart-controls="minimal"></div><div id="plot-source"></div></section>
+<section class="thesis"><div class="section-head"><h2>国金商社观点</h2><a href="research.html?kind=views&amp;q=国金商社">全部观点 ›</a></div><div id="opinions"></div></section>
+</div>
+<section class="watch"><div class="section-head"><h2>重点公司</h2><span id="watch-count"></span><a href="company-history.html">公司历史库 ›</a></div>
+<div class="desk-tools"><input id="find-company" type="search" placeholder="公司或代码" aria-label="查找公司"><select id="sector" aria-label="公司行业"></select>
+<select id="market" aria-label="市场"></select><button id="favorites" aria-pressed="false">仅看关注</button><button id="compare" aria-pressed="false" disabled>对比</button><button id="export">导出 CSV</button></div>
+<div id="watch-table" class="desk-scroll"></div><footer id="basis"></footer></section>
+<section class="news"><div class="section-head"><h2>最新研究</h2><a href="research.html">市场观点 ›</a></div>
+<div class="desk-tools"><input type="search" id="query" placeholder="标题或公司" aria-label="查找研究"><select id="topic" aria-label="研究行业"></select><select id="type" aria-label="资料类型"></select><label>自 <input type="date" id="since"></label><label>至 <input type="date" id="until"></label><button id="reset-news">重置</button></div>
+<div id="papers"></div><div class="pager"><span id="hits"></span><button id="prev">上一页</button><button id="next">下一页</button></div></section>
+<div class="focus-grid"><section class="schedule"><div class="section-head"><h2>研究日历</h2><button id="earlier" aria-label="上个月">‹</button><b id="month"></b><button id="later" aria-label="下个月">›</button><button id="calendar-mode">月历</button><a href="earnings.html">披露日历 ›</a></div><div id="events"></div></section>
+<section class="topics"><h2>专题研究</h2><div id="studies"></div><div id="monitor"></div></section></div>
+</div>
+</main>
+</body></html>

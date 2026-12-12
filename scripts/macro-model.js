@@ -61,9 +61,64 @@
   }
   function csv(spec,data,source){
     const list=rows(data);
-    const header=['指标','国家','数据期间','数值','单位','频率','季调与口径','同比变化','环比变化','变化单位','发布日期','源数据库更新日','获取时间','原始来源','原始提供者','修订脚注','官方同比%'];
+    const header=['指标','国家','数据期间','数值','单位','频率','季调与口径','同比变化','环比变化','变化单位','发布日期','源数据库更新日','获取时间','原始来源','原始提供者','修订脚注','官方同比%','来源原值','回溯来源代码'];
     return '\uFEFF'+[header,...list.map(r=>[spec.name,spec.country,r.period,r.value,spec.unit,frequency[spec.frequency],spec.adjustment,
-      compare(spec,list,r,'yoy'),compare(spec,list,r,'mom'),changeUnit(spec),r.releaseDate,data.datasetUpdatedAt,data.fetchedAt,r.sourceUrl||data.sourceUrl||source.url,data.sourceOrganization||source.name,(r.footnotes||[]).join('; '),r.officialYoy])].map(row=>row.map(csvCell).join(',')).join('\r\n');
+      compare(spec,list,r,'yoy'),compare(spec,list,r,'mom'),changeUnit(spec),r.releaseDate,Object.hasOwn(r,'datasetUpdatedAt')?r.datasetUpdatedAt:data.datasetUpdatedAt,r.fetchedAt||data.fetchedAt,r.sourceUrl||data.sourceUrl||source.url,r.sourceOrganization||data.sourceOrganization||source.name,(r.footnotes||[]).join('; '),r.officialYoy,r.rawValue,r.historyCode])].map(row=>row.map(csvCell).join(',')).join('\r\n');
+  }
+  // History is a separate vintage. Keep every active row, including its genuine release date.
+  function mergeHistory(spec,data,entry,archive){
+    const active=rows(data),first=active[0]?.period;
+    if(!first||entry.mode!=='extend'||spec.id!==entry.id||entry.id!==archive.id||
+       ['frequency','unit','kind','country'].some(k=>entry[k]!==spec[k])||
+       ['registryId','identitySha256','mappingSha256'].some(k=>entry[k]&&entry[k]!==data[k])||
+       ['mode','receiptSha256','sourceUrl','unit','kind','frequency','country','start','end','count'].some(k=>archive[k]!==entry[k])||
+       !safeUrl(entry.sourceUrl).startsWith('https://')||
+       (entry.provider.includes('Choice')&&entry.publicRedistributionApproved!==true))throw Error('历史序列口径不符');
+    const input=archive.observations,periods={daily:/^\d{4}-\d\d-\d\d$/,monthly:/^\d{4}-(0[1-9]|1[0-2])$/,quarterly:/^\d{4}-Q[1-4]$/,annual:/^\d{4}$/};
+    if(!Array.isArray(input)||!input.length||input.length!==entry.count||input[0][0]!==entry.start||input.at(-1)[0]!==entry.end)throw Error('历史序列不完整');
+    const earlier=[];
+    for(let i=0;i<input.length;i++){
+      const [period,value,rawValue,basis]=input[i];
+      if(!finite(value)||!periods[spec.frequency]?.test(period)||!Number.isFinite(+dateOf(period))||
+         (i&&period<=input[i-1][0])||basis)throw Error('历史期间异常');
+      if(period>=first)continue;
+      earlier.push({period,value,rawValue:rawValue??value,releaseDate:null,datasetUpdatedAt:entry.datasetUpdatedAt??null,
+        fetchedAt:entry.checkedAt,historyCode:entry.code,sourceUrl:entry.sourceUrl,sourceOrganization:entry.agency,
+        footnotes:[entry.provider,entry.note,/[万亿]/.test(rawValue)?'来源金额已舍入':null].filter(Boolean)});
+    }
+    return {...data,observations:[...earlier,...active],history:earlier.length?entry:null};
+  }
+  // Once the scheduled updater catches up, its newer vintage always wins.
+  function mergeLatest(catalog,snapshot,feed){
+    if(feed?.version!==1||!feed.series)throw Error('最新数据格式错误');
+    const updates={};let cutoff=snapshot.cutoff;
+    for(const [id,entry] of Object.entries(feed.series)){
+      const data=snapshot.series[id],spec=catalog.series.find(s=>s.id===id);
+      const active=rows(data),end=active.at(-1)?.period;
+      if(!end||end>=entry.end)continue;
+      if(!spec||entry.id!==id||['country','unit','kind','frequency'].some(k=>spec[k]!==entry[k])||
+        ['registryId','identitySha256'].some(k=>entry[k]&&data[k]!==entry[k]))continue;
+      const records=new Map(active.map(r=>[r.period,{...r,fetchedAt:r.fetchedAt||data.fetchedAt}]));
+      const dates={daily:/^\d{4}-\d\d-\d\d$/,monthly:/^\d{4}-(0[1-9]|1[0-2])$/,quarterly:/^\d{4}-Q[1-4]$/};
+      let previous='';
+      for(const row of entry.observations){
+        const url=new URL(row.sourceUrl),day=dateOf(row.period).toISOString().slice(0,10);
+        if(!finite(row.value)||!dates[spec.frequency]?.test(row.period)||row.period<=previous||
+           day>entry.checkedAt.slice(0,10)||(row.releaseDate&&(row.releaseDate<day||row.releaseDate>entry.checkedAt.slice(0,10)))||
+           url.protocol!=='https:'||!['www.stats.gov.cn','stats.gov.cn','fred.stlouisfed.org','api.fiscaldata.treasury.gov'].includes(url.hostname))throw Error('最新期间或来源不符');
+        previous=row.period;
+        if(row.period<=end){
+          if(!Object.hasOwn(row,'previousValue')||end!==entry.currentEnd||records.get(row.period)?.value!==row.previousValue)continue;
+        }
+        records.set(row.period,{...row,sourceOrganization:entry.agency,historyCode:entry.code,
+          datasetUpdatedAt:null,fetchedAt:entry.checkedAt,footnotes:[entry.provider,...(Object.hasOwn(row,'previousValue')?['修订前 '+row.previousValue]:[])]});
+      }
+      if(previous!==entry.end)throw Error('最新序列不完整');
+      updates[id]={...data,observations:[...records.values()],checkedAt:entry.checkedAt,fetchedAt:entry.checkedAt,latestProvider:entry.provider};
+      if(entry.checkedAt.slice(0,10)>cutoff)cutoff=entry.checkedAt.slice(0,10);
+    }
+    Object.assign(snapshot.series,updates);snapshot.cutoff=cutoff;
+    return snapshot;
   }
   function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
   const groups=[
@@ -131,6 +186,6 @@
     if(feed.cutoff>snapshot.cutoff)snapshot.cutoff=feed.cutoff;
     return snapshot;
   }
-  const api={finite,frequency,dateOf,rows,compare,status,filter,chartRows,changeUnit,changeLabel,csv,csvCell,safeUrl,groups,curated,groupOf,headline,mergeConsumption,mergeAutomatic};
+  const api={finite,frequency,dateOf,rows,compare,status,filter,chartRows,changeUnit,changeLabel,csv,csvCell,safeUrl,groups,curated,groupOf,headline,mergeConsumption,mergeAutomatic,mergeHistory,mergeLatest};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.MacroModel=api;
 })(typeof window==='object'?window:globalThis);

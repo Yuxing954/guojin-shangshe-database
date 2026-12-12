@@ -1,0 +1,40 @@
+name: Hotel research workspace
+on:
+  pull_request:
+    paths: ['data/companies/research/**', 'scripts/*hotel_research*', 'scripts/hotel-research-workspace*', 'scripts/domestic-hotels.js', 'company-database.html', 'overseas-hotels.html', 'scripts/overseas-hotels.js', 'tests/overseas-research*', 'tests/hotel-research*', '.github/workflows/hotel-research.yml']
+  push:
+    branches: [main]
+    paths: ['data/companies/research/**', 'scripts/*hotel_research*', 'scripts/hotel-research-workspace*', 'scripts/domestic-hotels.js', 'company-database.html']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/build_hotel_research.py
+      - run: python scripts/check_hotel_research.py
+      - run: node --test tests/hotel-research.test.cjs tests/domestic-hotels.test.cjs tests/overseas-hotels.test.cjs
+      - run: python -m pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tests/hotel-research.browser.py && python tests/overseas-research.browser.py
+        env:
+          BROWSER_CHANNEL: chromium
+          SITE_SCREENSHOT_DIR: work/screenshots
+      - run: node scripts/check-site.cjs
+      - if: always()
+        run: python scripts/build_full_sqlite.py guojin-shangshe.sqlite
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hotel-research-validation
+          path: |
+            data/companies/research/quality.json
+            guojin-shangshe.sqlite
+            work/screenshots
+            work/*browser-results.json

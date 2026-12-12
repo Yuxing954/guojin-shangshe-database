@@ -1,0 +1,118 @@
+{
+  "source": "现行main已发布海外酒店数据，未覆盖写回",
+  "coverage": [
+    {
+      "companyId": "marriott",
+      "company": "万豪",
+      "operatingRecords": 208,
+      "financialRecords": 208,
+      "financialWithValues": 208,
+      "groupFinancialPeriods": [
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "snapshotPeriod": "2026Q3",
+      "snapshotDate": "2026-09-30",
+      "sourceFile": "data/companies/overseas/marriott.json",
+      "limitations": [
+        "集团财务字段为收入、营业利润、税前利润、归母净利润；完整资产负债及现金流尚未接入",
+        "开店与资本回报以实际披露快照呈现，非完整连续季度",
+        "原库部分原文定位有重复或可疑描述，保留原链接待复核"
+      ]
+    },
+    {
+      "companyId": "hyatt",
+      "company": "凯悦",
+      "operatingRecords": 194,
+      "financialRecords": 52,
+      "financialWithValues": 39,
+      "groupFinancialPeriods": [
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "snapshotPeriod": "2026Q3",
+      "snapshotDate": "2026-09-30",
+      "sourceFile": "data/companies/overseas/hyatt.json",
+      "limitations": [
+        "集团财务字段为收入、营业利润、税前利润、归母净利润；完整资产负债及现金流尚未接入",
+        "开店与资本回报以实际披露快照呈现，非完整连续季度",
+        "原库部分原文定位有重复或可疑描述，保留原链接待复核"
+      ]
+    },
+    {
+      "companyId": "ihg",
+      "company": "洲际",
+      "operatingRecords": 104,
+      "financialRecords": 72,
+      "financialWithValues": 72,
+      "groupFinancialPeriods": [
+        "2023FY",
+        "2024FY",
+        "2024H1",
+        "2025FY",
+        "2025H1",
+        "2026H1"
+      ],
+      "snapshotPeriod": "2026Q3",
+      "snapshotDate": "2026-09-30",
+      "sourceFile": "data/companies/overseas/ihg.json",
+      "limitations": [
+        "集团财务字段为收入、营业利润、税前利润、归母净利润；完整资产负债及现金流尚未接入",
+        "开店与资本回报以实际披露快照呈现，非完整连续季度",
+        "原库部分原文定位有重复或可疑描述，保留原链接待复核"
+      ]
+    },
+    {
+      "companyId": "hilton",
+      "company": "希尔顿",
+      "operatingRecords": 156,
+      "financialRecords": 52,
+      "financialWithValues": 52,
+      "groupFinancialPeriods": [
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "snapshotPeriod": "2026Q3",
+      "snapshotDate": "2026-09-30",
+      "sourceFile": "data/companies/overseas/hilton.json",
+      "limitations": [
+        "集团财务字段为收入、营业利润、税前利润、归母净利润；完整资产负债及现金流尚未接入",
+        "开店与资本回报以实际披露快照呈现，非完整连续季度",
+        "原库部分原文定位有重复或可疑描述，保留原链接待复核"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "coverage": {
+    "atour": [
+      "2021FY",
+      "2022FY",
+      "2023FY",
+      "2024FY",
+      "2024Q2",
+      "2024Q3",
+      "2025FY",
+      "2026Q1",
+      "2026Q2"
+    ],
+    "hworld": [
+      "2021FY",
+      "2022FY",
+      "2023FY",
+      "2023Q2",
+      "2024FY",
+      "2024Q2",
+      "2024Q3",
+      "2025FY",
+      "2025Q2",
+      "2026Q2"
+    ]
+  },
+  "qualityChecks": [
+    {
+      "companyId": "atour",
+      "period": "2021FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "atour",
+      "period": "2022FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "atour",
+      "period": "2023FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "atour",
+      "period": "2024FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "atour",
+      "period": "2024Q2",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "atour",
+      "period": "2024Q3",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "atour",
+      "period": "2025FY",
+      "check": "资产=负债+总权益",
+      "difference": -0.0,
+      "passed": true
+    },
+    {
+      "companyId": "atour",
+      "period": "2026Q1",
+      "check": "资产=负债+总权益",
+      "difference": -0.0,
+      "passed": true
+    },
+    {
+      "companyId": "atour",
+      "period": "2026Q2",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2021FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2022FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2023FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2023Q2",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2024FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2024Q2",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2024Q3",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2025FY",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2025Q2",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "companyId": "hworld",
+      "period": "2026Q2",
+      "check": "资产=负债+总权益",
+      "difference": 0.0,
+      "passed": true
+    }
+  ],
+  "gaps": [
+    "已读取季度简报未直接披露租赁现金支付、会员数量，保留缺失；租赁费用不替代现金流。",
+    "未补未取得期末表的季度，未使用相邻季度代填。",
+    "2026Q3此前已核验部分资产负债数据按同维度去重，其他26Q3项目需再次打开原文。",
+    "普通股EPS与ADS收益分开，此批仅普通股EPS；不进行季度EPS差分。",
+    "现金等价物按原字段，受限资金独立存储，不将两者误标为货币资金。"
+  ]
+}

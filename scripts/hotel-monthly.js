@@ -43,7 +43,6 @@
       const start=Date.parse(row.start_date),end=Date.parse(row.end_date);
       if(end-start!==6*day)continue;
       const m=row.end_date.slice(0,7),byMonth=months.get(row.segment);
-      dates.add(m);
       if(!byMonth.has(m))byMonth.set(m,[]);
       byMonth.get(m).push(row);
       if(row.segment==='全部'&&row.end_date>weeksEnd)weeksEnd=row.end_date;
@@ -62,6 +61,8 @@
         const occ=complete?mean(items.map(row=>HotelMetrics.metric(row,'occupancy_rate'))):null;
         const values={rooms:HotelMetrics.metric(last,'room_count_15plus'),adr,occ:occ==null?null:occ*100,
           revpar:adr==null||occ==null?null:adr*occ};
+        // Do not extend the default chart range for a partial month with no monthly observations.
+        if(Object.values(values).some(Number.isFinite))dates.add(m);
         result.get(tier).set(m,values);
       }
     }
@@ -243,6 +244,9 @@
   }
   function redraw(){
     if(!initialized||$('view-monthly').hidden)return;
+    // The calendar also contains partial weeks and independently published supply and investment data.
+    const latest=calendar.findLast(m=>value(m,'全部','revpar')!=null);
+    SiteUI.asOf($('asof'),latest,[]);
     comparison();baseSection('operating');baseSection('stock');drawNetSupply();
   }
   function ranges(){

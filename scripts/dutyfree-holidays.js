@@ -5,7 +5,17 @@
   const num=v=>typeof v==='number'&&Number.isFinite(v);
   const filter=(records,holiday,year,kind='holiday')=>records.filter(r=>r.kind===kind&&(holiday==='全部'||group(r)===holiday)&&(year==='全部'||r.year===Number(year))).sort((a,b)=>b.year-a.year||holidays.indexOf(group(a))-holidays.indexOf(group(b)));
   const change=(current,previous)=>num(current)&&num(previous)&&previous!==0?(current/previous-1)*100:null;
-  const model={holidays,group,filter,change,num};
+  function holidayEnd(row){
+    if(!row)return null;
+    // Dates are the disclosed window, not the article's publication date.
+    const end=String(row.period||'').match(/^(?:\d{1,2}\.\d{1,2}[-—])?(\d{1,2})\.(\d{1,2})$/);
+    const fallback=row.year+'年'+row.holiday;
+    if(!end)return fallback;
+    const iso=row.year+'-'+end[1].padStart(2,'0')+'-'+end[2].padStart(2,'0');
+    const date=new Date(iso+'T00:00:00Z');
+    return Number.isFinite(date.valueOf())&&date.toISOString().slice(0,10)===iso?iso:fallback;
+  }
+  const model={holidays,group,filter,change,num,holidayEnd};
   if(typeof module==='object'&&module.exports){module.exports=model;return;}
   root.DutyfreeHolidays=model;
   const el=document.getElementById('dutyfree-holidays');if(!el)return;
@@ -44,7 +54,7 @@
 
     document.getElementById('dh-summary-period').textContent=latest?latest.year+' '+latest.holiday+' · '+latest.period+' · '+(latest.days||'未记录')+'天':'该筛选暂无完整假期数据';
     if(document.getElementById('view-holidays').classList.contains('on')){
-      SiteUI.asOf(document.getElementById('asof'),latest?latest.year+'年'+latest.holiday:'暂无数据',['海南 · 节假日'],'统计期');
+      SiteUI.asOf(document.getElementById('asof'),holidayEnd(latest),[latest?'海南 · '+latest.holiday:'海南 · 节假日']);
     }
     const previous=latest&&data.records.find(r=>r.kind==='holiday'&&r.status==='available'&&r.year===latest.year-1&&group(r)===group(latest));
     const shoppersYoy=num(latest?.reported_shoppers_yoy)?latest.reported_shoppers_yoy:change(latest?.shoppers,previous?.shoppers);

@@ -241,3 +241,22 @@ body.hotel-page.site-page #tier-panel .hd-detail{margin:0;border-top:1px solid #
  body.hotel-page.site-page #tier-panel .tier-chart-grid h3{padding-left:8px}
  body.hotel-page.site-page #tier-panel .hd-chart-controls{flex-wrap:wrap}
 }
+.hd-week-nav{display:flex;align-items:center;gap:4px;max-width:100%}
+body.hotel-page.site-page[data-design=workspace] .site-main .hd-toolbar .hd-week-nav button{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:36px;padding:8px!important;color:var(--site-accent)!important
+}
+body.hotel-page.site-page .hd-toolbar .hd-week-nav button:disabled{opacity:.35}
+body.hotel-page.site-page .hd-week-nav select{min-width:0}
+body.hotel-page.site-page .hd-toolbar #weekly-export{order:2;margin-left:auto!important}
+body.hotel-page.site-page .hd-toolbar .hd-display-control{order:0}
+.hd-trend-week{font-variant-numeric:tabular-nums;font-size:13px;color:var(--site-muted);margin-right:auto;line-height:22px}
+#core-kpis .hd-stat:has([aria-pressed=true]) .site-history-mark{color:var(--site-accent)}
+@media(max-width:760px){
+ body.hotel-page.site-page .hd-toolbar .hd-display-control .hd-switch{max-width:none}
+ body.hotel-page.site-page .hd-toolbar .hd-display-control .hd-switch button{min-width:0}
+ body.hotel-page.site-page .hd-week-nav{flex:1 1 205px}
+ body.hotel-page.site-page .hd-week-nav #week-select{flex:1}
+ body.hotel-page.site-page #view-overview .hd-card-head .hd-trend-week{order:3;flex:1 0 100%;font-size:12px}
+ body.hotel-page.site-page .hd-toolbar #region-filter{flex:1 1 110px}
+ body.hotel-page.site-page .hd-toolbar #region-filter select{flex:1}
+}

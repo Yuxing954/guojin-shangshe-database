@@ -13,7 +13,10 @@
   }
   async function load(ds){
     const request=++generation;current=ds;ready=false;rows=[];filtered=[];headers=[];jsonText='';page=1;
-    $('dataset-title').textContent=ds.name;$('format').textContent=ds.file.toLowerCase().endsWith('.json')?'JSON':'CSV';$('metadata').textContent=[ds.category,ds.asOf?'数据截至 '+ds.asOf:'',ds.latestPeriod?'期间 '+ds.latestPeriod:'',ds.file].filter(Boolean).join(' · ');
+    $('dataset-title').textContent=ds.name;$('format').textContent=ds.file.toLowerCase().endsWith('.json')?'JSON':'CSV';
+    const metadata=$('metadata'),notes=[ds.category,ds.latestPeriod&&ds.latestPeriod!==ds.asOf?'期间 '+U.periodLabel(ds.latestPeriod):'',ds.file];
+    if(ds.asOf)U.asOf(metadata,ds.asOf,notes,'清单截至');
+    else{metadata.classList.remove('dashboard-asof');metadata.textContent=notes.filter(Boolean).join(' · ');}
     $('source').href=encodeURI(ds.file);$('query').disabled=true;$('field').disabled=true;$('export').disabled=true;$('json').hidden=true;$('pager').hidden=true;$('table').innerHTML='<div class="portal-empty">正在读取数据…</div>';$('count').textContent='';$('status').textContent='正在读取 '+ds.name+'…';catalog();
     try{
       const text=await U.request(encodeURI(ds.file),'text',30000);if(request!==generation)return;

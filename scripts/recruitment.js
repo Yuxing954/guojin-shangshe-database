@@ -45,7 +45,7 @@
   const m=metrics[key],d=Number($('digits').value);
   const mode=$('mode').value;
   const points=rows.map(r=>({period:r.week||r.month,value:Number.isFinite(r[key])?r[key]/m.factor:null,change:r[key+(mode==='wow'?'_wow':'_yoy')]}));
-  return SiteCharts.drawPaired(host,points,{name:m.name,unit:m.unit,mode:mode==='wow'?'combo':mode,changeLabel:mode==='wow'?'环比':isWeek()?'52周同比':'同比',precision:d,minimumFractionDigits:d,changePrecision:d,layout:'spacious'});
+  return SiteCharts.drawPaired(host,points,{name:m.name,unit:m.unit,mode:mode==='wow'?'combo':mode,changeLabel:mode==='wow'?'环比':isWeek()?'52周同比':'同比',precision:d,minimumFractionDigits:d,changePrecision:d,layout:'spacious',source:data.source,basis:source()});
  }
  function exportSvg(key){
   const host=$(key+'-chart'),original=host.querySelector('svg'),svg=original.cloneNode(true),vb=original.viewBox.baseVal;
@@ -66,7 +66,7 @@
   $('matrix-title').textContent=w?'周度数据':'月度数据';
   $('matrix').parentNode.setAttribute('aria-label','企业招聘'+$('matrix-title').textContent);
   $('matrix').parentNode.scrollLeft=0;
-  $('asof').textContent=(w?'全国全市场样本':'全国 · 周度合并月度')+' · '+period(rows[0])+'—'+period(rows.at(-1))+' · 通联 DataYes';
+  SiteUI.asOf($('asof'),period(rows.at(-1)),[w?'全国全市场样本':'全国 · 周度合并月度',period(rows[0])+' 起','通联 DataYes']);
   $('export-status').textContent='';
   $('year').replaceChildren(new Option('全部'+rows.length+unit,'all'),...[...new Set(rows.map(r=>period(r).slice(0,4)))].reverse().map(y=>new Option(y,y)));
   $('range').replaceChildren(...(w?[12,24,52]:[12,24]).map(n=>new Option('最近'+n+unit,n)),new Option('所选年份全部','all'));
@@ -120,7 +120,7 @@
  $('shot-close').onclick=()=>$('shot').close();$('shot-save').onclick=()=>save(active);
  async function load(){
   $('load-error').hidden=true;$('retry').hidden=true;
-  try{data=await SiteData.json('data/recruitment/observations.json?v=20261212weekly');if(!Array.isArray(data.rows)||!data.rows.length)throw Error('empty');weeks=buildWeeks(data);$('dashboard').hidden=false;setFrequency(new URLSearchParams(location.search).get('frequency')==='weekly'?'weekly':'monthly');}
+  try{data=await SiteData.json('data/recruitment/observations.json?v=1212jobs');if(!Array.isArray(data.rows)||!data.rows.length)throw Error('empty');weeks=buildWeeks(data);$('dashboard').hidden=false;setFrequency(new URLSearchParams(location.search).get('frequency')==='weekly'?'weekly':'monthly');}
   catch(e){$('dashboard').hidden=true;$('asof').textContent='招聘数据读取失败';$('load-error').textContent='数据暂时无法读取，请重试。';$('load-error').hidden=false;$('retry').hidden=false;}
  }
  for(const id of ['year','mode','digits','range'])$(id).onchange=render;

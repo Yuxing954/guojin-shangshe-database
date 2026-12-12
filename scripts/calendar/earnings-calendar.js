@@ -86,7 +86,7 @@ async function boot(){try{
  pool=directory.companies.map(c=>({...c,code:M.code(c.code),market:/\.(SH|SZ|BJ)$/.test(c.code)?'A股':/\.HK$/.test(c.code)?'港股':'美股'}));
  if(!pool.length)throw Error('覆盖池为空');
  $('sector').innerHTML='<option value="">全部行业</option>'+[...new Set(pool.map(c=>c.sector))].map(s=>'<option>'+esc(s)+'</option>').join('');
- restore();applyURL();$('sourceStatus').textContent='Choice MCP · 更新 '+time(snapshot.updatedAt);
+ restore();applyURL();SiteUI.asOf($('sourceStatus'),time(snapshot.updatedAt),['Choice MCP'],'更新于');
  $('sources').innerHTML='<p>'+link('https://choice.eastmoney.com/','Choice · 东方财富')+' · '+esc(time(snapshot.updatedAt))+'</p><p>实际 / 预计披露日期；公告原文及发布日期单独核验</p><a href="https://github.com/Yuxing954/guojin-shangshe-database/blob/main/docs/earnings-workbench.md" target="_blank" rel="noopener">数据口径与更新 ↗</a>';
  $('content').hidden=false;$('error').hidden=true;render();
 }catch(e){$('content').hidden=true;$('sourceStatus').textContent='Choice 日期加载失败';$('error').hidden=false;$('error').innerHTML='<span>'+esc(e.message)+'</span> <button id="retry">重新加载</button>';$('retry').onclick=boot;}}

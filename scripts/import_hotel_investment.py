@@ -70,10 +70,14 @@ def merge(existing: dict, rows: list[dict], checked_at: str) -> dict:
     result = dict(existing)
     by_period = {}
     for row in existing['observations']:
+        if row['period_id'] < '2011-02':
+            raise ValueError('现行序列包含2011年统计范围调整前的数据，请先复核')
         if row['period_id'] in by_period:
             raise ValueError('已有历史存在重复月份')
         by_period[row['period_id']] = dict(row)
     for row in rows:
+        if row['period_id'] < '2011-02':
+            raise ValueError('旧口径投资需分表保存，请使用 backfill_lodging.py')
         if row['period_id'] in by_period:
             # This receipt only carries YoY. Preserve separately verified amounts and release dates.
             by_period[row['period_id']]['yoy_pct'] = row['yoy_pct']

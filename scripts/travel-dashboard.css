@@ -9,3 +9,12 @@
 @media(max-width:1000px){.travel-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-grid{grid-template-columns:1fr}.travel-origins{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.travel-head{gap:12px}.travel-actions{gap:12px}.travel-kpis{gap:10px}.travel-kpi{padding:12px;min-height:135px}.travel-kpi strong{font-size:23px}.travel-kpi strong small{font-size:10px}.travel-controls{gap:12px}.travel-panel{padding:12px}.travel-tabs button{min-width:0;flex:1}.travel-origins{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-head p{line-height:1.7}}
 @media(max-width:650px){#domestic-period-kpis{grid-template-columns:1fr}}
+.travel-page .travel-grid.travel-single{grid-template-columns:minmax(0,1fr)}
+.travel-panel .travel-panel-head{margin-bottom:10px;gap:8px}
+.travel-panel .travel-panel-head h2{margin:0}
+.travel-panel .travel-chart-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.travel-page .travel-chart-tools button{padding:8px 12px;border:1px solid var(--site-line);border-radius:8px;min-height:40px;color:var(--site-accent);font-size:13px}
+.travel-panel .travel-chart-tools span[data-chart-value-controls]{display:flex}
+.travel-page .travel-kpi .positive{color:var(--site-up)}
+.travel-page .travel-kpi .negative{color:var(--site-down)}
+.travel-grid:not(.travel-single)>article:last-child:nth-child(odd){grid-column:1/-1}

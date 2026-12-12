@@ -26,7 +26,7 @@ for(const mode of ['value','change','combo']){await page.locator('#mode-switch [
 await page.selectOption('#supply-window','13');assert.equal(await page.evaluate(()=>supplyPlots['supply-band-chart'].rows.length),13);
 await page.reload();await page.waitForFunction(()=>window.supplyPlots?.['supply-band-chart']);assert.equal(await page.locator('#supply-window').inputValue(),'13');assert.equal(await page.locator('#supply-tier-metric').inputValue(),'hotel_count_15plus');
 for(const width of [1440,768,390]){await page.setViewportSize({width,height:1000});await page.waitForTimeout(250);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.ok(await page.locator('#supply-tier-chart svg').count());assert.ok(await page.locator('#supply-band-chart svg').count());}
-for(const file of ['hotel-dashboard.html','hotel-groups.html','hotel-holiday-dashboard.html']){await page.goto(base+'/'+file);await page.locator('.hd-tabs').waitFor();assert.deepEqual((await page.locator('.hd-tabs').innerText()).trim().split(/\s+/),['经营概览','酒店供给','酒店集团','假期数据','饭店协会','城市对比']);}
+for(const file of ['hotel-dashboard.html','hotel-groups.html','hotel-holiday-dashboard.html']){await page.goto(base+'/'+file);await page.locator('.hd-tabs').waitFor();assert.deepEqual((await page.locator('.hd-tabs').innerText()).trim().split(/\s+/),['经营概览','月度数据','酒店供给','酒店集团','假期数据','饭店协会','城市对比']);}
 assert.deepEqual(errors,[]);console.log('PASS: supply source values and yoy, metrics, modes, range persistence, responsive charts and navigation order');
 }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});

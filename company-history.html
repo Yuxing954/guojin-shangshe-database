@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公司历史库 · 零售&amp;社服数据库</title>
+<link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg">
+<link rel="manifest" href="site.webmanifest?v=20261025retailservice2">
+<meta name="theme-color" content="#4d58a4">
+<link rel="stylesheet" href="scripts/site.css?v=20261211watch">
+<link rel="stylesheet" href="scripts/site-charts.css?v=20261025annotations1">
+<link rel="stylesheet" href="scripts/site-install.css?v=20261014home">
+<link rel="stylesheet" href="scripts/site-polish.css?v=20261011subnav">
+<link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261211stamp">
+<link rel="stylesheet" href="scripts/company-history.css?v=20261211history">
+<link rel="stylesheet" href="scripts/terminal.css?v=1212release"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
+<script defer src="scripts/chart-annotations.js?v=20261025annotations1"></script>
+<script defer src="scripts/chart-period.js?v=20261022dates"></script>
+<script defer src="scripts/site-ui.js?v=1212release"></script>
+<script defer src="scripts/site-data.js?v=20261022dates"></script>
+<script defer src="scripts/site-shell.js?v=1212release"></script>
+<script defer src="scripts/site-charts.js?v=1212a"></script>
+<script defer src="scripts/site-install.js?v=20261014home"></script>
+<script defer src="scripts/company-history.js?v=1212a"></script>
+
+</head>
+<body class="site-page" data-design="workspace">
+<main id="main" class="site-main history-page">
+<header class="portal-header"><h1>公司历史库</h1><div id="asof"></div></header>
+<div id="state" role="status" class="portal-status">正在读取公司目录…</div>
+<div id="workspace" hidden>
+<section class="portal-panel hist-chart" aria-label="历史趋势">
+<div class="hist-top"><div id="modes" class="hist-modes" role="group" aria-label="数据类型">
+<button data-mode="finance" aria-pressed="true">历史财报</button><button data-mode="market" aria-pressed="false">行情估值</button><button data-mode="consensus" aria-pressed="false">一致预期</button>
+</div><span id="coverage" class="portal-note"></span></div>
+<div class="hist-controls">
+<label>行业<select id="sector"></select></label>
+<label>公司<select id="code"></select></label>
+<label>对比公司<select id="peer"></select></label>
+<label>报告口径<select id="basis"><option value="FY">完整财年</option><option value="Q">单季度</option><option value="YTD">年初累计</option><option value="Q6">半年报</option><option value="Q9">前三季度</option></select></label>
+<label>币种<select id="currency"></select></label>
+</div>
+<div class="hist-view">
+<label>指标<select id="metric"></select></label>
+<label>区间<select id="range"><option value="3">近三年</option><option value="5">近五年</option><option value="10">近十年</option><option value="all">全部历史</option><option value="custom">自定义</option></select></label>
+<label hidden>起始日<input type="date" id="from"></label>
+<label hidden>截止日<input type="date" id="to"></label>
+<label>显示<select id="change"><option value="value">原值</option><option value="yoy">同比</option><option value="qoq">环比</option><option value="cagr">三年 CAGR</option></select></label>
+<label>金额单位<select id="scale"><option value="100000000">亿元</option><option value="1000000">百万元</option><option value="1">元</option></select></label>
+</div>
+<div id="chartHead" class="hist-caption"></div>
+<div id="curve"></div>
+<div id="hint" class="portal-note"></div>
+</section>
+<section class="portal-panel hist-numbers" aria-labelledby="detailTitle">
+<div class="portal-panel-head hist-top"><h2 id="detailTitle">财务明细</h2>
+<div class="hist-actions"><input type="search" id="search" aria-label="查找指标" placeholder="搜索指标">
+<button class="portal-button" id="order">最新在前</button><button class="portal-button" id="copy">复制表格</button><button class="portal-button" id="export">导出筛选</button><button class="portal-button" id="all">导出历史</button></div></div>
+<div id="message" class="portal-note" role="status"></div>
+<div id="matrix" class="portal-table-scroll" tabindex="0" aria-label="历史明细表"></div>
+<details class="hist-sources"><summary>来源与计算口径</summary><div id="sources"></div></details>
+</section>
+</div>
+</main>
+</body></html>

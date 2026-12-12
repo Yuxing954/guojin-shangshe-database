@@ -1,0 +1,52 @@
+.history-page .portal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 var(--ui-gap)}
+.history-page .portal-header h1{margin:0}
+.history-page .portal-panel{min-width:0;margin:0}
+.history-page #workspace{display:grid;gap:var(--ui-gap);min-width:0;grid-template-columns:minmax(0,1fr)}
+.history-page .hist-top,.history-page .hist-actions,.history-page .hist-modes,.history-page .hist-caption,.history-page .hist-view,.history-page .hist-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.history-page .hist-top{justify-content:space-between;gap:12px}
+.history-page .hist-modes{background:var(--site-bg);gap:4px;border-radius:10px;padding:4px}
+.history-page .hist-modes button{cursor:pointer;border:1px solid transparent;border-radius:7px;background:transparent;font-size:14px;line-height:32px;padding:0 16px;color:var(--site-muted);font-weight:500}
+.history-page .hist-modes [aria-pressed=true]{background:var(--site-surface);box-shadow:0 1px 4px #12366012;color:var(--site-accent);font-weight:650;border-color:var(--site-line)}
+.history-page .hist-controls,.history-page .hist-view{margin-top:14px;align-items:end;gap:10px 14px}
+.history-page label{display:grid;gap:4px;color:var(--site-muted);font-size:13px;line-height:20px;min-width:0}
+.history-page .hist-controls label{flex:1 1 110px}
+.history-page .hist-controls label:nth-child(2),.history-page .hist-controls label:nth-child(3){flex:1.7 1 170px}
+.history-page .hist-view label{flex:1 1 110px}
+.history-page .hist-view label:first-child{flex:2 1 220px}
+.history-page :is(.hist-controls,.hist-view) :is(select,input){min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+.history-page .hist-caption{border-top:1px solid var(--site-line);gap:5px 14px;padding-top:16px;margin:18px 0 0;line-height:24px;color:var(--site-muted);font-size:13px}
+.history-page .hist-caption strong{font-size:17px;color:var(--site-ink);font-weight:600}
+.history-page .hist-caption b{color:var(--site-accent);font-weight:600;font-variant-numeric:tabular-nums}
+.history-page #curve{width:100%;min-width:0}
+.history-page #curve svg{max-width:100%;display:block}
+.history-page .portal-note,.history-page .hist-sources{color:var(--site-muted);font-size:13px;line-height:1.8}
+.history-page .hist-actions #search{max-width:144px}
+.history-page .hist-numbers h2{margin:0}
+.history-page #message{margin:10px 0}
+.history-page #matrix{position:relative;overflow:auto;max-height:540px;max-width:100%;border:1px solid var(--site-line);border-radius:8px;isolation:isolate}
+.history-page #matrix table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.history-page #matrix :is(th,td){font-weight:400;text-align:right;white-space:nowrap;padding:9px 12px;border-bottom:1px solid var(--site-line);min-width:116px;line-height:20px;background:white}
+.history-page #matrix thead th{position:sticky;top:0;z-index:2;background:var(--site-bg);color:var(--site-muted);font-weight:600}
+.history-page #matrix tr>:first-child{position:sticky;left:0;z-index:1;text-align:left;border-right:1px solid var(--site-line);min-width:156px}
+.history-page #matrix thead tr>:first-child{z-index:3}
+.history-page #matrix :is(.active,tr:hover)>*{background:var(--site-soft)}
+.history-page #matrix :is(th,td).flag{color:#96621a}
+.history-page #matrix button{padding:0;border:0;font-size:13px;cursor:pointer;background:transparent;color:var(--site-accent);text-align:left}
+.history-page #matrix .active button{font-weight:650}
+.history-page .hist-sources{margin-top:16px}
+.history-page .hist-sources summary{cursor:pointer;font-weight:600;color:var(--site-accent)}
+.history-page .hist-sources p{margin:6px 0;overflow-wrap:anywhere}
+.history-page .hist-sources a{display:inline-block;margin-right:16px}
+@media(max-width:720px){
+ .history-page .hist-top,.history-page .hist-actions,.history-page .hist-controls,.history-page .hist-view{gap:8px}
+ .history-page .hist-controls,.history-page .hist-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .history-page .hist-view label:first-child,.history-page .hist-controls label:nth-child(2){grid-column:1/-1;grid-row:1}
+ .history-page .hist-modes{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:0}
+ .history-page .hist-modes button{font-size:13px;flex:1;padding:0 4px}
+ .history-page #matrix tr>:first-child{min-width:110px;max-width:144px;white-space:normal}
+ .history-page #matrix tr>:first-child button{white-space:normal}
+ .history-page #matrix :is(th,td){padding:8px}
+ .history-page .hist-actions #search{max-width:100%;width:100%}
+ .history-page .hist-actions .portal-button{flex:1 0 auto}
+ .history-page .hist-caption strong{display:block;width:100%}
+}

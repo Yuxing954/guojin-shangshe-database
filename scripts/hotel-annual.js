@@ -100,13 +100,17 @@ function draw(d){
  $('annual-brand').onchange=e=>{state.category=e.target.value;ranking();};
  $('annual-search').oninput=e=>{state.query=e.target.value.trim();ranking();};
  $('annual-sources').addEventListener('keydown',e=>{if(e.key==='Escape'){$('annual-sources').open=false;$('annual-sources').querySelector('summary').focus();}});
- if(d.asOf&&window.SiteUI)SiteUI.asOf($('asof'),d.asOf,[]);
  refresh();
 }
+function showPeriod(period){
+ if(!$('view-annual').hidden)SiteUI.asOf($('asof'),period,[]);
+}
 window.HotelAnnual={render:async function(){
- if(loaded)return;
+ if(loaded){showPeriod(data.asOf);return;}
+ showPeriod('读取中…');
  if(!pending)pending=fetch('data/hotel-association-annual.json?v=20261026annual1').then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
- try{draw(await pending);loaded=true;}catch(e){pending=null;$('hotel-annual-content').innerHTML='<p role="alert">饭店协会数据读取失败。</p><button id="annual-retry" type="button">重试</button>';$('annual-retry').onclick=window.HotelAnnual.render;}
+ try{const snapshot=await pending;if(!loaded){draw(snapshot);loaded=true;}showPeriod(snapshot.asOf);}
+ catch(e){showPeriod(null);pending=null;$('hotel-annual-content').innerHTML='<p role="alert">饭店协会数据读取失败。</p><button id="annual-retry" type="button">重试</button>';$('annual-retry').onclick=window.HotelAnnual.render;}
 }};
 })();
 

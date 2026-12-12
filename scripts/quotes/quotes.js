@@ -132,17 +132,7 @@
   }
   function applyFilters(){heatPage=0;render();ensureSelection();}
 
-  function quoteRequest(codes,signal){return new Promise((resolve,reject)=>{
-    const mapping=codes.map(code=>[code,K.quoteCode(code)]).filter(([,q])=>/^(?:sh\d{6}|sz\d{6}|bj\d{6}|hk(?:\d{5}|HSI)|us[A-Z][A-Z0-9.-]*)$/.test(q)),tag=document.createElement('script');
-    mapping.forEach(([,q])=>{try{delete window['v_'+q];}catch(e){window['v_'+q]=undefined;}});
-    let done=false;const abort=()=>{if(done)return;done=true;cleanup();reject(new DOMException('Cancelled','AbortError'));};
-    const cleanup=()=>{signal?.removeEventListener('abort',abort);clearTimeout(timeout);tag.onload=tag.onerror=null;tag.remove();mapping.forEach(([,q])=>{try{delete window['v_'+q];}catch(e){}});};
-    const timeout=setTimeout(()=>{if(done)return;done=true;cleanup();reject(Error('timeout'));},10000);
-    tag.charset='gbk';tag.src='https://qt.gtimg.cn/q='+mapping.map(([,q])=>q).join(',')+'&_='+Date.now();
-    tag.onload=()=>{if(done)return;done=true;const retrievedAt=new Date().toISOString(),result={};mapping.forEach(([code,q])=>{const parsed=M.parse(window['v_'+q],code,retrievedAt);if(parsed)result[code]=parsed;});cleanup();resolve(result);};
-    tag.onerror=()=>{if(done)return;done=true;cleanup();reject(Error('network'));};if(signal?.aborted){abort();return;}signal?.addEventListener('abort',abort,{once:true});document.head.appendChild(tag);
-  });}
-  
+  const quoteRequest=M.request;
   const moduleActive=()=>pageActive&&location.hash!=='#gold'&&!document.hidden&&document.body.dataset.siteSection==='quotes'&&!$('content').hidden&&companies.length>0;
   function connection(){
     const active=moduleActive();
@@ -170,7 +160,11 @@
     text($('overview-price'),price(q,selected));text($('overview-currency'),selected.index?'':info.currency);text($('overview-change'),signed(q?.change,'',precision(selected))+' / '+signed(q?.percent,'%'));$('overview-change').className='quotes-large-change '+tone(q?.percent);
     text($('overview-note'),q?q.asOf+' · '+info.timeLabel+(q.failed?' · 读取失败，保留上次报价':q.cached?' · 上次报价':''):'暂无已取得的有效报价');for(const key of ['previousClose','open','high','low'])text($('overview-'+key),fmt(q?.[key],precision(selected)));
     $('provider-link').href='https://gu.qq.com/'+(q?.providerCode||K.quoteCode(selected.code));
-    $('industry-link').hidden=!industryIds[selected.sector];$('industry-link').href='industry.html#'+(industryIds[selected.sector]||'hotel');
+    const industry=industryIds[selected.sector];
+    $('industry-link').hidden=!industry;
+    $('industry-link').href=industry==='overseas'?'overseas.html':'industry.html#'+(industry||'');
+    $('history-link').hidden=!!selected.index||selected.name==='SHEIN';
+    $('history-link').href='company-history.html?code='+encodeURIComponent(selected.code);
   }
   function jsonp(url){return new Promise((resolve,reject)=>{const name='__quotes_chart_'+Date.now()+'_'+Math.floor(Math.random()*1e6),s=document.createElement('script');let done=false;const cancel=()=>{if(done)return;done=true;cleanup();reject(new DOMException('Cancelled','AbortError'));};const cleanup=()=>{chartCancels.delete(cancel);clearTimeout(timeout);s.onload=s.onerror=null;s.remove();try{delete window[name];}catch(e){}};const timeout=setTimeout(()=>{if(done)return;done=true;cleanup();reject(Error('走势请求超时，请重试。'));},12000);s.charset='gbk';s.src=url+'&_var='+name+'&r='+Date.now();s.onload=()=>{if(done)return;done=true;const data=window[name];cleanup();if(data?.data)resolve(data);else reject(Error('来源暂未返回该证券的走势。'));};s.onerror=()=>{if(done)return;done=true;cleanup();reject(Error('走势连接失败，请重试。'));};chartCancels.add(cancel);document.head.appendChild(s);});}
   

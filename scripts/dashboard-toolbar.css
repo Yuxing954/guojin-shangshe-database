@@ -45,8 +45,8 @@ body.site-page[data-design=workspace][data-design] :is(main,.wrap) :is(.hd-secti
 @media(max-width:760px){
  body.site-page[data-design=workspace]{--toolbar-control-font:16px}
  body.site-page[data-design=workspace][data-design] :is(main,.wrap) .hd-toolbar .hd-display-control{width:100%}
- body.site-page[data-design=workspace][data-design] :is(main,.wrap) .hd-toolbar .hd-display-control .hd-switch{width:100%;flex-basis:100%}
- body.site-page[data-design=workspace][data-design] :is(main,.wrap) .hd-toolbar .hd-switch button{flex:1;white-space:nowrap;padding:6px 8px!important}
+ body.site-page[data-design=workspace][data-design] :is(main,.wrap) .hd-toolbar .hd-display-control #mode-switch{width:100%!important;max-width:none!important;flex:1 1 100%!important;display:grid!important;grid-template-columns:1.2fr 1fr 1fr}
+ body.site-page[data-design=workspace][data-design] :is(main,.wrap) .hd-toolbar #mode-switch button{min-width:0;white-space:normal;padding:6px 3px!important;font-size:14px!important}
  body.site-page[data-design=workspace][data-design] :is(main,.wrap) :is(.hd-toolbar,.hg-toolbar,.dutyfree-filters,.kr-controls,.travel-controls,.cruise-controls,.ca-controls,.dining-toolbar,.annual-top,.dashboard-filter-bar){padding:12px!important;gap:10px 12px!important}
  body.site-page[data-design=workspace][data-design] :is(main,.wrap) :is(.hd-toolbar,.hg-toolbar,.dutyfree-filters,.kr-controls,.travel-controls,.cruise-controls,.ca-controls,.dining-toolbar,.annual-top,.dashboard-filter-bar) select{font-size:16px!important;width:auto!important;min-width:0}
 }

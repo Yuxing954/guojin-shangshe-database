@@ -1,0 +1,63 @@
+name: Build refresh board
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - '!data/refresh/**'
+      - 'meituan.html'
+      - 'scripts/build_refresh_board.py'
+      - 'scripts/build_desk.py'
+      - 'update/macro_due.py'
+  pull_request:
+    paths:
+      - 'scripts/*refresh*'
+      - 'scripts/build_desk.py'
+      - 'refresh.html'
+      - 'data/history/**'
+      - 'data/refresh/**'
+      - '.github/workflows/refresh-board.yml'
+permissions:
+  contents: read
+concurrency:
+  group: refresh-board-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/build_refresh_board.py
+      - run: python3 scripts/build_desk.py
+      - run: node --test tests/refresh-board.test.cjs tests/public-history.test.cjs tests/company-history.test.cjs
+      - run: python3 tests/test_refresh_board.py
+  publish-index:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publish only the verified monitoring index
+        run: |
+          python3 scripts/build_refresh_board.py
+          node --test tests/refresh-board.test.cjs
+          python3 scripts/build_desk.py
+          git add data/refresh/status.json scripts/desk-index.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'data: rebuild refresh coverage index'
+            git push origin HEAD:main
+          fi

@@ -10,7 +10,9 @@
  function paint(){
   $('group-period').value=state.period;
   for(const p of plots){const s=G.weeklyMetrics[p.metric];$(p.prefix+'-metric-name').textContent=s.name;$(p.prefix+'-metric-name').dataset.metric=p.metric;$(p.prefix+'-scope').textContent='全国样本 · 锦江为中国区'+(['adr','heat','price'].includes(p.metric)?' · 入住日期':'');$(p.prefix+'-window').value=state[p.windowKey];}
-  const r=weekly.find(o=>o.period_id===state.period),latest=weekly.find(o=>o.period_id===periods.at(-1));$('group-period').title=r?r.start_date+' — '+r.end_date:'暂无数据';SiteUI.asOf($('asof'),latest?.end_date,[]);$('group-footer').textContent='来源：酒店之家'+(update.importedAt?' · 入库 '+SiteUI.date(update.importedAt):'');
+  const r=weekly.find(o=>o.period_id===state.period);
+  $('group-period').title=r?r.start_date+' — '+r.end_date:'暂无数据';
+  $('group-footer').textContent='来源：酒店之家'+(update.importedAt?' · 入库 '+SiteUI.date(update.importedAt):'');
   paintMatrix();save();draw();
  }
  function draw(){
@@ -33,6 +35,9 @@
  document.querySelectorAll('[data-hotel-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const u=new URL(a.href,location.href);if(new URLSearchParams(location.search).get('embed')==='1')u.searchParams.set('embed','1');location.href=u.href;}));
  new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(weekly.length&&!$('dashboard').hidden&&$('group-trend').clientWidth>0)draw();});}).observe($('group-trend-panel'));
  try{const result=await Promise.allSettled([SiteUI.request('data/hotel_group_weekly.csv','text'),SiteUI.request('data/hotel-update-record.json')]);if(result[0].status!=='fulfilled')throw Error('集团周度数据读取失败');weekly=H.csv(result[0].value);periods=G.periods(weekly);if(!periods.length)throw Error('没有集团数据');if(!periods.includes(state.period))state.period=periods.at(-1);if(result[1].status==='fulfilled')update=result[1].value;
+  const metrics=Object.values(G.weeklyMetrics);
+  const available=weekly.filter(o=>o.region==='全国'&&Object.values(G.groups).includes(o.group)&&metrics.some(m=>H.metric(o,m.field)!=null));
+  SiteUI.asOf($('asof'),available.map(o=>o.end_date).filter(Boolean).sort().at(-1),[]);
   $('group-period').innerHTML=[...periods].reverse().map(p=>'<option value="'+p+'">'+H.weekLabel(p)+'</option>').join('');for(const p of plots)$(p.prefix+'-window').innerHTML=[['12','最近12周'],['26','近半年'],['52','近1年'],['156','近3年'],['all','全部历史']].map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');$('dashboard').hidden=false;paint();
- }catch(e){$('load-error').hidden=false;$('load-error').innerHTML='酒店之家集团数据暂时无法读取。<button type="button" onclick="location.reload()">重试</button>';$('asof').textContent='读取失败';}
+ }catch(e){$('load-error').hidden=false;$('load-error').innerHTML='酒店之家集团数据暂时无法读取。<button type="button" onclick="location.reload()">重试</button>';SiteUI.asOf($('asof'),null,[]);}
 })();

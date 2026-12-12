@@ -1,15 +1,39 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>餐饮 · 零售&amp;社服数据库</title>
-<link rel="stylesheet" href="scripts/site.css?v=20261025retailservice2"><link rel="stylesheet" href="scripts/industry-embed.css?v=20261023scroll"><link rel="stylesheet" href="scripts/dining.css?v=20261116oct"><link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean">
-<script defer src="scripts/site-ui.js?v=20261212views"></script><script defer src="scripts/site-data.js?v=20261022dates"></script><script defer src="scripts/site-shell.js?v=20261106researchtools2"></script><script defer src="scripts/dining-model.js?v=20261023zsxq"></script><script defer src="scripts/dining.js?v=20261116oct"></script><script defer src="scripts/industry-embed.js?v=20261024asof"></script><link rel="stylesheet" href="scripts/industry-design.css?v=20261024compact"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261024compact"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261111"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261111visual">
+<link rel="stylesheet" href="scripts/site.css?v=20261211watch"><link rel="stylesheet" href="scripts/industry-embed.css?v=20261211stamp"><link rel="stylesheet" href="scripts/dining.css?v=20261211desk"><link rel="stylesheet" href="scripts/site-polish.css?v=20261013clean">
+<script defer src="scripts/site-ui.js?v=1212release"></script><script defer src="scripts/site-data.js?v=20261022dates"></script><script defer src="scripts/site-shell.js?v=1212release"></script><script defer src="scripts/dining-model.js?v=20261023zsxq"></script><link rel="stylesheet" href="scripts/site-charts.css"><script defer src="scripts/chart-annotations.js?v=20261025annotations1"></script><script defer src="scripts/chart-period.js?v=20261022dates"></script><script defer src="scripts/site-charts.js?v=1212a"></script><script defer src="scripts/dining.js?v=1212a"></script><script defer src="scripts/industry-embed.js?v=20261211stamp"></script><link rel="stylesheet" href="scripts/industry-design.css?v=20261211stamp"><link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261211stamp"><link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg"><link rel="stylesheet" href="scripts/dashboard-toolbar.css?v=20261211desk"><link rel="stylesheet" href="scripts/terminal.css?v=1212release"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
 
-  <link rel="stylesheet" href="scripts/dashboard-compact.css?v=20261113compact2">
-</head>
+  <link rel="stylesheet" href="scripts/dashboard-compact.css?v=20261211desk2">
+
+<link rel="manifest" href="site.webmanifest"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png"></head>
 <body data-design="workspace" class="site-page dining-page" data-site-section="industry" data-dashboard-density="compact"><main class="site-main">
-<header class="dining-head"><div><p class="dining-eyebrow">连锁餐饮 / 茶饮</p><h1>餐饮经营跟踪</h1><p id="asof" role="status">正在读取餐饮数据…</p></div><div class="dining-actions"><a href="data/dining/source-20261023.png" target="_blank" rel="noopener">历史原图 ↗</a><a href="data-notes.html#dining">来源与口径</a><button id="export" type="button" disabled>导出当前 CSV</button></div></header>
+<header class="dining-head"><div><p class="dining-eyebrow">连锁餐饮 / 茶饮</p><h1>餐饮经营跟踪</h1></div><div class="dining-actions"><a href="data/dining/source-20261023.png" target="_blank" rel="noopener">历史原图 ↗</a><a href="data-notes.html#dining">来源与口径</a><button id="export" type="button" disabled>导出当前 CSV</button></div></header>
+<p id="asof" role="status">正在读取餐饮数据…</p>
 <div id="load-error" role="alert" hidden></div><button id="retry" type="button" hidden>重新读取</button>
-<section id="dashboard" hidden><div class="dining-toolbar"><label>业态 <select id="category"><option value="all">全部业态</option><option>正餐</option><option>火锅</option><option>快餐</option><option>茶饮</option><option>咖啡</option></select></label><span class="dining-meta">精确恢复率：上年同期=100%</span></div>
+<section id="dashboard" hidden>
+  <div class="dining-toolbar">
+    <label><span>业态</span><select id="category" aria-label="业态"><option value="all">全部业态</option><option>正餐</option><option>火锅</option><option>快餐</option><option>茶饮</option><option>咖啡</option></select></label>
+    <label><span>年份</span><select id="year" aria-label="年份"><option value="all">全部年份</option><option>2026</option><option>2025</option></select></label>
+    <label class="dining-check"><input id="holidays" type="checkbox" checked>含假期</label>
+  </div>
 <p id="monthly-summary" class="dining-monthly-summary" hidden></p>
-<section class="dining-panel"><div class="dining-section"><h2>月度经营全表</h2><div class="dining-actions"><label>年份 <select id="year"><option value="all">全部年份</option><option>2026</option><option>2025</option></select></label><label class="dining-check"><input id="holidays" type="checkbox" checked>含假期</label></div></div><div class="dining-table-wrap" tabindex="0" aria-label="餐饮月度经营数据"><table id="matrix"></table></div></section>
+<section class="dining-panel">
+  <div class="dining-section">
+    <div class="dining-title"><h2 id="matrix-title">月度经营全表</h2><span class="dining-meta">精确恢复率以上年同期为 100%</span></div>
+    <div class="dining-locator" role="group" aria-label="定位品牌">
+      <button type="button" id="brand-prev" aria-label="上一个品牌" title="上一个品牌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <select id="brand-focus" aria-label="定位品牌" aria-controls="matrix"></select>
+      <button type="button" id="brand-next" aria-label="下一个品牌" title="下一个品牌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="dining-table-wrap" id="matrix-scroll" role="region" tabindex="0" aria-label="餐饮月度经营数据">
+    <table id="matrix" aria-labelledby="matrix-title"></table>
+  </div>
+</section>
+<section class="dining-panel">
+  <div class="dining-title"><h2 id="brand-trend-title">月度恢复率</h2><select id="trend-brand" aria-label="趋势品牌"></select></div>
+  <div id="brand-curve"></div>
+  <small class="portal-note">上年同期为 100%。仅纳入单月明确数值，季度、合并期间与定性记录见上表。</small>
+</section>
 </section></main></body></html>
 
