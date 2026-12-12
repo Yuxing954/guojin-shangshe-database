@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><script src="scripts/appearance.js?v=1212a"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>公司历史库 · 零售&amp;社服数据库</title>
 <link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg">
 <link rel="manifest" href="site.webmanifest?v=20261025retailservice2">
@@ -12,15 +12,16 @@
 <link rel="stylesheet" href="scripts/site-polish.css?v=20261011subnav">
 <link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261211stamp">
 <link rel="stylesheet" href="scripts/company-history.css?v=20261211history">
-<link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
+<link rel="stylesheet" href="scripts/terminal.css?v=1212a"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
 <script defer src="scripts/chart-annotations.js?v=20261025annotations1"></script>
 <script defer src="scripts/chart-period.js?v=20261022dates"></script>
-<script defer src="scripts/site-ui.js?v=20261211watch"></script>
+<script defer src="scripts/site-ui.js?v=1212a"></script>
 <script defer src="scripts/site-data.js?v=20261022dates"></script>
-<script defer src="scripts/site-shell.js?v=20261211watch"></script>
-<script defer src="scripts/site-charts.js?v=20261025annotations1"></script>
+<script defer src="scripts/site-shell.js?v=1212a"></script>
+<script defer src="scripts/site-charts.js?v=1212a"></script>
 <script defer src="scripts/site-install.js?v=20261014home"></script>
-<script defer src="scripts/company-history.js?v=20261211history"></script>
+<script defer src="scripts/company-history.js?v=1212a"></script>
+
 </head>
 <body class="site-page" data-design="workspace">
 <main id="main" class="site-main history-page">
@@ -43,7 +44,7 @@
 <label>区间<select id="range"><option value="3">近三年</option><option value="5">近五年</option><option value="10">近十年</option><option value="all">全部历史</option><option value="custom">自定义</option></select></label>
 <label hidden>起始日<input type="date" id="from"></label>
 <label hidden>截止日<input type="date" id="to"></label>
-<label>显示<select id="change"><option value="value">原值</option><option value="yoy">同比</option><option value="qoq">环比</option></select></label>
+<label>显示<select id="change"><option value="value">原值</option><option value="yoy">同比</option><option value="qoq">环比</option><option value="cagr">三年 CAGR</option></select></label>
 <label>金额单位<select id="scale"><option value="100000000">亿元</option><option value="1000000">百万元</option><option value="1">元</option></select></label>
 </div>
 <div id="chartHead" class="hist-caption"></div>

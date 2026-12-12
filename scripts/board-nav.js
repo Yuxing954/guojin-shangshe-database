@@ -44,6 +44,15 @@
     icon.dataset.app = id;
     return icon;
   }
+  const dates=new Map();
+  const series={hotel:'industry',travel:'domestic',tourism:'cruise',dutyfree:'hainan',recruitment:'jobmonth',
+    jinjiang:'jinjiang-revenue',btg:'btg-revenue',hworld:'hworld-revenue',atour:'atour-revenue'};
+  function dateLabel(link,id){
+    const row=dates.get(series[id]||id);
+    if(!row?.latest)return;
+    link.dataset.period=row.latest;
+    link.title=row.name+' · '+row.latest+' · '+row.source;
+  }
   function render() {
     results.replaceChildren();
     const query = input.value.trim().toLowerCase().split(/\s+/);
@@ -62,7 +71,7 @@
         link.href = SiteUI.boardHref(type,path,id,href);
         caption.textContent = name;
         link.append(appIcon(id), caption);
-        grid.append(link);
+        dateLabel(link,id);grid.append(link);
       }
       if (grid.childElementCount) {
         section.append(heading, grid);
@@ -93,6 +102,10 @@
       host.append(nav);
     }
     host.append(picker);
+    SiteUI.request('data/refresh/status.json').then(data=>{
+      for(const row of data.rows)dates.set(row.id,row);
+      for(const node of results.querySelectorAll('[data-app]'))dateLabel(node.closest('a'),node.dataset.app);
+    }).catch(()=>{}); // The directory remains usable without a timestamp.
     input.value = params.get('q') || '';
   }else{
     const back=document.createElement('a');back.href=directoryURL(scope);back.textContent=scopes[scope]+'目录';

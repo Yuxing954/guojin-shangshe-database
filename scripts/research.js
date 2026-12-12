@@ -162,7 +162,22 @@
     }
   }
   function reset(){['search','sector','format','processing-state','from','to'].forEach(id=>$(id).value='');$('sort').value='desc';range='';libraryScope='archived';page=1;render();}
-  function select(k){kind=k;page=1;$('format').hidden=kind!=='minutes';$('processing-state').hidden=true;$('research-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));render();}
+  let pendingLibrary;
+  function select(k){
+    if(k==='minutes'&&!library.records&&!libraryFailed){
+      if(!pendingLibrary){
+        $('status').textContent='正在读取纪要目录…';
+        pendingLibrary=loadLibrary().then(result=>{
+          if(result?.records){
+            library=result;libraryFailed=library.incomplete;
+            entries=L.mergeEntries(entries,library.records.flatMap(L.entries),M.topic);
+          }else libraryFailed=true;
+          $('status').textContent='';
+          if(kind==='minutes')render();
+        });
+      }
+    }
+    kind=k;page=1;$('format').hidden=kind!=='minutes';$('processing-state').hidden=true;$('research-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));render();}
   $('sector').innerHTML='<option value="">全部板块</option>'+M.sectors.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join('');
   for(const id of ['search','sector','format','from','to'])$(id).value=params.get(id==='search'?'q':id)||'';
   $('processing-state').value=params.get('state')||'';
@@ -196,16 +211,25 @@
   $('archive').onclick=async()=>{const requested=kind,button=$('archive');button.disabled=true;button.textContent='正在加载历史观点…';$('status').textContent='';try{await loadArchive(requested);render();}catch(e){$('status').textContent='历史观点暂时无法加载，可重试；近期内容仍可浏览。';}finally{button.disabled=false;button.textContent='查看历史观点';}};
   try{
     manifest=await D.json('data-manifest.json');
-    const [recent,updates,briefResult,libraryResult]=await Promise.all([D.json('data/research/recent-preview.json'),D.json('data/research/updates/manifest.json'),D.json('data/research/market-briefs.json').catch(()=>null),loadLibrary()]);
+    const [recent,updates,briefResult,libraryResult]=await Promise.all([D.json('data/research/recent-preview.json'),D.json('data/research/updates/manifest.json'),D.json('data/research/market-briefs.json').catch(()=>null),kind==='minutes'?loadLibrary():null]);
     recentMeta=recent;sync=updates;if(briefResult)briefData=briefResult;
     entries=recent.dbs.flatMap(db=>db.rows.flatMap(r=>db.id==='views'?[entry(r,'views'),entry(r,'all_views','views')]:[entry(r,db.id)]));
     entries=entries.filter(r=>r.kind!=='all_views').concat(unique(entries.filter(r=>r.kind==='all_views')));
-    if(libraryResult&&Array.isArray(libraryResult.records)){library=libraryResult;libraryFailed=library.incomplete;entries=L.mergeEntries(entries,library.records.flatMap(L.entries),M.topic);}else libraryFailed=true;
+    if(libraryResult&&Array.isArray(libraryResult.records)){library=libraryResult;libraryFailed=library.incomplete;entries=L.mergeEntries(entries,library.records.flatMap(L.entries),M.topic);}else libraryFailed=kind==='minutes';
     if(!briefResult)$('status').textContent='观点摘要暂时无法读取，近期观点原文仍可浏览。';
-    if(briefResult)$('status').textContent='';$('content').hidden=false;select(kind);
+    if(briefResult)$('status').textContent='';
+    if(!params.has('kind')&&kind==='digest'&&!briefData.briefs.length)kind='views';
+    $('content').hidden=false;select(kind);
     if(params.get('topic')||params.get('record')||params.get('asset')){
       const find=()=>entries.find(r=>r.kind===kind&&(params.get('topic')?(r.library?.sourceTopics||[M.topic(r)]).includes(params.get('topic')):!params.get('record')||[r.title,...(r.legacyTitles||[])].includes(params.get('record')))&&(!params.get('file')||r.file===params.get('file')||params.get('file').split('；').includes(r.file))&&(!params.get('asset')||(r.library?.aliases||[r.id]).includes(params.get('asset'))));
       let record=find();
+      if(!record&&kind!=='minutes'){
+        try{
+          recentFull=recentFull||await D.json('data/research/recent.json');
+          entries=entries.filter(r=>r.kind!==kind).concat(unique(recentEntries(recentFull,kind)));
+          loadedRecent.add(kind);render();record=find();
+        }catch{/* Use the archive if the intermediate index is unavailable. */}
+      }
       if(!record){try{$('status').textContent='正在查找历史观点…';await loadArchive(kind);if(kind==='minutes'){library=(await loadLibrary())||library;if(library.records)entries=L.mergeEntries(entries,library.records.flatMap(L.entries),M.topic);}record=find();render();$('status').textContent='';}catch(e){$('status').textContent='历史观点暂时无法加载，请稍后重试。';}}
       if(record)await openRecord(record);else $('status').textContent='未找到这条内容，可通过公司或关键词查找。';
     }

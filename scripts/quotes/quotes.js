@@ -132,17 +132,7 @@
   }
   function applyFilters(){heatPage=0;render();ensureSelection();}
 
-  function quoteRequest(codes,signal){return new Promise((resolve,reject)=>{
-    const mapping=codes.map(code=>[code,K.quoteCode(code)]).filter(([,q])=>/^(?:sh\d{6}|sz\d{6}|bj\d{6}|hk(?:\d{5}|HSI)|us[A-Z][A-Z0-9.-]*)$/.test(q)),tag=document.createElement('script');
-    mapping.forEach(([,q])=>{try{delete window['v_'+q];}catch(e){window['v_'+q]=undefined;}});
-    let done=false;const abort=()=>{if(done)return;done=true;cleanup();reject(new DOMException('Cancelled','AbortError'));};
-    const cleanup=()=>{signal?.removeEventListener('abort',abort);clearTimeout(timeout);tag.onload=tag.onerror=null;tag.remove();mapping.forEach(([,q])=>{try{delete window['v_'+q];}catch(e){}});};
-    const timeout=setTimeout(()=>{if(done)return;done=true;cleanup();reject(Error('timeout'));},10000);
-    tag.charset='gbk';tag.src='https://qt.gtimg.cn/q='+mapping.map(([,q])=>q).join(',')+'&_='+Date.now();
-    tag.onload=()=>{if(done)return;done=true;const retrievedAt=new Date().toISOString(),result={};mapping.forEach(([code,q])=>{const parsed=M.parse(window['v_'+q],code,retrievedAt);if(parsed)result[code]=parsed;});cleanup();resolve(result);};
-    tag.onerror=()=>{if(done)return;done=true;cleanup();reject(Error('network'));};if(signal?.aborted){abort();return;}signal?.addEventListener('abort',abort,{once:true});document.head.appendChild(tag);
-  });}
-  
+  const quoteRequest=M.request;
   const moduleActive=()=>pageActive&&location.hash!=='#gold'&&!document.hidden&&document.body.dataset.siteSection==='quotes'&&!$('content').hidden&&companies.length>0;
   function connection(){
     const active=moduleActive();

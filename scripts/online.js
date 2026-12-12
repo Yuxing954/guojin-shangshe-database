@@ -148,7 +148,11 @@
     $('brand-title').replaceChildren(brandIcon(name),document.createTextNode(name));companyLabel($('brand-title'),name);$('period').textContent=b.category+' · '+label(m);
     $('kpis').replaceChildren();
     for(const [title,v,d,g] of [['销售额（'+moneyUnit()+'）',amount==null?null:amount/moneyScale(),2,growth(map,m,'销售额')],['销量（万件）',volume==null?null:volume/10000,2,growth(map,m,'销量')],['均价（元/件）',metricValue(row,'均价'),2,growth(map,m,'均价')]]){
-      const k=document.createElement('div');cell(k,'small',title);cell(k,'strong',fmt(v,d));cell(k,'span','同比 '+pct(g));$('kpis').append(k);
+      const k=document.createElement('div');cell(k,'small',title);cell(k,'strong',fmt(v,d));cell(k,'span','同比 '+pct(g));
+      const field=title.split('（')[0];
+      const showTrend=()=>{$('metric').value=field;render();$('kpis').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});};
+      k.setAttribute('role','button');k.tabIndex=0;k.setAttribute('aria-pressed',String($('metric').value===field));
+      k.onclick=showTrend;k.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();showTrend();}};$('kpis').append(k);
     }
     const metric=$('metric').value,dates=filteredMonths(map);
     const [unit,scale]=metric==='均价'?['元/件',1]:metric==='销量'?['万件',10000]:[moneyUnit(),moneyScale()];
@@ -157,7 +161,7 @@
       const date=frequency==='day'?t:(frequency==='quarter'?quarterMonths.get(t)[0]:t)+'-01';
       return {period:short(t),x:Date.parse(date),value:value==null?null:value/scale,change:growth(map,t,metric)};
     });
-    SiteCharts.drawPaired($('trend'),points,{name,mode:'combo',unit,changeLabel:'同比',changeUnit:'%',precision:2,minimumFractionDigits:2,changePrecision:1});
+    SiteCharts.drawPaired($('trend'),points,{name,source:'抖音品牌销售记录 · '+({day:'日度',month:'月度',quarter:'季度'})[frequency]+' · '+$('brand').value,mode:'combo',unit,changeLabel:'同比',changeUnit:'%',precision:2,minimumFractionDigits:2,changePrecision:1});
     $('channels').replaceChildren();
     for(const field of channels){
       const val=row[field],share=val!=null&&amount>0?100*val/amount:null;
@@ -171,7 +175,7 @@
       return tr;
     }));
     $('download').onclick=()=>{
-      const data=[['品类','品牌','期间','销量（件）','销售额（元）',...channels.map(k=>k+'（元）'),'销售额同比（%）'],...dates.map(t=>[b.category,name,label(t),...metrics.map(k=>map.get(t)?.[k]),growth(map,t,'销售额')])];
+      const data=[['品类','品牌','期间','销量（件）','销售额（元）',...channels.map(k=>k+'（元）'),'销售额同比（%）','销量同比（%）','均价（元/件）','均价同比（%）'],...dates.map(t=>[b.category,name,label(t),...metrics.map(k=>map.get(t)?.[k]),growth(map,t,'销售额'),growth(map,t,'销量'),metricValue(map.get(t),'均价'),growth(map,t,'均价')])];
       const csv=data.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download=name+'_'+dates[0]+'_'+m+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     };

@@ -47,7 +47,7 @@
     }
     $('brand-prev').disabled=locator.selectedIndex===1;
     $('brand-next').disabled=locator.selectedIndex===locator.options.length-1;
-    locate();save();
+    locate();save();trend();
   }
   locator.onchange=()=>selectBrand(locator.value);
   $('brand-prev').onclick=()=>selectBrand(locator.options[locator.selectedIndex?locator.selectedIndex-1:locator.options.length-1].value);
@@ -76,6 +76,30 @@
   window.addEventListener('pagehide',event=>{if(!event.persisted)viewport.removeEventListener('resize',fitTable);});
   fitTable();
   new ResizeObserver(()=>{if(region.clientWidth&&selected)locate();}).observe(region);
+  const brandChart=$('trend-brand');
+  function trend(){
+    const f=M.filtered(data,state()),groups=new Map();
+    for(const r of f.records){
+      if(r.scope!=='month'||r.period!==r.periodEnd||!Number.isFinite(r.value)||r.unit!=='%')continue;
+      const b=f.brands.find(x=>x.id===r.brandId),label=b.name+' · '+M.metric(data,r,b);
+      if(!groups.has(label))groups.set(label,{brand:b.id,months:new Map()});
+      groups.get(label).months.set(r.period,r);
+    }
+    const choices=[...groups].sort((a,b)=>b[1].months.size-a[1].months.size);
+    const prev=brandChart.value;
+    brandChart.replaceChildren(...choices.map(([label])=>new Option(label,label)));
+    brandChart.hidden=!choices.length;
+    if(!choices.length){$('brand-curve').textContent='当前业态和年份没有可绘制的单月数值。';return;}
+    const selectedLabel=choices.find(([,group])=>group.brand===selected)?.[0];
+    if(selectedLabel)brandChart.value=selectedLabel;
+    else if(groups.has(prev))brandChart.value=prev;
+    function draw(){
+      const records=groups.get(brandChart.value).months;
+      const points=f.rows.filter(p=>p.kind==='month').reverse().map(p=>({period:p.id,value:records.get(p.id)?.value??null}));
+      SiteCharts.drawPaired($('brand-curve'),points,{name:brandChart.value,unit:'%',mode:'value',precision:1,valueStyle:'bar',source:'餐饮经营跟踪 · '+brandChart.value});
+    }
+    brandChart.onchange=draw;draw();
+  }
   function render(){const s=state(),f=M.filtered(data,s);
     renderMonthlySummary(s,f.rows);
     locator.replaceChildren(new Option('定位品牌',''),...f.brands.map(b=>new Option(b.name,b.id)));

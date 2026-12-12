@@ -197,7 +197,7 @@ function attach(container,points,options={}){
   }
   function show(i,event){
     index=Math.max(0,Math.min(data.length-1,i));const g=data[index];
-    tip.textContent=g.texts.join('\n');
+    tip.textContent=g.texts.join('\n')+(options.source?'\n来源 · '+options.source:'');
     tip.hidden=false;tip.dataset.pinned=String(isPinned);
     line.setAttribute('x1',g.x);line.setAttribute('x2',g.x);line.style.display=options.crosshair===false?'none':'block';
     options.onSelect?.(g.indices[0]);place(g,event);
@@ -473,7 +473,7 @@ function drawPaired(host,rows,opt={}){
   const width=(host.clientWidth||900)-(parseFloat(style?.paddingLeft)||0)-(parseFloat(style?.paddingRight)||0);
   const result=paired(rows,{...opt,width});
   host.querySelectorAll('svg').forEach(svg=>states.get(svg)?.destroy());
-  host.innerHTML=result.html;attach(host,result.points);
+  host.innerHTML=result.html;attach(host,result.points,{source:opt.source});
   pairedObservers.get(host)?.disconnect();
   if(typeof ResizeObserver!=='undefined'){let last=host.clientWidth;const observer=new ResizeObserver(()=>{if(host.clientWidth>0&&Math.abs(host.clientWidth-last)>2){observer.disconnect();drawPaired(host,rows,opt);}});observer.observe(host);pairedObservers.set(host,observer);}
   return result;

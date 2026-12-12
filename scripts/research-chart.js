@@ -1,1 +1,1 @@
-(function(root){'use strict';root.ResearchChart={attach:function(container,points){container.classList.add('research-chart');root.SiteCharts.attach(container,points);}};root.SiteCharts.scan();})(window);
+(function(root){'use strict';root.ResearchChart={attach:function(container,points){container.classList.add('research-chart');root.SiteCharts.attach(container,points);}};root.SiteCharts?.scan();})(window);

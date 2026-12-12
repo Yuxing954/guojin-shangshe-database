@@ -80,7 +80,11 @@
         hotelViews.forEach(panel=>clearTimeout(panel.timer));hotelViews.clear();hotelWarmed=false;
       }
     }
-    active=id;host.hidden=!pages[id];panels.forEach((p,key)=>p.wrap.hidden=key!==id);
+    active=id;gold.hidden=id!=='gold';host.hidden=!pages[id];panels.forEach((p,key)=>p.wrap.hidden=key!==id);
+    if(id==='gold'){
+      if(location.hash!=='#gold')history.replaceState(history.state,'',route(id,''));
+      paint();GoldDashboard.load().then(checkGold);return;
+    }
     if(panels.has(id)){
       paint();remember();
       panels.get(id).frame.contentWindow.dispatchEvent(new Event('resize'));

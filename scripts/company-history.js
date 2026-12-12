@@ -85,6 +85,7 @@
     return financial()?k!=='eps'&&!directory.percent.includes(k):market()&&k==='TOTAL_MARKET_CAP';
   }
   function unit(k) {
+    if(state.change==='cagr')return '%';
     if(state.change!=='value')return directory.percent.includes(k)?'pct':'%';
     if(amount(k))return ({100000000:'亿',1000000:'百万',1:''})[state.scale]+(state.currency==='CNY'?'元':names[state.currency]);
     if(financial())return k==='eps'?names[state.currency]+'/股':'%';
@@ -94,7 +95,7 @@
     const byReport=new Map(raw.map(r=>[r.report,r]));
     return raw.map((r,i)=>{
       const year=Number(yearKey(r)), key=quarterKey(r);
-      const prior=state.change==='yoy'?byReport.get((year-1)+'/'+key):raw[i-1];
+      const prior=state.change==='cagr'?byReport.get((year-3)+'/'+key):state.change==='yoy'?byReport.get((year-1)+'/'+key):raw[i-1];
       const contiguous=state.change==='qoq'&&prior&&((year-Number(yearKey(prior)))*4+Number(key.slice(1))-Number(quarterKey(prior).slice(1))===1);
       const result={...r};
       for(const k of view.keys) {
@@ -102,6 +103,10 @@
         if(!finite(n)){result[k]=null;continue;}
         if(state.change==='value'){result[k]=amount(k)?n/Number(state.scale):n;continue;}
         if(!finite(p)||(state.change==='qoq'&&!contiguous)){result[k]=null;continue;}
+        if(state.change==='cagr'){
+          result[k]=!directory.percent.includes(k)&&p>0&&n>=0&&prior.currency===r.currency?(Math.cbrt(n/p)-1)*100:null;
+          continue;
+        }
         result[k]=directory.percent.includes(k)?n-p:p>0?(n/p-1)*100:null;
         if(!directory.percent.includes(k)&&p<0&&k.includes('profit'))result[k]=n>=0?'扭亏':n>p?'减亏':n<p?'增亏':'持平';
       }
@@ -165,7 +170,7 @@
         select('basis');
       }
       const prepared=prepare(current);
-      const keys=Object.keys(prepared.labels).filter(k=>prepared.raw.some(r=>finite(r[k])));
+      const keys=Object.keys(prepared.labels).filter(k=>(state.change!=='cagr'||!directory.percent.includes(k))&&prepared.raw.some(r=>finite(r[k])));
       if(!keys.length)throw Error('所选口径没有可用的历史记录');
       view={...prepared,keys};
       if(!keys.includes(state.metric))state.metric=market()?'PE_TTM':keys[0];
@@ -188,7 +193,7 @@
     return fmt(n,k==='eps'||!financial()&&!market()?4:2);
   }
   function draw(rows) {
-    const k=state.metric,title=view.labels[k], suffix=unit(k);
+    const k=state.metric,title=view.labels[k]+(state.change==='cagr'?' · 三年 CAGR':''), suffix=unit(k);
     const last=rows.at(-1);
     const values=rows.map(r=>r[k]).filter(finite);
     const rank=market()&&finite(last?.[k])?values.filter(n=>n<=last[k]).length/values.length*100:null;
@@ -206,31 +211,45 @@
       }
       return {period:label(r),values};
     });
-    SiteCharts.drawPaired($('curve'),chart,{name:title,unit:suffix,mode:'value',legend:'series',precision:2,valueStyle:market()||peer||points.length>35?'line':'bar'});
+    SiteCharts.drawPaired($('curve'),chart,{name:title,source:market()||financial()?current.source:'东方财富 Choice',unit:suffix,mode:'value',legend:'series',precision:2,valueStyle:market()||peer||points.length>35?'line':'bar'});
     const hints=[];
     if(financial()&&state.basis==='Q'&&(current.sources.inc||current.sources.hki))hints.push('单季流量由同年累计值相减，期末余额直接取原值，缺少基期时不推算');
     if(financial()&&state.basis==='YTD')hints.push('按财年累计，含年报');
     if(market())hints.push((rows.length>365?'图表显示每月最后一个交易日，':'')+'分位按区间内不高于最新值的有效交易日占比计算，表格保留全部日线');
     if(!financial()&&!market())hints.push('Choice 预测快照，NTM 指未来十二个月，FY1 至 FY3 沿用供应商财年定义');
     if(peer)hints.push(chart.some(p=>finite(p.values[1].value))?'对比图仅匹配同币种、同截止日及同报告口径，明细为主选公司':'对比公司无同口径数据');
-    if(state.change!=='value')hints.push('非正基数不计算增速，利润负基数以盈亏变化标示');
+    if(state.change==='cagr')hints.push('同币种、同财年期间与三年前比较。比率、非正基期和负终值不计算');
+    else if(state.change!=='value')hints.push('非正基数不计算增速，利润负基数以盈亏变化标示');
     $('hint').textContent=hints.join('。');
   }
   function exportData(rows,keys) {
     return rows.map(r=>{
       const obj={公司:current.name,证券代码:current.code,记录日期:r.period,币种:r.currency};
-      if(financial())Object.assign(obj,{财年期间:r.report,口径:r.basis,披露日期:r.disclosedAt,单季流量公式:r.formula,勾稽异常:r.alerts?.join(',')});
+      if(financial())Object.assign(obj,{财年期间:r.report,显示:$('change').selectedOptions[0].text,口径:r.basis,披露日期:r.disclosedAt,单季流量公式:r.formula,勾稽异常:r.alerts?.join(',')});
       for(const k of keys)obj[view.labels[k]+'（'+unit(k)+'）']=r[k]??'';
       obj.来源=financial()?current.source:market()?list.source:'东方财富Choice';
       return obj;
     });
   }
-  function table(rows) {
+  const pager=document.createElement('div');
+  pager.className='desk-actions';
+  $('message').after(pager);
+  let copyMatrix;
+  function table(rows,offset=0) {
     const keys=view.keys.filter(k=>chars(view.labels[k]+' '+k).includes(chars(state.search)));
-    const sorted=state.order==='asc'?rows:[...rows].reverse();
+    const ordered=state.order==='asc'?rows:[...rows].reverse();
+    const limit=60,sorted=ordered.slice(offset,offset+limit);
+    pager.hidden=!keys.length||ordered.length<=limit;
+    if(!pager.hidden){
+      pager.innerHTML='<button type="button">上一组</button><span>'+(offset+1)+' – '+(offset+sorted.length)+' / '+ordered.length+' 期</span><button type="button">下一组</button>';
+      const [prev,next]=pager.querySelectorAll('button');
+      prev.disabled=!offset;next.disabled=offset+limit>=ordered.length;
+      prev.onclick=()=>table(rows,offset-limit);next.onclick=()=>table(rows,offset+limit);
+    }
+    $('matrix').scrollLeft=0;
     $('order').textContent=state.order==='asc'?'最早在前':'最新在前';
     $('detailTitle').textContent=current.name+' · '+(financial()?'财务明细':market()?'交易明细':'预测明细');
-    $('message').textContent=sorted.length+' 期 · '+keys.length+' 个指标'+(financial()?' · '+names[state.currency]+' · 点击指标查看趋势':'');
+    $('message').textContent=ordered.length+' 期 · '+keys.length+' 个指标'+(financial()?' · '+names[state.currency]+' · 点击指标查看趋势':'');
     const header='<thead><tr><th>指标 / '+(financial()?'报告期':market()?'交易日':'预测时点')+'</th>'+sorted.map(r=>'<th>'+esc(label(r))+'</th>').join('')+'</tr></thead>';
     const line=(name,fn)=>'<tr><th scope="row">'+name+'</th>'+sorted.map(r=>'<td>'+esc(fn(r)||'—')+'</td>').join('')+'</tr>';
     const dates=financial()?line('期末日',r=>r.period)+line('来源标注披露日',r=>r.disclosedAt):'';
@@ -238,7 +257,11 @@
     const body=keys.map(k=>'<tr class="'+(k===state.metric?'active':'')+'"><th scope="row"><button data-key="'+esc(k)+'">'+esc(view.labels[k])+' · '+esc(unit(k))+'</button></th>'+sorted.map(r=>'<td>'+esc(display(r[k],k))+'</td>').join('')+'</tr>').join('');
     $('matrix').innerHTML=keys.length&&rows.length?'<table>'+header+'<tbody>'+dates+alert+body+'</tbody></table>':'<div class="portal-empty">当前筛选无数据</div>';
     $('export').disabled=$('copy').disabled=!keys.length||!sorted.length;
-    downloadRows=()=>exportData(sorted,keys);
+    downloadRows=()=>exportData(ordered,keys);
+    copyMatrix=()=>{
+      const records=downloadRows();
+      return Object.keys(records[0]).map(k=>[k,...records.map(r=>r[k]??'')].join('\t')).join('\r\n');
+    };
   }
   function sources() {
     const links=financial()?Object.entries(current.sources).map(([key,s])=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+' ↗</a>').join(''):
@@ -266,7 +289,7 @@
     $(key).onchange=()=>{
       state[key]=$(key).value;
       if(['sector','code'].includes(key)){state.currency='';state.search='';}
-      if(['sector','code','peer','basis','currency'].includes(key)){init();return;}
+      if(['sector','code','peer','basis','currency','change'].includes(key)){init();return;}
       render();
     };
   }
@@ -284,7 +307,7 @@
     downloadCsv(rows,current.name+'-原币财报完整历史.csv');
   };
   $('copy').onclick=async()=>{
-    const text=[...$('matrix').querySelectorAll('tr')].map(row=>[...row.cells].map(td=>td.textContent).join('\t')).join('\r\n');
+    const text=copyMatrix();
     try{await navigator.clipboard.writeText(text);$('message').textContent='已复制，可粘贴至 Excel';}
     catch{$('message').textContent='浏览器未允许复制，可导出当前筛选。';}
   };

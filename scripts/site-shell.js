@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const U=SiteUI,page=location.pathname.split('/').pop()||'industry.html';
+  const U=SiteUI,page=location.pathname.split('/').pop()||'index.html';
   const [defaultSection,title]=U.pages[page]||['tools','研究工具'];
   const section=page==='boards.html' ? new URLSearchParams(location.search).get('scope') || defaultSection : defaultSection;
   document.body.classList.add('site-page');document.body.dataset.siteSection=section;
@@ -19,7 +19,7 @@
   const productOpen=isProduct&&!['refresh.html','company-history.html'].includes(page)&&matchMedia('(min-width:761px)').matches;
   const productLinks=products.map(([href,[,label]])=>'<a href="'+href+'"'+(page===href?' aria-current="page"':'')+'><span>'+label+'</span><span aria-hidden="true">↗</span></a>').join('');
   const nav=document.querySelector('body > .site-nav')||document.createElement('aside');nav.className='site-nav';
-  nav.innerHTML='<a class="site-brand" href="industry.html" aria-label="国金证券 · 零售&amp;社服数据库"><img src="scripts/assets/brand/sinolink-mark.svg" width="32" height="32" alt=""><span class="site-brand-name"><b>零售&amp;社服数据库</b></span></a><nav aria-label="主要导航">'+U.navigation.map(([key,href,label,glyph])=>'<a href="'+href+'"'+(section===key?' class="current" aria-current="page"':'')+'>'+icon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav><div class="site-nav-bottom"><div class="site-resource-actions"><button type="button" class="site-resource-entry'+(isProduct?' current':'')+'" id="site-products-toggle" aria-expanded="'+productOpen+'" aria-controls="site-products-panel">'+icon('building')+'<span>产品</span><span class="site-product-chevron" aria-hidden="true">⌃</span></button><a class="site-resource-entry'+(page==='daily.html'?' current':'')+'" href="daily.html"'+(page==='daily.html'?' aria-current="page"':'')+'>'+icon('document')+'<span>日报</span></a></div><div class="site-products-panel" id="site-products-panel" role="region" aria-label="全部产品"'+(productOpen?'':' hidden')+'>'+productLinks+'</div></div>';
+  nav.innerHTML='<a class="site-brand" href="index.html" aria-label="国金证券 · 零售&amp;社服数据库"><img src="scripts/assets/brand/sinolink-mark.svg" width="32" height="32" alt=""><span class="site-brand-name"><b>零售&amp;社服数据库</b></span></a><nav aria-label="主要导航">'+U.navigation.map(([key,href,label,glyph])=>'<a href="'+href+'"'+(section===key?' class="current" aria-current="page"':'')+'>'+icon(glyph)+'<span>'+label+'</span></a>').join('')+'</nav><div class="site-nav-bottom"><div class="site-resource-actions"><button type="button" class="site-resource-entry'+(isProduct?' current':'')+'" id="site-products-toggle" aria-expanded="'+productOpen+'" aria-controls="site-products-panel">'+icon('building')+'<span>产品</span><span class="site-product-chevron" aria-hidden="true">⌃</span></button><a class="site-resource-entry'+(page==='daily.html'?' current':'')+'" href="daily.html"'+(page==='daily.html'?' aria-current="page"':'')+'>'+icon('document')+'<span>日报</span></a></div><div class="site-products-panel" id="site-products-panel" role="region" aria-label="全部产品"'+(productOpen?'':' hidden')+'>'+productLinks+'</div></div>';
   document.body.prepend(nav);
   const productToggle=nav.querySelector('#site-products-toggle'),productPanel=nav.querySelector('#site-products-panel');
   const setProductsOpen=open=>{productToggle.setAttribute('aria-expanded',String(open));productPanel.hidden=!open;};
@@ -40,7 +40,23 @@
   const tools=Object.entries(U.pages).filter(([key,[group]])=>
     group==='tools'&&key!=='boards.html'||['company-history.html','national-retail.html','regional-retail.html','daily.html','search.html'].includes(key)
   ).map(([href,[,name]])=>({href,name,category:href.endsWith('-product.html')?'研究产品':'数据与工具',glyph:'document'}));
-  const entries=[...catalog,...sections,...tools];
+  const entries=[...catalog,...sections,...tools,{name:'研究工作台',category:'首页',href:'index.html',glyph:'building'}];
+  let loaded=false;
+  async function addResources(){
+    if(loaded)return;
+    loaded=true;
+    try{
+      const data=await U.request('data/research/resource-index.json');
+      const known=new Set(entries.map(x=>x.href));
+      for(const r of data.items){
+        if(!viewURL(r.href)||known.has(r.href)||!r.title)continue;
+        known.add(r.href);
+        entries.push({name:r.title,href:r.href,category:({company:'行情',minutes:'纪要',views:'观点',industry:'指标'})[r.kind]||'资料',
+          glyph:r.kind==='company'?'building':'document',keywords:[r.sector,r.code,r.company,...(r.aliases||[])].join(' '),extra:true});
+      }
+      if(dialog.open&&input.value.trim()&&!list.matches(':active'))drawOptions();
+    }catch{loaded=false;}
+  }
   const root=new URL('.',location.href),storageKey='sinolink:views:'+root.pathname;
   function viewURL(value){
     try{
@@ -53,7 +69,7 @@
     }catch{return;}
   }
   function current(){
-    const url=viewURL(window.IndustryPanels?.href?.()||location.href);
+    const url=viewURL(window.IndustryPanels?.href?.()||(location.pathname.endsWith('/')?'index.html'+location.search+location.hash:location.href));
     if(!url)return;
     const p=url.searchParams,id=page==='industry.html'?url.hash.slice(1):p.get('company');
     const match=catalog.find(x=>x.id===id);
@@ -84,6 +100,23 @@
   shortcut.setAttribute('aria-keyshortcuts','Control+k Meta+k');shortcut.setAttribute('aria-haspopup','dialog');
   shortcut.innerHTML=icon('search')+'<span>快速查找</span><kbd>'+(/Mac/.test(navigator.platform)?'⌘ K':'Ctrl K')+'</kbd>';
   nav.querySelector('nav').before(shortcut);
+  const appearance=document.createElement('select');
+  appearance.className='appearance-select';appearance.setAttribute('aria-label','外观');
+  appearance.append(new Option('跟随系统','auto'),new Option('浅色模式','light'),new Option('深色模式','dark'));
+  appearance.value=document.documentElement.dataset.choice||'auto';
+  nav.querySelector('.site-products-panel').append(appearance);
+  const wide=matchMedia('(min-width:761px)');
+  function placeTheme(){
+    const panel=nav.querySelector('.site-products-panel');
+    if(wide.matches)nav.querySelector('.site-nav-bottom').prepend(appearance);
+    else panel.append(appearance);
+  }
+  placeTheme();wide.addEventListener('change',placeTheme);
+  const home=document.createElement('a');
+  home.href='index.html';home.className='desk-link';
+  home.innerHTML=icon('building')+'研究工作台';
+  if(page==='index.html')home.setAttribute('aria-current','page');
+  shortcut.before(home);
   const desk=document.createElement('div');
   desk.className='site-views';
   const actionBar='<div class="site-view-actions"><button type="button" data-view-save>'+icon('star')+'收藏视图</button><button type="button" data-view-copy>'+icon('link')+'复制链接</button></div>';
@@ -136,18 +169,57 @@
     const active=list.children[selected];input.setAttribute('aria-activedescendant',active.id);
     active.scrollIntoView({block:'nearest'});
   }
+  // Resolve the rendered view on demand, including active industry panels.
+  function locations(){
+    const frame=document.querySelector('.industry-panel:not([hidden]) iframe:not([aria-hidden=true])');
+    const view=frame?.contentDocument||document;
+    const result=[];
+    for(const node of view.querySelectorAll('main h2,main h3,main summary,.site-main h2,.site-main h3,.site-main summary')){
+      if(!node.getClientRects().length||node.closest('dialog'))continue;
+      const name=node.innerText.trim().split('\n')[0];
+      if(!name||result.some(r=>r.name===name))continue;
+      result.push({name,category:'本页定位',glyph:'document',node,href:'index.html'});
+    }
+    return result;
+  }
+  let anchors=[];
+  const jump=document.createElement('button');
+  jump.type='button';jump.className='jump-mode';jump.textContent='本页';
+  input.after(jump);
+  jump.onclick=()=>{
+    jump.setAttribute('aria-pressed',String(jump.getAttribute('aria-pressed')!=='true'));
+    input.value='';onlySaved=false;drawOptions();input.focus();
+  };
   function drawOptions(){
     const words=input.value.trim().toLowerCase().split(/\s+/);
     const savedViews=saved().map(x=>({...x,category:'我的收藏',glyph:'star'}));
-    const all=onlySaved&&!input.value&&savedViews.length?savedViews:[...savedViews,...entries];
+    const local=jump.getAttribute('aria-pressed')==='true';
+    input.placeholder=local?'检索本页图表和章节':'查找行业、公司、代码或工具';
+    const all=local?anchors:onlySaved&&!input.value&&savedViews.length?savedViews:[...savedViews,...entries];
     const rank=x=>words.reduce((n,w)=>n+(x.name.toLowerCase()===w||codes[x.id]?.toLowerCase().split(' ').includes(w)?3:x.name.toLowerCase().includes(w)?2:1),0);
-    matches=all.filter(x=>words.every(w=>[x.name,x.category==='酒店与出行'?'出行':x.category,x.keywords,x.id,codes[x.id]].join(' ').toLowerCase().includes(w)));
+    matches=all.filter(x=>(!x.extra||input.value.trim())&&words.every(w=>[x.name,x.category==='酒店与出行'?'出行':x.category,x.keywords,x.id,codes[x.id]].join(' ').toLowerCase().includes(w)));
     if(input.value.trim())matches.sort((a,b)=>rank(b)-rank(a));
+    const exact=matches.find(r=>!r.extra&&codes[r.id]?.split(' ').includes(input.value.trim().toUpperCase()));
+    if(exact)matches=[exact];
+    else if(input.value.trim()&&!local){
+      matches=matches.slice(0,36);
+      matches.push({name:'搜索资料标题 · '+input.value.trim(),category:'站内检索',href:'search.html?q='+encodeURIComponent(input.value.trim()),glyph:'search'});
+    }
     removeSaved.hidden=true;input.removeAttribute('aria-activedescendant');list.replaceChildren();
     if(!matches.length){const empty=document.createElement('p');empty.textContent='没有匹配的入口，请更换关键词';list.append(empty);return;}
     matches.forEach((x,i)=>{
       const row=document.createElement('a'),label=document.createElement('span'),group=document.createElement('small');
-      row.id='site-option-'+i;row.href=viewURL(x.href).href;row.tabIndex=-1;row.setAttribute('role','option');
+      row.id='site-option-'+i;if(x.node){
+        row.href='#';
+        row.onclick=event=>{
+          event.preventDefault();dialog.close();
+          const target=x.node;
+          if(target.tagName==='SUMMARY'&&!target.parentElement.open)target.parentElement.open=true;
+          target.scrollIntoView({block:'center',behavior:'instant'});
+          if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
+          target.focus({preventScroll:true});
+        };
+      }else row.href=viewURL(x.href).href;row.tabIndex=-1;row.setAttribute('role','option');
       row.innerHTML=icon(x.glyph);label.textContent=x.name;group.textContent=x.category;
       row.append(label,group);
       list.append(row);
@@ -156,8 +228,9 @@
   }
   function launch(favorites=false){
     onlySaved=favorites;input.value='';
+    anchors=locations();jump.hidden=!anchors.length;jump.setAttribute('aria-pressed','false');
     if(!dialog.open)dialog.showModal();
-    drawOptions();input.focus();
+    drawOptions();input.focus();addResources();
   }
   function hotkey(e){
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.isComposing&&!e.altKey){
