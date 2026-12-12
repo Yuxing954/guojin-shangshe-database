@@ -7,7 +7,7 @@
 2026-10-24 实测：IAB 中 Probabilities 的 Enter 操作超时且没有完整表；同一官方父页在已连接 Edge 扩展中正常点击后成功取得两表。本次只能确认路径差异，不能据此断言 CME 服务故障或 Cookie 是唯一根因。
 
 1. 通过浏览器工具清单选择已连接的 Edge/Chrome 扩展，在任务新建标签打开官方父页，不占用用户标签；保留已有登录，不安装扩展或修改安全设置。没有扩展时才用 IAB 备用路径。
-2. 读一次当前页面。如果存在 Cookie 遮挡，正常点 `Reject All` 关闭；不存在则跳过。若已显示完整两表，直接读取，不再次切换。
+2. 读一次当前页面。如果存在 Cookie 遮挡，正常点 `Reject All` 关闭；不存在则跳过。若 CME 显示 “Maintain free access to 10-minute delayed data” 提示并提供 Close modal，可正常关闭后使用当前公开可见的工具。若页面实际要求登录，保留历史并记录权限要求。若已显示完整两表，直接读取，不再次切换。
 3. 在 `iframe[src*="quikstrike.net"]` 中定位可见 `Probabilities` 链接，用标准 `click({timeoutMs:15000})` 切换。每个浏览器操作单独调用，工具超时设60000；不要在一次调用中串行等待多个长操作，不等 networkidle。
 4. 用一次只读 DOM 提取全部两表，不读整个父页或 Current 的其他表：
 

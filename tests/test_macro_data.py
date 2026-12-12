@@ -17,6 +17,21 @@ class MacroTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog=json.loads((ROOT/'data/macro/catalog.json').read_text(encoding='utf-8'))
+    def test_windows_gamma_respects_no_proxy_and_system_settings(self):
+        from unittest.mock import MagicMock
+        from urllib.request import ProxyHandler
+        host = 'gamma-api.polymarket.com'
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'[]'
+        with tempfile.TemporaryDirectory() as temp, patch.object(m, 'ROOT', Path(temp)), patch.object(m.os, 'name', 'nt'), patch.object(m.urllib.request, 'getproxies_environment', return_value={'no': 'localhost'}) as env, patch.object(m.urllib.request, 'getproxies_registry', create=True, return_value={'https':'http://localhost:8080'}), patch.object(m.urllib.request, 'proxy_bypass_registry', create=True, return_value=False), patch.object(m.urllib.request, 'build_opener') as build, patch.object(m.urllib.request, 'urlopen', return_value=response) as direct:
+            build.return_value.open.return_value = response
+            self.assertEqual(m.fetch('https://' + host + '/markets')[0], [])
+            self.assertIsInstance(build.call_args.args[0], ProxyHandler)
+            self.assertEqual(build.return_value.open.call_count, 1)
+            env.return_value = {'no': host}
+            self.assertEqual(m.fetch('https://' + host + '/markets')[0], [])
+            self.assertEqual(direct.call_count, 1)
+
     def test_failure_retains_last_success_and_dates(self):
         previous=dict(status='ready',fetchedAt='2025-01-01',observations=[m.observation('2024',1)])
         result=m.apply_result(previous,None,'2026-10-09',error=True)
