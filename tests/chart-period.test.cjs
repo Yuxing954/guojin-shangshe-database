@@ -10,6 +10,15 @@ test('trend axes shorten dates while title retains original observation date',()
 });
 test('chart entrypoints load formatter before renderers',()=>{
  const root=path.resolve(__dirname,'..');
- const pages=['industry','hotel-dashboard','hotel-groups','hotel-holiday-dashboard','dutyfree-dashboard','cruise-dashboard','company-database','domestic-hotel-comparison','overseas-hotels','overseas-hotel-comparison','macro','regional-retail','quotes','cpi-monthly-product','consumption-monthly-product','retail-monthly-product','hotel-weekly-product'];
+ const pages=['industry','hotel-dashboard','hotel-groups','hotel-holiday-dashboard','dutyfree-dashboard','cruise-dashboard','company-database','overseas-hotels','macro','regional-retail','quotes','cpi-monthly-product','consumption-monthly-product','retail-monthly-product','hotel-weekly-product'];
  for(const p of pages){const s=fs.readFileSync(path.join(root,p+'.html'),'utf8'),helper=s.indexOf('scripts/chart-period.js');assert(helper>=0,p);const render=s.indexOf('scripts/site-charts.js');if(render>=0)assert(helper<render,p+' load order');}
+});
+
+test('company comparison shortcuts lead to the corresponding chart entrypoints',()=>{
+ const root=path.resolve(__dirname,'..');
+ for(const [page,destination] of [['domestic-hotel-comparison','company-database'],['overseas-hotel-comparison','overseas-hotels']]){
+  const html=fs.readFileSync(path.join(root,page+'.html'),'utf8');
+  assert.ok(html.includes('scripts/company-redirect.js'),page);
+  assert.ok(html.includes('href="'+destination+'.html"'),page);
+ }
 });
