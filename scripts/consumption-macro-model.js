@@ -56,8 +56,21 @@
     for(const [id,series] of Object.entries(feed.series)){
       const indicator=data.indicators.find(i=>i.id===series.consumerId);if(!indicator)continue;
       if(!Array.isArray(series.observations)||!['monthly','quarterly'].includes(series.spec?.frequency)||!['month','ytd'].includes(series.basis)||series.spec.unit!==(series.consumerMeasure==='yoy'?'%':indicator.unit))throw new Error('自动数据口径错误');
-      const source={id:'choice-'+id,publisher:series.sourceOrganization+' · Choice',url:series.sourceUrl,title:indicator.name+'历史序列',publishedAt:null,quality:'official',licensedChoice:true,publicRedistributionApproved:true};
-      if(!licensedSource(source))throw new Error('自动数据来源错误');data.sources.push(source);
+      const core=id==='consumer-core-cpi'&&indicator.id==='core_cpi';
+      const nbsArticle=url=>core&&/^https:\/\/www\.stats\.gov\.cn\/xxgk\/jd\/sjjd2020\/\d{6}\/t\d{8}_\d+\.html$/.test(url);
+      const byUrl=new Map();
+      function sourceFor(row){
+        const url=core&&row.sourceUrl||series.sourceUrl;
+        const direct=nbsArticle(url);
+        if(direct&&(!/^[a-f0-9]{64}$/.test(row.receiptSha256)||!row.releaseDate))throw new Error('国家统计局原文缺少凭据');
+        if(byUrl.has(url))return byUrl.get(url);
+        const source=direct
+          ? {id:'nbs-'+id+'-'+row.period,publisher:'国家统计局',url,title:indicator.name,publishedAt:row.releaseDate,quality:'official',receiptSha256:row.receiptSha256}
+          : {id:'choice-'+id+(byUrl.size?'-'+byUrl.size:''),publisher:series.sourceOrganization+' · Choice',url,title:indicator.name+'历史序列',publishedAt:null,quality:'official',licensedChoice:true,publicRedistributionApproved:true};
+        if(!direct&&!licensedSource(source))throw new Error('自动数据来源错误');
+        byUrl.set(url,source);data.sources.push(source);return source;
+      }
+      if(!nbsArticle(series.sourceUrl)&&!licensedSource({url:series.sourceUrl,licensedChoice:true,publicRedistributionApproved:true}))throw new Error('自动数据来源错误');
       for(const row of series.observations){
         if(row.frequency||!(series.spec.frequency==='monthly'?/^\d{4}-(?:0[1-9]|1[0-2])$/:/^\d{4}-Q[1-4]$/).test(row.period)||!finite(row.value)||row.value<(series.spec.minValue??-Infinity)||row.value>(series.spec.maxValue??Infinity))throw new Error('自动历史记录错误');
         if(row.basis&&!(row.basis==='jan_feb'&&series.spec.frequency==='monthly'&&series.basis==='month'&&series.spec.combinedMonths?.includes(2)&&row.period.endsWith('-02')))throw new Error('自动合并期间错误');
@@ -70,10 +83,10 @@
         const year=Number(row.period.slice(0,4)),month=frequency==='annual'?12:row.period.includes('Q')?Number(row.period.at(-1))*3:Number(row.period.slice(-2));
         const endDate=new Date(Date.UTC(year,month,0)).toISOString().slice(0,10),key=[indicator.id,frequency,basis,row.period].join('|');
         if(seen.has(key)||endDate>feed.cutoff||(row.releaseDate&&(row.releaseDate<endDate||row.releaseDate>feed.cutoff)))throw new Error('自动历史日期或重复错误');seen.add(key);
-        const existing=keys.get(key);
+        const source=sourceFor(row),existing=keys.get(key);
         const field=series.consumerMeasure==='yoy'?'yoy':'value';
         // Preserve exact official amounts and their publication dates; fill only genuinely absent fields.
-        if(existing){if(existing[field]===null){existing[field]=row.value;existing.supplementSourceId=source.id;existing.fieldSources={...existing.fieldSources,[field]:source.id};existing.note=[existing.note,'Choice补充'+(field==='value'?'金额':'同比'),...(row.footnotes||[])].filter(Boolean).join('；');}continue;}
+        if(existing){if(existing[field]===null){existing[field]=row.value;existing.supplementSourceId=source.id;existing.fieldSources={...existing.fieldSources,[field]:source.id};existing.note=[existing.note,(source.licensedChoice?'Choice':'国家统计局')+'补充'+(field==='value'?'金额':'同比'),...(row.footnotes||[])].filter(Boolean).join('；');}continue;}
         const record={indicatorId:indicator.id,sourceId:source.id,frequency,basis,period:row.period,endDate,value:field==='value'?row.value:null,yoy:field==='yoy'?row.value:null,mom:null,realYoy:null,note:(row.footnotes||[]).join('；'),quality:'official',releaseDate:row.releaseDate||null,fieldSources:{[field]:source.id}};
         data.observations.push(record);keys.set(key,record);
       }
