@@ -1,6 +1,6 @@
 /* Research surfaces. Preserve the white printable sheet and raw chart colors. */
 :root{
- --site-bg:#f5f7fb;--site-surface:#fff;--site-ink:#1d1d1f;--site-muted:#62666e;--site-line:#e2e4e9;
+ --site-bg:#f5f5f7;--site-surface:#fff;--site-ink:#1d1d1f;--site-muted:#62666e;--site-line:#e2e4e9;
  --site-accent:#215d91;--site-soft:#e6effb;--site-up:#c33242;--site-down:#08785b;
  --site-radius:15px;--panel-shadow:0 1px 3px #1c213008,0 0 0 1px #191e2909;
  --system-type:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
@@ -67,3 +67,23 @@ html:root body.site-page main.desk :is(select,input:not([type=checkbox])){backgr
 html:root .desk .tape{padding-block:16px}
 @container(min-width:990px){.desk #valuation summary{position:absolute;bottom:16px;right:24px}.desk #valuation[open] summary{position:static}.desk #valuation:not([open]){margin:0}}
 @media print{.site-nav,.desk-actions{display:none!important}}
+
+/* Collapsed navigation keeps icons, keyboard names and product links available. */
+.site-page .site-nav .rail-control{display:none}
+@media(min-width:761px){
+ html:root body.site-page>.site-nav{padding-top:23px!important;background:color-mix(in srgb,var(--site-bg) 77%,transparent)!important;backdrop-filter:blur(18px)}
+ .site-page .site-nav .rail-control{position:absolute;display:grid;place-items:center;color:var(--site-muted);background:none;border:0;border-radius:8px;right:6px;top:22px;width:30px;min-height:34px;padding:0}
+ .site-page .site-nav .rail-control:hover{background:var(--site-soft);color:var(--site-accent)}
+ html:root body.site-page.rail-small{padding-left:70px!important}
+ html:root body.site-page.rail-small>.site-nav{width:70px!important;padding:14px 9px!important;align-items:stretch;gap:4px}
+ .rail-small .site-nav .rail-control{position:static;align-self:center}
+ .rail-small .site-nav :is(.site-brand-name,nav a span,.site-launch span,.site-launch kbd,.site-resource-entry span,.site-views){display:none!important}
+ .rail-small .site-nav :is(.site-brand,.desk-link,.site-launch,nav a,.site-resource-entry){margin:0!important;width:100%!important;min-width:0!important;min-height:42px;display:flex;justify-content:center;padding:8px!important;gap:0!important}
+ .rail-small .site-nav .desk-link{font-size:0}
+ .rail-small .site-nav .desk-link svg{width:19px;height:19px}
+ .rail-small .site-nav nav{margin-top:8px}
+ .rail-small .site-nav .site-nav-bottom{margin-top:auto}
+ .rail-small .site-nav .site-resource-actions{grid-template-columns:1fr;display:grid;gap:6px}
+ .rail-small .site-nav .site-products-panel{position:fixed;left:71px;bottom:12px;width:216px;max-height:85vh;overflow-y:auto;background:white;border:1px solid var(--site-line);border-radius:12px;padding:10px;box-shadow:0 6px 28px #20293718}
+ html:root body.site-page.rail-small>.site-nav{backdrop-filter:none}
+}

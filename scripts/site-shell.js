@@ -100,7 +100,31 @@
   shortcut.setAttribute('aria-keyshortcuts','Control+k Meta+k');shortcut.setAttribute('aria-haspopup','dialog');
   shortcut.innerHTML=icon('search')+'<span>快速查找</span><kbd>'+(/Mac/.test(navigator.platform)?'⌘ K':'Ctrl K')+'</kbd>';
   nav.querySelector('nav').before(shortcut);
+  const collapse=document.createElement('button');
+  collapse.type='button';collapse.className='rail-control';
+  collapse.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16"/></svg>';
+  const rail='gj:collapsed',desktop=matchMedia('(min-width:761px)');
+  let compact=false;
+  try{compact=localStorage.getItem(rail)==='1';}catch{}
+  function setRail(){
+    const small=compact&&desktop.matches;
+    document.body.classList.toggle('rail-small',small);
+    collapse.ariaExpanded=String(!small);
+    collapse.title=small?'展开侧边栏':'收起侧边栏';
+    collapse.setAttribute('aria-label',collapse.title);
+    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+  }
+  collapse.onclick=()=>{compact=!compact;try{localStorage.setItem(rail,compact?'1':'0');}catch{}setRail();};
+  nav.prepend(collapse);
+  desktop.addEventListener('change',setRail);
+  for(const link of nav.querySelectorAll('nav a,.site-resource-entry,.site-brand')){
+    const label=link.getAttribute('aria-label')||link.textContent.replace('⌃','').trim();
+    link.title=label;link.setAttribute('aria-label',label);
+  }
+  shortcut.title='快速查找';
+  if(compact)setRail();else{collapse.ariaExpanded='true';collapse.title='收起侧边栏';collapse.setAttribute('aria-label',collapse.title);}
   const home=document.createElement('a');
+  home.title='研究工作台';home.setAttribute('aria-label',home.title);
   home.href='index.html';home.className='desk-link';
   home.innerHTML=icon('building')+'研究工作台';
   if(page==='index.html')home.setAttribute('aria-current','page');

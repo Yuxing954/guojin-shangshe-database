@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "units": {
+    "orders": "万单/日",
+    "ue": "元/单"
+  },
+  "versions": [
+    {
+      "version": "2026-11-06",
+      "published": "2026-11-28",
+      "source": "商业分析家",
+      "title": "最全美团2026Q3 Callback！",
+      "url": "https://mp.weixin.qq.com/s/qbNBqEsyBEwCJ1rG2j-Xkg",
+      "document": "https://docs.qq.com/doc/DQkVHUGRzWnFHVW5s",
+      "rows": [
+        {
+          "period": "2026-01",
+          "forecast": false,
+          "food": 6900,
+          "foodUE": "−1.0～−1.3",
+          "flash": 1095,
+          "elephant": 195,
+          "other": 900,
+          "flashUE": "−0.7"
+        },
+        {
+          "period": "2026-02",
+          "forecast": false,
+          "food": 5900,
+          "foodUE": "−1.0～−1.3",
+          "flash": 1200,
+          "elephant": 200,
+          "other": 1000,
+          "flashUE": "−0.7"
+        },
+        {
+          "period": "2026-03",
+          "forecast": false,
+          "food": 6950,
+          "foodUE": "−0.6～−0.8",
+          "flash": 1120,
+          "elephant": 210,
+          "other": 910,
+          "flashUE": "−0.7"
+        },
+        {
+          "period": "2026-04",
+          "forecast": false,
+          "food": 6300,
+          "foodUE": "−0.3",
+          "flash": 1610,
+          "elephant": 210,
+          "other": 1400,
+          "flashUE": "−1.1"
+        },
+        {
+          "period": "2026-05",
+          "forecast": false,
+          "food": 6500,
+          "foodUE": "0.1",
+          "flash": 1680,
+          "elephant": 220,
+          "other": 1460,
+          "flashUE": "−0.6～−0.7"
+        },
+        {
+          "period": "2026-06",
+          "forecast": false,
+          "food": 6950,
+          "foodUE": "+0.3～0.4",
+          "flash": 1780,
+          "elephant": 230,
+          "other": 1550,
+          "flashUE": "−0.5"
+        },
+        {
+          "period": "2026-07",
+          "forecast": false,
+          "food": 7600,
+          "foodUE": "+0.4～0.5",
+          "flash": 1900,
+          "elephant": 240,
+          "other": 1660,
+          "flashUE": "−0.6"
+        },
+        {
+          "period": "2026-08",
+          "forecast": false,
+          "food": 7800,
+          "foodUE": "0.1",
+          "flash": 1955,
+          "elephant": 255,
+          "other": 1700,
+          "flashUE": "−0.7～−0.8"
+        },
+        {
+          "period": "2026-09",
+          "forecast": false,
+          "food": 7200,
+          "foodUE": "0.4",
+          "flash": 1965,
+          "elephant": 265,
+          "other": 1700,
+          "flashUE": "−0.3～−0.4"
+        },
+        {
+          "period": "2026-10",
+          "forecast": false,
+          "food": 7250,
+          "foodUE": "0.5～0.6",
+          "flash": 2150,
+          "elephant": 280,
+          "other": 1870,
+          "flashUE": "−0.3"
+        },
+        {
+          "period": "2026-11",
+          "forecast": true,
+          "food": 7300,
+          "foodUE": "0.6",
+          "flash": 2200,
+          "elephant": 300,
+          "other": 1900,
+          "flashUE": "−0.2"
+        },
+        {
+          "period": "2026-12",
+          "forecast": true,
+          "food": 7600,
+          "foodUE": "0.6",
+          "flash": 2120,
+          "elephant": 320,
+          "other": 1800,
+          "flashUE": "−0.1"
+        }
+      ]
+    }
+  ]
+}

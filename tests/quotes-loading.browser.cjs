@@ -38,7 +38,7 @@ const server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+new URL
    if(width>1100){const board=await page.locator('.quotes-board').boundingBox(),detail=await page.locator('#quote-detail').boundingBox();assert.ok(Math.abs(board.height-detail.height)<3,JSON.stringify({board,detail}));assert.ok(board.width/detail.width<1.35);}assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.locator('[data-view=heat]').click();
   }
   // Corrupt cached identity must fall back to the real directory, never break initialization.
-  slow=false;await page.evaluate(()=>{localStorage.setItem('sinolink.quotes.directory.v1',JSON.stringify({at:Date.now(),directory:{companies:[{code:'bad'}]}}));});await page.reload();await page.waitForSelector('.quotes-heat-tile');assert.equal(await page.locator('#rows tr').count(),74);
+  slow=false;await page.evaluate(()=>{localStorage.setItem('sinolink.quotes.directory.v1',JSON.stringify({at:Date.now(),directory:{companies:[{code:'bad'}]}}));});await page.reload();await page.waitForSelector('.quotes-heat-tile');assert.equal(await page.locator('#rows tr').count(),75);assert.match(await page.locator('#rows tr[data-company="002416.SZ"]').innerText(),/爱施德/);
   assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',cachedVisibleMs,simulatedDirectoryDelayMs:2000,simulatedQuoteDelayMs:1800,balancedWidths:[1440,1920,1100,390],errors}));
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

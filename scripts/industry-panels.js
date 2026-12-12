@@ -3,7 +3,7 @@
   const pages={hotel:'hotel-dashboard.html',dutyfree:'dutyfree-dashboard.html',tourism:'cruise-dashboard.html',dining:'dining.html',travel:'travel-dashboard.html',recruitment:'recruitment.html',meituan:'meituan.html'},labels={hotel:'酒店',dutyfree:'免税',gold:'黄金',tourism:'三峡游轮',dining:'餐饮',travel:'旅游',recruitment:'企业招聘',meituan:'美团'},panels=new Map();
   const host=document.getElementById('industry-panels'),stage=document.getElementById('industry-stage'),status=document.getElementById('status'),text=document.getElementById('industry-load-text'),retry=document.getElementById('industry-load-retry'),gold=document.getElementById('gold-content');
   let active='hotel',goldState='loading',goldPending=false;const hotelViews=new Map();let hotelWarmed=false;
-  const queryKeys={meituan:['mtMonth','mtSeries','mtScope'],recruitment:['year','range','mode','digits','month','weekly','frequency']};
+  const queryKeys={meituan:['mtMonth','mtSeries','mtScope','mtVersion'],recruitment:['year','range','mode','digits','month','weekly','frequency']};
   const defaults={travel:'view=domestic',tourism:'view=overview',dutyfree:'monthly'};
   const views={
     hotel:['overview','cities','structure','annual','holiday','groups','monthly'],
@@ -92,7 +92,7 @@
     }
     const wrap=document.createElement('section'),frame=document.createElement('iframe');
     wrap.className='industry-panel';frame.id='panel-'+id;frame.className='industry-panel-frame';frame.setAttribute('scrolling','no');frame.dataset.state='loading';frame.title=labels[id];frame.setAttribute('aria-label',labels[id]+'数据');
-    const url=new URL(pages[id],location.href);url.searchParams.set('embed','1');url.searchParams.set('v','20261211desk');
+    const url=new URL(pages[id],location.href);url.searchParams.set('embed','1');url.searchParams.set('v','20261213pulse');
     if(id==='hotel'&&view&&new URLSearchParams(view).get('view')==='holiday')url.pathname=url.pathname.replace('hotel-dashboard.html','hotel-holiday-dashboard.html');
     if(id==='hotel'&&view&&new URLSearchParams(view).get('view')==='groups')url.pathname=url.pathname.replace('hotel-dashboard.html','hotel-groups.html');
     if(queryKeys[id])new URLSearchParams(view).forEach((value,key)=>url.searchParams.set(key,value));
@@ -111,7 +111,7 @@
   function hotelFrame(key,view){
     if(hotelViews.has(key))return hotelViews.get(key);
     const current=panels.get('hotel'),frame=document.createElement('iframe'),url=new URL(key==='groups'?'hotel-groups.html':key==='holiday'?'hotel-holiday-dashboard.html':'hotel-dashboard.html',location.href);
-    url.searchParams.set('embed','1');url.searchParams.set('v','20261211desk');url.hash='view='+view;
+    url.searchParams.set('embed','1');url.searchParams.set('v','20261213pulse');url.hash='view='+view;
     frame.className='industry-panel-frame';frame.setAttribute('scrolling','no');frame.title=key==='groups'?'酒店集团':key==='holiday'?'酒店假期数据':'酒店经营数据';frame.id='panel-hotel-'+key;
     frame.style.cssText='position:absolute;top:0;left:0;width:100%;visibility:hidden;pointer-events:none';frame.setAttribute('aria-hidden','true');frame.inert=true;
     const panel={wrap:current.wrap,frame,state:'loading',timer:null,viewKey:key,initialView:'view='+view};

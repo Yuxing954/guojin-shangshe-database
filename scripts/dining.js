@@ -6,7 +6,7 @@
   const viewport=window.frameElement?window.parent:window;
   let selected=params.get('brand')||'';
   function state(){return {category:$('category').value,year:$('year').value,holidays:$('holidays').checked};}
-  function tone(r){return !r?'missing':r.value!==null?r.value>=100?'positive':'negative':/预计/.test(r.raw)?'estimate':'qualitative';}
+  function tone(r){return !r?'missing':r.value!==null?r.value===100?'flat':r.value>100?'positive':'negative':/预计/.test(r.raw)?'estimate':'qualitative';}
   function detail(r,b){if(!r)return '';const labels=[r.periodTag,r.metric&&r.metric!==b.metric?r.metric:null,r.sourcePeriodLabel?'原图合并期间':null].filter(Boolean);return labels.length?'<small>'+esc(labels.join(' · '))+'</small>':'';}
   function cellContent(record, brand){
     const value = esc(record.raw);
@@ -24,6 +24,7 @@
   function save(){
     const p=new URLSearchParams(state());
     if(selected)p.set('brand',selected);
+    if(window.DiningResearch?.tab&&DiningResearch.tab!=='brand')p.set('tab',DiningResearch.tab);
     history.replaceState(null,'','#'+p);
     if(viewport!==window)viewport.postMessage({type:'industry-view'},location.origin);
   }
@@ -110,14 +111,15 @@
         if(!r)return '<td'+brand+' class="missing">—</td>';
         const covered=f.rows.filter(x=>x.index>=r.startRow&&x.index<=r.endRow);
         if(covered[0].index!==p.index)return '';
-        return '<td'+brand+' rowspan="'+covered.length+'" class="'+tone(r)+'" title="'+esc((r.sourcePeriodLabel||r.periodLabel).replace('（原图合并）',''))+'">'+cellContent(r,b)+'</td>';
+        const heat=r.scope==='month'&&Number.isFinite(r.value)&&r.period===r.periodEnd?' style="--heat:'+Math.min(.28,.06+Math.abs(r.value-100)*.011)+'"':'';
+        return '<td'+brand+heat+' rowspan="'+covered.length+'" class="'+tone(r)+'" title="'+esc((r.sourcePeriodLabel||r.periodLabel).replace('（原图合并）',''))+'">'+cellContent(r,b)+'</td>';
       });
       return '<tr class="'+(p.kind==='holiday'?'holiday':'')+'"><th scope="row">'+esc(p.label)+'</th>'+cells.join('')+'</tr>';
     });
     table.innerHTML='<thead><tr><th scope="col" aria-label="期间"><span>期间</span><button id="matrix-latest" type="button" hidden>回到最新</button></th>'+headings.join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody>';
     region.scrollTop=0;selectBrand(selected);
   }
-  async function load(){ $('load-error').hidden=true;$('retry').hidden=true;$('dashboard').hidden=true;$('export').disabled=true;$('asof').textContent='正在读取餐饮数据…';try {data=await SiteData.json('data/dining/observations.json?v=20261116oct');SiteUI.asOf($('asof'),data.latestPeriod,[data.brands.length+'个品牌']);for(const id of ['category','year']){if([...$(id).options].some(o=>o.value===params.get(id)))$(id).value=params.get(id);}if(params.get('holidays')==='false')$('holidays').checked=false;$('dashboard').hidden=false;render();$('export').disabled=false;}catch(e){$('load-error').textContent='餐饮数据读取失败，请重试。';$('load-error').hidden=false;$('retry').hidden=false;$('asof').textContent='读取失败';}}
+  async function load(){ $('load-error').hidden=true;$('retry').hidden=true;$('dashboard').hidden=true;$('export').disabled=true;$('asof').textContent='正在读取餐饮数据…';try {data=await SiteData.json('data/dining/observations.json?v=20261116oct');SiteUI.asOf($('asof'),data.latestPeriod,[data.brands.length+'个品牌']);for(const id of ['category','year']){if([...$(id).options].some(o=>o.value===params.get(id)))$(id).value=params.get(id);}if(params.get('holidays')==='false')$('holidays').checked=false;$('dashboard').hidden=false;render();$('export').disabled=false;DiningResearch.start();}catch(e){$('load-error').textContent='餐饮数据读取失败，请重试。';$('load-error').hidden=false;$('retry').hidden=false;$('asof').textContent='读取失败';}}
   for(const id of ['category','year','holidays'])$(id).onchange=render;$('export').onclick=()=>SiteData.downloadCsv(M.csvRows(data,state()),'餐饮经营跟踪.csv');$('retry').onclick=load;load();
 })();
 

@@ -103,9 +103,17 @@
     }
     host.append(picker);
     SiteUI.request('scripts/desk-index.json').then(data=>{
+      if(scope==='industry'&&window.SectorPulse){
+        SectorPulse.matrix(host.closest('.board-index'),data);
+        if(location.hash==='#sector-matrix')document.getElementById('sector-matrix').scrollIntoView();
+      }
       for(const row of data.directory)dates.set(row.id,row);
       for(const node of results.querySelectorAll('[data-app]'))dateLabel(node.closest('a'),node.dataset.app);
-    }).catch(()=>{}); // The directory remains usable without a timestamp.
+    }).catch(()=>{
+      if(scope!=='industry')return;
+      const retry=document.createElement('button');retry.type='button';retry.textContent='行业总览加载失败，重新加载';
+      retry.onclick=()=>location.reload();host.append(retry);
+    });
     input.value = params.get('q') || '';
   }else{
     const back=document.createElement('a');back.href=directoryURL(scope);back.textContent=scopes[scope]+'目录';

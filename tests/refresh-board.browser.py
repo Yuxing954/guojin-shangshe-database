@@ -34,6 +34,17 @@ with sync_playwright() as pw:
         assert page.locator('#watch-table tbody tr').first.evaluate('(el)=>el.getBoundingClientRect().width<=el.closest(".watch-scroll").clientWidth+1'),w
         if w in [1440,390,768]:shot('更新看板-'+str(w))
     page.set_viewport_size({'width':1440,'height':975})
+    page.locator('#method').select_option('本机授权')
+    assert page.locator('#watch-table tbody tr').count()==6
+    assert 'method=' in page.url
+    assert all(r['处理脚本']=='scripts/update_recruitment.py' for r in download('#download'))
+    page.locator('[data-open=jobs-index]').click()
+    page.locator('#watch-process summary').click()
+    assert 'update_recruitment.py' in page.locator('#watch-process').inner_text()
+    assert '保留上版' in page.locator('#watch-process').inner_text()
+    shot('招聘流程')
+    page.keyboard.press('Escape')
+    page.locator('#reset').click()
     page.locator('[data-status=late]').click()
     assert page.locator('#state').input_value()=='late'
     if page.locator('tbody tr').count():
