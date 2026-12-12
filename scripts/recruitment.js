@@ -66,7 +66,7 @@
   $('matrix-title').textContent=w?'周度数据':'月度数据';
   $('matrix').parentNode.setAttribute('aria-label','企业招聘'+$('matrix-title').textContent);
   $('matrix').parentNode.scrollLeft=0;
-  $('asof').textContent=(w?'全国全市场样本':'全国 · 周度合并月度')+' · '+period(rows[0])+'—'+period(rows.at(-1))+' · 通联 DataYes';
+  SiteUI.asOf($('asof'),period(rows.at(-1)),[w?'全国全市场样本':'全国 · 周度合并月度',period(rows[0])+' 起','通联 DataYes']);
   $('export-status').textContent='';
   $('year').replaceChildren(new Option('全部'+rows.length+unit,'all'),...[...new Set(rows.map(r=>period(r).slice(0,4)))].reverse().map(y=>new Option(y,y)));
   $('range').replaceChildren(...(w?[12,24,52]:[12,24]).map(n=>new Option('最近'+n+unit,n)),new Option('所选年份全部','all'));

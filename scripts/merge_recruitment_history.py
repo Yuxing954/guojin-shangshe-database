@@ -16,7 +16,14 @@ def merge(old,updates):
         if k in daily[day] and v!=daily[day][k]['value']:raise ValueError(f'Revision requires review {day} {k}')
         daily[day].setdefault(k,r)
     days=sorted(daily)
-    if len(days)!=(days[-1]-days[0]).days//7+1 or any(len(daily[d])!=2 for d in days):raise ValueError('Missing week or metric')
+    required={ids['posts'],ids['salary']}
+    if not days or len(days)!=(days[-1]-days[0]).days//7+1 or any(not required.issubset(daily[d]) for d in days):
+        raise ValueError('Missing week or metric')
+    # Other weekly indicators have shorter histories and are never summed into a month.
+    for k in set(ids.values())-required:
+        first=next((d for d in days if k in daily[d]),None)
+        if first is None or any(k not in daily[d] for d in days if d>=first):
+            raise ValueError('Missing week or metric '+k)
     by_month=defaultdict(list)
     for d in days:by_month[d.isoformat()[:7]].append(d)
     totals={}
@@ -41,11 +48,11 @@ def merge(old,updates):
             for k,v in before.items():
                 if k!='month' and v is not None and not math.isclose(v,row[k],abs_tol=1e-8):raise ValueError((row['month'],k))
             rows[i]={**row,**{k:v for k,v in before.items() if v is not None}}
-    weekly=[daily[d][k] for k in ids.values() for d in reversed(days)]
+    weekly=[daily[d][k] for k in ids.values() for d in reversed(days) if k in daily[d]]
     if len(weekly)==len(start) and rows==old['rows']:return old
     return {**old,'updatedAt':updates['accessed'],'rows':rows,'weekly':weekly,
-            'notes':['全国周度数据按周截至日归属自然月。只汇总周次齐全的已结束月份，缺少上年同期时不显示同比。',*old['notes'][1:6],
-                     f'两序列各{len(days)}期，周度原值及来源更新时间见 weekly。'],
+            'notes':['全国周度数据按周截至日归属自然月。只汇总周次齐全的已结束月份，缺少上年同期时不显示同比。',*old['notes'][1:],
+                     f'帖数与薪资各{len(days)}期，周度原值及来源更新时间见 weekly。'],
             'changes':old.get('changes',[])+[dict(at=updates['accessed'],added=len(weekly)-len(start),revised=0,monthsAdded=len(rows)-len(lookup),first=str(days[0]),last=str(days[-1]))]}
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('input',type=Path);args=parser.parse_args()

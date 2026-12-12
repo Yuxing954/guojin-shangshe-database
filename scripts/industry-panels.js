@@ -3,7 +3,7 @@
   const pages={hotel:'hotel-dashboard.html',dutyfree:'dutyfree-dashboard.html',tourism:'cruise-dashboard.html',dining:'dining.html',travel:'travel-dashboard.html',recruitment:'recruitment.html',meituan:'meituan.html'},labels={hotel:'酒店',dutyfree:'免税',gold:'黄金',tourism:'三峡游轮',dining:'餐饮',travel:'旅游',recruitment:'企业招聘',meituan:'美团'},panels=new Map();
   const host=document.getElementById('industry-panels'),stage=document.getElementById('industry-stage'),status=document.getElementById('status'),text=document.getElementById('industry-load-text'),retry=document.getElementById('industry-load-retry'),gold=document.getElementById('gold-content');
   let active='hotel',goldState='loading',goldPending=false;const hotelViews=new Map();let hotelWarmed=false;
-  const queryKeys={meituan:['mtMonth','mtSeries','mtScope'],recruitment:['year','range','mode','digits','month','weekly']};
+  const queryKeys={meituan:['mtMonth','mtSeries','mtScope'],recruitment:['year','range','mode','digits','month','weekly','frequency']};
   const defaults={travel:'view=domestic',tourism:'view=overview',dutyfree:'monthly'};
   const views={
     hotel:['overview','cities','structure','annual','holiday','groups','monthly'],
