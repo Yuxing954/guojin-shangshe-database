@@ -1,0 +1,26 @@
+{
+  "source": "CFTC Disaggregated Futures and Options Combined",
+  "scope": "COMEX gold, managed money, all months",
+  "url": "https://publicreporting.cftc.gov/resource/kh3c-gbw2.json?cftc_contract_market_code=088691&%24order=report_date_as_yyyy_mm_dd+DESC&%24limit=12&%24select=report_date_as_yyyy_mm_dd%2Ccftc_contract_market_code%2Cm_money_positions_long_all%2Cm_money_positions_short_all%2Ccontract_units",
+  "retrievedAt": "2026-12-12T00:34:49.121508+00:00",
+  "publishedAt": null,
+  "evidence": "docs/reviews/evidence/cftc-combined-gold-20261208.json",
+  "sha256": "202270d5be530acdd0a2dddf77a37f2c28faaf5c51802172ec71409872ad02eb",
+  "calculation": "(managed money long - short) × 100 troy ounces × 31.1034768 grams / 1,000,000",
+  "historicalCrossCheck": {
+    "asOf": "2026-09-29",
+    "longContracts": 134658,
+    "shortContracts": 10240,
+    "netContracts": 124418,
+    "tonnes": "386.98323765024"
+  },
+  "publishedWgcTonnes": 387,
+  "currentCandidate": {
+    "asOf": "2026-12-08",
+    "longContracts": 126159,
+    "shortContracts": 24188,
+    "netContracts": 101971,
+    "tonnes": "317.16526327728"
+  },
+  "review": "同日回算与WGC展示精度一致。原表为期货和期权合并，建议独立保留周频及原月度来源，待审定后接入。"
+}
