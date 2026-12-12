@@ -18,7 +18,15 @@ DATA = ROOT / 'data/macro'
 def fetch(url, payload=None):
     request = urllib.request.Request(url, data=json.dumps(payload).encode() if payload else None,
         headers={'User-Agent': 'GuojinMacroResearch/1.0', 'Content-Type': 'application/json'})
-    with urllib.request.urlopen(request, timeout=25) as response:
+    open_request = urllib.request.urlopen
+    # A lone NO_PROXY environment entry masks the configured Windows proxy in urllib.
+    if urllib.parse.urlsplit(url).hostname == 'gamma-api.polymarket.com' and hasattr(urllib.request, 'getproxies_registry'):
+        configured = urllib.request.getproxies_environment()
+        if set(configured) == {'no'} and not urllib.request.proxy_bypass_environment('gamma-api.polymarket.com', configured):
+            system = urllib.request.getproxies_registry()
+            if system.get('https') and not urllib.request.proxy_bypass_registry('gamma-api.polymarket.com'):
+                open_request = urllib.request.build_opener(urllib.request.ProxyHandler(system)).open
+    with open_request(request, timeout=25) as response:
         raw = response.read()
     body = json.loads(raw)
     digest = hashlib.sha256(raw).hexdigest()
