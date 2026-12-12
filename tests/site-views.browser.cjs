@@ -34,7 +34,7 @@ const server=http.createServer((req,res)=>{
     };
     const search=page.locator('.site-launcher input');
     await open('boards.html?scope=industry');
-    assert.deepEqual(await page.locator('.site-nav nav a').allTextContents(),['行业数据','线上数据','宏观数据','重点公司','观点纪要','实时行情']);
+    assert.deepEqual(await page.locator('.site-nav nav a').allTextContents(),['行业数据','线上数据','宏观数据','重点公司','市场观点','实时行情']);
     await page.keyboard.press('Control+k');await search.fill('600754');
     assert.equal(await page.locator('#site-options a').count(),1);
     assert.match(await page.locator('#site-options a').first().innerText(),/锦江酒店/);

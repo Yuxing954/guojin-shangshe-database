@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-24T03:02:48+00:00",
+  "checkedAt": "2026-12-12T00:27:39+00:00",
   "series": {
     "cn-ppi": {
       "start": "2016-01",
-      "end": "2026-10",
-      "count": 130,
+      "end": "2026-11",
+      "count": 131,
       "requestedStart": "2016-01-01",
       "historyShort": false,
       "missingPeriods": [],
@@ -167,8 +167,8 @@
     },
     "us-cpi": {
       "start": "2016-01",
-      "end": "2026-10",
-      "count": 129,
+      "end": "2026-11",
+      "count": 130,
       "requestedStart": "2016-01-01",
       "historyShort": false,
       "missingPeriods": [],
@@ -187,8 +187,8 @@
     },
     "us-core-cpi": {
       "start": "2016-01",
-      "end": "2026-10",
-      "count": 129,
+      "end": "2026-11",
+      "count": 130,
       "requestedStart": "2016-01-01",
       "historyShort": false,
       "missingPeriods": [],
@@ -273,8 +273,8 @@
     },
     "us-treasury10": {
       "start": "2016-01-04",
-      "end": "2026-11-23",
-      "count": 2723,
+      "end": "2026-12-11",
+      "count": 2736,
       "requestedStart": "2016-01-01",
       "historyShort": false,
       "missingPeriods": [],
@@ -475,8 +475,8 @@
     },
     "cn-imports-monthly": {
       "start": "2016-01",
-      "end": "2026-10",
-      "count": 130,
+      "end": "2026-11",
+      "count": 131,
       "requestedStart": "2016-01-01",
       "historyShort": false,
       "missingPeriods": [],
@@ -540,8 +540,8 @@
     },
     "cn-exports-monthly": {
       "start": "2016-01",
-      "end": "2026-10",
-      "count": 130,
+      "end": "2026-11",
+      "count": 131,
       "requestedStart": "2016-01-01",
       "historyShort": false,
       "missingPeriods": [],
@@ -1251,5 +1251,12 @@
       "calendar": "原始发布频率"
     }
   },
-  "errors": []
+  "errors": [
+    {
+      "id": "consumer-core-cpi",
+      "errorType": "ValueError",
+      "errorCode": "indicator_not_found",
+      "reason": "来源未返回完全匹配的指标"
+    }
+  ]
 }

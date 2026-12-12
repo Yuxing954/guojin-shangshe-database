@@ -33,7 +33,8 @@ class ResearchDataTests(unittest.TestCase):
         self.assertLessEqual(meta['oldestFetched'][:10],meta['coverageFrom'])
         assigned=meta['assignedTopics']
         self.assertFalse(set(assigned['views']) & set(assigned['all_views']))
-        for kind in ('views','all_views','minutes'):
+        self.assertEqual({db['id'] for db in index['dbs']}, {'views', 'all_views'})
+        for kind in ('views','all_views'):
             rows=update_rows(ROOT,kind)
             self.assertEqual(len(rows),meta['counts'][kind])
             self.assertEqual(len({row_keys(r)[0] for r in rows}),len(rows))
@@ -44,6 +45,5 @@ class ResearchDataTests(unittest.TestCase):
             for r in rows:
                 self.assertNotIn('<e ',r.get('内容',''))
                 self.assertTrue((r.get('原文链接') or '').startswith('https://wx.zsxq.com/group/'+meta['sourceGroup']+'/topic/'))
-                if kind=='minutes':self.assertIn(r['内容状态'],('会议音频，未转写','附件索引，正文未提取'))
 
 if __name__=='__main__':unittest.main()

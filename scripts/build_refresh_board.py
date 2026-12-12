@@ -150,8 +150,6 @@ def build(ref,commits=None,previous=None):
     add('gold-brand','品牌金价','行情','日度','品牌公开报价','data/gold-jewelry/observations.json',[r['quoteDate'] for r in d['quotes']],'quotes.html',d.get('checkedAt'),count=len(d['quotes']),note='已核验的历史报价样本。')
     d=data('research/updates/manifest')
     add('research','市场观点增量','研究资料','批次','观点收录清单','data/research/updates/manifest.json',[d['coverageFrom'][:10],d['coverageTo'][:10]],'research.html?kind=views',d['syncedAt'],count=d['counts']['views'],note='最近增量批次的覆盖范围，非全部历史。')
-    d=data('research/work-minutes')
-    add('minutes','纪要索引','研究资料','批次','纪要索引','data/research/work-minutes.json',[r['sortDate'][:10] for r in d['records'] if r.get('sortDate')],'research.html?kind=minutes',d['generatedAt'],count=len(d['records']),note='显示已入库会议日期与索引生成时间。')
     add('daily','国金商社日报','研究资料','日度','日报归档','data/daily/index.json',data('daily/index')['dates'],'daily.html',mode='人工发布')
 
     reg={r['id']:r for r in data('macro/choice-registry')['series']}
@@ -337,7 +335,7 @@ def build(ref,commits=None,previous=None):
     for row in rows:
         f=row['file'];before=prior.get(row['id'])
         if before and (before.get('latest') and not row.get('latest') or key(before.get('latest',''))>key(row.get('latest','')) or before['count']>row['count']):
-            if row['id'] not in {'research','daily_market','daily_prediction','gold','forecast','market','earnings','minutes'}:raise ValueError('Coverage decreased. Review '+row['id'])
+            if row['id'] not in {'research','daily_market','daily_prediction','gold','forecast','market','earnings'}:raise ValueError('Coverage decreased. Review '+row['id'])
         if before and any(before.get(k)!=row.get(k) for k in ('first','latest','count','updated')):
             log.insert(0,dict(id=row['id'],date=str(ref),before=before.get('latest'),after=row.get('latest'),delta=row['count']-before['count']))
     return dict(version=1,asOf=str(ref),zone='Asia/Shanghai',rows=rows,calendar=cal,files={f:{'sha256':sha,'commits':[[stamp(t),rev] for t,rev in commits.get(f,[])]} for f,sha in fingerprints.items()},changes=log,

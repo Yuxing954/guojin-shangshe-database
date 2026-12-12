@@ -59,27 +59,25 @@ def link(value, fallback="research.html"):
 
 def research_items(payload):
     items, seen = [], set()
-    # Home stays focused on the commercial coverage and minutes libraries.
     for db in payload.get("dbs", []):
-        if db.get("id") not in ("views", "minutes"):
+        if db.get("id") != "views":
             continue
-        minutes = db["id"] == "minutes"
         for row in db.get("rows", []):
             when = str(row.get("时间") or row.get("日期") or "")
             title = str(row.get("标题") or "").strip()
             if not title or not when:
                 continue
-            if not minutes and not row.get("更新批次") and not any(term in title for term in RESEARCH_TERMS):
+            if not row.get("更新批次") and not any(term in title for term in RESEARCH_TERMS):
                 continue
-            href = link(row.get("下载链接") if minutes else row.get("原文链接"))
+            href = link(row.get("原文链接"))
             key = (when[:10], title)
             if key in seen:
                 continue
             seen.add(key)
             items.append({"title": title, "date": when[:10], "sortTime": when[:19],
-                          "kind": "minutes" if minutes else "views",
-                          "label": (row.get("类型") or "纪要") if minutes else "商社观点",
-                          "author": row.get("相关标的") if minutes else row.get("作者"),
+                          "kind": "views",
+                          "label": "商社观点",
+                          "author": row.get("作者"),
                           "href": href})
     items.sort(key=lambda r: r["sortTime"], reverse=True)
     return [{k: v for k, v in row.items() if k != "sortTime"} for row in items[:5]]
@@ -154,7 +152,7 @@ def build(root=ROOT, now=None, industry_only=False):
         industries, focus = legacy_fields(root)
     if industry_only:
         cached = json.loads((root / "data/home-snapshot.json").read_text(encoding="utf-8"))
-        research = cached["research"]
+        research = [row for row in cached["research"] if row.get("kind") == "views"]
     else:
         recent = json.loads((root / "data/research/recent.json").read_text(encoding="utf-8"))
         research = research_items(recent)

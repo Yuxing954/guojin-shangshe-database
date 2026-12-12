@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><script src="scripts/appearance.js?v=1212a"></script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>国金商社数据库 · 研究工作台</title>
 <link rel="icon" href="scripts/assets/brand/sinolink-mark.svg">
@@ -16,17 +16,17 @@
 <link rel="stylesheet" href="scripts/site-charts.css">
 <link rel="stylesheet" href="scripts/desk.css">
 <link rel="stylesheet" href="scripts/site-install.css">
-<script defer src="scripts/site-ui.js?v=1212a"></script>
+<script defer src="scripts/site-ui.js?v=1212release"></script>
 <script defer src="scripts/index-redirect.js?v=1212a"></script>
-<script defer src="scripts/site-shell.js?v=1212a"></script>
+<script defer src="scripts/site-shell.js?v=1212release"></script>
 <script defer src="scripts/site-data.js"></script>
 <script defer src="scripts/site-charts.js?v=1212a"></script>
 <script defer src="scripts/refresh-model.js"></script>
 <script defer src="scripts/market-kline.js"></script>
 <script defer src="scripts/quotes/quotes-model.js?v=1212a"></script>
-<script defer src="scripts/desk.js"></script>
+<script defer src="scripts/desk.js?v=1212release"></script>
 <script defer src="scripts/site-install.js?v=20261014home"></script>
-<link rel="stylesheet" href="scripts/terminal.css?v=1212a">
+<link rel="stylesheet" href="scripts/terminal.css?v=1212release">
 </head>
 <body class="site-page">
 <main class="desk">
@@ -48,7 +48,7 @@
 <div class="desk-tools"><input id="find-company" type="search" placeholder="公司或代码" aria-label="查找公司"><select id="sector" aria-label="公司行业"></select>
 <select id="market" aria-label="市场"></select><button id="favorites" aria-pressed="false">仅看关注</button><button id="compare" aria-pressed="false" disabled>对比</button><button id="export">导出 CSV</button></div>
 <div id="watch-table" class="desk-scroll"></div><footer id="basis"></footer></section>
-<section class="news"><div class="section-head"><h2>最新研究</h2><a href="research.html">观点纪要 ›</a></div>
+<section class="news"><div class="section-head"><h2>最新研究</h2><a href="research.html">市场观点 ›</a></div>
 <div class="desk-tools"><input type="search" id="query" placeholder="标题或公司" aria-label="查找研究"><select id="topic" aria-label="研究行业"></select><select id="type" aria-label="资料类型"></select><label>自 <input type="date" id="since"></label><label>至 <input type="date" id="until"></label><button id="reset-news">重置</button></div>
 <div id="papers"></div><div class="pager"><span id="hits"></span><button id="prev">上一页</button><button id="next">下一页</button></div></section>
 <div class="focus-grid"><section class="schedule"><div class="section-head"><h2>研究日历</h2><button id="earlier" aria-label="上个月">‹</button><b id="month"></b><button id="later" aria-label="下个月">›</button><button id="calendar-mode">月历</button><a href="earnings.html">披露日历 ›</a></div><div id="events"></div></section>

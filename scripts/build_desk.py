@@ -159,13 +159,14 @@ def research(companies):
             author='国金商社' if signed else r['作者'],signed=signed,kind='观点',
             sector=' '.join(sorted({c['sector'] for c in hit})),company=' '.join(c['name'] for c in hit)))
     for date in read('daily/index')['dates']:
-        if (DATA/'daily'/(date+'.json')).is_file() and any(read('daily/'+date)['sections'].values()):
-            items.append(dict(date=date,kind='日报',title='国金商社日报',href='daily.html?date='+date))
-    for r in read('research/resource-index')['items']:
-        if r['kind']=='minutes' and r['href'].startswith('research.html?'):
-            name=r['title']
-            kind=next((key for key in ['深度','周报','调研','专家','电话会','点评','专题'] if key in name),'纪要')
-            items.append(dict(title=name,kind=kind,sector=r.get('sector'),company=r.get('company'),date=r['date'],href=r['href']))
+        path=DATA/'daily'/'onepage'/(date+'.json')
+        if not path.is_file():
+            continue
+        issue=read('daily/onepage/'+date)
+        if (issue.get('schemaVersion')==2 and issue.get('date')==date and
+                issue.get('publicationStatus','published')=='published' and
+                any(issue.get(k) for k in ('dailySummaryPoints','dailySummary','headline','focus','industryUpdates','companyAnnouncements'))):
+            items.append(dict(date=date,kind='日报',title=issue.get('headline') or '国金商社日报',href='daily.html?date='+date))
     return sorted(items,key=lambda x:x['date'] or '',reverse=True)
 
 

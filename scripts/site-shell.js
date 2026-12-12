@@ -49,9 +49,9 @@
       const data=await U.request('data/research/resource-index.json');
       const known=new Set(entries.map(x=>x.href));
       for(const r of data.items){
-        if(!viewURL(r.href)||known.has(r.href)||!r.title)continue;
+        if(r.kind==='minutes'||!viewURL(r.href)||known.has(r.href)||!r.title)continue;
         known.add(r.href);
-        entries.push({name:r.title,href:r.href,category:({company:'行情',minutes:'纪要',views:'观点',industry:'指标'})[r.kind]||'资料',
+        entries.push({name:r.title,href:r.href,category:({company:'行情',views:'观点',industry:'指标'})[r.kind]||'资料',
           glyph:r.kind==='company'?'building':'document',keywords:[r.sector,r.code,r.company,...(r.aliases||[])].join(' '),extra:true});
       }
       if(dialog.open&&input.value.trim()&&!list.matches(':active'))drawOptions();
@@ -100,18 +100,6 @@
   shortcut.setAttribute('aria-keyshortcuts','Control+k Meta+k');shortcut.setAttribute('aria-haspopup','dialog');
   shortcut.innerHTML=icon('search')+'<span>快速查找</span><kbd>'+(/Mac/.test(navigator.platform)?'⌘ K':'Ctrl K')+'</kbd>';
   nav.querySelector('nav').before(shortcut);
-  const appearance=document.createElement('select');
-  appearance.className='appearance-select';appearance.setAttribute('aria-label','外观');
-  appearance.append(new Option('跟随系统','auto'),new Option('浅色模式','light'),new Option('深色模式','dark'));
-  appearance.value=document.documentElement.dataset.choice||'auto';
-  nav.querySelector('.site-products-panel').append(appearance);
-  const wide=matchMedia('(min-width:761px)');
-  function placeTheme(){
-    const panel=nav.querySelector('.site-products-panel');
-    if(wide.matches)nav.querySelector('.site-nav-bottom').prepend(appearance);
-    else panel.append(appearance);
-  }
-  placeTheme();wide.addEventListener('change',placeTheme);
   const home=document.createElement('a');
   home.href='index.html';home.className='desk-link';
   home.innerHTML=icon('building')+'研究工作台';

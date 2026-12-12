@@ -307,6 +307,7 @@ def main():
     remote={'client':None,'receipts':{}}
     pacer=RequestPacer()
     pending=[]
+    resolved_errors=set()
     def task(spec):
         if receipts:
             candidates=[]
@@ -346,6 +347,7 @@ def main():
                     # The source has not published this period yet. Leave the window open for tomorrow's retry.
                     pending.append(spec['id'])
                     continue
+                resolved_errors.add(spec['id'])
                 existing=values.get(spec['id'],{})
                 merged=merge_history(existing,incoming,spec,now)
                 values[spec['id']]=existing if due.semantic_payload(existing)==due.semantic_payload(merged) else merged
@@ -393,21 +395,28 @@ def main():
                     d=date.fromisoformat(args.cutoff);ledger=due.load_ledger()
                     for source in ready_sources:ledger.setdefault('official',{})[source]=due.official_key(d,source)
                     due.save_ledger(ledger)
+                if source_results and all(id not in pending for id in source_results):
+                    if name != 'bls-history' or all(values.get(id, {}).get('status') != 'error' for id in ('us-cpi', 'us-core-cpi', 'us-unemployment', 'us-payroll', 'us-earnings')):
+                        resolved_errors.add(name)
             except Exception as exc:
                 info=failure_info(exc)
                 errors.append({'id':name,'errorType':type(exc).__name__,'errorCode':info['errorCode'],'reason':info['reason']})
                 ids=['us-gdp-quarter'] if name=='bea-real-gdp' else ['us-housing-starts'] if name=='census-housing' else ['us-treasury10'] if name=='treasury-yields' else (['us-cpi','us-core-cpi'] if 'bls-cpi' in due_sources else [])+(['us-unemployment','us-payroll','us-earnings'] if 'bls-employment' in due_sources else []) if plan is not None else [s['id'] for s in json.loads((DATA/'catalog.json').read_text(encoding='utf-8'))['series'] if s['adapter']=='bls']
                 for id in ids:values[id]={**values.get(id,{}),'status':'error','checkedAt':now,'errorCode':info['errorCode'],'error':info['error']}
-    if args.due_only and due.semantic_payload({'series':values,'errors':errors}) == due.semantic_payload({'series':previous.get('series',{}),'errors':previous.get('errors',[])}):
+    reported_errors = errors
+    if args.due_only:
+        replaced = resolved_errors | {item['id'] for item in errors}
+        reported_errors = [item for item in previous.get('errors', []) if item.get('id') not in replaced] + errors
+    if args.due_only and due.semantic_payload({'series':values,'errors':reported_errors}) == due.semantic_payload({'series':previous.get('series',{}),'errors':previous.get('errors',[])}):
         print(json.dumps({'noChange':True,'series':len(values),'pending':pending,'failures':errors},ensure_ascii=False,separators=(',',':')))
         return 1 if errors else 0
-    output={'version':1,'cutoff':args.cutoff,'checkedAt':now,'publicRedistributionApproved':True,'series':values,'errors':errors}
+    output={'version':1,'cutoff':args.cutoff,'checkedAt':now,'publicRedistributionApproved':True,'series':values,'errors':reported_errors}
     for series in values.values():
         for row in series.get('observations',[]):
             if not row.get('sourceUrl') or row['sourceUrl']==series.get('sourceUrl'):row.pop('sourceUrl',None)
             if not row.get('footnotes'):row.pop('footnotes',None)
     compact_json(target,output)
-    atomic_json(DATA/'coverage.json',{'version':1,'checkedAt':now,'series':{k:v.get('coverage',{}) for k,v in values.items()},'errors':errors})
+    atomic_json(DATA/'coverage.json',{'version':1,'checkedAt':now,'series':{k:v.get('coverage',{}) for k,v in values.items()},'errors':reported_errors})
     print(json.dumps({'series':len(values),'ready':sum(v.get('status')=='ready' and bool(v.get('observations')) for v in values.values()),'withHistory':sum(bool(v.get('observations')) for v in values.values()),'pending':pending,'failures':errors},ensure_ascii=False))
     return 1 if errors else 0
 

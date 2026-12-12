@@ -73,22 +73,24 @@ with sync_playwright() as runtime:
     page.click('#calendar-mode')
     page.locator('[data-day]').first.click()
     assert page.locator('#on-date a').count()
-    page.select_option('.appearance-select','dark')
-    page.wait_for_selector('html[data-appearance=dark]')
+    page.emulate_media(color_scheme='dark')
+    assert page.locator('.appearance-select').count()==0
+    assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")=='light'
     page.keyboard.press('Control+k')
     page.click('.jump-mode')
     page.fill('.site-launcher input','行业景气')
     page.keyboard.press('Enter')
     assert not page.locator('.site-launcher').is_visible()
-    print('PASS research pagination, calendar, dark and in-page search')
+    print('PASS research pagination, calendar, fixed light and in-page search')
     page.locator('#opinions a').first.click()
     page.wait_for_selector('#article-dialog[open]')
     assert '调研' in page.inner_text('#article-title') or len(page.inner_text('#article-title'))>6
     assert len(page.inner_text('#article-dialog'))>180
     page.click('#close-article')
-    page.click('[data-kind=minutes]')
+    assert not page.locator('[data-kind=minutes]').count()
+    page.click('[data-kind=all_views]')
     page.wait_for_selector('#results [data-entry]')
-    print('PASS source article, close and minutes')
+    print('PASS source article, close and market views')
     page.goto(base+'company-history.html?code=600754.SH')
     page.wait_for_selector('#matrix tbody')
     page.select_option('#change','cagr')
@@ -114,9 +116,10 @@ with sync_playwright() as runtime:
             page.select_option('#category','茶饮')
         if path=='index.html':
             page.click('#site-products-toggle')
-            page.select_option('.appearance-select','light')
-            assert page.get_attribute('html','data-appearance')=='light'
+            assert page.locator('#site-products-panel').is_visible()
+            assert not page.locator('.appearance-select').count()
+            assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")=='light'
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),path
     assert not errors,errors
-    print('PASS mobile, shopping prices, dining and theme switch')
+    print('PASS mobile, shopping prices, dining and light-only navigation')
     browser.close()

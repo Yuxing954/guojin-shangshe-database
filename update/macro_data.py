@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import re
+import tempfile
 import urllib.parse
 import urllib.request
 
@@ -17,9 +18,35 @@ DATA = ROOT / 'data/macro'
 def fetch(url, payload=None):
     request = urllib.request.Request(url, data=json.dumps(payload).encode() if payload else None,
         headers={'User-Agent': 'GuojinMacroResearch/1.0', 'Content-Type': 'application/json'})
-    with urllib.request.urlopen(request, timeout=25) as response:
+    open_request = urllib.request.urlopen
+    # A lone NO_PROXY environment entry masks the configured Windows proxy in urllib.
+    if urllib.parse.urlsplit(url).hostname == 'gamma-api.polymarket.com' and hasattr(urllib.request, 'getproxies_registry'):
+        configured = urllib.request.getproxies_environment()
+        if set(configured) == {'no'} and not urllib.request.proxy_bypass_environment('gamma-api.polymarket.com', configured):
+            system = urllib.request.getproxies_registry()
+            if system.get('https') and not urllib.request.proxy_bypass_registry('gamma-api.polymarket.com'):
+                open_request = urllib.request.build_opener(urllib.request.ProxyHandler(system)).open
+    with open_request(request, timeout=25) as response:
         raw = response.read()
-    return json.loads(raw), hashlib.sha256(raw).hexdigest()
+    body = json.loads(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    host = urllib.parse.urlsplit(url).hostname
+    if host in {'api.bls.gov', 'gamma-api.polymarket.com'}:
+        folder = ROOT / '.cache' / 'macro-receipts'
+        folder.mkdir(parents=True, exist_ok=True)
+        target = folder / f'{host}-{digest}.json'
+        if not target.exists():
+            fd, name = tempfile.mkstemp(dir=folder)
+            try:
+                with os.fdopen(fd, 'wb') as receipt:
+                    receipt.write(raw)
+                try:
+                    os.link(name, target)
+                except FileExistsError:
+                    pass  # A concurrent request has already saved these bytes.
+            finally:
+                Path(name).unlink(missing_ok=True)
+    return body, digest
 
 def observation(period, value, release_date=None):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):

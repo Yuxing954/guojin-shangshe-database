@@ -56,11 +56,22 @@ const server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'
           return missing&&gap>170?gap/2:gap;
         });
         const overlap=labels.some((p,i)=>labels.some((q,j)=>i<j&&p.box.left<q.box.right&&q.box.left<p.box.right&&p.box.top<q.box.bottom&&q.box.top<p.box.bottom));
-        return {width:svg.viewBox.baseVal.width,count:labels.length,gaps,overlap};
+        // The chart breaks a line where a reading or its comparison period is missing.
+        const segments=[...svg.querySelectorAll('polyline')].map(line=>{
+          const points=line.points;
+          return [points.getItem(0).x,points.getItem(points.numberOfItems-1).x];
+        });
+        const continuousGaps=gaps.filter((_,i)=>segments.some(([start,end])=>
+          labels[i].x>=start-.02 && labels[i+1].x<=end+.02));
+        return {width:svg.viewBox.baseVal.width,count:labels.length,gaps,continuousGaps,overlap};
       });
       assert.ok(layout.count>0&&layout.count<=Math.ceil(layout.width/72)+1,JSON.stringify(layout));
       assert.equal(layout.overlap,false,JSON.stringify(layout));
-      if(layout.count>1){assert.ok(Math.min(...layout.gaps)>=60,JSON.stringify(layout));assert.ok(Math.max(...layout.gaps)<=170,JSON.stringify(layout));assert.ok(Math.max(...layout.gaps)-Math.min(...layout.gaps)<=30,JSON.stringify(layout));}
+      if(layout.count>1)assert.ok(Math.min(...layout.gaps)>=60,JSON.stringify(layout));
+      if(layout.continuousGaps.length){
+        assert.ok(Math.max(...layout.continuousGaps)<=170,JSON.stringify(layout));
+        assert.ok(Math.max(...layout.continuousGaps)-Math.min(...layout.continuousGaps)<=30,JSON.stringify(layout));
+      }
     }
     assert.equal(await page.locator('#detail .site-value-option').count(),1);
     const valuesToggle=page.locator('#detail input[data-value-kind="value"]');

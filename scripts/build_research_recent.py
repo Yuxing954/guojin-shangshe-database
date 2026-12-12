@@ -2,10 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 build_research_recent.py
-把 3 个研究线 CSV 预聚合为 data/research/recent.json：
+把 2 个市场观点 CSV 预聚合为 data/research/recent.json：
   - data/商社-市场观点.csv  -> shop
   - data/全部-市场观点.csv   -> allviews
-  - data/商社-纪要文库.csv   -> minutes
 窗口：最近 MAX_DAYS 天；每个库至多 MAX_PER_DB 条
 字段只保留前端展示必需；长文本截断到 SUB_LEN
 """
@@ -32,13 +31,10 @@ SOURCES = [
     # (databaseId, k 标签, 文件名, 默认时间列候选)
     ("views",     "shop",     "商社-市场观点.csv", ["时间", "日期"]),
     ("all_views", "allviews", "全部-市场观点.csv", ["时间", "日期"]),
-    ("minutes",   "min",      "商社-纪要文库.csv", ["日期", "时间"]),
 ]
 
 # views/all_views 列
 V_COLS = ["时间", "月份", "标题", "内容", "作者", "命中关键词", "点赞", "评论", "阅读", "原文链接"]
-# minutes 列
-M_COLS = ["日期", "类型", "标题", "摘要", "相关标的", "下载链接", "文件名", "覆盖板块"]
 
 
 def parse_time(s):
@@ -88,36 +84,20 @@ def pick(row, keys):
 
 def normalize_row(dbid, k, row):
     """把原始 CSV 行扁平化为前端直接可用的 row 字段"""
-    if dbid == "minutes":
-        return {
-            "日期": row.get("日期", "")[:10],
-            "类型": row.get("类型", ""),
-            "标题": row.get("标题", ""),
-            "摘要": trunc(row.get("摘要", "")),
-            "相关标的": row.get("相关标的", ""),
-            "下载链接": row.get("下载链接", "") or "",
-            "文件名": row.get("文件名", ""),
-            "覆盖板块": row.get("覆盖板块", ""),
-            "时间": row.get("时间", ""),
-            "原文链接": row.get("原文链接", ""),
-            "内容状态": row.get("内容状态", ""),
-            "更新批次": row.get("更新批次", ""),
-        }
-    else:
-        return {
-            "时间": (row.get("时间", "") or "")[:19],
-            "月份": row.get("月份", ""),
-            "标题": row.get("标题", ""),
-            "内容": trunc(row.get("内容", "")),
-            "作者": row.get("作者", ""),
-            "命中关键词": row.get("命中关键词", ""),
-            "点赞": row.get("点赞", "") or "0",
-            "评论": row.get("评论", "") or "0",
-            "阅读": row.get("阅读", "") or "0",
-            "原文链接": row.get("原文链接", ""),
-            "更新批次": row.get("更新批次", ""),
-            "正文已截断": len(row.get("内容", "")) > SUB_LEN,
-        }
+    return {
+        "时间": (row.get("时间", "") or "")[:19],
+        "月份": row.get("月份", ""),
+        "标题": row.get("标题", ""),
+        "内容": trunc(row.get("内容", "")),
+        "作者": row.get("作者", ""),
+        "命中关键词": row.get("命中关键词", ""),
+        "点赞": row.get("点赞", "") or "0",
+        "评论": row.get("评论", "") or "0",
+        "阅读": row.get("阅读", "") or "0",
+        "原文链接": row.get("原文链接", ""),
+        "更新批次": row.get("更新批次", ""),
+        "正文已截断": len(row.get("内容", "")) > SUB_LEN,
+    }
 
 
 def sort_key(row):
@@ -132,12 +112,12 @@ def refresh_update_statistics(root):
     if not path.exists():
         return
     manifest = json.loads(path.read_text(encoding="utf-8"))
-    rows = {kind: update_rows(root, kind) for kind in ("views", "all_views", "minutes")}
-    manifest["counts"] = {kind: len(values) for kind, values in rows.items()}
-    manifest["latest"] = {
+    rows = {kind: update_rows(root, kind) for kind in ("views", "all_views")}
+    manifest.setdefault("counts", {}).update({kind: len(values) for kind, values in rows.items()})
+    manifest.setdefault("latest", {}).update({
         kind: max((r.get("时间") or r.get("日期") or "" for r in values), default="")
         for kind, values in rows.items()
-    }
+    })
     write_json_if_changed(path, manifest)
 
 

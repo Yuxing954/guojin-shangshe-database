@@ -12,8 +12,8 @@ class StatisticsTest(unittest.TestCase):
             root = Path(directory)
             path = root / 'data/research/updates/manifest.json'
             path.parent.mkdir(parents=True)
-            path.write_text(json.dumps({'sourceGroup': 'source', 'syncedAt': 'original', 'counts': {'views': 1}, 'files': {}, 'assignedTopics': {'views': ['123']}}), encoding='utf-8')
-            rows = {'views': [{'时间': '2026-10-11T20:00:00'}, {'时间': '2026-10-10'}], 'all_views': [], 'minutes': [{'日期': '2026-09-28'}]}
+            path.write_text(json.dumps({'sourceGroup': 'source', 'syncedAt': 'original', 'counts': {'views': 1, 'minutes': 1}, 'files': {}, 'assignedTopics': {'views': ['123']}}), encoding='utf-8')
+            rows = {'views': [{'时间': '2026-10-11T20:00:00'}, {'时间': '2026-10-10'}], 'all_views': []}
             with patch('build_research_recent.update_rows', side_effect=lambda _root, kind: rows[kind]):
                 refresh_update_statistics(root)
                 result = json.loads(path.read_text(encoding='utf-8'))

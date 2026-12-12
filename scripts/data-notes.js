@@ -27,7 +27,7 @@
     'domestic-hotels':{name:'国内酒店',files:['data/companies/domestic-hotels.json'],docs:['docs/domestic-hotels.md']},
     'overseas-hotels':{name:'海外酒店',files:['data/companies/overseas-hotels.json'],docs:['docs/overseas-hotels.md']},
     earnings:{name:'财报日历',files:['data/earnings-calendar.json'],docs:['docs/earnings-workbench.md']},
-    research:{name:'观点纪要',files:['data/research/updates/manifest.json'],docs:['docs/research-library.md']},
+    research:{name:'市场观点',files:['data/research/updates/manifest.json'],docs:['docs/market-sync-v2.md']},
     quotes:{name:'实时行情',files:['data/coverage-companies.json'],docs:['docs/realtime-quotes.md','docs/coverage-pool.md','docs/gold-quotes.md']}
   };
   function list(title,items){return '<article class="notes-panel"><h2>'+esc(title)+'</h2>'+(items.length?'<ul>'+[...new Set(items)].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="notes-empty">当前来源记录未列出专项缺口</p>')+'</article>';}
@@ -63,7 +63,7 @@
       out.push('1—2月按合并披露保留；全年不加总舍入月值；不由舍入金额重算同比。发布日期未返回时留空。');
     }
     if(id==='daily')out.push(...(a.notes||[]),'观点源最新时间：'+(a.coverage?.researchSourceTo||'未提供'),'新闻核验：'+(a.coverage?.newsStatus||'未提供'));
-    if(id==='research')out.push('来源发布时间、导入时间与会议日期分别保留。原文、纪要摘要、文档附件及未转写音频分别记录；正文未提取不代表已完成整理。');
+    if(id==='research')out.push('段子按原文发布时间排序，时间均为北京时间。');
     if(id==='earnings')out.push('预计披露日期与实际公告日期分开记录；原始来源和核对时间见来源记录。');
     if(id==='quotes')out.push('黄金价格：OANDA:XAUUSD（伦敦金现），单位美元/金衡盎司；图表与行情由TradingView/OANDA提供，日K、周K、月K及技术指标由来源组件呈现。国内沪金为SHFE:AU1!（沪金期货连续合约），单位人民币/克；TradingView要求在其站内登录查看且不允许嵌入，因此本站仅提供直达入口，不将外盘人民币报价或股票价格替代沪金。价格、交易时点和交易状态以图内为准，可能延迟；与股票行情分开加载，切回股票或转入后台时释放金价图表连接。','行情与财报日历共用公司库；当前'+(a.companies?.length||0)+'家公司，SHEIN归消费出海。','板块热力图按当前筛选内各公司有效报价涨跌幅等权计算，不是交易所指数或市值加权。缺失与读取失败的报价不参与计算，真实零涨跌参与；各市场报价时间可能不同。','腾讯行情；页面前台每秒请求，后台暂停；报价可能延迟。更新按来源报价时间判断；读取失败保留上次报价。','涨跌幅以来源前收盘为基准；A股、港股和美股使用各自本币，不混比绝对价格。');
     return out.filter(Boolean).map(v=>typeof v==='string'?v:JSON.stringify(v));

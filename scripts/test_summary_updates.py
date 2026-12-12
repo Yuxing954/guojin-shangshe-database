@@ -28,7 +28,7 @@ class SummaryUpdateTests(unittest.TestCase):
         (root/'data/research').mkdir(parents=True)
         (root/'scripts').mkdir()
         datasets = [{'id': key, 'file': 'data/'+key+'.csv'} for key in
-                    ('views','all_views','minutes','hotel_industry_weekly','dutyfree_monthly','gold','dining','valuation')]
+                    ('views','all_views','hotel_industry_weekly','dutyfree_monthly','gold','dining','valuation')]
         (root/'data-manifest.json').write_text(json.dumps({'datasets': datasets}), encoding='utf-8')
         for d in datasets: (root/d['file']).write_text('initial', encoding='utf-8')
         (root/'data/research/library.json').write_text('{}', encoding='utf-8')
@@ -42,7 +42,7 @@ class SummaryUpdateTests(unittest.TestCase):
             elif script == 'build_home_snapshot.py':
                 output, content = 'data/home-snapshot.json', (root/'data/research/recent.json').read_text() + (root/'data/industry/overview.json').read_text()
             else:
-                output, content = 'data/research/resource-index.json', (root/'data/research/library.json').read_text() + (root/'data/home-snapshot.json').read_text()
+                output, content = 'data/research/resource-index.json', (root/'data/coverage-companies.json').read_text() + (root/'data/home-snapshot.json').read_text()
             (root/output).write_text(content, encoding='utf-8')
         return root, execute
 
@@ -58,7 +58,7 @@ class SummaryUpdateTests(unittest.TestCase):
                 call.assert_not_called()
                 (root/'data/research/library.json').write_text('{"new":true}', encoding='utf-8')
                 changed = run(root, as_of=day)
-                self.assertEqual([k for k,v in changed.items() if v['status'] != 'skipped'], ['resources'])
+                self.assertEqual([k for k,v in changed.items() if v['status'] != 'skipped'], [])
                 (root/'data/coverage-companies.json').write_text('{"companies": [{"code":"600754.SH"}]}', encoding='utf-8')
                 changed_pool = run(root, as_of=day)
                 self.assertEqual([k for k,v in changed_pool.items() if v['status'] != 'skipped'], ['resources'])
@@ -81,13 +81,8 @@ class SummaryUpdateTests(unittest.TestCase):
 
     def test_title_directory_preserves_originals_and_excludes_private_and_text_fields(self):
         result = resource_index(ROOT)
-        minutes = [r for r in result['items'] if r['kind'] == 'minutes']
-        self.assertTrue(any(r['title'] == '20260930 华住集团交流纪要.docx' for r in minutes))
-        library = json.loads((ROOT/'data/research/library.json').read_text(encoding='utf-8'))
-        original = {r['id']: r for r in library['records']}
-        for row in minutes:
-            self.assertEqual(row['title'], original[row['id']]['name'])
-            if original[row['id']].get('dateStatus') == 'needs_review': self.assertEqual(row['date'], '')
+        self.assertFalse(any(r['kind'] == 'minutes' for r in result['items']))
+        self.assertTrue(any(r['kind'] == 'views' for r in result['items']))
         public = json.dumps(result)
         for field in ('contentPath', 'cloudVersion', 'driveId', 'itemId', 'openUrl', 'sha256', 'summary', 'preview'):
             self.assertNotIn('"'+field+'"', public)

@@ -2,7 +2,7 @@
   'use strict';
   const D=SiteData,M=ResourceModel,$=id=>document.getElementById(id),params=new URLSearchParams(location.search),size=20;
   let items=[],kind=params.get('type')||'',page=1,ready=false;
-  if(!['','company','minutes','views','industry'].includes(kind))kind='';
+  if(!['','company','views','industry'].includes(kind))kind='';
   $('query').value=params.get('q')||'';
   function render(){
     if(!ready)return;

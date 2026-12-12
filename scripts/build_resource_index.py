@@ -1,6 +1,5 @@
 """Small title-only directory for search and company links; no originals or transcripts."""
 import argparse
-import csv
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -15,38 +14,6 @@ def read(path, default):
     return json.loads(path.read_text(encoding='utf-8-sig')) if path.exists() else default
 
 
-def library_records(root):
-    legacy = read(root / 'data/research/library.json', {'records': []})
-    work = read(root / 'data/research/work-minutes.json', {'records': []})
-    records = {r['id']: r for r in legacy['records']}
-    records.update((r['id'], r) for r in work['records'])
-    return records.values()
-
-
-def minute_items(records):
-    items = []
-    for r in records:
-        s = r.get('storage', {})
-        stored = s.get('provider') == 'onedrive' and s.get('status') == 'uploaded'
-        verified = (bool(re.fullmatch('[a-fA-F0-9]{64}', r.get('sha256') or ''))
-                    and s.get('verifiedSha256') == r['sha256']) if r.get('sha256') else (
-                        s.get('metadataVerified') is True and s.get('verificationMethod') == 'provider_metadata_version'
-                        and bool(re.fullmatch('[a-fA-F0-9]{64}', s.get('cloudVersion') or '')))
-        processing = r.get('processing', {})
-        published_text = (processing.get('bodyAvailable') is True and processing.get('textAvailable') is True
-                          and bool(re.fullmatch('[a-fA-F0-9]{64}', r.get('sha256') or ''))
-                          and bool(re.fullmatch('[a-fA-F0-9]{64}', processing.get('bodySha256') or ''))
-                          and bool(re.fullmatch(r'data/research/processed/[A-Za-z0-9_-]+\.json', processing.get('contentPath') or '')))
-        if not (stored and verified) and not published_text:
-            continue
-        items.append({'id': r['id'], 'kind': 'minutes', 'title': r['name'],
-                      'date': '' if r.get('dateStatus') == 'needs_review' else r.get('date', ''),
-                      'sortDate': r.get('sortDate') or r.get('published', ''),
-                      'company': r.get('company', ''), 'sector': ' '.join(r.get('sectors', [])),
-                      'href': 'research.html?' + urlencode({'kind': 'minutes', 'scope': 'archived', 'asset': r['id']})})
-    return items
-
-
 def build(root=ROOT):
     root = Path(root)
     companies = read(root / 'data/coverage-companies.json', {'companies': []})['companies']
@@ -56,7 +23,6 @@ def build(root=ROOT):
         items.append({'id': code, 'kind': 'company', 'title': name, 'company': name,
                       'code': code, 'aliases': c.get('aliases', []), 'sector': c.get('sector', ''), 'date': c.get('addedAt', '')[:10],
                       'href': 'quotes.html?' + urlencode({'symbol': code})})
-    items.extend(minute_items(library_records(root)))
     recent = read(root / 'data/research/recent.json', {'dbs': []})
     seen = set()
     for db in recent['dbs']:
@@ -82,7 +48,7 @@ def build(root=ROOT):
                           'href': 'industry.html?' + urlencode({'metric': m['id']}) + '#' + sector['id']})
     items.sort(key=lambda r: (r.get('sortDate') or r.get('date', ''), r['id']), reverse=True)
     return {'version': 1, 'generatedAt': datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds'),
-            'coverage': '公司、已归档纪要、近期商社观点与行业指标；搜索标题与公司信息，不搜索原件全文。',
+            'coverage': '公司、近期商社观点与行业指标。',
             'items': items}
 
 

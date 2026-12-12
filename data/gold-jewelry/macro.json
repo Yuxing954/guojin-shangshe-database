@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-11",
+  "checkedAt": "2026-12-12",
   "policy": {
     "range": [
       3.75,
@@ -1628,6 +1628,125 @@
             }
           ],
           "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-11T00:22:48.813Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261211T002248813Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 23.1
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 76.9
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 0
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 0
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 0
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            }
+          ],
+          "missingRanges": [
+            {
+              "lower": 5.5,
+              "upper": 5.75
+            }
+          ]
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-12T00:31:41.778Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261212T003141778Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 2.75,
+              "upper": 3,
+              "probability": 0
+            },
+            {
+              "lower": 3,
+              "upper": 3.25,
+              "probability": 0
+            },
+            {
+              "lower": 3.25,
+              "upper": 3.5,
+              "probability": 0
+            },
+            {
+              "lower": 3.5,
+              "upper": 3.75,
+              "probability": 0
+            },
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 17.3
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 82.7
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 0
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 0
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 0
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
         }
       ],
       "rateUnit": "%"
@@ -2154,6 +2273,125 @@
               "lower": 4.75,
               "upper": 5,
               "probability": 3.5
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 0
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-11T00:22:48.813Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261211T002248813Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 9.5
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 45.3
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 45.1
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 0
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 0
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            },
+            {
+              "lower": 5.5,
+              "upper": 5.75,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-12T00:31:41.778Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261212T003141778Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 2.75,
+              "upper": 3,
+              "probability": 0
+            },
+            {
+              "lower": 3,
+              "upper": 3.25,
+              "probability": 0
+            },
+            {
+              "lower": 3.25,
+              "upper": 3.5,
+              "probability": 0
+            },
+            {
+              "lower": 3.5,
+              "upper": 3.75,
+              "probability": 0
+            },
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 6.2
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 40.6
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 53.2
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 0
             },
             {
               "lower": 5,
@@ -2706,6 +2944,125 @@
             }
           ],
           "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-11T00:22:48.813Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261211T002248813Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 6.2
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 32.7
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 45.2
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 16
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 0
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            },
+            {
+              "lower": 5.5,
+              "upper": 5.75,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-12T00:31:41.778Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261212T003141778Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 2.75,
+              "upper": 3,
+              "probability": 0
+            },
+            {
+              "lower": 3,
+              "upper": 3.25,
+              "probability": 0
+            },
+            {
+              "lower": 3.25,
+              "upper": 3.5,
+              "probability": 0
+            },
+            {
+              "lower": 3.5,
+              "upper": 3.75,
+              "probability": 0
+            },
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 4.7
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 32.1
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 50.1
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 13.1
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 0
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
         }
       ],
       "rateUnit": "%"
@@ -3242,6 +3599,125 @@
               "lower": 5.25,
               "upper": 5.5,
               "probability": 0.3
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-11T00:22:48.813Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261211T002248813Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 3.9
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 23.1
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 40.7
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 26.5
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 5.8
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            },
+            {
+              "lower": 5.5,
+              "upper": 5.75,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-12T00:31:41.778Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261212T003141778Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 2.75,
+              "upper": 3,
+              "probability": 0
+            },
+            {
+              "lower": 3,
+              "upper": 3.25,
+              "probability": 0
+            },
+            {
+              "lower": 3.25,
+              "upper": 3.5,
+              "probability": 0
+            },
+            {
+              "lower": 3.5,
+              "upper": 3.75,
+              "probability": 0
+            },
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 1.6
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 13.9
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 38.2
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 37.6
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 8.7
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
             }
           ],
           "missingRanges": []
@@ -3784,6 +4260,125 @@
             }
           ],
           "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-11T00:22:48.813Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261211T002248813Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 2.8
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 17.4
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 35.4
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 30.7
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 12
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 1.7
+            },
+            {
+              "lower": 5.5,
+              "upper": 5.75,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-12T00:31:41.778Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261212T003141778Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 2.75,
+              "upper": 3,
+              "probability": 0
+            },
+            {
+              "lower": 3,
+              "upper": 3.25,
+              "probability": 0
+            },
+            {
+              "lower": 3.25,
+              "upper": 3.5,
+              "probability": 0
+            },
+            {
+              "lower": 3.5,
+              "upper": 3.75,
+              "probability": 0
+            },
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0.5
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 5.8
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 22.2
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 38
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 27.7
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 5.7
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
         }
       ],
       "rateUnit": "%"
@@ -4320,6 +4915,125 @@
               "lower": 5.25,
               "upper": 5.5,
               "probability": 0.8
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-11T00:22:48.813Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261211T002248813Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0.8
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 7
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 22.6
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 34.1
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 25.3
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 9
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 1.2
+            },
+            {
+              "lower": 5.5,
+              "upper": 5.75,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-12T00:31:41.778Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261212T003141778Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 2.75,
+              "upper": 3,
+              "probability": 0
+            },
+            {
+              "lower": 3,
+              "upper": 3.25,
+              "probability": 0
+            },
+            {
+              "lower": 3.25,
+              "upper": 3.5,
+              "probability": 0
+            },
+            {
+              "lower": 3.5,
+              "upper": 3.75,
+              "probability": 0
+            },
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0.5
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 5.2
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 20.3
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 36.1
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 28.9
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 8.4
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0.7
             }
           ],
           "missingRanges": []
@@ -4865,6 +5579,131 @@
         }
       ],
       "rateUnit": "%"
+    },
+    {
+      "meetingDate": "2027-11-17",
+      "rateUnit": "%",
+      "snapshots": [
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-11T00:22:48.813Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261211T002248813Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 0.7
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 6.3
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 20.8
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 32.7
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 26.3
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 10.9
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 2.1
+            },
+            {
+              "lower": 5.5,
+              "upper": 5.75,
+              "probability": 0.1
+            }
+          ],
+          "missingRanges": []
+        },
+        {
+          "observedDate": null,
+          "observedAt": null,
+          "retrievedAt": "2026-12-12T00:31:41.778Z",
+          "timezone": "America/Chicago",
+          "sourceId": "cme-full-20261212T003141778Z",
+          "quality": "primary",
+          "probabilityUnit": "%",
+          "ranges": [
+            {
+              "lower": 2.75,
+              "upper": 3,
+              "probability": 0.1
+            },
+            {
+              "lower": 3,
+              "upper": 3.25,
+              "probability": 1.8
+            },
+            {
+              "lower": 3.25,
+              "upper": 3.5,
+              "probability": 9.4
+            },
+            {
+              "lower": 3.5,
+              "upper": 3.75,
+              "probability": 24.7
+            },
+            {
+              "lower": 3.75,
+              "upper": 4,
+              "probability": 34.1
+            },
+            {
+              "lower": 4,
+              "upper": 4.25,
+              "probability": 23.2
+            },
+            {
+              "lower": 4.25,
+              "upper": 4.5,
+              "probability": 6.2
+            },
+            {
+              "lower": 4.5,
+              "upper": 4.75,
+              "probability": 0.5
+            },
+            {
+              "lower": 4.75,
+              "upper": 5,
+              "probability": 0
+            },
+            {
+              "lower": 5,
+              "upper": 5.25,
+              "probability": 0
+            },
+            {
+              "lower": 5.25,
+              "upper": 5.5,
+              "probability": 0
+            }
+          ],
+          "missingRanges": []
+        }
+      ]
     },
     {
       "meetingDate": "2027-12-08",
@@ -6298,11 +7137,11 @@
     {
       "id": "etf-flows",
       "name": "全球黄金ETF净流入",
-      "value": 27,
+      "value": -16,
       "unit": "亿美元",
-      "periodEnd": "2026-10-31",
-      "publishedAt": "2026-11-05",
-      "sourceId": "wgc-etf-202610",
+      "periodEnd": "2026-11-30",
+      "publishedAt": "2026-12-08",
+      "sourceId": "wgc-etf-202611",
       "basis": "monthly_net_flow",
       "note": "全球实物支持黄金ETF；金额是美元资金流。",
       "quality": "primary"
@@ -6310,13 +7149,13 @@
     {
       "id": "etf-holdings",
       "name": "全球黄金ETF持仓",
-      "value": 4275,
+      "value": 4254,
       "unit": "吨",
-      "periodEnd": "2026-10-31",
-      "publishedAt": "2026-11-05",
-      "sourceId": "wgc-etf-202610",
+      "periodEnd": "2026-11-30",
+      "publishedAt": "2026-12-08",
+      "sourceId": "wgc-etf-202611",
       "basis": "month_end_holdings",
-      "note": "10月持仓增加19吨；持仓量与资金流金额分开。",
+      "note": "11月末持仓较上月减少21吨。",
       "quality": "primary"
     },
     {
@@ -6754,6 +7593,55 @@
       "sha256": "9aee30d026578466c09802fa573e2d435eff4243d5a073254f30ee3c359fadc7",
       "retrieval": "browser_dom_excerpt",
       "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "cme-full-20261211T002248813Z",
+      "name": "CME FedWatch 完整概率表与联邦基金期货",
+      "url": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+      "quality": "primary",
+      "observedAt": null,
+      "publishedAt": null,
+      "retrievedAt": "2026-12-11T00:22:48.813Z",
+      "evidence": {
+        "kind": "browser_dom_table_rows",
+        "path": "data/macro/fedwatch-receipt-20261211T002248813Z.json",
+        "sha256": "ecc0ecc1155f401ad746ac8d95675c3386fe13fdb461f42cc275052a219b0873"
+      },
+      "sha256": "ecc0ecc1155f401ad746ac8d95675c3386fe13fdb461f42cc275052a219b0873",
+      "retrieval": "browser_dom_excerpt",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "wgc-etf-202611",
+      "name": "世界黄金协会 · 11月ETF统计",
+      "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12",
+      "quality": "primary",
+      "checkedAt": "2026-12-12",
+      "publishedAt": "2026-12-08",
+      "sha256": "483149a49b464d939af800c228587d3540fe6af772bf35dd1a51e337b8bdf9c8",
+      "retrieval": "web_primary_checked",
+      "evidence": {
+        "kind": "web_rendered_excerpt",
+        "path": "docs/reviews/evidence/wgc-etf-202611.json",
+        "sha256": "483149a49b464d939af800c228587d3540fe6af772bf35dd1a51e337b8bdf9c8"
+      }
+    },
+    {
+      "id": "cme-full-20261212T003141778Z",
+      "name": "CME FedWatch 完整概率表与联邦基金期货",
+      "url": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+      "quality": "primary",
+      "observedAt": null,
+      "publishedAt": null,
+      "retrievedAt": "2026-12-12T00:31:41.778Z",
+      "evidence": {
+        "kind": "browser_dom_table_rows",
+        "path": "data/macro/fedwatch-receipt-20261212T003141778Z.json",
+        "sha256": "0e8cc71ced91c38e2d13ff7b16d24159915f8f11499a8b51463138b7f5735f2b"
+      },
+      "sha256": "0e8cc71ced91c38e2d13ff7b16d24159915f8f11499a8b51463138b7f5735f2b",
+      "retrieval": "browser_dom_excerpt",
+      "checkedAt": "2026-12-12"
     }
   ],
   "fedwatchTables": [
@@ -9403,18 +10291,502 @@
       "sourceId": "cme-full-20261111T002811002Z",
       "receiptPath": "data/macro/fedwatch-receipt-20261111T002811002Z.json",
       "receiptSha256": "9aee30d026578466c09802fa573e2d435eff4243d5a073254f30ee3c359fadc7"
+    },
+    {
+      "retrievedAt": "2026-12-11T00:22:48.813Z",
+      "observedAt": null,
+      "rateUnit": "%",
+      "probabilityUnit": "%",
+      "columns": [
+        {
+          "lower": 3.75,
+          "upper": 4,
+          "labelBps": "375-400"
+        },
+        {
+          "lower": 4,
+          "upper": 4.25,
+          "labelBps": "400-425"
+        },
+        {
+          "lower": 4.25,
+          "upper": 4.5,
+          "labelBps": "425-450"
+        },
+        {
+          "lower": 4.5,
+          "upper": 4.75,
+          "labelBps": "450-475"
+        },
+        {
+          "lower": 4.75,
+          "upper": 5,
+          "labelBps": "475-500"
+        },
+        {
+          "lower": 5,
+          "upper": 5.25,
+          "labelBps": "500-525"
+        },
+        {
+          "lower": 5.25,
+          "upper": 5.5,
+          "labelBps": "525-550"
+        },
+        {
+          "lower": 5.5,
+          "upper": 5.75,
+          "labelBps": "550-575"
+        }
+      ],
+      "rows": [
+        {
+          "meetingDate": "2027-01-27",
+          "probabilities": [
+            0,
+            23.1,
+            76.9,
+            0,
+            0,
+            0,
+            0,
+            null
+          ]
+        },
+        {
+          "meetingDate": "2027-03-17",
+          "probabilities": [
+            0,
+            9.5,
+            45.3,
+            45.1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-04-28",
+          "probabilities": [
+            0,
+            6.2,
+            32.7,
+            45.2,
+            16,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-06-09",
+          "probabilities": [
+            0,
+            3.9,
+            23.1,
+            40.7,
+            26.5,
+            5.8,
+            0,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-07-28",
+          "probabilities": [
+            0,
+            2.8,
+            17.4,
+            35.4,
+            30.7,
+            12,
+            1.7,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-09-15",
+          "probabilities": [
+            0.8,
+            7,
+            22.6,
+            34.1,
+            25.3,
+            9,
+            1.2,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-11-17",
+          "probabilities": [
+            0.7,
+            6.3,
+            20.8,
+            32.7,
+            26.3,
+            10.9,
+            2.1,
+            0.1
+          ]
+        }
+      ],
+      "futures": [
+        {
+          "contract": "ZQZ6",
+          "contractMonth": "2026-12",
+          "price": 95.9338,
+          "rawPrice": "95.9338"
+        },
+        {
+          "contract": "ZQF7",
+          "contractMonth": "2027-01",
+          "price": 95.8375,
+          "rawPrice": "95.8375"
+        },
+        {
+          "contract": "ZQG7",
+          "contractMonth": "2027-02",
+          "price": 95.67,
+          "rawPrice": "95.6700"
+        },
+        {
+          "contract": "ZQH7",
+          "contractMonth": "2027-03",
+          "price": 95.595,
+          "rawPrice": "95.5950"
+        },
+        {
+          "contract": "ZQJ7",
+          "contractMonth": "2027-04",
+          "price": 95.5175,
+          "rawPrice": "95.5175"
+        },
+        {
+          "contract": "ZQK7",
+          "contractMonth": "2027-05",
+          "price": 95.435,
+          "rawPrice": "95.4350"
+        },
+        {
+          "contract": "ZQM7",
+          "contractMonth": "2027-06",
+          "price": 95.345,
+          "rawPrice": "95.3450"
+        },
+        {
+          "contract": "ZQN7",
+          "contractMonth": "2027-07",
+          "price": 95.3375,
+          "rawPrice": "95.3375"
+        },
+        {
+          "contract": "ZQQ7",
+          "contractMonth": "2027-08",
+          "price": 95.27,
+          "rawPrice": "95.2700"
+        },
+        {
+          "contract": "ZQU7",
+          "contractMonth": "2027-09",
+          "price": 95.295,
+          "rawPrice": "95.2950"
+        },
+        {
+          "contract": "ZQV7",
+          "contractMonth": "2027-10",
+          "price": 95.3425,
+          "rawPrice": "95.3425"
+        },
+        {
+          "contract": "ZQX7",
+          "contractMonth": "2027-11",
+          "price": 95.33,
+          "rawPrice": "95.3300"
+        },
+        {
+          "contract": "ZQZ7",
+          "contractMonth": "2027-12",
+          "price": 95.375,
+          "rawPrice": "95.3750"
+        }
+      ],
+      "sourceId": "cme-full-20261211T002248813Z",
+      "receiptPath": "data/macro/fedwatch-receipt-20261211T002248813Z.json",
+      "receiptSha256": "ecc0ecc1155f401ad746ac8d95675c3386fe13fdb461f42cc275052a219b0873"
+    },
+    {
+      "retrievedAt": "2026-12-12T00:31:41.778Z",
+      "observedAt": null,
+      "rateUnit": "%",
+      "probabilityUnit": "%",
+      "columns": [
+        {
+          "lower": 2.75,
+          "upper": 3,
+          "labelBps": "275-300"
+        },
+        {
+          "lower": 3,
+          "upper": 3.25,
+          "labelBps": "300-325"
+        },
+        {
+          "lower": 3.25,
+          "upper": 3.5,
+          "labelBps": "325-350"
+        },
+        {
+          "lower": 3.5,
+          "upper": 3.75,
+          "labelBps": "350-375"
+        },
+        {
+          "lower": 3.75,
+          "upper": 4,
+          "labelBps": "375-400"
+        },
+        {
+          "lower": 4,
+          "upper": 4.25,
+          "labelBps": "400-425"
+        },
+        {
+          "lower": 4.25,
+          "upper": 4.5,
+          "labelBps": "425-450"
+        },
+        {
+          "lower": 4.5,
+          "upper": 4.75,
+          "labelBps": "450-475"
+        },
+        {
+          "lower": 4.75,
+          "upper": 5,
+          "labelBps": "475-500"
+        },
+        {
+          "lower": 5,
+          "upper": 5.25,
+          "labelBps": "500-525"
+        },
+        {
+          "lower": 5.25,
+          "upper": 5.5,
+          "labelBps": "525-550"
+        }
+      ],
+      "rows": [
+        {
+          "meetingDate": "2027-01-27",
+          "probabilities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            17.3,
+            82.7,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-03-17",
+          "probabilities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6.2,
+            40.6,
+            53.2,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-04-28",
+          "probabilities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4.7,
+            32.1,
+            50.1,
+            13.1,
+            0,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-06-09",
+          "probabilities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.6,
+            13.9,
+            38.2,
+            37.6,
+            8.7,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-07-28",
+          "probabilities": [
+            0,
+            0,
+            0,
+            0,
+            0.5,
+            5.8,
+            22.2,
+            38,
+            27.7,
+            5.7,
+            0
+          ]
+        },
+        {
+          "meetingDate": "2027-09-15",
+          "probabilities": [
+            0,
+            0,
+            0,
+            0,
+            0.5,
+            5.2,
+            20.3,
+            36.1,
+            28.9,
+            8.4,
+            0.7
+          ]
+        },
+        {
+          "meetingDate": "2027-11-17",
+          "probabilities": [
+            0.1,
+            1.8,
+            9.4,
+            24.7,
+            34.1,
+            23.2,
+            6.2,
+            0.5,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "futures": [
+        {
+          "contract": "ZQZ6",
+          "contractMonth": "2026-12",
+          "price": 95.9363,
+          "rawPrice": "95.9363"
+        },
+        {
+          "contract": "ZQF7",
+          "contractMonth": "2027-01",
+          "price": 95.8375,
+          "rawPrice": "95.8375"
+        },
+        {
+          "contract": "ZQG7",
+          "contractMonth": "2027-02",
+          "price": 95.6575,
+          "rawPrice": "95.6575"
+        },
+        {
+          "contract": "ZQH7",
+          "contractMonth": "2027-03",
+          "price": 95.5825,
+          "rawPrice": "95.5825"
+        },
+        {
+          "contract": "ZQJ7",
+          "contractMonth": "2027-04",
+          "price": 95.4925,
+          "rawPrice": "95.4925"
+        },
+        {
+          "contract": "ZQK7",
+          "contractMonth": "2027-05",
+          "price": 95.435,
+          "rawPrice": "95.4350"
+        },
+        {
+          "contract": "ZQM7",
+          "contractMonth": "2027-06",
+          "price": 95.355,
+          "rawPrice": "95.3550"
+        },
+        {
+          "contract": "ZQN7",
+          "contractMonth": "2027-07",
+          "price": 95.2775,
+          "rawPrice": "95.2775"
+        },
+        {
+          "contract": "ZQQ7",
+          "contractMonth": "2027-08",
+          "price": 95.355,
+          "rawPrice": "95.3550"
+        },
+        {
+          "contract": "ZQU7",
+          "contractMonth": "2027-09",
+          "price": 95.32,
+          "rawPrice": "95.3200"
+        },
+        {
+          "contract": "ZQV7",
+          "contractMonth": "2027-10",
+          "price": 95.325,
+          "rawPrice": "95.3250"
+        },
+        {
+          "contract": "ZQX7",
+          "contractMonth": "2027-11",
+          "price": 95.68,
+          "rawPrice": "95.6800"
+        },
+        {
+          "contract": "ZQZ7",
+          "contractMonth": "2027-12",
+          "price": 95.4,
+          "rawPrice": "95.4000"
+        }
+      ],
+      "sourceId": "cme-full-20261212T003141778Z",
+      "receiptPath": "data/macro/fedwatch-receipt-20261212T003141778Z.json",
+      "receiptSha256": "0e8cc71ced91c38e2d13ff7b16d24159915f8f11499a8b51463138b7f5735f2b"
     }
   ],
   "fedwatchUpdate": {
     "status": "ready",
-    "attemptedAt": "2026-11-11T00:28:11.002Z",
+    "attemptedAt": "2026-12-12T00:31:41.778Z",
     "sourceUrl": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
     "observedAt": null,
-    "retrievedAt": "2026-11-11T00:28:11.002Z",
+    "retrievedAt": "2026-12-12T00:31:41.778Z",
     "meetingProbabilities": {
       "status": "ready",
-      "meetings": 9,
-      "rateRanges": 8,
+      "meetings": 7,
+      "rateRanges": 11,
       "changed": true
     },
     "fundFutures": {
@@ -9423,8 +10795,8 @@
       "changed": true
     },
     "evidence": {
-      "path": "data/macro/fedwatch-receipt-20261111T002811002Z.json",
-      "sha256": "9aee30d026578466c09802fa573e2d435eff4243d5a073254f30ee3c359fadc7"
+      "path": "data/macro/fedwatch-receipt-20261212T003141778Z.json",
+      "sha256": "0e8cc71ced91c38e2d13ff7b16d24159915f8f11499a8b51463138b7f5735f2b"
     },
     "note": "整表源时点未披露；获取时间与源观察时间分开保存。"
   },
@@ -9488,6 +10860,30 @@
       "sourceId": "wgc-etf-202609",
       "basis": "month_end_holdings",
       "note": "9月持仓增加67吨；持仓量与资金流金额分开。",
+      "quality": "primary"
+    },
+    {
+      "id": "etf-flows",
+      "name": "全球黄金ETF净流入",
+      "value": 27,
+      "unit": "亿美元",
+      "periodEnd": "2026-10-31",
+      "publishedAt": "2026-11-05",
+      "sourceId": "wgc-etf-202610",
+      "basis": "monthly_net_flow",
+      "note": "全球实物支持黄金ETF；金额是美元资金流。",
+      "quality": "primary"
+    },
+    {
+      "id": "etf-holdings",
+      "name": "全球黄金ETF持仓",
+      "value": 4275,
+      "unit": "吨",
+      "periodEnd": "2026-10-31",
+      "publishedAt": "2026-11-05",
+      "sourceId": "wgc-etf-202610",
+      "basis": "month_end_holdings",
+      "note": "10月持仓增加19吨；持仓量与资金流金额分开。",
       "quality": "primary"
     }
   ]
