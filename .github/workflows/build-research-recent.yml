@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - "data/research/library-pending/**"
+      - "scripts/apply_library_upload.py"
+      - "scripts/test_library_upload.py"
       - "data/**/*.csv"
       - "data-manifest.json"
       - "scripts/build_home_snapshot.py"
@@ -72,6 +75,12 @@ jobs:
         if: steps.dutyfree.outputs.only != 'true'
         run: python scripts/update_sector_data.py
 
+      - name: Validate and merge pending library metadata
+        if: steps.dutyfree.outputs.only != 'true'
+        run: |
+          python scripts/test_library_upload.py
+          python scripts/apply_library_upload.py
+
       - name: Build only changed summaries and resource directory
         if: steps.dutyfree.outputs.only != 'true'
         run: python scripts/build_site_summaries.py
@@ -123,6 +132,7 @@ jobs:
             fi
             git reset --hard origin/main
             python scripts/update_sector_data.py
+            python scripts/apply_library_upload.py
             python scripts/build_site_summaries.py
             python scripts/build_research_shards.py
             python scripts/test_research_market_views.py --verify-generated
