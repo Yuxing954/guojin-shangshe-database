@@ -25,6 +25,9 @@
 .desk .tape{position:relative}
 .desk #valuation summary{cursor:pointer;font-size:13px;color:var(--site-accent)}
 .desk #valuation{margin-top:10px}
+.desk #sector-changes{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 16px}
+.desk #valuation h3{font-size:15px;margin:0}
+.desk #valuation[open] summary{margin-bottom:12px}
 .desk #sector-pe{margin-top:15px}
 .desk #sector-pe p{grid-column:1/-1;font-size:12px;color:var(--site-muted)}
 .desk #pulse-list>*{display:grid;grid-template-columns:1.35fr .85fr .9fr 1.23fr .87fr;align-items:center;width:100%;gap:6px;text-align:right;padding:7px 9px;min-height:47px;background:none;font-size:14px;border-radius:9px;color:var(--site-ink)}

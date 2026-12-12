@@ -59,7 +59,7 @@ def pulse():
 
     hotel = [r for r in table('hotel_industry_weekly') if r['region']=='全国' and r['segment']=='全部']
     for title,field,unit in [('全国 RevPAR','revpar','元'),('平均房价 ADR','adr','元'),('入住率 OCC','occupancy_rate','%'),('客房供给 · 15 间及以上','room_count_15plus','万间')]:
-        add('酒店',title,unit,'酒店之家 · 同周',link('hotel','view=structure' if unit=='万间' else 'view=overview&metric='+('occ' if field=='occupancy_rate' else field)),
+        add('酒店',title,unit,'酒店之家 · 同周',link('hotel','view=structure' if unit=='万间' else 'view=overview&metric='+field),
             hotel,field,factor={'%':100,'万间':.0001}.get(unit,1),period='period_id',pp=unit=='%')
     add('酒店','华住入住 ADR','元','酒店之家 · 同周',link('hotel','view=groups'),
         [r for r in table('hotel_group_weekly') if r['group']=='华住' and r['region']=='全国'],'stay_adr',period='period_id')
@@ -179,14 +179,18 @@ def build():
             r=max(rows,key=lambda v:v['period'])
             groups['餐饮'].append(dict(name=t+' · '+r['metric'],unit='',text=r['raw'],asOf=r['period'],
                 href='dining.html#brand='+k,source=r['dataNature'],values=[]))
-    for r in read('coverage-companies')['companies']:
-        if not any(x['code']==r['code'] for x in companies):
-            companies.append({k:r[k] for k in ('code','name','sector')})
+    covered={r['code'] for r in read('coverage-companies')['companies']}
+    for c in companies:
+        c['covered']=c['code'] in covered
     gold=read('gold-jewelry/live')
     if gold.get('price') is not None:
         groups['黄金珠宝'].append(dict(name=gold['name'],text=str(gold['price'])+' '+gold['unit']+' · '+gold['source'],
             asOf=gold['asOf'][:10],href='industry.html#gold',values=[]))
-    return dict(groups=groups,companies=companies,sectors=sectors,items=research(companies))
+    tracker=read('refresh/status')
+    keys={'industry','domestic','cruise','hainan','dining','meituan','jobmonth',
+          'jinjiang-revenue','btg-revenue','hworld-revenue','atour-revenue','marriott','hilton','hyatt','ihg'}
+    directory=[{k:r.get(k) for k in ('id','name','latest','source')} for r in tracker['rows'] if r['id'] in keys]
+    return dict(groups=groups,companies=companies,sectors=sectors,items=research(companies),directory=directory)
 
 
 if __name__=='__main__':

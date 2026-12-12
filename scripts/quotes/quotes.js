@@ -160,7 +160,11 @@
     text($('overview-price'),price(q,selected));text($('overview-currency'),selected.index?'':info.currency);text($('overview-change'),signed(q?.change,'',precision(selected))+' / '+signed(q?.percent,'%'));$('overview-change').className='quotes-large-change '+tone(q?.percent);
     text($('overview-note'),q?q.asOf+' · '+info.timeLabel+(q.failed?' · 读取失败，保留上次报价':q.cached?' · 上次报价':''):'暂无已取得的有效报价');for(const key of ['previousClose','open','high','low'])text($('overview-'+key),fmt(q?.[key],precision(selected)));
     $('provider-link').href='https://gu.qq.com/'+(q?.providerCode||K.quoteCode(selected.code));
-    $('industry-link').hidden=!industryIds[selected.sector];$('industry-link').href='industry.html#'+(industryIds[selected.sector]||'hotel');
+    const industry=industryIds[selected.sector];
+    $('industry-link').hidden=!industry;
+    $('industry-link').href=industry==='overseas'?'overseas.html':'industry.html#'+(industry||'');
+    $('history-link').hidden=!!selected.index||selected.name==='SHEIN';
+    $('history-link').href='company-history.html?code='+encodeURIComponent(selected.code);
   }
   function jsonp(url){return new Promise((resolve,reject)=>{const name='__quotes_chart_'+Date.now()+'_'+Math.floor(Math.random()*1e6),s=document.createElement('script');let done=false;const cancel=()=>{if(done)return;done=true;cleanup();reject(new DOMException('Cancelled','AbortError'));};const cleanup=()=>{chartCancels.delete(cancel);clearTimeout(timeout);s.onload=s.onerror=null;s.remove();try{delete window[name];}catch(e){}};const timeout=setTimeout(()=>{if(done)return;done=true;cleanup();reject(Error('走势请求超时，请重试。'));},12000);s.charset='gbk';s.src=url+'&_var='+name+'&r='+Date.now();s.onload=()=>{if(done)return;done=true;const data=window[name];cleanup();if(data?.data)resolve(data);else reject(Error('来源暂未返回该证券的走势。'));};s.onerror=()=>{if(done)return;done=true;cleanup();reject(Error('走势连接失败，请重试。'));};chartCancels.add(cancel);document.head.appendChild(s);});}
   

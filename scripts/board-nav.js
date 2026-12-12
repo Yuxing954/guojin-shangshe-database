@@ -102,8 +102,8 @@
       host.append(nav);
     }
     host.append(picker);
-    SiteUI.request('data/refresh/status.json').then(data=>{
-      for(const row of data.rows)dates.set(row.id,row);
+    SiteUI.request('scripts/desk-index.json').then(data=>{
+      for(const row of data.directory)dates.set(row.id,row);
       for(const node of results.querySelectorAll('[data-app]'))dateLabel(node.closest('a'),node.dataset.app);
     }).catch(()=>{}); // The directory remains usable without a timestamp.
     input.value = params.get('q') || '';

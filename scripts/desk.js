@@ -79,10 +79,17 @@
   function market(){
     $('benchmarks').innerHTML=benchmarks.map(code=>{
       const q=quotes[code];
-      return `<a href="quotes.html?symbol=${code}"><span>${e(q?.name||code)}</span><b>${fmt(q?.price)}</b>${percent(q?.percent)}<time>${e(q?.asOf)}</time></a>`;
+      return `<a href="quotes.html?symbol=${code}"><span>${e(q?.name||({'000688.SH':'科创50'})[code]||code)}</span><b>${fmt(q?.price)}</b>${percent(q?.percent)}<time>${e(q?.asOf||'暂无报价')}</time></a>`;
     }).join('');
     const rows=companies.filter(c=>marketOf(c)==='A股'&&finite(c.move)),date=rows.map(c=>c.day).sort().at(-1);
     const ordered=rows.filter(c=>c.day===date).sort((a,b)=>b.move-a.move);
+    const moves=new Map();
+    for(const r of ordered){
+      if(!moves.has(r.sector))moves.set(r.sector,[]);
+      moves.get(r.sector).push(r.move);
+    }
+    $('sector-changes').innerHTML=Array.from(moves).filter(([,values])=>values.length>=2).map(([name,values])=>
+      '<a href="company-history.html?mode=market&sector='+encodeURIComponent(name)+'">'+e(name)+' <small>'+values.length+'家</small> '+percent(values.reduce((sum,v)=>sum+v,0)/values.length)+'</a>').join('');
     $('movers').innerHTML=`<span>A 股样本 · ${e(date)} 收盘</span>`+[ordered.find(c=>c.move>0),ordered.reverse().find(c=>c.move<0)].filter(Boolean).map(c=>`<a href="company-history.html?mode=market&code=${c.code}">${e(c.name)} ${percent(c.move)}</a>`).join('');
     $('sector-pe').innerHTML=data.sectors.map(x=>`<a href="company-history.html?mode=market&sector=${encodeURIComponent(x.name)}"><b>${e(x.name)}</b>${spark(x.trend)}<span>${fmt(x.pe)} 倍 · ${fmt(x.rank,1)}% 分位</span><small>${x.day} · ${x.count} 家 · ${x.n} 日</small></a>`).join('')+
       '<p>东方财富 · A 股样本正 PE TTM 每日中位数，至少 2 家，按各股近 756 个交易日内有效样本计算历史分位，样本随日变化。</p>';
@@ -95,7 +102,7 @@
     try{
       const list=await QuotesModel.request(benchmarks.concat(companies.filter(c=>marketOf(c)!=='A股'&&c.name!=='SHEIN').map(c=>c.code)));
       for(const [code,q] of Object.entries(list)){
-        if(!quotes[code]||quotes[code].asOf<q.asOf)quotes[code]=q;
+        if(!quotes[code]||!quotes[code].asOf||quotes[code].asOf<q.asOf)quotes[code]=q;
         const c=companies.find(x=>x.code===code);
         if(c&&(!c.day||c.day<q.asOf))Object.assign(c,{day:q.asOf,price:q.price,move:q.percent});
       }
@@ -113,6 +120,7 @@
     ['name','公司'],['price','股价'],['move','涨跌幅'],['pe','PE TTM'],['profit26','26E 归母净利'],['profit27','27E 归母净利'],
     ['growth27','27E 增速'],['pe26','26E PE'],['pe27','27E PE'],['pe28','28E PE'],['payout26','26E 分红率'],['yield26','26E 股息率'],['day','行情时点'],['sector','行业']
   ];
+  const basisName=c=>({YTD:'累计',FY:'全年',Q:'单季'})[c.basis]||c.basis;
   const priceUnit=c=>c.profitCurrency||cash(c);
   function watch(){
     const text=$('find-company').value.trim().toLowerCase();
@@ -131,7 +139,10 @@
       const id=c.code,link='company-history.html?code='+id;
       const value=(k)=>{
         if(k==='move')return percent(c.move);
-        if(k==='price')return fmt(c.price)+(finite(c.price)?' '+cash(c):'');
+        if(k==='price'){
+          const display=fmt(c.price)+(finite(c.price)?' '+cash(c):'');
+          return c.covered&&finite(c.price)&&c.name!=='SHEIN'?'<a href="quotes.html?symbol='+id+'">'+display+'</a>':display;
+        }
         if(k==='name')return `<button data-star="${id}" aria-label="关注${e(c.name)}" aria-pressed="${stars.has(id)}">${stars.has(id)?'★':'☆'}</button><input type="checkbox" aria-label="对比${e(c.name)}" data-pick="${id}" ${selected.has(id)?'checked':''}> <a href="${link}">${e(c.name)}<small>${id}</small></a>`;
         if(k==='sector'||k==='day')return e(c[k]||'—');
         if(k.startsWith('profit'))return finite(c[k])?fmt(c[k])+' 亿'+priceUnit(c):'—';
@@ -140,7 +151,7 @@
       };
       const news=items.find(r=>r.company?.includes(c.name)&&r.kind==='观点');
       return '<tr>'+fields.map(([k])=>`<td title="${e(k==='yield26'||k==='payout26'?c.assumption||'':c.name)}">${value(k)}</td>`).join('')+
-        `<td>${c.trend?`<a aria-label="${e(c.name)}近20日" href="${link}&mode=market">${spark(c.trend)}</a>`:'—'}</td><td>${finite(c.revenue)?e(c.period)+' '+e(c.basis)+' · '+fmt(c.revenue)+' 亿'+c.currency:'—'}</td><td>${news?`<a href="${e(news.href)}">${e(news.date+' '+news.title)}</a>`:`<a href="research.html?q=${encodeURIComponent(c.name)}&kind=views">检索观点 ›</a>`}</td></tr>`;
+        `<td>${c.trend?`<a aria-label="${e(c.name)}近20日" href="${link}&mode=market">${spark(c.trend)}</a>`:'—'}</td><td>${finite(c.revenue)?e(c.period)+' '+e(basisName(c))+' · '+fmt(c.revenue)+' 亿'+c.currency:'—'}</td><td>${news?`<a href="${e(news.href)}">${e(news.date+' '+news.title)}</a>`:`<a href="research.html?q=${encodeURIComponent(c.name)}&kind=views">检索观点 ›</a>`}</td></tr>`;
     });
     $('watch-table').innerHTML=rows.length?'<table><thead><tr>'+fields.map(([k,l])=>`<th scope="col" aria-sort="${sort===k?desc?'descending':'ascending':'none'}"><button data-sort="${k}">${l}${sort===k?desc?' ↓':' ↑':''}</button></th>`).join('')+'<th>20 日收盘价</th><th>集团营业收入 · 原报告口径</th><th>相关研究</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<p>未匹配公司，请更换筛选条件。</p>';
   }
@@ -178,6 +189,7 @@
   async function forecasts(){
     const dates=await get('data/products/dividend/index.json');
     edition=await get('data/products/dividend/'+dates[0]+'.json');
+    if(!Array.isArray(edition.rows))throw Error('预测记录无效');
     for(const r of edition.rows){
       const c=companies.find(x=>x.code===r.code);
       if(!c)continue;

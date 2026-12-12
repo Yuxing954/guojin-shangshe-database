@@ -51,7 +51,7 @@
       if(!M.finite(row.chartValue)){flush();previous=row;continue;}
       segment.push(x(row).toFixed(2)+','+y(row).toFixed(2));
       if(chartPoints.length%Math.max(1,Math.ceil(values.length/120))===0||row===values.at(-1))dots+='<circle tabindex="0" data-chart-point="'+chartPoints.length+'" cx="'+x(row).toFixed(2)+'" cy="'+y(row).toFixed(2)+'" r="3"><title>'+esc(row.period+'：'+number(row.chartValue)+' '+definition.unit)+'</title></circle>';
-      chartPoints.push({x:x(row),y:y(row),label:compact(row.chartValue),text:row.period+'：'+number(row.chartValue)+' '+definition.unit});
+      chartPoints.push({x:x(row),y:y(row),label:compact(row.chartValue),text:row.period+'：'+number(row.chartValue)+' '+definition.unit+'\n'+[row.sourceOrganization||data.latestProvider||catalog.sources[spec.source]?.name,spec.name,M.frequency[spec.frequency]].filter(Boolean).join(' · ')});
       previous=row;
     }flush();
     const labels=new Set(D.annotationIndices(chartPoints,{width:w,left,right}));
@@ -227,7 +227,8 @@
       if (id === 'context-grid') $('detail').scrollIntoView({block: 'start'});
     };
   }
-  addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(catalog&&state.view==='indicators')renderDetail();},150);});
+  let lastWidth=innerWidth;
+  addEventListener('resize',()=>{if(lastWidth===innerWidth)return;lastWidth=innerWidth;clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(catalog&&state.view==='indicators')drawDetailChart();},150);});
   $('groups').onclick=e=>{const b=e.target.closest('[data-group]');if(b){state.group=b.dataset.group;state.id='';page=0;render();}};
   for(const id of ['metric-list','reference-list','pending-list'])$(id).onclick=e=>{const b=e.target.closest('[data-id]');if(b)selectMetric(b.dataset.id);};
   document.querySelectorAll('[data-study]').forEach(b=>b.onclick=()=>{state.study=b.dataset.study;render();});
