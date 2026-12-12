@@ -1,0 +1,215 @@
+{
+  "sources": {
+    "2023": "https://ir.yumchina.com/static-files/4a653df7-310b-4190-97c2-384b0189032d",
+    "2024": "https://ir.yumchina.com/static-files/48722265-5a07-4f29-a463-7b80bd194c85#page=13",
+    "2025": "https://ir.yumchina.com/static-files/b3de73ea-a0f5-4211-a7f2-7e8d0b090305#page=12",
+    "2026H1": "https://ir.yumchina.com/static-files/bca2bcb5-0485-4d34-9000-72195675bc86#page=12",
+    "cc24": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=446601",
+    "cc25": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447139&ks=2026&type=10003",
+    "lk23": "https://investor.lkcoffee.com/static-files/86805cac-465a-4add-99ae-1ac11dcf6e5a#page=7",
+    "lk25": "https://investor.lkcoffee.com/news-releases/news-release-details/luckin-coffee-announces-fourth-quarter-and-fiscal-year-2025"
+  },
+  "stores": [
+    {
+      "period": "2023",
+      "brand": "肯德基",
+      "opening": 9094,
+      "added": 1439,
+      "closed": 237,
+      "ending": 10296
+    },
+    {
+      "period": "2024",
+      "brand": "肯德基",
+      "opening": 10296,
+      "added": 1707,
+      "closed": 355,
+      "ending": 11648
+    },
+    {
+      "period": "2025",
+      "brand": "肯德基",
+      "opening": 11648,
+      "added": 1723,
+      "closed": 374,
+      "ending": 12997
+    },
+    {
+      "period": "2026H1",
+      "brand": "肯德基",
+      "opening": 12997,
+      "added": 995,
+      "closed": 203,
+      "ending": 13789
+    },
+    {
+      "period": "2023",
+      "brand": "必胜客",
+      "opening": 2903,
+      "added": 531,
+      "closed": 122,
+      "ending": 3312
+    },
+    {
+      "period": "2024",
+      "brand": "必胜客",
+      "opening": 3312,
+      "added": 586,
+      "closed": 174,
+      "ending": 3724
+    },
+    {
+      "period": "2025",
+      "brand": "必胜客",
+      "opening": 3724,
+      "added": 655,
+      "closed": 211,
+      "ending": 4168
+    },
+    {
+      "period": "2026H1",
+      "brand": "必胜客",
+      "opening": 4168,
+      "added": 495,
+      "closed": 114,
+      "ending": 4549
+    }
+  ],
+  "coffee": [
+    {
+      "period": "2023",
+      "ending": 16248,
+      "source": "lk23"
+    },
+    {
+      "period": "2024",
+      "ending": 22340,
+      "source": "lk25"
+    },
+    {
+      "period": "2025",
+      "ending": 31048,
+      "source": "lk25"
+    }
+  ],
+  "chain": [
+    {
+      "period": "2023",
+      "all": 21,
+      "beverage": 49
+    },
+    {
+      "period": "2024",
+      "all": 23,
+      "beverage": 49
+    },
+    {
+      "period": "2025",
+      "all": 25,
+      "beverage": 54
+    }
+  ],
+  "market": [
+    [
+      "2025",
+      "全国餐厅总数",
+      "747 万家",
+      "cc25"
+    ],
+    [
+      "2025",
+      "3–10 家连锁品牌 · 门店同比",
+      "−18.5%",
+      "cc25"
+    ],
+    [
+      "2025",
+      "501–1,000 家连锁品牌 · 门店同比",
+      "+32.6%",
+      "cc25"
+    ],
+    [
+      "2024",
+      "美团收录商家总量同比",
+      "+1.8%",
+      "cc24"
+    ],
+    [
+      "2024",
+      "美团新收录商家 / 年末存量",
+      "43%",
+      "cc24"
+    ],
+    [
+      "2024",
+      "美团样本 · 2023 新开商家退出比例",
+      "约 46.4%",
+      "cc24"
+    ],
+    [
+      "2024",
+      "美团样本 · 经营超十年老店退出比例",
+      "低于 10%",
+      "cc24"
+    ]
+  ],
+  "costSource": "2026H1",
+  "costHeaders": [
+    "样本",
+    "期间",
+    "食材及包装",
+    "人工福利",
+    "物业及其他经营",
+    "餐厅利润率"
+  ],
+  "cost": [
+    [
+      "百胜中国",
+      "2026H1",
+      31.6,
+      27.1,
+      24.1,
+      17.2
+    ],
+    [
+      "百胜中国",
+      "2025H1",
+      31.1,
+      26.4,
+      25.1,
+      17.4
+    ],
+    [
+      "肯德基",
+      "2026H1",
+      31,
+      27.1,
+      23.8,
+      18.1
+    ],
+    [
+      "肯德基",
+      "2025H1",
+      30.9,
+      26,
+      24.7,
+      18.4
+    ],
+    [
+      "必胜客",
+      "2026H1",
+      33.9,
+      27.5,
+      24.6,
+      14
+    ],
+    [
+      "必胜客",
+      "2025H1",
+      32.1,
+      28.1,
+      25.9,
+      13.9
+    ]
+  ]
+}

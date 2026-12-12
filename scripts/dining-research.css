@@ -1,0 +1,23 @@
+#dining-tabs,.dr-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.dining-page #dining-tabs button,.dr-block button[data-dr-export],#dining-research>button{font:inherit;min-height:38px;padding:7px 13px;background:var(--site-surface);color:var(--site-ink);border:1px solid var(--site-line);border-radius:9px;cursor:pointer}
+.dining-page #dining-tabs button:is([aria-pressed=true],:hover){color:var(--site-accent);background:var(--site-soft);border-color:transparent;font-weight:600}
+.dr-head h2{font-size:16px;margin:0 auto 0 0}
+.dr-head select{height:40px}
+.dr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--site-line);border-radius:14px;margin-bottom:16px}
+.dr-stats>div{display:grid;gap:5px;padding:16px}
+.dr-stats strong{font-size:25px;line-height:1.25;letter-spacing:-.025em}
+.dr-stats span,.dr-block small,.dr-stats small{font-size:13px;color:var(--site-muted)}
+.dr-block a{color:var(--site-accent);text-decoration:none}
+.dr-block a:hover{text-decoration:underline}
+.dr-table{max-width:100%;overflow:auto;max-height:465px}
+.dr-table table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.dr-table :is(td,th){padding:10px;text-align:right;border-bottom:1px solid var(--site-line);background:#fff;white-space:nowrap}
+.dr-table tr>:first-child{position:sticky;left:0;text-align:left;z-index:1}
+.dr-table thead th{position:sticky;top:0;z-index:2;color:var(--site-muted);background:var(--site-bg)}
+.dr-table thead th:first-child{z-index:3}
+.dr-table tbody tr:hover>*{background:var(--site-soft)}
+.dr-table th{font-weight:550}
+.dining-page #matrix td.positive{background:rgba(223,58,80,var(--heat,.06));color:#a52837}
+.dining-page #matrix td.negative{background:rgba(17,142,111,var(--heat,.06));color:#06664c}
+.dining-page #matrix td.flat{background:var(--site-bg);color:var(--site-ink)}
+@media(max-width:800px){.dr-stats{grid-template-columns:1fr 1fr}.dr-stats>div{padding:10px}.dr-stats strong{font-size:21px}.dr-head h2{width:100%}.dr-head label{max-width:100%}.dr-head select{min-width:0}.dining-page #dining-tabs button{padding:5px 9px;font-size:13px}}

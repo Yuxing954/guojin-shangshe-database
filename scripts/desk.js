@@ -27,9 +27,10 @@
     return `<svg viewBox="0 0 96 32" aria-hidden="true" class="mini"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
   };
   let data,companies,items,card,edition;
-  const labels=x=>x.replace(/^20(\d\d)-(\d\d)$/,'$1M$2').replace(/^20(\d\d)([QW])/,'$1$2');
+  const labels=x=>x.replace(/^20(\d\d)-(\d\d)$/,(_,y,m)=>y+'M'+Number(m)).replace(/^20(\d\d)([QW])/,'$1$2');
   function choose(index=0){
     const group=$('industry').value,rows=data.groups[group];
+    if(!rows[index]?.values.length)index=rows.findIndex(r=>r.values.length);
     card=rows[index];
     $('open-board').href=card.href;
     $('pulse-list').innerHTML=rows.map((r,i)=>{
@@ -56,7 +57,7 @@
       (i===0||i===pts.length-1||w>350&&i===Math.floor(pts.length/2)?`<text x="${x}" y="146" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}">${e(labels(rows[i][0]))}</text>`:'')).join('');
     const host=$('pulse-chart');
     host.innerHTML=`<svg class="site-paired-chart" role="img" aria-label="${e(c.name)}历史趋势" viewBox="0 0 ${w} ${h}">${ticks}<path d="${path}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>${dots}</svg>`;
-    SiteCharts.attach(host,pts);
+    SiteCharts.attach(host,pts,{source:c.source,series:{name:c.name,unit:c.unit,rows}});
   }
   function industry(){
     opt($('industry'),Object.keys(data.groups));
@@ -259,6 +260,16 @@
   async function status(){
     const index=await get('data/refresh/status.json'),rows=RefreshModel.rows(index);
     const {counts,total,done}=RefreshModel.progress(rows);
+    const nameById=new Map(index.rows.map(r=>[r.id,r.name]));
+    const recent=index.changes.filter(x=>nameById.has(x.id));
+    const date=recent.reduce((prev,r)=>r.date>prev?r.date:prev,'');
+    const latest=recent.filter(r=>r.date===date),box=$('desk-changes');
+    if(latest.length){
+      box.hidden=false;
+      box.innerHTML='<strong>'+e(date===day?'今日更新':date+' 更新')+'</strong>'+latest.slice(0,3).map(r=>
+        '<a href="refresh.html?tab=log&amp;q='+encodeURIComponent(nameById.get(r.id))+'">'+e(nameById.get(r.id))+' · '+e(r.before===r.after?'同期间更新':r.after||'记录变动')+'</a>'
+      ).join('')+'<a href="refresh.html?tab=log">'+latest.length+' 条变更 ›</a>';
+    }
     $('health').textContent=`清单 ${index.asOf} · ${counts.late} 项待更新 ›`;
     $('monitor').innerHTML=`<h2>数据状态</h2><a href="refresh.html">到期覆盖 ${done} / ${total}</a><a href="refresh.html?state=error">需核查 ${counts.error} 项</a><a href="refresh.html?tab=runs">自动任务记录 ›</a>`;
   }
@@ -266,7 +277,7 @@
     data=await get('scripts/desk-index.json');
     companies=data.companies;items=data.items;
     $('desk-state').hidden=true;$('desk-body').hidden=false;
-    industry();initWatch();research();
+    industry();initWatch();research();window.SectorPulse?.workspace(data);
     $('update-quotes').onclick=update;
     load('monitor',status);load('basis',forecasts);
     load('quote-note',async()=>{

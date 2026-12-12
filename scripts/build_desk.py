@@ -1,11 +1,16 @@
 """Build a reproducible, compact read-only projection of the public dashboard files."""
 import csv
+from datetime import date
 import json
 import re
 import statistics
 from pathlib import Path
 from collections import defaultdict
 from urllib.parse import quote
+if __package__:
+    from .meituan_data import estimates
+else:
+    from meituan_data import estimates
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -25,7 +30,7 @@ def num(x):
 
 
 def delta(v, p, pp=False):
-    if v is not None and p is not None and p > 0:
+    if v is not None and p is not None and (pp or p > 0):
         return round(v-p if pp else (v/p-1)*100, 4)
 
 
@@ -40,26 +45,37 @@ def pulse():
         if row is None:
             return
         last = row[period]
-        prior = str(int(last[:4])-1)+last[4:]
-        change = num(row.get(yoy)) if yoy else None
-        if change is None and yoy!='skip':
-            change=delta(data[last],data.get(prior),pp)
-        if re.fullmatch(r'\d{4}-\d{2}',last):
-            start=min(data)
-            for i in range(int(last[:4])*12+int(last[-2:])-24,int(last[:4])*12+int(last[-2:])):
-                p=f'{i//12}-{i%12+1:02}'
-                if p>=start:
-                    data.setdefault(p,None)
+        def compare(r):
+            if not r or yoy=='skip':return None
+            current=r[period]
+            reported=num(r.get(yoy)) if yoy else None
+            return reported if reported is not None else delta(data[current],data.get(str(int(current[:4])-1)+current[4:]),pp)
+        change=compare(row)
+        # Preserve calendar slots, including gaps. Do not label a stale observation as the prior period.
+        match=re.fullmatch(r'(\d{4})([-QW])(\d+)',last)
+        if match:
+            year,mark,slot=match.groups()
+            year,slot=int(year),int(slot)
+            for _ in range(23):
+                slot-=1
+                if not slot:
+                    year-=1
+                    slot={'-':12,'Q':4,'W':date(year,12,28).isocalendar().week}[mark]
+                key=str(year)+mark+str(slot).zfill(1 if mark=='Q' else 2)
+                if key<records[0][period]:break
+                data.setdefault(key,None)
         values = [[p,v] for p,v in sorted(data.items()) if p<=last][-24:]
+        prior=values[-2][0] if len(values)>1 else None
+        previous=next((r for r in records if r[period]==prior),None)
         groups[group].append(dict(name=title,unit=unit,source=source,href=href,values=values,
-            change=change,pp=pp,asOf=row.get('end_date',last)))
+            change=change,pp=pp,previousChange=compare(previous),previousPeriod=prior,asOf=row.get('end_date',last)))
 
     def link(key,view=''):
         return 'industry.html?panelSector='+key+('&panelView='+quote(view) if view else '')+'#'+key
 
     hotel = [r for r in table('hotel_industry_weekly') if r['region']=='全国' and r['segment']=='全部']
     for title,field,unit in [('全国 RevPAR','revpar','元'),('平均房价 ADR','adr','元'),('入住率 OCC','occupancy_rate','%'),('客房供给 · 15 间及以上','room_count_15plus','万间')]:
-        add('酒店',title,unit,'酒店之家 · 同周',link('hotel','view=structure' if unit=='万间' else 'view=overview&metric='+field),
+        add('酒店',title,unit,'酒店之家 · 同周',link('hotel','view=structure' if unit=='万间' else 'view=overview&metric='+('occ' if field=='occupancy_rate' else field)),
             hotel,field,factor={'%':100,'万间':.0001}.get(unit,1),period='period_id',pp=unit=='%')
     add('酒店','华住入住 ADR','元','酒店之家 · 同周',link('hotel','view=groups'),
         [r for r in table('hotel_group_weekly') if r['group']=='华住' and r['region']=='全国'],'stay_adr',period='period_id')
@@ -82,11 +98,27 @@ def pulse():
             add('黄金珠宝',brand+' · 抖音','亿元','抖音样本销售','online.html?brand='+quote(rows[0]['品牌']),rows,'销售额',factor=1e-8,period='月份')
     for k,t,u,y,s in [('新增招聘帖数(个)','新增招聘帖','万个','帖数同比(%)',.0001),('招聘年均薪资(元/年)','招聘年均薪资','万元','薪资同比(%)',.0001),('本月周数','合并周数','周',None,1)]:
         add('企业招聘',t,u,'通联 · 周度合并',link('recruitment'),table('recruitment/monthly'),k,y,s,'月份')
-    html = (ROOT/'meituan.html').read_text(encoding='utf8')
-    mt = [re.findall(r'<t[hd][^>]*>([^<]*)</t[hd]>',tr) for tr in re.findall(r'<tr>(.*?)</tr>',html)]
-    rows = [dict(period='20'+r[0][:2]+'-'+r[0][3:].zfill(2),food=r[1],flash=r[3],elephant=r[4]) for r in mt if len(r)==7 and re.fullmatch(r'\d\dM\d+',r[0])]
+    rows,meta = estimates()
     for t,k in [('餐饮外卖','food'),('闪购','flash'),('小象超市','elephant')]:
-        add('美团',t+'日均','万单','商业分析家 · 专家测算',link('meituan'),rows,k)
+        add('美团',t+'日均','万单',meta['source']+' · 专家测算',link('meituan'),rows,k)
+        groups['美团'][-1]['updated']=meta['published']
+    # Use a complete panel for the sample total and the quantity-weighted price.
+    months=defaultdict(dict)
+    names={r['品牌'] for r in brands}
+    for r in brands:
+        if r['品牌'] in months[r['月份']]:
+            raise ValueError('Duplicate Douyin brand/month')
+        months[r['月份']][r['品牌']]=r
+    totals=[]
+    for period,batch in sorted(months.items()):
+        if set(batch)!=names or any(not r['销售额'] or not r['销量'] for r in batch.values()):
+            totals.append(dict(period=period))
+            continue
+        sales=sum(float(r['销售额']) for r in batch.values())
+        qty=sum(float(r['销量']) for r in batch.values())
+        totals.append(dict(period=period,sales=sales,qty=qty,price=sales/qty if qty else None))
+    for k,t,unit,scale in [('sales','销售额','亿元',1e-8),('qty','销量','万件',1e-4),('price','均价','元/件',1)]:
+        add('线上数据',t,unit,f'抖音 · {len(names)} 品牌完整样本','online.html',totals,k,factor=scale)
     exports = read('macro/automatic-series')['series']['cn-exports-monthly']['observations']
     add('跨境电商','货物出口同比 · 美元','%','全国货物出口，非跨境电商单独口径','macro.html?view=indicators&indicator=cn-exports-monthly',exports,'value','skip')
     return groups
@@ -129,10 +161,14 @@ def tracking(groups):
                         r['year']=r['report'][:4]
                     # Restrict to a single reporting basis for each fiscal year.
                     unique={r['year']:r for r in annual}
-                    series=[[y,r['revenue']/1e8] for y,r in sorted(unique.items())]
+                    last=int(max(unique))
+                    series=[[str(y),round(unique[str(y)]['revenue']/1e8,8) if str(y) in unique else None]
+                            for y in range(max(int(min(unique)),last-11),last+1)]
                     groups['跨境电商'].append(dict(name=info['name']+' · 年营收',values=series[-12:],unit='亿'+row['currency'],
                         change=delta(series[-1][1],unique.get(str(int(series[-1][0])-1),{}).get('revenue',0)/1e8),
-                        pp=False,href='company-history.html?code='+code,asOf=series[-1][0],source=meta['source']+' · 集团合并'))
+                        previousPeriod=series[-2][0] if len(series)>1 else None,
+                        previousChange=delta(series[-2][1],unique.get(str(int(series[-2][0])-1),{}).get('revenue',0)/1e8) if len(series)>1 else None,
+                        updated=meta['updatedAt'],pp=False,href='company-history.html?code='+code,asOf=series[-1][0],source=meta['source']+' · 集团合并'))
         companies.append(info)
     return companies,summary
 
@@ -152,9 +188,10 @@ def research(companies):
         if not lines:
             continue
         title=re.sub(r'^[\W_]*(?:国金商社】)?[\W_]*','',lines[0],count=1).strip()
+        title=re.sub(r'^(?:红包|太阳|玫瑰|咖啡|礼物|庆祝|强|爱心|抱拳)\]\s*','',title)
         title=title or r['标题']
         hit=[c for c in companies if c['name'].removesuffix('-S') in title]
-        items.append(dict(title=title[:110],summary=' '.join(lines[1:])[:125] if signed else '',
+        items.append(dict(title=title,summary=' '.join(lines[1:])[:125] if signed else '',
             date=r['时间'][:10],time=r['时间'],href='research.html?kind=views&topic='+topic[1],
             author='国金商社' if signed else r['作者'],signed=signed,kind='观点',
             sector=' '.join(sorted({c['sector'] for c in hit})),company=' '.join(c['name'] for c in hit)))
@@ -186,11 +223,33 @@ def build():
     gold=read('gold-jewelry/live')
     if gold.get('price') is not None:
         groups['黄金珠宝'].append(dict(name=gold['name'],text=str(gold['price'])+' '+gold['unit']+' · '+gold['source'],
-            asOf=gold['asOf'][:10],href='industry.html#gold',values=[]))
+            asOf=gold['asOf'][:16].replace('T',' '),source=gold['source'],updated=gold['retrievedAt'],stamp='抓取',href='industry.html#gold',values=[]))
     tracker=read('refresh/status')
     keys={'industry','domestic','cruise','hainan','dining','meituan','jobmonth',
           'jinjiang-revenue','btg-revenue','hworld-revenue','atour-revenue','marriott','hilton','hyatt','ihg'}
     directory=[{k:r.get(k) for k in ('id','name','latest','source')} for r in tracker['rows'] if r['id'] in keys]
+    sources={r['file']:r.get('updated') for r in tracker['rows'] if r.get('updated')}
+    def origin(group,r):
+        if group=='酒店':return 'hotel_group_weekly.csv' if '华住' in r['name'] else 'hotel_industry_weekly.csv'
+        if group=='旅游':return 'tourism/'+('domestic' if '国内' in r['name'] else 'inbound')+'-official.json'
+        if group=='餐饮':return 'dining/observations.json' if r.get('text') else 'consumption-macro/observations.json'
+        if group=='黄金珠宝':
+            if '抖音' in r['name']:return 'douyin-brand-monthly.csv'
+            return 'gold-jewelry/live.json' if r.get('text') else 'consumption-macro/observations.json'
+        if group=='跨境电商' and 'code=' in r['href']:return 'history/companies-'+r['href'].split('code=')[1]+'.json'
+        return {'三峡游轮':'tourism/three-gorges-cruises.csv','线上数据':'douyin-brand-monthly.csv','免税':'dutyfree_monthly.csv','企业招聘':'recruitment/observations.json','美团':'meituan/versions.json','跨境电商':'macro/automatic-series.json'}[group]
+    for g,metrics in groups.items():
+        for r in metrics:
+            r['path']=path='data/'+origin(g,r)
+            if not (ROOT/path).is_file():raise FileNotFoundError(path)
+            commits=tracker['files'].get(path,{}).get('commits',[])
+            if not r.get('updated'):
+                r['updated']=sources.get('data/tourism/three-gorges-cruises.json' if g=='三峡游轮' else path)
+                if not r['updated'] and path.endswith('.json'):
+                    obj=read(path[5:-5])
+                    if isinstance(obj,dict):r['updated']=obj.get('updatedAt') or obj.get('checkedAt')
+            if not r.get('updated') and commits:
+                r.update(updated=commits[0][0],stamp='文件提交')
     return dict(groups=groups,companies=companies,sectors=sectors,items=research(companies),directory=directory)
 
 

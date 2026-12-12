@@ -1,19 +1,32 @@
 name: Build refresh board
 on:
+  schedule:
+    # 11:45 Beijing. Validate the repository only; no upstream credentials.
+    - cron: '45 3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - 'data/**'
       - '!data/refresh/**'
-      - 'meituan.html'
+      - 'scripts/meituan_data.py'
+      - 'scripts/merge_recruitment_history.py'
+      - '.github/workflows/refresh-board.yml'
       - 'scripts/build_refresh_board.py'
       - 'scripts/build_desk.py'
+      - 'scripts/check_desk.py'
       - 'update/macro_due.py'
   pull_request:
     paths:
       - 'scripts/*refresh*'
+      - 'scripts/meituan_data.py'
+      - 'scripts/merge_recruitment_history.py'
+      - 'data/dining/**'
+      - 'data/recruitment/**'
+      - 'data/meituan/**'
+      - 'tests/test_refresh_board.py'
       - 'scripts/build_desk.py'
+      - 'scripts/check_desk.py'
       - 'refresh.html'
       - 'data/history/**'
       - 'data/refresh/**'
@@ -34,8 +47,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: python3 scripts/meituan_data.py --check
       - run: python3 scripts/build_refresh_board.py
       - run: python3 scripts/build_desk.py
+      - run: python3 scripts/check_desk.py
       - run: node --test tests/refresh-board.test.cjs tests/public-history.test.cjs tests/company-history.test.cjs
       - run: python3 tests/test_refresh_board.py
   publish-index:
@@ -49,15 +64,32 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Publish only the verified monitoring index
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and publish both indexes from the latest main
         run: |
-          python3 scripts/build_refresh_board.py
-          node --test tests/refresh-board.test.cjs
-          python3 scripts/build_desk.py
-          git add data/refresh/status.json scripts/desk-index.json
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'data: rebuild refresh coverage index'
-            git push origin HEAD:main
-          fi
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            base=$(git rev-parse HEAD)
+            python3 scripts/meituan_data.py --check
+            python3 scripts/build_refresh_board.py
+            python3 scripts/build_desk.py
+            python3 scripts/check_desk.py
+            python3 tests/test_refresh_board.py
+            node --test tests/refresh-board.test.cjs tests/public-history.test.cjs tests/company-history.test.cjs
+            git add -- data/refresh/status.json scripts/desk-index.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'data: rebuild verified refresh and desk indexes'
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            if [ "$base" = "$(git rev-parse origin/main)" ]; then
+              echo "::error::Push rejected. Review repository permissions before retrying."
+              exit 1
+            fi
+            git switch --detach origin/main
+          done
+          echo "::error::Main advanced during all attempts. Re-run this workflow."
+          exit 1

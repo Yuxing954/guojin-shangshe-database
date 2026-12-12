@@ -8,27 +8,28 @@
   <script src="scripts/chart-annotations.js?v=20261025annotations1"></script>
   <script defer src="scripts/site-ui.js?v=1212release"></script>
   <script defer src="scripts/site-data.js?v=20261022dates"></script>
-  <script defer src="scripts/site-shell.js?v=1212release"></script>
-  <script defer src="scripts/site-charts.js?v=1212a"></script>
-  <script defer src="scripts/meituan.js?v=20261211stamp"></script>
+  <script defer src="scripts/site-shell.js?v=1212pulse"></script>
+  <link rel="stylesheet" href="scripts/chart-tools.css?v=1212export"><script defer src="scripts/chart-tools.js?v=1212export"></script><script defer src="scripts/site-charts.js?v=1212export"></script>
+  <script defer src="scripts/meituan.js?v=1213versions"></script>
   <script defer src="scripts/industry-embed.js?v=20261211stamp"></script>
   <link rel="stylesheet" href="scripts/site.css?v=20261211watch">
   <link rel="stylesheet" href="scripts/site-charts.css?v=20261211terminal2">
-  <link rel="stylesheet" href="scripts/meituan.css?v=20261211desk">
+  <link rel="stylesheet" href="scripts/meituan.css?v=1213versions">
   <link rel="stylesheet" href="scripts/industry-embed.css?v=20261211stamp">
   <link rel="stylesheet" href="scripts/dashboard-asof.css?v=20261211stamp">
-<link rel="stylesheet" href="scripts/terminal.css?v=1212release"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
+<link rel="stylesheet" href="scripts/terminal.css?v=1212pulse"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
 
 <link rel="manifest" href="site.webmanifest"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png"></head>
 <body class="site-page" data-design="workspace" data-site-section="industry">
 <main class="site-main mt-main">
   <header class="portal-header"><h1>美团外卖与闪购</h1><a href="boards.html?scope=industry">行业目录</a></header>
   <p id="asof" role="status"></p>
-  <section id="dashboard">
+  <button id="retry" hidden type="button">重新加载</button>
+  <section id="dashboard" hidden>
     <div class="mt-controls">
-      <div><label>口径<select id="mt-scope"><option value="all">测算及预测</option><option value="estimated">仅看测算</option></select></label>
+      <div><label>版本<select id="mt-version"></select></label><label>口径<select id="mt-scope"><option value="all">测算及预测</option><option value="estimated">仅看测算</option></select></label>
       <label>对比月份<select id="mt-month"></select></label></div>
-      <div><a href="https://mp.weixin.qq.com/s/qbNBqEsyBEwCJ1rG2j-Xkg" target="_blank" rel="noopener">微信原文</a><a href="https://docs.qq.com/doc/DQkVHUGRzWnFHVW5s" target="_blank" rel="noopener">腾讯文档</a><button type="button" class="portal-button" id="mt-export">导出当前 CSV</button></div>
+      <div><a target="_blank" rel="noopener">微信原文</a><a target="_blank" rel="noopener">腾讯文档</a><button type="button" class="portal-button" id="mt-export">导出当前 CSV</button></div>
     </div>
     <div class="mt-top">
       <article class="mt-pane">
@@ -45,26 +46,13 @@
           <div data-chart-annotation-slot></div>
         </div>
         <div id="mt-chart"></div>
-        <div class="mt-chart-key"><span>日均单量</span><span class="mt-estimate-key">26M1–10 专家测算</span><span class="mt-forecast-key">26M11–12E 预测</span></div>
+        <div class="mt-chart-key"><span>日均单量</span><span class="mt-estimate-key">专家测算</span><span class="mt-forecast-key">预测</span></div>
       </article>
     </div>
     <article class="mt-pane mt-history">
-      <div class="mt-heading"><h2>月度经营明细</h2><span class="mt-note">26M1–10 专家测算 · E 为预测 · 11月6日版</span></div>
+      <div class="mt-heading"><h2>月度经营明细</h2><span class="mt-note">E 为预测</span></div>
       <div class="mt-scroll" tabindex="0" aria-label="月度经营数据，可横向滚动">
-        <table id="mt-source" data-source="商业分析家" data-published="2026-11-28"><thead><tr><th scope="col" rowspan="2">月份</th><th colspan="2">餐饮外卖</th><th colspan="4">闪购</th></tr><tr><th scope="col">日均单量（万单）</th><th scope="col">UE（元）</th><th scope="col">日均单量（万单）</th><th scope="col">小象超市（万单）</th><th scope="col">其他（万单）</th><th scope="col">UE（元）</th></tr></thead><tbody>
-          <tr><th scope="row">26M1</th><td>6900</td><td>−1.0～−1.3</td><td>1095</td><td>195</td><td>900</td><td>−0.7</td></tr>
-          <tr><th scope="row">26M2</th><td>5900</td><td>−1.0～−1.3</td><td>1200</td><td>200</td><td>1000</td><td>−0.7</td></tr>
-          <tr><th scope="row">26M3</th><td>6950</td><td>−0.6～−0.8</td><td>1120</td><td>210</td><td>910</td><td>−0.7</td></tr>
-          <tr><th scope="row">26M4</th><td>6300</td><td>−0.3</td><td>1610</td><td>210</td><td>1400</td><td>−1.1</td></tr>
-          <tr><th scope="row">26M5</th><td>6500</td><td>0.1</td><td>1680</td><td>220</td><td>1460</td><td>−0.6～−0.7</td></tr>
-          <tr><th scope="row">26M6</th><td>6950</td><td>+0.3～0.4</td><td>1780</td><td>230</td><td>1550</td><td>−0.5</td></tr>
-          <tr><th scope="row">26M7</th><td>7600</td><td>+0.4～0.5</td><td>1900</td><td>240</td><td>1660</td><td>−0.6</td></tr>
-          <tr><th scope="row">26M8</th><td>7800</td><td>0.1</td><td>1955</td><td>255</td><td>1700</td><td>−0.7～−0.8</td></tr>
-          <tr><th scope="row">26M9</th><td>7200</td><td>0.4</td><td>1965</td><td>265</td><td>1700</td><td>−0.3～−0.4</td></tr>
-          <tr><th scope="row">26M10</th><td>7250</td><td>0.5～0.6</td><td>2150</td><td>280</td><td>1870</td><td>−0.3</td></tr>
-          <tr><th scope="row">26M11E</th><td>7300</td><td>0.6</td><td>2200</td><td>300</td><td>1900</td><td>−0.2</td></tr>
-          <tr><th scope="row">26M12E</th><td>7600</td><td>0.6</td><td>2120</td><td>320</td><td>1800</td><td>−0.1</td></tr>
-</tbody></table>
+        <table id="mt-source"><thead><tr><th scope="col" rowspan="2">月份</th><th colspan="2">餐饮外卖</th><th colspan="4">闪购</th></tr><tr><th scope="col">日均单量（万单）</th><th scope="col">UE（元）</th><th scope="col">日均单量（万单）</th><th scope="col">小象超市（万单）</th><th scope="col">其他（万单）</th><th scope="col">UE（元）</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="mt-foot">闪购日均单量含小象超市和其他闪购。UE 按原表保留单值或区间。</div>
     </article>

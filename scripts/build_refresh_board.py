@@ -7,6 +7,8 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'update'))
 import macro_due as policy
+from meituan_data import estimates
+from merge_recruitment_history import merge as reconcile_jobs
 TZ=timezone(timedelta(hours=8))
 DAY=timedelta(days=1)
 OUT=ROOT/'data/refresh/status.json'
@@ -64,6 +66,77 @@ def git_times(paths):
         if line.startswith('@'):current=line[1:].split()
         elif line in paths and len(changes.get(line,[]))<3:changes.setdefault(line,[]).append(current)
     return changes
+def validate_supply(supply):
+    sources=supply['sources']
+    seen=set()
+    for row in supply['stores']:
+        key=(row['brand'],row['period'])
+        if key in seen or row['period'] not in sources:
+            raise ValueError(f'Duplicate store record or missing filing {key}')
+        seen.add(key)
+        if (any(type(row[k]) is not int or row[k]<0 for k in ('opening','added','closed','ending'))
+                or row['opening']+row['added']-row['closed']!=row['ending']):
+            raise ValueError(f'Store reconciliation failed {key}')
+    if len({r['period'] for r in supply['chain']})!=len(supply['chain']):
+        raise ValueError('Duplicate chain period')
+    if any(not 0<=r[k]<=100 for r in supply['chain'] for k in ('all','beverage')):
+        raise ValueError('Invalid chain share')
+    for k in [supply['costSource'],*[r['source'] for r in supply['coffee']],*[r[3] for r in supply['market']]]:
+        if not sources[k].startswith('https://'):
+            raise ValueError('Missing disclosure link '+k)
+
+# Collectors may require local entitlements. The public workflow only validates
+# snapshots and builds derived files. No terminal requests run on GitHub.
+def process(row):
+    k,group=row['id'],row['group']
+    if row['mode']=='历史归档':
+        return ('历史归档','归档修订后','scripts/build_refresh_board.py','保留原统计口径及来源，检查起止期与重复年度')
+    if k in ('industry','supply','group'):
+        return ('人工导入','周日截止，次周一核验','scripts/update_hotel_csv.py','按周、地区和分层去重，核对导入批次与总记录数')
+    if k=='holiday':
+        return ('人工导入','假期披露后','scripts/import_hotel_holidays.py','核对年份、假期天数和可比日期')
+    if k=='invest':
+        return ('授权查询','月度披露后','scripts/import_hotel_investment.py','核验累计同比，1 月无独立值')
+    if k=='domestic':
+        return ('公开披露','季度发布后','scripts/update_domestic_tourism.py','区分单季、累计与人均值')
+    if k=='cruise':
+        return ('人工核录','月报发布后',None,'按月份去重，客运量、发船量与床位载客率分列')
+    if group=='旅游':
+        return ('人工导入','各来源发布后','scripts/import_tourism_workbooks.py','核对目的地、客源与当期口径，保留来源表位置')
+    if group=='免税':
+        return ('人工导入' if k=='dfholiday' else '授权查询','假期披露后' if k=='dfholiday' else '月度披露后',
+                {'hainan':'scripts/update_dutyfree_monthly.py','korea':'scripts/import_korea_dutyfree.py','dfholiday':'scripts/import_dutyfree_holidays.py'}[k],
+                '核对地区、统计期间、币种及人次，原值与同比分列')
+    if k=='meituan':
+        return ('人工核录','新证据发布后','scripts/meituan_data.py','按版本追加，检查闪购分项合计，排除预测月份')
+    if group=='餐饮':
+        return ('人工核录','月度跟踪后' if k=='dining' else '财报或协会披露后',None,
+                '区分品牌、同店与全店，不将定性描述转成数字' if k=='dining' else '核对来源链接、门店期初加新开减关闭与期末、连锁化率范围')
+    if group=='企业招聘':
+        return ('本机授权','周一 10:00 采集，完整月归集','scripts/update_recruitment.py','核对通联指标 ID、周日截至日、每周唯一性及完整月汇总，历史修订需复核')
+    if group=='线上数据':
+        return ('人工导入','销售记录到库后',None,'核对品牌与月份唯一性，均价按销售额除以销量计算')
+    if k=='gold':
+        return ('云端采集','每 5 分钟尝试','update/gold_live.py','核对品种、交易时间及实际报价，休市不补值')
+    if k=='gold-brand':
+        return ('人工核录','公开报价后',None,'核对品牌、报价日期和每克单价')
+    if k in ('daily_prediction','daily_market') or (group.endswith('宏观') and row.get('rule')):
+        return ('计划核验','按披露窗口','update/macro_auto.py','核验发布时间、指标身份、期间和来源，缺期不补零')
+    if k.startswith('official-'):
+        return ('公开披露','官方发布后','scripts/import_consumption_macro.py','核对当月、累计和合并月，按原披露核验单位')
+    if k=='research':
+        return ('增量汇总','增量入库后及每日 10:30','scripts/build_research_recent.py','按原文标识去重，核对增量覆盖范围')
+    if k=='daily':
+        return ('人工发布','审核通过后','scripts/build_daily_report.py','仅使用正式索引，排除待核草稿')
+    if k=='earnings':
+        return ('授权查询','披露日变动后','scripts/import-earnings-choice.cjs','区分预定与实际披露日')
+    if k=='dividend':
+        return ('授权查询','估值批次核验后','update/dividend_product.py','核对交易日、市场及口径')
+    if row['file'].startswith('data/companies/research/'):
+        return ('授权核验','行情快照或财报披露后','scripts/build_hotel_research.py','按公司、期间、币种和单季口径核对')
+    return ('授权查询' if row['mode']=='授权查询' else '人工核录','来源发布后',None,'核对原表口径、有效期数与记录覆盖，历史变动需复核')
+
+
 def build(ref,commits=None,previous=None):
     rows=[];cal={};fingerprints={}
     def add(id,name,group,freq,source,file,periods,url,updated=None,*,count=None,rule=None,mode='披露跟踪',note='',missing=None,history=None,unit=None,change=None,error=None,link=None):
@@ -136,13 +209,46 @@ def build(ref,commits=None,previous=None):
     add('dfholiday','海南免税 · 假期','免税','假期','海关披露','data/dutyfree/holidays.json',[str(r['year'])+'-'+'-'.join(v.zfill(2) for v in r['period'].split('-')[-1].split('.')) for r in rs],'industry.html?panelSector=dutyfree&panelView=holidays#dutyfree',d['updatedAt'],count=len(rs))
     d=data('dining/observations')
     add('dining','餐饮及茶饮品牌','餐饮','月度','行业跟踪原表','data/dining/observations.json',[r['id'] for r in d['periods'] if r['kind']=='month'],industry('dining'),d['updatedAt'],count=len(d['records']),mode='人工导入')
-    text=(ROOT/'meituan.html').read_text(encoding='utf8')
-    add('meituan','美团 · 外卖与闪购','餐饮','月度','商业分析家 · 专家测算','meituan.html',['20'+y+'-'+m.zfill(2) for y,m in re.findall(r'<th scope="row">(\d\d)M(\d+)</th>',text)],industry('meituan'),note='剔除预测月份。文章发布于 '+re.search(r'data-published="([^"]+)"',text)[1])
+    supply=data('dining/supply')
+    validate_supply(supply)
+    for brand,slug in [('肯德基','kfc'),('必胜客','pizza-hut'),('瑞幸','luckin')]:
+        rs=supply['coffee'] if slug=='luckin' else [r for r in supply['stores'] if r['brand']==brand]
+        last=max(rs,key=lambda x:x['period'])
+        add('stores-'+slug,brand+' · 期末门店','餐饮','年度' if slug=='luckin' else '半年 / 年度',
+            '瑞幸咖啡' if slug=='luckin' else '百胜中国','data/dining/supply.json',[r['period'] for r in rs],industry('dining'),
+            link=supply['sources'][last.get('source',last['period'])],unit='家',history=[[r['period'],r['ending']] for r in rs])
+    rs=supply['chain']
+    add('dining-chain','全国餐饮连锁化率','餐饮','年度','中国连锁经营协会','data/dining/supply.json',
+        [r['period'] for r in rs],industry('dining'),unit='%',history=[[r['period'],r['all']] for r in rs],
+        link=supply['sources']['cc25'])
+    for name,keyname,title,provider in [('market',0,'餐饮行业门店规模与出清','中国连锁经营协会'),('cost',1,'餐厅成本与盈利','百胜中国')]:
+        rs=supply[name]
+        add('dining-'+name,title,'餐饮','披露期',provider,'data/dining/supply.json',[r[keyname] for r in rs],industry('dining'),
+            count=len(rs),link=supply['sources'][supply['costSource'] if name=='cost' else max(rs,key=lambda r:r[0])[3]])
+    rs,meta=estimates()
+    add('meituan','美团 · 外卖与闪购','美团','月度',meta['source']+' · 专家测算','data/meituan/versions.json',
+        [r['period'] for r in rs],industry('meituan'),link=meta['url'],mode='人工核录',
+        history=[[r['period'],r['food']] for r in rs if r['food'] is not None],unit='万单/日',
+        note='餐饮外卖日均单量，剔除预测。版本 '+meta['version']+'，发布 '+meta['published']+'。')
     d=data('recruitment/observations')
-    for id,title,freq,rs,field,col,unit in [('jobs','全国新增招聘帖数','周度',d['weekly'],'date','value','个'),('jobmonth','招聘月度合并','月度',d['rows'],'month','posts','个')]:
-        subset=[r for r in rs if field=='month' or r.get('indicator_id')==d['indicatorIds']['posts']]
-        add(id,title,'企业招聘',freq,d['source'],'data/recruitment/observations.json',[r[field] for r in subset],industry('recruitment'),d['updatedAt'],count=len(rs),mode='授权查询',history=[[r[field],r[col]] for r in subset],unit=unit,change=(d.get('changes') or [None])[-1] if id=='jobs' else None,rule='hotel' if id=='jobs' else 'monthEnd',note='周日截至，按次周一晚估算到库。' if id=='jobs' else '仅纳入周数完整的自然月。')
+    if reconcile_jobs(d,dict(accessed=d['updatedAt'],weekly=d['weekly']))!=d:
+        raise ValueError('Recruitment monthly observations not synchronized')
+    for metric,id,title,unit in [('posts','jobs','全国新增招聘帖数','条'),('companies','jobs-companies','新增招聘公司数量','家'),
+                                 ('salary','jobs-salary','招聘年均薪资','元/年'),('index','jobs-index','招聘指数','2017年1月1日=100')]:
+        code=d['indicatorIds'][metric]
+        subset=[r for r in d['weekly'] if r['indicator_id']==code]
+        if not subset or len({r['date'] for r in subset})!=len(subset):
+            raise ValueError('Missing or duplicate weekly key '+code)
+        add(id,title,'企业招聘','周度',d['source']+' · '+code,'data/recruitment/observations.json',[r['date'] for r in subset],
+            'recruitment.html?frequency=weekly',d['updatedAt'],mode='授权查询',history=[[r['date'],r['value']] for r in subset],unit=unit,
+            rule='hotel',note='周日截至。各序列独立统计，招聘看板展示共同周。')
+    for metric,id,title,unit in [('posts','jobmonth','招聘月度合并 · 帖数','条'),('salary','jobmonth-salary','招聘月度合并 · 薪资','元/年')]:
+        add(id,title,'企业招聘','月度',d['source'],'data/recruitment/observations.json',[r['month'] for r in d['rows']],
+            industry('recruitment'),d['updatedAt'],mode='授权查询',history=[[r['month'],r[metric]] for r in d['rows']],unit=unit,
+            rule='monthEnd',note='仅纳入完整自然月，按周截至日归月。帖数求和，薪资取周均值。')
     rs=csvrows('data/douyin-brand-monthly.csv')
+    if len({(r['品牌'],r['月份']) for r in rs})!=len(rs):
+        raise ValueError('Duplicate brand and month')
     add('douyin','抖音品牌销售','线上数据','月度','抖音销售跟踪','data/douyin-brand-monthly.csv',[r['月份'] for r in rs if r['销售额']],'online.html',count=len(rs),mode='人工导入',note='渠道销售额，不等于财务确认收入。')
     d=data('gold-jewelry/live')
     add('gold','上金所 Au99.99','行情','盘中',d['source'],'data/gold-jewelry/live.json',[stamp(d['asOf'])[:16].replace('T',' ')],'quotes.html',d['retrievedAt'],mode='定时采集',note='每5分钟尝试。休市、行情不变时文件可能不更新。')
@@ -334,16 +440,29 @@ def build(ref,commits=None,previous=None):
     log=(previous or {}).get('changes',[])[:]
     for row in rows:
         f=row['file'];before=prior.get(row['id'])
+        # Legacy 'jobs' counted every indicator in the weekly input. Compare
+        # against the stored posts history when moving to one row per ID.
+        if before and row['id']=='jobs' and before['count']>before['periods'] and len(before.get('history',[]))==before['periods']:
+            before=dict(before,count=before['periods'])
         if before and (before.get('latest') and not row.get('latest') or key(before.get('latest',''))>key(row.get('latest','')) or before['count']>row['count']):
             if row['id'] not in {'research','daily_market','daily_prediction','gold','forecast','market','earnings'}:raise ValueError('Coverage decreased. Review '+row['id'])
         if before and any(before.get(k)!=row.get(k) for k in ('first','latest','count','updated')):
             log.insert(0,dict(id=row['id'],date=str(ref),before=before.get('latest'),after=row.get('latest'),delta=row['count']-before['count']))
-    return dict(version=1,asOf=str(ref),zone='Asia/Shanghai',rows=rows,calendar=cal,files={f:{'sha256':sha,'commits':[[stamp(t),rev] for t,rev in commits.get(f,[])]} for f,sha in fingerprints.items()},changes=log,
+    plans={}
+    for row in rows:
+        method,when,script,check=process(row)
+        pid=script or row['file']
+        plan=dict(method=method,when=when,script=script,check=check)
+        if pid in plans and plans[pid]!=plan:
+            pid=row['id']
+        plans[pid]=plan
+        row['process']=pid
+    return dict(version=1,plans=plans,asOf=str(ref),zone='Asia/Shanghai',rows=rows,calendar=cal,files={f:{'sha256':sha,'commits':[[stamp(t),rev] for t,rev in commits.get(f,[])]} for f,sha in fingerprints.items()},changes=log,
         notes=['数据截至按有效观测统计，刷新时间优先采用来源抓取或导入记录。文件提交时间另列，不能证明来源发布或核验成功。','计划按北京时间，宏观复用仓库到期表。酒店与招聘周度按次周一晚、招聘月度按次月7日晚估算。无明确日期的披露项不纳入按期率。','同口径补充历史可在明细查看。已知缺期只列有明确连续期规则或核验清单的空档。记录数按源表计，不等于去重后的跨库指标数量。'])
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--commits',type=Path);parser.add_argument('--date',type=date.fromisoformat,default=datetime.now(TZ).date())
     parser.add_argument('--output',type=Path,default=OUT);args=parser.parse_args()
     f=args.output;f.parent.mkdir(exist_ok=True,parents=True)
     result=build(args.date,load(args.commits.resolve()) if args.commits else None,json.loads(f.read_bytes()) if f.exists() else None)
-    tmp=f.with_suffix('.tmp');tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n',encoding='utf8');tmp.replace(f)
+    tmp=f.with_suffix('.tmp');tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n',encoding='utf8',newline='\n');tmp.replace(f)
     print('Index',len(result['rows']),Counter(x['group'] for x in result['rows']),f.stat().st_size)

@@ -26,22 +26,96 @@ const root=path.resolve(__dirname,'..'),server=http.createServer((req,res)=>{
    await svg.press('Escape');await page.setViewportSize({width:1400,height:1100});await page.waitForTimeout(250);
  }
  
- // Default paired charts and all three selections use real repository data.
- for(const [url,control,host] of [
- ['consumption-macro.html?indicator=retail','#measure','#chart'],
- ['macro.html?country=US&indicator=us-housing-starts','#mode','#primary-chart'],
- ['dining.html','#sector-chart-mode','#chart']]){
-  await page.goto(base+'/'+url);await page.waitForSelector(host+' svg.site-paired-chart');
-  assert.equal(await page.locator(control).inputValue(),'combo',url+' default combo');
-  assert.ok(await page.locator(host+' .site-value-bar').count()>0,url+' values');
-  assert.ok(await page.locator(host+' .site-change-line').count()>0,url+' YoY');
-  assert.equal(await page.locator(host+' .site-axis-label').count(),2,url+' dual axes');
-  await page.locator(control).selectOption('value');assert.equal(await page.locator(host+' .site-change-line').count(),0);
-  await page.locator(control).selectOption(control==='#measure'||control==='#mode'?'yoy':'change');assert.equal(await page.locator(host+' .site-value-bar').count(),0);
+ // The old consumption route redirects to macro. Its current trend picker
+ // and US housing starts each show one published series, with a range picker.
+ for(const [url,id,title,unit] of [
+   ['consumption-macro.html?indicator=retail','cn-retail','社零当月同比','%'],
+   ['macro.html?country=US&indicator=us-housing-starts','us-housing-starts','新屋开工','千套']
+ ]){
+   await page.goto(base+'/'+url);
+   const chart=page.locator('#primary-chart'),selector=page.locator('#quick-indicator');
+   await chart.locator('svg.site-interactive-chart').waitFor();
+   assert.equal(new URL(page.url()).pathname,'/macro.html');
+   if(id==='cn-retail')await selector.selectOption(id);
+   assert.equal(await selector.inputValue(),id);
+   assert.equal(new URL(page.url()).searchParams.get('indicator'),id);
+   assert.equal(await page.locator('#metric-title').innerText(),title);
+   assert.ok((await chart.locator('.macro-chart-unit').textContent()).includes(unit));
+   const dots=chart.locator('circle[data-chart-point]'),count=await dots.count(),last=await dots.last().textContent();
+   await page.locator('#years').selectOption('1');
+   assert.ok(await dots.count()>0&&await dots.count()<count,id+' narrower range');
+   assert.equal(await dots.last().textContent(),last,id+' latest value remains in range');
+   await page.locator('#years').selectOption('5');
+   assert.equal(await dots.count(),count);
+   // Preserve the three original paired-renderer checks separately from the
+   // new single-series UI. Retail amounts come from official monthly data,
+   // not from the macro headline, which may already be a growth rate.
+   const rows=await page.evaluate(async id=>{
+     const get=async path=>(await fetch(path)).json();
+     if(id==='cn-retail'){
+       const feed=await get('data/consumption-macro/observations.json');
+       return feed.observations.filter(r=>r.indicatorId==='retail'&&r.frequency==='monthly'&&r.basis==='month')
+         .map(r=>({period:r.period,value:r.value,change:r.yoy})).sort((a,b)=>a.period.localeCompare(b.period));
+     }
+     const [catalog,snapshot,automatic,latest]=await Promise.all(
+       ['macro/catalog','macro/snapshot','macro/automatic-series','history/public-latest'].map(path=>get('data/'+path+'.json')));
+     MacroModel.mergeAutomatic(catalog,snapshot,automatic);
+     MacroModel.mergeLatest(catalog,snapshot,latest);
+     const spec=catalog.series.find(s=>s.id===id);
+     return MacroModel.chartRows(spec,snapshot.series[id],'yoy',0).map(r=>({period:r.period,value:r.value,change:r.chartValue}));
+   },id);
+   assert.ok(rows.some(r=>Number.isFinite(r.value)&&Number.isFinite(r.change)),id+' reported value and YoY');
+   for(const mode of ['combo','value','change']){
+     const rendered=await page.evaluate(({rows,unit,mode})=>{
+       const el=document.createElement('div');
+       el.innerHTML=SiteCharts.paired(rows,{unit,...(mode==='combo'?{}:{mode})}).html;
+       return ['.site-value-bar','.site-change-line','.site-axis-label'].map(css=>el.querySelectorAll(css).length);
+     },{rows,unit:id==='cn-retail'?'亿元':unit,mode});
+     assert.equal(rendered[0],mode==='change'?0:rows.filter(r=>Number.isFinite(r.value)).length,id+' value bars');
+     assert.equal(rendered[1]>0,mode!=='value',id+' YoY line');
+     assert.equal(rendered[2],mode==='combo'?2:1,id+' axes');
+   }
+   console.log('PASS macro indicator, time range and paired modes '+id);
  }
+
+ async function pairedState(host,mode){
+   const chart=page.locator(host);
+   assert.equal(await chart.locator('.site-value-bar').count()>0,mode!=='change',host+' '+mode+' values');
+   assert.equal(await chart.locator('.site-change-line').count()>0,mode!=='value',host+' '+mode+' YoY');
+   assert.equal(await chart.locator('.site-axis-label').count(),mode==='combo'?2:1,host+' '+mode+' axes');
+ }
+ async function modes(control,host){
+   await page.waitForSelector(host+' svg.site-paired-chart');
+   assert.equal(await page.locator(control).inputValue(),'combo',host+' default combo');
+   await pairedState(host,'combo');
+   for(const mode of ['value','change','combo']){
+     await page.locator(control).selectOption(mode);
+     await pairedState(host,mode);
+   }
+ }
+ await page.goto(base+'/dining.html');
+ await page.locator('#dining-tabs [data-dr=demand]').click();
+ await modes('#dr-mode','#dr-chart');
  await page.goto(base+'/dutyfree-dashboard.html');await page.waitForSelector('#hn-growth .site-value-bar');
- for(const mode of ['value','yoy','combo']){await page.locator('.trend-modes [data-mode="'+mode+'"]').click();assert.equal(await page.locator('#hn-growth .site-value-bar').count()>0,mode!=='yoy');assert.equal(await page.locator('#hn-growth .site-change-line').count()>0,mode!=='value');}
+ await pairedState('#hn-growth','combo');
+ // Hainan now exposes a metric selector. Check it plus its three rendering
+ // modes and exercise the user-visible mode selector on the Korea tab.
+ for(const metric of ['shoppers','sales']){
+   await page.locator('#hn-metric').selectOption(metric);
+   assert.match(await page.locator('#hn-trend-title').innerText(),metric==='sales'?/购物金额/:/购物人次/);
+   await pairedState('#hn-growth','combo');
+ }
+ for(const mode of ['value','yoy','combo']){
+   await page.evaluate(mode=>{trendModes.hn=mode;renderHainan();},mode);
+   await pairedState('#hn-growth',mode==='yoy'?'change':mode);
+ }
+ await page.locator('#tabs [data-view=korea]').click();
+ await modes('#kr-mode','#kr-sales-chart');
  await page.goto(base+'/hotel-dashboard.html');await page.waitForSelector('#main-chart .site-paired-chart');assert.equal(await page.locator('#mode-switch [aria-pressed=true]').getAttribute('data-mode'),'combo');
+ for(const mode of ['value','change','combo']){
+   await page.locator('#mode-switch [data-mode='+mode+']').click();
+   await pairedState('#main-chart',mode);
+ }
  await page.locator('#metric-switch [data-metric=occupancy_rate]').click();assert.match(await page.locator('#main-chart .site-change-axis').first().textContent(),/百分点/);
  await page.goto(base+'/gold-jewelry.html');await page.locator('[data-view=demand]').click();await page.waitForSelector('#retail-chart .site-paired-chart');assert.ok(await page.locator('#volume-chart .site-paired-chart').count()>0);
  assert.deepEqual(errors,[]);console.log('PASS: 10 chart pages, whole-area hover, pinned click, leave, keyboard and narrow-screen bounds');

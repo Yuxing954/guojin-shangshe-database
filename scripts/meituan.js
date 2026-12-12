@@ -4,16 +4,35 @@
   const {esc, downloadCsv} = SiteData;
   const params = new URLSearchParams(location.search);
   const channels = {food: '餐饮外卖', flash: '闪购', mix: '闪购构成'};
-  // Read the original table without coercing UE ranges to point estimates.
-  const rows = Array.from($('mt-source').tBodies[0].rows, tr => {
-    const fields = Array.from(tr.cells, cell => cell.textContent.trim());
-    const [label, food, foodUE, flash, elephant, other, flashUE] = fields;
-    const [, yy, mm, estimate] = label.match(/^(\d{2})M(\d+)(E?)$/);
-    const month = '20' + yy + '-' + mm.padStart(2, '0');
-    const volume = raw => raw !== '' && Number.isFinite(+raw) ? +raw : null;
-    return {tr, month, label, forecast: Boolean(estimate), food: volume(food), flash: volume(flash),
-      elephant: volume(elephant), other: volume(other), foodUE, flashUE};
-  });
+  let revisions,rows,latestEstimate,citation;
+  const fields=['food','foodUE','flash','elephant','other','flashUE'];
+  function loadVersion(id) {
+    const idx=revisions.findIndex(v=>v.version===id);
+    if(idx===-1)throw Error('版本不存在');
+    const snapshots=new Map(),meta=revisions[idx];
+    for(const v of revisions.slice(0,idx+1)){
+      for(const row of v.rows)snapshots.set(row.period,{...row,meta:v});
+    }
+    const sorted=[...snapshots.values()].sort((a,b)=>a.period.localeCompare(b.period));
+    latestEstimate=sorted.filter(r=>!r.forecast).at(-1).period;
+    citation=meta.source+' · '+meta.published+' · '+meta.version+' 版';
+    if(![meta.url,meta.document].every(x=>new URL(x).protocol==='https:'))throw Error('来源无效');
+    document.querySelectorAll('.mt-controls a').forEach((a,i)=>a.href=i?meta.document:meta.url);
+    source.dataset.published=meta.published;
+    source.dataset.source=meta.source;
+    const tbody=source.tBodies[0];tbody.replaceChildren();
+    rows=sorted.map(r=>{
+      const tr=tbody.insertRow(),th=document.createElement('th');
+      th.scope='row';tr.append(th);
+      const label=r.period.slice(2,4)+'M'+Number(r.period.slice(5))+(r.forecast?'E':'');
+      for(const k of fields)tr.insertCell().textContent=r[k]??'—';
+      tr.title=r.meta.source+' · '+r.meta.version+' 版';
+      return {...r,tr,label,month:r.period};
+    });
+    $('mt-version').value=id;
+    $('dashboard').hidden=false;
+    setupRows();setMonths();renderReading();chart();
+  }
   const volume = value => Number.isFinite(value) ? value.toLocaleString('zh-CN') : '—';
   const columns = [
     ['food', '餐饮外卖', '万单'], ['flash', '闪购', '万单'],
@@ -24,8 +43,7 @@
     series: Object.hasOwn(channels, params.get('mtSeries')) ? params.get('mtSeries') : 'flash'};
   const selectedRows = () => rows.filter(r => state.scope === 'all' || !r.forecast);
   const source = $('mt-source');
-  const citation = source.dataset.source + ' · ' + source.dataset.published;
-  const latestEstimate = rows.filter(r => !r.forecast).at(-1)?.month;
+  function setupRows(){
   for (const row of rows) {
     if (row.forecast) row.tr.classList.add('mt-forecast');
     const button = document.createElement('button');
@@ -34,6 +52,7 @@
     button.dataset.mtMonth = row.month;
     button.title = '查看 ' + row.label + ' 与上月对比';
     row.tr.cells[0].replaceChildren(button);
+  }
   }
   function setMonths() {
     const visible = selectedRows();
@@ -47,6 +66,12 @@
     }
     SiteUI.asOf($('asof'), latestEstimate, ['专家测算', forecastRange, source.dataset.source + ' · 发布于 ' + source.dataset.published]);
     if (!visible.some(r => r.month === state.month)) state.month = latestEstimate || visible.at(-1).month;
+    for(const key of ['estimate','forecast']){
+      const items=visible.filter(r=>r.forecast===(key==='forecast'));
+      const span=document.querySelector('.mt-'+key+'-key');
+      span.textContent=items.length?[...new Set([items[0].label,items.at(-1).label])].join('–')+(key==='estimate'?' 专家测算':' 预测'):'';
+    }
+    document.querySelector('.mt-history .mt-note').textContent=$('mt-version').value+' 版'+(start?' · E 为预测':'');
     $('mt-scope').value = state.scope;
     $('mt-month').replaceChildren(...visible.map(r => new Option(r.label, r.month)));
     for (const row of rows) row.tr.hidden = !visible.includes(row);
@@ -81,11 +106,21 @@
   function chart() {
     document.querySelectorAll('[data-mt-series]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mtSeries === state.series));
     const mix = state.series === 'mix';
-    const points = selectedRows().map(r => {
+    const visible=selectedRows(),calendar=[];
+    for(const row of visible){
+      if(calendar.length){
+        const d=new Date(calendar.at(-1).month+'-01T00:00:00Z');
+        for(d.setUTCMonth(d.getUTCMonth()+1);d.toISOString().slice(0,7)<row.month;d.setUTCMonth(d.getUTCMonth()+1)){
+          calendar.push({month:d.toISOString().slice(0,7)});
+        }
+      }
+      calendar.push(row);
+    }
+    const points = calendar.map(r => {
       const period = r.month + (r.forecast ? 'E' : '');
       const values = mix ? [{name:'小象超市',value:r.elephant}, {name:'其他闪购',value:r.other}] :
         [{name:channels[state.series],value:r[state.series]}];
-      return {period, values};
+      return {period, values, forecast:r.forecast};
     });
     SiteCharts.drawPaired($('mt-chart'), points, {
       name: channels[state.series] + '日均单量', unit:'万单', mode:'value', precision:0,
@@ -93,11 +128,11 @@
       valueStyle: mix ? 'line' : 'bar', legend: 'series', layout: 'spacious'
     });
     // Keep forecasts distinguishable even when the axis has to drop labels on narrow screens.
-    $('mt-chart').classList.toggle('mt-has-forecast', state.scope === 'all');
+    $('mt-chart').classList.toggle('mt-has-forecast',visible.some(r=>r.forecast));
     $('mt-chart').classList.toggle('mt-mix', mix);
   }
   function sync() {
-    SiteUI.save({mtMonth:state.month,mtScope:state.scope,mtSeries:state.series});
+    SiteUI.save({mtVersion:$('mt-version').value,mtMonth:state.month,mtScope:state.scope,mtSeries:state.series});
     if (parent !== window) parent.postMessage({type:'industry-view'},location.origin);
   }
   $('mt-scope').onchange = e => {state.scope=e.target.value;setMonths();renderReading();chart();sync();};
@@ -113,7 +148,34 @@
   $('mt-export').onclick = () => downloadCsv(selectedRows().map(r=>({
     月份:r.month,口径:r.forecast?'预测':'专家测算','餐饮外卖日均单量（万单）':r.food,'餐饮外卖UE（元）':r.foodUE,
     '闪购日均单量（万单）':r.flash,'小象超市（万单）':r.elephant,'其他闪购（万单）':r.other,'闪购UE（元）':r.flashUE,
-    来源:citation,原文:document.querySelector('.mt-controls a').href
-  })),'美团外卖与闪购_2026_'+(state.scope==='all'?'含预测':'专家测算')+'.csv');
-  setMonths();renderReading();chart();
+    选定版本:$('mt-version').value,数据版本:r.meta.version,来源:r.meta.source,发布日期:r.meta.published,原文:r.meta.url,文档:r.meta.document
+  })),'美团外卖与闪购_'+$('mt-version').value+'_'+(state.scope==='all'?'含预测':'专家测算')+'.csv');
+  $('mt-version').onchange=e=>{loadVersion(e.target.value);sync();};
+  async function init(){
+    $('retry').hidden=true;
+    $('asof').textContent='正在读取美团数据…';
+    try{
+      const res=await fetch('data/meituan/versions.json',{cache:'no-cache'});
+      if(!res.ok)throw Error('数据暂时不可用');
+      const data=await res.json();
+      if(data.schema!==1||!data.versions.length)throw Error('未取得有效数据');
+      revisions=data.versions;
+      $('mt-version').replaceChildren(...revisions.slice().reverse().map(v=>new Option(v.version,v.version)));
+      const requested=params.get('mtVersion');
+      if(requested&&!revisions.some(v=>v.version===requested)){
+        $('asof').textContent='未找到所选版本';
+        $('retry').textContent='查看最新版本';
+        $('retry').onclick=()=>{params.delete('mtVersion');init().then(sync);};
+        $('retry').hidden=false;
+        return;
+      }
+      loadVersion(requested||revisions.at(-1).version);
+    }catch{
+      $('dashboard').hidden=true;
+      $('asof').textContent='美团数据读取失败';
+      $('retry').textContent='重新加载';$('retry').hidden=false;
+      $('retry').onclick=init;
+    }
+  }
+  init();
 })();

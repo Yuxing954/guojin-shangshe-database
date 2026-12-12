@@ -16,7 +16,7 @@
   .mt-heading [data-mt-series][aria-pressed=true] {background:var(--site-accent);color:white}
   #mt-chart {padding:8px 16px 10px}
   #mt-chart svg {display:block;width:100%;height:auto;min-width:0}
-  #mt-chart.mt-has-forecast .site-value-bar:nth-last-child(-n+2 of .site-value-bar) {fill:#bc8134}
+  #mt-chart.mt-has-forecast .site-value-bar.is-forecast {fill:#bc8134}
   .mt-chart-key {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 14px;padding:0 8px 12px;color:var(--site-muted);font-size:12px}
   #mt-chart:not(.mt-has-forecast)+.mt-chart-key .mt-forecast-key {display:none}
   #mt-chart:not(.mt-mix)+.mt-chart-key span:not(:first-child)::before {display:inline-block;content:"";height:9px;width:13px;margin-right:4px;background:#abcfe8;border-radius:2px}

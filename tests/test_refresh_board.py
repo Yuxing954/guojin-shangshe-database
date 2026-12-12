@@ -24,6 +24,25 @@ class RefreshTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Revision'):merge(d,dict(updates,weekly=[bad]))
         self.assertLess(d['rows'][-1]['month'],d['updatedAt'][:7])
         self.assertGreaterEqual(len(d['weekly']),1038)
+    def test_tracking(self):
+        rows={r['id']:r for r in self.base['rows']}
+        for r in rows.values():
+            plan=self.base['plans'][r['process']]
+            self.assertTrue(plan['when'] and plan['method'] and plan['check'])
+            self.assertTrue((ROOT/(plan['script'] or r['file'])).is_file(),r['id'])
+        self.assertTrue(rows['meituan']['file'].endswith('versions.json'))
+        self.assertEqual(rows['meituan']['latest'],board.estimates()[0][-1]['period'])
+        d=board.data('recruitment/observations')
+        for key,sid in [('jobs','posts'),('jobs-index','index'),('jobs-salary','salary'),('jobs-companies','companies')]:
+            series=[r['date'] for r in d['weekly'] if r['indicator_id']==d['indicatorIds'][sid]]
+            self.assertEqual((rows[key]['first'],rows[key]['latest'],rows[key]['count']),
+                             (min(series),max(series),len(series)))
+            self.assertFalse(rows[key]['missing'])
+    def test_store_disclosure(self):
+        src=board.data('dining/supply')
+        board.validate_supply(src)
+        src['stores'][0]['ending']+=1
+        with self.assertRaisesRegex(ValueError,'reconciliation'):board.validate_supply(src)
     def test_scopes(self):
         rows={r['id']:r for r in self.base['rows']}
         self.assertEqual(rows['invest']['first'],'2011-02')

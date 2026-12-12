@@ -18,15 +18,15 @@
 <link rel="stylesheet" href="scripts/site-install.css">
 <script defer src="scripts/site-ui.js?v=1212release"></script>
 <script defer src="scripts/index-redirect.js?v=1212a"></script>
-<script defer src="scripts/site-shell.js?v=1212release"></script>
+<script defer src="scripts/site-shell.js?v=1212pulse"></script>
 <script defer src="scripts/site-data.js"></script>
-<script defer src="scripts/site-charts.js?v=1212a"></script>
+<link rel="stylesheet" href="scripts/chart-tools.css?v=1212export"><script defer src="scripts/chart-tools.js?v=1212export"></script><script defer src="scripts/site-charts.js?v=1212export"></script>
 <script defer src="scripts/refresh-model.js"></script>
 <script defer src="scripts/market-kline.js"></script>
 <script defer src="scripts/quotes/quotes-model.js?v=1212a"></script>
-<script defer src="scripts/desk.js?v=1212release"></script>
+<link rel="stylesheet" href="scripts/sector-pulse.css?v=1212pulse"><script defer src="scripts/sector-pulse.js?v=1212pulse"></script><script defer src="scripts/desk.js?v=1212pulse"></script>
 <script defer src="scripts/site-install.js?v=20261014home"></script>
-<link rel="stylesheet" href="scripts/terminal.css?v=1212release">
+<link rel="stylesheet" href="scripts/terminal.css?v=1212pulse">
 </head>
 <body class="site-page">
 <main class="desk">
@@ -35,12 +35,14 @@
 <noscript><a href="industry.html">行业数据</a></noscript>
 <div id="desk-state" role="status">正在读取研究数据…</div>
 <div id="desk-body" hidden>
+<div id="desk-changes" hidden></div>
 <section class="tape"><div class="section-head"><h2>市场概览</h2><span id="quote-note" role="status"></span><button id="update-quotes">刷新行情</button></div>
 <div id="benchmarks"></div><div id="movers"></div>
 <details id="valuation"><summary>行业表现与估值</summary><small>A 股样本等权涨跌幅 · 至少两家</small><div id="sector-changes"></div><h3>PE TTM 与历史分位</h3><div id="sector-pe"></div></details></section>
+<section id="pinned-metrics" hidden></section>
 <div class="focus-grid">
-<section class="pulse"><div class="section-head"><h2>行业景气</h2><select id="industry" aria-label="选择行业"></select><small>最新值 · 同比</small><a id="open-board">行业看板 ›</a></div>
-<div id="pulse-list"></div><div class="section-head trend-head"><b id="plot-title"></b><select id="window" aria-label="趋势区间"><option value="12">近 12 期</option><option value="24">近 24 期</option></select></div>
+<section class="pulse"><div class="section-head"><h2>行业景气</h2><select id="industry" aria-label="选择行业"></select><small>最新值 · 同比</small><a href="boards.html?scope=industry#sector-matrix">总览</a><a id="open-board">行业看板 ›</a></div>
+<div id="pulse-list"></div><div class="section-head trend-head"><b id="plot-title"></b><button id="pin-current" aria-pressed="false">☆ 关注</button><select id="window" aria-label="趋势区间"><option value="12">近 12 期</option><option value="24">近 24 期</option></select></div>
 <div id="pulse-chart" data-chart-controls="minimal"></div><div id="plot-source"></div></section>
 <section class="thesis"><div class="section-head"><h2>国金商社观点</h2><a href="research.html?kind=views&amp;q=国金商社">全部观点 ›</a></div><div id="opinions"></div></section>
 </div>

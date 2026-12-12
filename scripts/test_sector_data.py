@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 from update_sector_data import ROOT, build, choice_receipt, dates, parse_us, read, sync_overview, validate
 
@@ -12,16 +13,34 @@ from update_sector_data import ROOT, build, choice_receipt, dates, parse_us, rea
 class SectorDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = build(cutoff='2026-10-10')
+        # Full builds replay the checked-in batch, unlike the fixed Choice
+        # and Census receipt fixtures below. Never move the cutoff into the future.
+        status = read(ROOT / 'data/sectors/update-status.json')
+        cls.cutoff = status['checkedAt']
+        if date.fromisoformat(cls.cutoff) > date.today():
+            raise ValueError('Future verification date')
+        cls.data = build(cutoff=cls.cutoff)
 
     def test_retained_histories_and_units(self):
         metrics = {m['id']: m for d in self.data.values() for m in d['metrics']}
         self.assertEqual(len(metrics['crossborder_scfi']['points']), 333)
-        self.assertEqual(metrics['dining_revenue_ytd']['points'][-1]['value'], 37366)
-        self.assertEqual(metrics['dining_revenue_ytd']['points'][-1]['quality'], 'official')
-        self.assertEqual(metrics['dining_revenue']['points'][-1]['value'], 4544)
-        self.assertEqual(metrics['dining_revenue_yoy']['points'][-1]['value'], 1.1)
-        self.assertEqual(metrics['dining_above_yoy']['points'][-1]['value'], -.7)
+        # Keep the August controls as additional months enter the rolling file.
+        for period, cumulative, monthly, growth, above in [
+            ('2026-08', 37366, 4544, 1.1, -.7),
+            ('2026-09', 41969, 4603, 2.1, 2),
+            ('2026-10', 47203, 5235, .7, -2.9),
+        ]:
+            with self.subTest(period=period):
+                def observation(metric):
+                    points = [p for p in metrics[metric]['points'] if p['period'] == period]
+                    self.assertEqual(len(points), 1)
+                    return points[0]
+                ytd = observation('dining_revenue_ytd')
+                self.assertEqual(ytd['value'], cumulative)
+                self.assertEqual(ytd['quality'], 'official')
+                self.assertEqual(observation('dining_revenue')['value'], monthly)
+                self.assertEqual(observation('dining_revenue_yoy')['value'], growth)
+                self.assertEqual(observation('dining_above_yoy')['value'], above)
         self.assertEqual(metrics['us_ecommerce_sa']['points'][-1]['value'], 3402.44)
         self.assertEqual(metrics['crossborder_trade']['points'][-1]['value'], 27500)
         self.assertNotIn('change', metrics['crossborder_trade']['points'][-1])
@@ -67,12 +86,23 @@ class SectorDataTests(unittest.TestCase):
     def test_validation_rejects_duplicate_and_incompatible_period(self):
         data = copy.deepcopy(self.data['overseas'])
         data['metrics'][0]['points'].append(copy.deepcopy(data['metrics'][0]['points'][0]))
-        with self.assertRaises(ValueError):
-            validate(data, '2026-10-10')
+        with self.assertRaisesRegex(ValueError, 'Duplicate observation'):
+            validate(data, self.cutoff)
         data = copy.deepcopy(self.data['overseas'])
         data['metrics'][0]['points'][0]['period'] = '2023-09'
-        with self.assertRaises(ValueError):
-            validate(data, '2026-10-10')
+        with self.assertRaisesRegex(ValueError, 'Period does not match basis'):
+            validate(data, self.cutoff)
+
+    def test_future_source_rejected_even_for_historical_period(self):
+        data = copy.deepcopy(self.data['dining'])
+        point = data['metrics'][0]['points'][0]
+        self.assertLess(point['endDate'], self.cutoff)
+        source = next(s for s in data['sources'] if s['id'] == point['sourceId'])
+        source['publishedAt'] = self.cutoff
+        validate(data, self.cutoff)
+        source['publishedAt'] = (date.fromisoformat(self.cutoff) + timedelta(days=1)).isoformat()
+        with self.assertRaisesRegex(ValueError, 'Future source publication'):
+            validate(data, self.cutoff)
 
     def test_company_denominators_and_currency(self):
         rows = self.data['dining']['companyObservations']
@@ -106,7 +136,7 @@ class SectorDataTests(unittest.TestCase):
             seed = read(path)
             seed['companyObservations'] = []
             path.write_text(json.dumps(seed, ensure_ascii=False), encoding='utf-8')
-            result = build(root, '2026-10-10')
+            result = build(root, self.cutoff)
             for sid in ('dining','overseas'):
                 self.assertEqual(result[sid]['companyObservations'], self.data[sid]['companyObservations'])
 

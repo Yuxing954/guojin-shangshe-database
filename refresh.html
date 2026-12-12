@@ -6,13 +6,18 @@
 <link rel="icon" type="image/svg+xml" href="scripts/assets/brand/sinolink-mark.svg">
 <link rel="stylesheet" href="scripts/site.css?v=20261211watch">
 <link rel="stylesheet" href="scripts/refresh-board.css?v=20261211watch">
-<link rel="stylesheet" href="scripts/terminal.css?v=1212release"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
+<link rel="stylesheet" href="scripts/terminal.css?v=1212pulse"><link rel="stylesheet" href="scripts/workspace-design.css?v=20261211desk">
+<style>
+@media(max-width:600px){
+  body.site-page .watch .watch-filters select{flex:1 1 calc(50% - 8px);width:auto;max-width:none}
+}
+</style>
 <script defer src="scripts/site-ui.js?v=1212release"></script>
 <script defer src="scripts/site-data.js?v=20261211watch"></script>
-<script defer src="scripts/site-shell.js?v=1212release"></script>
+<script defer src="scripts/site-shell.js?v=1212pulse"></script>
 <script defer src="scripts/refresh-model.js?v=20261211watch"></script>
 <script defer src="scripts/refresh-runs.js?v=20261211watch"></script>
-<script defer src="scripts/refresh-board.js?v=20261211watch"></script>
+<script defer src="scripts/refresh-board.js?v=20261212tracking"></script>
 
 <link rel="manifest" href="site.webmanifest"><link rel="apple-touch-icon" href="scripts/assets/app/apple-touch-icon.png"></head>
 <body data-design="workspace" class="site-page">
@@ -30,7 +35,7 @@
 <section class="watch-grid" aria-label="数据清单">
 <div class="watch-filters">
 <label class="watch-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="q" placeholder="搜索指标、公司或来源" aria-label="搜索指标、公司或来源"></label>
-<select id="group" aria-label="板块"></select><select id="freq" aria-label="频率"></select><select id="state" aria-label="更新状态"></select>
+<select id="group" aria-label="板块"></select><select id="freq" aria-label="频率"></select><select id="method" aria-label="更新方式"></select><select id="state" aria-label="更新状态"></select>
 <button type="button" id="reset" hidden>重置</button>
 <span id="result" role="status"></span></div>
 <div class="watch-scroll" tabindex="0" aria-label="更新清单"><table id="watch-table"><thead></thead><tbody></tbody></table></div>
