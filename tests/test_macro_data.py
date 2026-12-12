@@ -23,7 +23,7 @@ class MacroTests(unittest.TestCase):
         host = 'gamma-api.polymarket.com'
         response = MagicMock()
         response.__enter__.return_value.read.return_value = b'[]'
-        with tempfile.TemporaryDirectory() as temp, patch.object(m, 'ROOT', Path(temp)), patch.object(m.os, 'name', 'nt'), patch.object(m.urllib.request, 'getproxies_environment', return_value={'no': 'localhost'}) as env, patch.object(m.urllib.request, 'getproxies_registry', create=True, return_value={'https':'http://localhost:8080'}), patch.object(m.urllib.request, 'proxy_bypass_registry', create=True, return_value=False), patch.object(m.urllib.request, 'build_opener') as build, patch.object(m.urllib.request, 'urlopen', return_value=response) as direct:
+        with tempfile.TemporaryDirectory() as temp, patch.object(m, 'ROOT', Path(temp)), patch.object(m.urllib.request, 'getproxies_environment', return_value={'no': 'localhost'}) as env, patch.object(m.urllib.request, 'getproxies_registry', create=True, return_value={'https':'http://localhost:8080'}), patch.object(m.urllib.request, 'proxy_bypass_registry', create=True, return_value=False), patch.object(m.urllib.request, 'build_opener') as build, patch.object(m.urllib.request, 'urlopen', return_value=response) as direct:
             build.return_value.open.return_value = response
             self.assertEqual(m.fetch('https://' + host + '/markets')[0], [])
             self.assertIsInstance(build.call_args.args[0], ProxyHandler)

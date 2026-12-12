@@ -20,7 +20,7 @@ def fetch(url, payload=None):
         headers={'User-Agent': 'GuojinMacroResearch/1.0', 'Content-Type': 'application/json'})
     open_request = urllib.request.urlopen
     # A lone NO_PROXY environment entry masks the configured Windows proxy in urllib.
-    if os.name == 'nt' and urllib.parse.urlsplit(url).hostname == 'gamma-api.polymarket.com':
+    if urllib.parse.urlsplit(url).hostname == 'gamma-api.polymarket.com' and hasattr(urllib.request, 'getproxies_registry'):
         configured = urllib.request.getproxies_environment()
         if set(configured) == {'no'} and not urllib.request.proxy_bypass_environment('gamma-api.polymarket.com', configured):
             system = urllib.request.getproxies_registry()
