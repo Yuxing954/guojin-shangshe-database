@@ -19,8 +19,10 @@ def merge_metadata(base, scan):
     start = datetime.fromisoformat(scan['windowStart'])
     end = datetime.fromisoformat(scan['windowEndDate']).replace(tzinfo=tz) + timedelta(days=1)
     observed = datetime.fromisoformat(scan['observedAt'])
-    if (not scan['boundaryReachedBeforeWindow'] or start != end - timedelta(days=3)
-            or not start <= observed < end or scan['pages'] < 1
+    days = scan.get('backfillDays', 3)
+    if (type(days) is not int or not 3 <= days <= 31
+            or not scan['boundaryReachedBeforeWindow'] or start != end - timedelta(days=days)
+            or not end - timedelta(days=1) <= observed < end or scan['pages'] < 1
             or scan['topicsScanned'] < scan['topics']):
         raise ValueError('Incomplete metadata scan')
     records = base['records']
