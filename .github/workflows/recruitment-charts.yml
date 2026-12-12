@@ -1,10 +1,10 @@
 name: Check recruitment charts
 on:
   pull_request:
-    paths: ['recruitment.html', 'scripts/recruitment.js', 'scripts/recruitment.css', 'scripts/site-charts.js', 'scripts/site-charts.css', 'tests/recruitment-charts.browser.cjs', '.github/workflows/recruitment-charts.yml']
+    paths: ['data/recruitment/**', 'scripts/update_recruitment.py', 'recruitment.html', 'scripts/recruitment.js', 'scripts/recruitment.css', 'scripts/site-charts.js', 'scripts/site-charts.css', 'tests/recruitment-charts.browser.cjs', '.github/workflows/recruitment-charts.yml']
   push:
     branches: [main]
-    paths: ['recruitment.html', 'scripts/recruitment.js', 'scripts/recruitment.css', 'scripts/site-charts.js', 'scripts/site-charts.css', 'tests/recruitment-charts.browser.cjs', '.github/workflows/recruitment-charts.yml']
+    paths: ['data/recruitment/**', 'scripts/update_recruitment.py', 'recruitment.html', 'scripts/recruitment.js', 'scripts/recruitment.css', 'scripts/site-charts.js', 'scripts/site-charts.css', 'tests/recruitment-charts.browser.cjs', '.github/workflows/recruitment-charts.yml']
   workflow_dispatch:
 permissions:
   contents: read

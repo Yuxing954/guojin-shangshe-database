@@ -11,3 +11,25 @@
 @media(max-width:600px){.recruitment-chart-actions{flex-wrap:wrap;padding:14px 12px 8px}.recruitment-figure{padding:8px 0 12px}}
 
 .recruitment-chart-actions{border-radius:12px 12px 0 0}.recruitment-figure{border-radius:0 0 12px 12px}.recruitment-chart-actions>div{align-items:center;flex-wrap:wrap}
+
+.recruitment-frequency{display:inline-flex;border:1px solid #cbd9e4;border-radius:8px;background:#f4f7fb;padding:3px;gap:2px}
+.recruitment-frequency button{cursor:pointer;border:0;border-radius:5px;background:transparent;color:#445f78;padding:0 14px;min-height:32px;font:inherit;font-size:14px}
+.recruitment-frequency button[aria-pressed=true]{background:#205986;color:#fff;font-weight:600}
+.recruitment-frequency button:focus-visible{outline:2px solid #277dc2;outline-offset:2px}
+.recruitment-toolbar>div:first-child{align-items:center}
+.recruitment-toolbar>div:last-child{min-height:40px}
+.recruitment-kpis.weekly article{min-width:0;gap:8px;padding:16px}
+.recruitment-kpis.weekly strong{font-size:clamp(18px,1.55vw,24px);font-variant-numeric:tabular-nums}
+.recruitment-kpis.weekly .changes{display:flex;column-gap:14px;row-gap:4px;flex-wrap:wrap}
+.recruitment-kpis.weekly .changes span{white-space:nowrap}
+.recruitment-table th:first-child,.recruitment-table td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.recruitment-table th:first-child{background:#f4f7fb}
+@media(min-width:1310px){.recruitment-kpis.weekly{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){
+ .recruitment-toolbar>div:first-child{display:grid;grid-template-columns:auto 1fr;gap:10px;width:100%}
+ .recruitment-toolbar label{display:contents}
+ .recruitment-toolbar .recruitment-frequency{grid-column:1/-1;justify-self:start}
+ .recruitment-toolbar select{width:100%}
+ .recruitment-toolbar>div:last-child{min-height:0}
+ .recruitment-kpis.weekly{gap:10px}
+}
