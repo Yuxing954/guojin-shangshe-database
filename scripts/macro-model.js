@@ -63,7 +63,7 @@
     const list=rows(data);
     const header=['指标','国家','数据期间','数值','单位','频率','季调与口径','同比变化','环比变化','变化单位','发布日期','源数据库更新日','获取时间','原始来源','原始提供者','修订脚注','官方同比%'];
     return '\uFEFF'+[header,...list.map(r=>[spec.name,spec.country,r.period,r.value,spec.unit,frequency[spec.frequency],spec.adjustment,
-      compare(spec,list,r,'yoy'),compare(spec,list,r,'mom'),changeUnit(spec),r.releaseDate,data.datasetUpdatedAt,data.fetchedAt,r.sourceUrl||data.sourceUrl||source.url,data.sourceOrganization||source.name,(r.footnotes||[]).join('; '),r.officialYoy])].map(row=>row.map(csvCell).join(',')).join('\r\n');
+      compare(spec,list,r,'yoy'),compare(spec,list,r,'mom'),changeUnit(spec),r.releaseDate,data.datasetUpdatedAt,r.fetchedAt||data.fetchedAt,r.sourceUrl||data.sourceUrl||source.url,data.sourceOrganization||source.name,(r.footnotes||[]).join('; '),r.officialYoy])].map(row=>row.map(csvCell).join(',')).join('\r\n');
   }
   function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
   const groups=[
@@ -119,14 +119,30 @@
     if(feed?.version!==1||!feed.series||feed.publicRedistributionApproved!==true)throw new Error('自动数据格式或授权错误');
     for(const [id,data] of Object.entries(feed.series)){
       const spec=catalog.series.find(s=>s.id===id);if(!spec||!rows(data).length)continue;
-      const previous=new Map(rows(snapshot.series[id]).map(r=>[r.period,r]));
-      const observations=rows(data).map(r=>{const known=previous.get(r.period);return {...r,releaseDate:r.releaseDate||(known?.value===r.value?known.releaseDate:null),originalSourceUrl:known?.value===r.value?known.sourceUrl:null};});
+      const disclosed=snapshot.series[id];
+      const retailYoy=id==='cn-retail'&&disclosed?.reusedFrom==='data/consumption-macro/observations.json'&&data.spec?.kind==='rate'&&data.spec?.unit==='%'&&data.spec?.frequency==='monthly';
+      const previous=new Map(rows(disclosed).map(r=>[r.period,r]));
+      const observations=rows(data).map(r=>{const known=previous.get(r.period),same=known&&(retailYoy?known.officialYoy:known.value)===r.value;return {...r,releaseDate:r.releaseDate||(same?known.releaseDate:null),originalSourceUrl:same?known.sourceUrl:null};});
       if(data.spec){
         const frequencyChanged=data.spec.frequency&&data.spec.frequency!==spec.frequency;
         Object.assign(spec,data.spec);
         if(frequencyChanged&&!Object.hasOwn(data.spec,'staleDays'))spec.staleDays={annual:800,quarterly:180,monthly:100,daily:10}[spec.frequency];
       }
       snapshot.series[id]={...data,observations};
+      if(retailYoy){
+        const end=observations.at(-1).period;
+        const newer=rows(disclosed).filter(r=>r.period>end&&finite(r.officialYoy));
+        if(newer.length){
+          // Choice carries rates here; append only officially disclosed current-month rates.
+          for(const row of observations){
+            row.sourceUrl=row.sourceUrl||data.sourceUrl;
+            row.fetchedAt=row.fetchedAt||data.fetchedAt||null;
+          }
+          for(const row of newer)observations.push({...row,value:row.officialYoy});
+          const latest=newer.at(-1);
+          snapshot.series[id]={...disclosed,spec:data.spec,observations,sourceUrl:latest.sourceUrl};
+        }
+      }
     }
     if(feed.cutoff>snapshot.cutoff)snapshot.cutoff=feed.cutoff;
     return snapshot;
