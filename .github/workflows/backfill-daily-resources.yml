@@ -28,8 +28,69 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Reconcile latest two published attachment snapshots
-        run: python scripts/backfill_daily_resources.py --limit 2
+      - name: Rebuild reviewed reports for December 4 through 12
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json, datetime as dt, subprocess, sys
+          from pathlib import Path
+          from build_daily_report import stamp, TZ, publication_dates
+          from build_daily_resource_list import build
+          from daily_attachment_coverage import validate_attachment_coverage
+          from hydrate_daily_originals import corpus, hydrate, normalize_url
+          from validate_daily_editorial import validate
+          folder = Path("data/daily")
+          edits = {"5":["布鲁可海外铺货加快，国内渠道仍在去库存","布鲁可下半年在美洲新增数千个网点，东南亚则进入分市场经营阶段。印尼、新加坡和马来西亚渠道覆盖已较广，新增销售更依赖扩大客群和提高单店产出。越南、泰国和菲律宾还有加密空间。","国内经销商库存约为1.5至2个月，去库仍在继续。海外新增网点会先带来铺货收入，后续要看补单能否持续，尤其是沃尔玛约4至8周的备货能否顺利转成终端销售。","腕表珠宝方面，历峰中期表现为高端需求提供了参照。西普尼春节旺季能否受益，还要看金表的品牌溢价和免税渠道销售。海外奢侈品集团的增长与国内金表动销口径不同。"],"7":["周大福克重金销售提速，古茗促销拉动订单也压低实收","周大福草根调研显示，11月内地线下同店销售同比增长20%，较前20天的17%提速。克重金同店增长38%，一口价纯金下降31%，金价回调后消费者更偏好按克计价的产品。","古茗10至11月同店增速平稳。12月首周买一送一有望推高订单，加盟商反馈实收率下降，总部已启动货补。评估促销成效要扣除让利和新增人工，再看单店利润能否改善。","名创优品乐园店月均店效超过400万元，常规店约30万元。大店的租金、人力和备货投入更高，跨店型比较还需结合坪效和投资回收周期。"],"8":["酒店房价涨幅收窄，一线城市与低线市场分化","11月30日至12月6日，全国酒店每间可售房收入同比下降0.7%，前一周增长3.1%。房价同比涨幅从3.7%收窄至1.6%，入住率同比降幅由0.4个百分点扩大到1.2个百分点。","一线城市每间可售房收入同比增长11.5%，三线和四线及以下分别下降3.2%和5.2%。华住同期入住率基本持平，房价上涨1.4%，连锁龙头和行业的差异主要体现在入住率。","茶饮同样分化。专家样本显示，古茗11月店均交易额同比增长7%，沪上阿姨同店趋势转正。店均交易额还受新店结构和补贴影响，后续应结合老店实收和加盟商利润判断。"],"9":["小菜园翻台提升，茶饮门店向头部品牌集中","小菜园11月堂食客流同比增长59%，同期门店数量增长约11%，翻台率由2.5提升至3.8。年初至今客单价约50元，堂食增长主要靠接待更多顾客。","小菜园年初至今同店销售降幅从此前的高个位数收窄至中个位数。去年12月开始调改，接下来同比基数变化会影响修复幅度，需要结合单店客流看调改效果。","截至11月13日，窄门餐眼统计的全国茶饮门店近一年净减少5.2万家。另一组样本显示，蜜雪、古茗、沪上阿姨仍在扩店。行业收缩给头部品牌留出点位，扩张速度仍取决于加盟商回报。"],"10":["酒店周度房价支撑收入，古茗调改与开店争用资金","STR中国大陆样本显示，11月29日至12月5日每间可售房收入同比增长2.2%，房价增长3.0%，入住率同比下降0.8%。三大酒店集团房价涨幅更高，但入住率降幅更大，每间可售房收入仅增长1.0%。","另一组11月30日至12月6日的酒店样本录得负增长。两组统计日期和覆盖范围有差异，共同特征是房价同比上涨、入住率承压。旺季过后能否稳住入住率，决定提价对收入的贡献。","古茗预计全年净开1100至1200家。单店调改约需15万元，两三家店的改造资金足以新开一家。明年若提高新开店优先级，两广等地区的加盟签约将比计划开店数更早反映扩张意愿。"],"11":["九华旅游缆车改造推迟，珠宝盈利修复取决于库存周转","九华旅游百岁宫缆车停运改造计划从2027年5月推迟至2028年5月，预计2029年5月完成。2027年少了一项停运影响，后两年的利润压力取决于实际施工覆盖多少旺季。","金价回落后克重金动销改善，零售商仍需消化此前的高价库存。若金价企稳、周转符合预期，部分珠宝公司毛利率可能在2027年二季度改善。终端销售回暖可能早于利润修复。","美妆品牌开始低成本测试短剧投放。样本中红果每千次曝光约25元，千川约120元。不同平台的用户意图和转化路径有差异，费用率能否下降要看获客成本、实际成交与复购。"],"12":["酒店供给增速继续放缓，广州入境客流快于出境","全国15间客房及以上酒店客房数同比增速由2025年一季度的7.74%降至2026年三季度的4.58%，11月进一步降至4.52%。三季度在建客房43.3万间，同比减少9.5%，新增供给压力有望继续减轻。","截至12月11日，广州口岸年内出入境超过2000万人次，同比增长17.6%。其中入境外国人超过407万人次，同比增长30.86%，快于出境内地居民的7.36%。航空口岸和会展客流对住宿需求形成支撑。","11月全国酒店每间可售房收入连续四周同比增长。广州口岸客流包含中转旅客，新增住宿需求还取决于过夜比例和停留天数。判断房价能否持续上涨，需要观察展会结束后的工作日入住率。"]}
+          topics = [[["22258412822444511"],"西普尼｜春节旺季与金表渠道","历峰中期业绩提供高端腕表和珠宝需求参照，西普尼的增量仍取决于春节销售和免税渠道转化。"],[["22258412424258511"],"周大福｜克重金带动同店加速","11月内地线下同店销售同比增长20%，其中克重金增长38%，一口价纯金下降31%。"],[["82258412444521182","14425184111241822"],"出行与餐饮｜秋假后需求变化","11月28日至12月4日航班量环比下降3.2%。霸王茶姬三季度同店交易额同比增长1.9%，为2024年三季度以来首次转正。"],[["45548215141428258","22258152455414281"],"古茗｜加盟商回报与开店节奏","2026年预计净增1100至1200家，调改开支与选址标准影响扩店速度。"],[["82258412151814112"],"名创优品｜乐园店与常规店店效差异","乐园店月均店效超过400万元，常规店约30万元。面积和经营投入差异会影响回报。"],[["14425184811282582","82258412124158212","82258152585155512"],"朗姿股份｜女装渠道调整","线下女装的新增空间取决于商场点位和新店爬坡，线上大促带来的增长需结合折扣判断。"],[["14425181548424182"],"酒店｜房价涨幅收窄","11月30日至12月6日全国酒店每间可售房收入同比下降0.7%，华住同期增长1.4%。"],[["82258414288482812"],"茶饮｜同店表现分化","专家样本显示古茗11月店均交易额同比增长7%，沪上阿姨同店趋势转正。"],[["14425181442815852"],"学大教育｜实控人提议回购","12月初提出的回购金额为5000万元至1亿元，实际回购进度需以执行情况为准。"],[["45548212551411518"],"小菜园｜堂食翻台提升","11月堂食客流同比增长59%，年初至今同店销售降幅收窄至中个位数。"],[["45548145415488528"],"茶饮｜行业收缩与龙头扩店并存","截至11月13日，全国茶饮门店近一年净减少5.2万家，头部品牌仍在扩张。"],[["45548145485214258"],"人服｜BOSS直聘融资安排","公司宣布发行4.95亿美元可转换优先票据，预计12月16日前后交割。"],[["45548145284545258"],"酒店｜STR样本房价上涨","11月29日至12月5日中国大陆每间可售房收入同比增长2.2%，房价增长3.0%。"],[["82258152215221552","45548145522541518","22258152854151241"],"鸣鸣很忙｜董事会建议特别派息","每股拟派含税特别股息9.18元，按已发行股数估算合计约20亿元。"],[["55521825118555524","22258152151584441","45548142415525458"],"教育｜就业需求与职业培训","就业导向型课程的招生增长取决于培训效果和岗位匹配。"],[["82258152212844482"],"铁路出行｜列车运行图调整预期","京沪本线的运力与停站安排将影响旅客对直达车次的选择。"],[["82258154855125852"],"餐饮｜盈利稳定性和股东回报","内需仍有不确定性，关注稳定的同店表现、下沉开店空间和利润率改善。"],[["45548142481242458"],"珠宝｜动销与毛利修复存在时差","若金价企稳、库存周转符合预期，高成本库存压力可能在2027年二季度减轻。"],[["55521825484218184"],"九华旅游｜缆车改造顺延","百岁宫缆车拟于2028年5月至2029年5月停运改造，较原计划推迟一年。"],[["82258154888811242"],"餐饮供应链｜纸浆模塑餐具","环保材料成本、海外产能布局与客户订单共同影响一次性餐具的替代进度。"],[["22258412822442141"],"布鲁可｜美洲扩网，国内去库","下半年美洲新增数千个网点，国内经销商库存约1.5至2个月。"],[["14425824544151242"],"布鲁可｜11月对美发货","11月对美提货单重量同比增长195%、环比下降10%，仍需结合终端补单判断。"],[["45548215151155528","55521825418184844"],"加热烟草｜产品落地节奏","国标推进带来产品上市预期，实际投放规模仍待确认。"],[["45548212525842828"],"英美烟草｜全年收入靠近指引下限","2026年收入增速预计靠近3%至5%指引区间下限，新型烟草收入保持双位数增长。"],[["82258412125218112","45548212812551158","55521484548558224","45548145228554228","14425824141445252","55521825452511454","55521825418844844"],"美护｜品牌增长与费用效率","板块估值修复后，品牌间的经营差异取决于新品动销、折扣和获客成本。"],[["22258412181188151"],"明月镜片｜回购计划","拟回购7500万元至1.5亿元，回购价格上限54元。"],[["22258412444524551"],"比音勒芬｜奥莱店表现","天津佛罗伦萨奥莱店年内销售额突破1亿元，单店表现还需与其他网点对照。"],[["45548215181151418","55521825441854884","82258154524422242"],"地素时尚｜经销与直营分化","经销渠道恢复快于直营，关注后续订货和终端同店的匹配程度。"],[["45548212824422228"],"市场早报｜消费与零售板块","当日市场跟踪涉及消费、酒类和零售板块。"],[["14425824285814222","22258152484222111","45548142481551488","55521824111488214"],"酒店｜供给放缓与连锁经营","供给增速放缓有望缓解竞争压力，品牌直接获客和加盟业务影响利润弹性。"],[["45548145848428248","82258152484811822","55521825428521254","82258152458514252"],"景区｜出行需求与交通改善","假期安排和交通可达性有望带动客流，收入增量取决于客单价与游客停留时间。"],[["45548145882141848"],"巨子生物｜促销力度与价格体系","双十一控制折扣让品牌面临短期销售与长期定价之间的取舍。"],[["55521825452511854","82258152885115542","22258154514882251","45548142422525428","82258152415211452"],"美护｜短剧投放测试","短剧降低素材试投成本，费用率能否改善仍需跟踪成交与复购。"]]
+          rows = corpus()
+          def read(p):
+              return json.loads(p.read_text(encoding="utf8"))
+          def write(p, obj):
+              p.write_text(json.dumps(obj, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
+          for day in range(4,13):
+              date = f"2026-12-{day:02d}"
+              name = date+".json"
+              path = folder/"onepage"/name
+              d = read(path if path.exists() else folder/"drafts"/name)
+              resources = build(date, d["cutoff"])
+              validate_attachment_coverage(resources)
+              catalog = resources["attachmentCatalog"]
+              assert stamp(resources["sourceThrough"]) >= stamp(d["cutoff"])
+              assert catalog["coverageStatus"] == "complete", date
+              write(folder/"resources"/name, resources)
+              items = {normalize_url(r["url"]):r for r in resources["groups"]["segments"]}
+              focus = []
+              for item in d["focus"]:
+                  links = {normalize_url(s["url"]) for s in item["sources"]}
+                  if links and links <= items.keys():
+                      focus.append(item)
+                      for u in links:
+                          del items[u]
+              for keys, title, summary in topics:
+                  selected = [u for u in items if u.split("/")[-1] in keys]
+                  if not selected:
+                      continue
+                  sources = []
+                  for u in selected:
+                      seg = items.pop(u)
+                      sources.append(dict(source=seg["title"],url=seg["url"],publishedAt=seg["publishedAt"]))
+                  focus.append(dict(title=title,summary=summary,sources=sources))
+              if items:
+                  raise ValueError((date,[(u,r["title"][:30]) for u,r in items.items()]))
+              if str(day) in edits:
+                  headline,*points = edits[str(day)]
+                  d.update(headline=headline,dailySummaryPoints=points,dailySummary="\n".join(n+" "+t for n,t in zip("①②③",points)),quiet="")
+              d.update(focus=focus,allSegmentsListed=True,publicationStatus="published",publicationEligibility=catalog["publicationEligibility"],generatedAt=dt.datetime.now(TZ).isoformat(timespec="seconds"))
+              d.pop("publicationBlockers",None)
+              d["coverage"]["researchSourceTo"]=resources["sourceThrough"]
+              d.setdefault("sourceCoverage",{}).update(researchSourceTo=resources["sourceThrough"],researchMissingIntervals=[],attachmentScanObservedAt=catalog["scan"]["observedAt"],attachmentCoverageStatus="complete",attachmentMissingIntervals=[],resourceFile=str(folder/"resources"/name))
+              hydrate(d,rows)
+              validate(d)
+              write(path,d)
+              subprocess.run([sys.executable,"scripts/build_daily_report.py","--date",date,"--cutoff",d["cutoff"]],check=True)
+              subprocess.run([sys.executable,"scripts/validate_daily_editorial.py","--date",date,"--check-resources"],check=True)
+              print(date,len(d["originals"]),len(d["focus"]))
+          write(folder/"index.json",{"dates":publication_dates(folder)})
+          PY
       - name: Validate changed snapshots and daily behavior
         run: |
           python -m unittest discover -s tests -p 'test_daily*.py'
@@ -42,8 +103,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/daily/resources
+          git add data/daily/resources data/daily/onepage data/daily/2026-12-*.json data/daily/latest.json data/daily/index.json
           if git diff --staged --quiet; then exit 0; fi
-          git commit -m 'data: backfill late daily attachment metadata'
+          git commit -m 'data: restore Dec 4–12 daily reports, full sources and attachment lists'
           git pull --rebase origin main
           git push origin HEAD:main
