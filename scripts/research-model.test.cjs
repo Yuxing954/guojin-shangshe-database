@@ -13,16 +13,10 @@ assert.equal(M.plainContent(zsxq),'外卖：放缓利潮兑现，优先收回市
 assert(!M.plainContent(zsxq).includes('<e type='));
 assert(M.matches({...row,content:zsxq},{kind:'views',q:'外卖'}));
 assert.equal(M.plainContent('<e type="text_bold" title="%E6%B8%A9%E5%92%8C%E9%99%8D%E8%A1%A5%E8%B4%B4" />'),'温和降补贴');
-assert.equal(M.format({kind:'minutes',file:'报告.pdf',state:'附件索引，正文未提取'}),'document');
-assert.equal(M.format({kind:'minutes',file:'交流.mp3；补充.mp3',state:'会议音频，未转写'}),'audio');
-assert.equal(M.format({kind:'minutes',file:'',state:''}),'text');
-assert(!M.matches({...row,kind:'minutes',file:'会议.mp3'},{kind:'minutes',format:'text'}));
-const minute={...row,kind:'minutes',file:'交流.mp3；补充.mp3'};
-const url=new URL(M.href(minute),'https://example.com/');
+const url=new URL(M.href(row),'https://example.com/');
 assert.equal(url.searchParams.get('topic'),'12345');
-assert.equal(url.searchParams.get('kind'),'minutes');
-assert.equal(url.searchParams.get('file'),minute.file);
-assert.equal(new URL(M.href({title:'旧纪要',kind:'minutes'}),'https://example.com').searchParams.get('q'),'旧纪要');
+assert.equal(url.searchParams.get('kind'),'views');
+assert.equal(new URL(M.href({title:'酒店观点',kind:'all_views'}),'https://example.com').searchParams.get('record'),'酒店观点');
 assert.equal(M.publicationTime('2026-10-08T14:03:47.460+0800'),'2026-10-08 14:03');
 assert.equal(M.publicationTime('2026-10-08T06:03:47Z'),'2026-10-08 14:03');
 assert.equal(M.publicationTime('2026-10-08T14:03:47'),'2026-10-08 14:03');
@@ -30,7 +24,7 @@ assert.equal(M.publicationTime('2026-10-07T16:00:59Z'),'2026-10-08 00:00');
 assert.equal(M.publicationTime('2026-10-08'),'2026-10-08（发布时间待补充）');
 assert.equal(M.publicationTime(''),'发布时间暂无');
 assert.equal(M.publicationTime('invalid-date'),'发布时间暂无');
-console.log('Research filters, date boundaries, publication minutes/timezones, attachment types and deep links passed.');
+console.log('Research filters, date boundaries, publication minutes/timezones, and market deep links passed.');
 
 const shortTitle='极狐换电生态与贝塔新品发布会更...';
 const fullTitle='极狐换电生态与贝塔新品发布会更新1113';

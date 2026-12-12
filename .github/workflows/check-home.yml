@@ -30,7 +30,7 @@ on:
       - "data/coverage-companies.json"
       - "scripts/coverage*"
       - "research.html"
-      - "tests/research-minutes.browser.cjs"
+      - "tests/research-views.browser.cjs"
       - "hotel-dashboard.html"
       - "dutyfree-dashboard.html"
       - "earnings.html"
@@ -112,8 +112,6 @@ jobs:
           python scripts/test_onedrive_minutes.py
           python scripts/test_sync_research_library.py
           python scripts/test_onedrive_index.py
-          node --check scripts/research-library-model.js
-          node scripts/research-library-model.test.cjs
           node scripts/coverage-model.test.cjs
           node --check scripts/quotes/quotes.js
           node --check scripts/quotes/quotes-model.js
@@ -150,8 +148,8 @@ jobs:
           node tests/quotes-workbench.browser.cjs
           node tests/quotes-loading.browser.cjs
 
-      - name: Verify minutes initial load, previews and download links
-        run: node tests/research-minutes.browser.cjs
+      - name: Verify market views, search and retired links
+        run: node tests/research-views.browser.cjs
 
       - name: Verify sector pages in browser
         run: |

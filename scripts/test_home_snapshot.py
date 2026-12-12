@@ -52,7 +52,7 @@ class HomeSnapshotTests(unittest.TestCase):
         result=research_items(payload)
         self.assertEqual(result[0]['date'],'2026-10-07')
         self.assertEqual(result[1]['title'],'东方甄选月度更新')
-        self.assertEqual(result[-1]['label'],'会议音频')
+        self.assertEqual([r['kind'] for r in result], ['views'] * 3)
 
 
 if __name__ == "__main__":

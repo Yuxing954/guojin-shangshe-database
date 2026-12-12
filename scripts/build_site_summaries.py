@@ -7,7 +7,6 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from time import perf_counter
-from research_publication import clean_library
 from summary_io import write_json_if_changed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +24,8 @@ def inputs(root):
     datasets = {d['id']: d['file'] for d in manifest['datasets']}
     updates_path = root / 'data/research/updates/manifest.json'
     updates = json.loads(updates_path.read_text(encoding='utf-8-sig')) if updates_path.exists() else {}
-    batches = [p for group in updates.get('files', {}).values() for p in group]
-    research = [datasets[k] for k in ('views', 'all_views', 'minutes')]
+    batches = [p for kind in ('views', 'all_views') for p in updates.get('files', {}).get(kind, [])]
+    research = [datasets[k] for k in ('views', 'all_views')]
     industry = [datasets[k] for k in ('hotel_industry_weekly', 'dutyfree_monthly', 'gold', 'dining')]
     industry += [p.relative_to(root).as_posix() for pattern in ('miaoxiang-*.json', 'verified-*.json')
                  for p in sorted((root / 'data/industry').glob(pattern))]
@@ -34,13 +33,12 @@ def inputs(root):
         'research': research + batches + ['data/research/updates/manifest.json', 'scripts/research_sources.py'],
         'industry': industry + ['data/dutyfree/monthly-provenance.json', 'scripts/dutyfree_yoy.py'],
         'home': ['data/research/recent.json', 'data/industry/overview.json'] + ([] if (root / 'data/industry/overview.json').exists() else industry),
-        'resources': ['data/research/recent.json', 'data/research/library.json', 'data/research/work-minutes.json', 'data/industry/overview.json', 'data/coverage-companies.json'],
+        'resources': ['data/research/recent.json', 'data/industry/overview.json', 'data/coverage-companies.json'],
     }
 
 
 def run(root=ROOT, force=False, use_existing_index=False, as_of=None):
     root = Path(root).resolve()
-    clean_library(root)
     day = as_of or datetime.now(timezone(timedelta(hours=8))).date()
     cache = root / '.cache/research-build.json'
     try:

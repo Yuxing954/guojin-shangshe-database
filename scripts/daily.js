@@ -18,10 +18,10 @@ el.querySelector('.daily-original-body').textContent=text(row?.body||'本期未�
 });
 }catch(e){if(id===token)document.querySelectorAll('.daily-original-body').forEach(el=>{el.textContent='原文暂时读取失败，请重新选择该日期重试。';});}
 }
-const resourceLabels={minutes:'调研纪要',audio:'录音',reports:'其他研究资料'};
+const resourceLabels={audio:'录音',reports:'其他研究资料'};
 const resourceCoverage=d=>{const c=d.attachmentCatalog||{},scan=c.scan||{};return (scan.windowEnd?'附件扫描至 '+SiteUI.date(scan.windowEnd):(c.sourceThrough?'附件登记至 '+SiteUI.date(c.sourceThrough):'附件覆盖未核验'))+(c.coverageStatus==='pending'?' · 附件索引待补':'');};
 const resourceGroups=d=>Object.entries(resourceLabels).filter(([k])=>(d.groups[k]||[]).length);
-const resourceEmpty=d=>d.attachmentCatalog?.coverageStatus==='complete'?'本期未登记符合范围的附件':'附件索引待补';
+const resourceEmpty=d=>d.attachmentCatalog?.coverageStatus==='complete'?'本期暂无录音或其他研究资料':'附件索引待补';
 async function loadResources(date,id){inventory=null;$('resource-list').textContent='正在读取清单…';$('resource-window').textContent='';try{const d=await SiteUI.request('data/daily/resources/'+date+'.json');if(id!==token)return;inventory=d;$('resource-window').textContent=SiteUI.date(d.windowStart)+' — '+SiteUI.date(d.cutoff)+' · '+resourceCoverage(d);$('resource-list').innerHTML=resourceGroups(d).map(([k,label])=>'<div class="daily-resource-group"><h3>'+label+' <span>'+d.groups[k].length+'</span></h3><ul>'+d.groups[k].map(r=>'<li><span class="daily-resource-time">'+esc(SiteUI.date(r.publishedAt).slice(5))+'</span><div>'+esc(r.title)+' '+(/^https:\/\//.test(r.url||'')?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">来源↗</a>':'')+(r.status?'<small>'+esc(r.status)+'</small>':'')+'</div></li>').join('')+'</ul></div>').join('')||'<p class="empty">'+resourceEmpty(d)+'</p>';}catch(e){if(id===token)$('resource-list').textContent='本期清单暂未登记或读取失败';}}
 const nearEarnings=d=>(d.earningsUpcoming||[]).filter(r=>{const days=(Date.parse(r.date+'T00:00:00+08:00')-Date.parse(d.date+'T00:00:00+08:00'))/86400000;return Number.isFinite(days)&&days>=0&&days<=3;}).sort((a,b)=>a.date.localeCompare(b.date));
 function earningsText(d){const rows=nearEarnings(d);return rows.length?'【近期财报·未来3天】\n'+rows.map(r=>r.date+' '+r.company+' '+r.period+' · '+r.status).join('\n'):'';}
