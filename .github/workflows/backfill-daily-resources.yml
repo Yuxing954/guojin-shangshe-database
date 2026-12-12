@@ -83,6 +83,20 @@ jobs:
               d.pop("publicationBlockers",None)
               d["coverage"]["researchSourceTo"]=resources["sourceThrough"]
               d.setdefault("sourceCoverage",{}).update(researchSourceTo=resources["sourceThrough"],researchMissingIntervals=[],attachmentScanObservedAt=catalog["scan"]["observedAt"],attachmentCoverageStatus="complete",attachmentMissingIntervals=[],resourceFile=str(folder/"resources"/name))
+              m=d['announcementMonitoring']
+              companies=read(Path(m["coverageFile"]))["companies"]
+              codes={r["code"] for r in m["checkedCompanies"]+m["excludedCompanies"]}
+              missing=[r for r in companies if r["code"] not in codes]
+              if missing:
+                  proof=Path(m["evidenceFile"])
+                  saved=read(proof)
+                  assert saved["announcementMonitoring"]==m
+                  saved.setdefault("originalAnnouncementMonitoring",read(proof)["announcementMonitoring"])
+                  for company in missing:
+                      m["excludedCompanies"].append(dict(code=company["code"],company=company["name"],reason="原日报公告核查记录未涵盖该公司，本次星球回补未补做该项历史公告核查。"))
+                  m["status"]="partial"
+                  saved["announcementMonitoring"]=m
+                  write(proof,saved)
               hydrate(d,rows)
               validate(d)
               write(path,d)
@@ -103,7 +117,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/daily/resources data/daily/onepage data/daily/2026-12-*.json data/daily/latest.json data/daily/index.json
+          git add data/daily/resources data/daily/evidence/2026-12-*.json data/daily/onepage data/daily/2026-12-*.json data/daily/latest.json data/daily/index.json
           if git diff --staged --quiet; then exit 0; fi
           git commit -m 'data: restore Dec 4–12 daily reports, full sources and attachment lists'
           git pull --rebase origin main
