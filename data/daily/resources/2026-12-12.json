@@ -3,25 +3,25 @@
   "date": "2026-12-12",
   "windowStart": "2026-12-11T18:00:00+08:00",
   "cutoff": "2026-12-12T18:00:00+08:00",
-  "sourceThrough": "2026-12-04T13:35:26.786+0800",
+  "sourceThrough": "2026-12-12T22:40:27.634+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-12-06T08:33:57.441Z",
-    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "generatedAt": "2026-12-12T15:28:21.603Z",
+    "sourceThrough": "2026-12-12T22:40:27.634+0800",
     "scan": {
-      "observedAt": "2026-12-11T08:32:21.284Z",
+      "observedAt": "2026-12-12T15:28:21.603Z",
       "sourceGroup": "88888142214212",
       "sourceName": "水木调研纪要-2.0",
-      "topicsScanned": 30,
-      "topicsInWindow": 0,
-      "topicPages": 1,
-      "topicWindowFrom": "2026-12-09T00:00:00+08:00",
-      "topicWindowTo": null,
+      "topicsScanned": 2010,
+      "topicsInWindow": 1937,
+      "topicPages": 67,
+      "topicWindowFrom": "2026-12-04T00:00:00+08:00",
+      "topicWindowTo": "2026-12-12T22:40:27.634+0800",
       "boundaryReachedBeforeWindow": true,
-      "attachmentsObserved": 0,
-      "uniqueFileIds": 0,
+      "attachmentsObserved": 1189,
+      "uniqueFileIds": 1189,
       "duplicateFileIds": 0,
-      "newRecords": 0,
-      "existingRecordsRefreshed": 0,
+      "newRecords": 1087,
+      "existingRecordsRefreshed": 102,
       "attachmentContentRead": false,
       "sourceMetadataFields": [
         "fileId",
@@ -37,105 +37,47 @@
         "sourceHash",
         "source"
       ],
-      "windowStart": "2026-12-09T00:00:00+08:00",
-      "windowEnd": "2026-12-11T08:32:21.284Z",
-      "windowEndDate": "2026-12-11",
+      "windowStart": "2026-12-04T00:00:00+08:00",
+      "windowEnd": "2026-12-12T15:28:21.603Z",
+      "windowEndDate": "2026-12-12",
       "windowComplete": true,
       "archiveHasMore": true
     },
-    "coverageStatus": "pending",
+    "coverageStatus": "complete",
     "requestedWindowStart": "2026-12-11T18:00:00+08:00",
     "requestedCutoff": "2026-12-12T18:00:00+08:00",
-    "coverageScans": [
-      {
-        "observedAt": "2026-12-06T08:33:57.441Z",
-        "sourceGroup": "88888142214212",
-        "sourceName": "水木调研纪要-2.0",
-        "topicsScanned": 210,
-        "topicsInWindow": 176,
-        "topicPages": 7,
-        "topicWindowFrom": "2026-12-04T00:00:00+08:00",
-        "topicWindowTo": "2026-12-04T13:35:26.786+0800",
-        "boundaryReachedBeforeWindow": true,
-        "attachmentsObserved": 102,
-        "uniqueFileIds": 102,
-        "duplicateFileIds": 0,
-        "newRecords": 0,
-        "existingRecordsRefreshed": 61,
-        "attachmentContentRead": false,
-        "sourceMetadataFields": [
-          "fileId",
-          "topicId",
-          "filename",
-          "extension",
-          "mime",
-          "bytes",
-          "fileCreatedAt",
-          "topicCreatedAt",
-          "durationSeconds",
-          "downloadCount",
-          "sourceHash",
-          "source"
-        ],
-        "windowStart": "2026-12-04T00:00:00+08:00",
-        "windowEnd": "2026-12-06T08:33:57.441Z",
-        "windowEndDate": "2026-12-06",
-        "windowComplete": true,
-        "archiveHasMore": true
-      },
-      {
-        "observedAt": "2026-12-11T08:32:21.284Z",
-        "sourceGroup": "88888142214212",
-        "sourceName": "水木调研纪要-2.0",
-        "topicsScanned": 30,
-        "topicsInWindow": 0,
-        "topicPages": 1,
-        "topicWindowFrom": "2026-12-09T00:00:00+08:00",
-        "topicWindowTo": null,
-        "boundaryReachedBeforeWindow": true,
-        "attachmentsObserved": 0,
-        "uniqueFileIds": 0,
-        "duplicateFileIds": 0,
-        "newRecords": 0,
-        "existingRecordsRefreshed": 0,
-        "attachmentContentRead": false,
-        "sourceMetadataFields": [
-          "fileId",
-          "topicId",
-          "filename",
-          "extension",
-          "mime",
-          "bytes",
-          "fileCreatedAt",
-          "topicCreatedAt",
-          "durationSeconds",
-          "downloadCount",
-          "sourceHash",
-          "source"
-        ],
-        "windowStart": "2026-12-09T00:00:00+08:00",
-        "windowEnd": "2026-12-11T08:32:21.284Z",
-        "windowEndDate": "2026-12-11",
-        "windowComplete": true,
-        "archiveHasMore": true
-      }
-    ],
-    "missingIntervals": [
-      {
-        "start": "2026-12-11T18:00:00+08:00",
-        "end": "2026-12-12T18:00:00+08:00"
-      }
-    ],
     "publicationEligibility": {
       "policy": "scan-observed-after-16",
-      "eligible": false,
-      "scanObservedAt": "2026-12-11T08:32:21.284Z",
-      "coverageComplete": false
+      "eligible": true,
+      "scanObservedAt": "2026-12-12T15:28:21.603Z",
+      "coverageComplete": true
     }
   },
   "groups": {
-    "segments": [],
-    "minutes": [],
+    "segments": [
+      {
+        "title": "【国金商社】持续Call酒店：经济工作会议稳定需求预期，供给持续收缩降速，迎来拐点~——内需服务消费“最靓的仔”",
+        "publishedAt": "2026-12-11T19:10:41.539000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521824111488214"
+      },
+      {
+        "title": "众鑫股份：一次餐饮具必选品类，渗透率保持提升；制造优势、泰国基地布局领先，加速份额提升",
+        "publishedAt": "2026-12-11T18:23:02.065000+08:00",
+        "sector": "餐饮茶饮",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258154888811242"
+      }
+    ],
+    "minutes": [
+      {
+        "id": "zsxq-file-181451158455542",
+        "title": "新型烟草政策交流20261212.pdf",
+        "publishedAt": "2026-12-12T12:23:36.314000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521824144584424",
+        "status": "仅标题登记",
+        "sector": "other"
+      }
+    ],
     "audio": [],
     "reports": []
   },

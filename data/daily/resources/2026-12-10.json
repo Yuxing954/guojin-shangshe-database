@@ -3,25 +3,25 @@
   "date": "2026-12-10",
   "windowStart": "2026-12-09T18:00:00+08:00",
   "cutoff": "2026-12-10T18:00:00+08:00",
-  "sourceThrough": "2026-12-04T13:35:26.786+0800",
+  "sourceThrough": "2026-12-12T22:40:27.634+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-12-06T08:33:57.441Z",
-    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "generatedAt": "2026-12-12T15:28:21.603Z",
+    "sourceThrough": "2026-12-12T22:40:27.634+0800",
     "scan": {
-      "observedAt": "2026-12-11T08:32:21.284Z",
+      "observedAt": "2026-12-12T15:28:21.603Z",
       "sourceGroup": "88888142214212",
       "sourceName": "水木调研纪要-2.0",
-      "topicsScanned": 30,
-      "topicsInWindow": 0,
-      "topicPages": 1,
-      "topicWindowFrom": "2026-12-09T00:00:00+08:00",
-      "topicWindowTo": null,
+      "topicsScanned": 2010,
+      "topicsInWindow": 1937,
+      "topicPages": 67,
+      "topicWindowFrom": "2026-12-04T00:00:00+08:00",
+      "topicWindowTo": "2026-12-12T22:40:27.634+0800",
       "boundaryReachedBeforeWindow": true,
-      "attachmentsObserved": 0,
-      "uniqueFileIds": 0,
+      "attachmentsObserved": 1189,
+      "uniqueFileIds": 1189,
       "duplicateFileIds": 0,
-      "newRecords": 0,
-      "existingRecordsRefreshed": 0,
+      "newRecords": 1087,
+      "existingRecordsRefreshed": 102,
       "attachmentContentRead": false,
       "sourceMetadataFields": [
         "fileId",
@@ -37,71 +37,230 @@
         "sourceHash",
         "source"
       ],
-      "windowStart": "2026-12-09T00:00:00+08:00",
-      "windowEnd": "2026-12-11T08:32:21.284Z",
-      "windowEndDate": "2026-12-11",
+      "windowStart": "2026-12-04T00:00:00+08:00",
+      "windowEnd": "2026-12-12T15:28:21.603Z",
+      "windowEndDate": "2026-12-12",
       "windowComplete": true,
       "archiveHasMore": true
     },
     "coverageStatus": "complete",
     "requestedWindowStart": "2026-12-09T18:00:00+08:00",
     "requestedCutoff": "2026-12-10T18:00:00+08:00",
-    "coverageScans": [
-      {
-        "observedAt": "2026-12-11T08:32:21.284Z",
-        "sourceGroup": "88888142214212",
-        "sourceName": "水木调研纪要-2.0",
-        "topicsScanned": 30,
-        "topicsInWindow": 0,
-        "topicPages": 1,
-        "topicWindowFrom": "2026-12-09T00:00:00+08:00",
-        "topicWindowTo": null,
-        "boundaryReachedBeforeWindow": true,
-        "attachmentsObserved": 0,
-        "uniqueFileIds": 0,
-        "duplicateFileIds": 0,
-        "newRecords": 0,
-        "existingRecordsRefreshed": 0,
-        "attachmentContentRead": false,
-        "sourceMetadataFields": [
-          "fileId",
-          "topicId",
-          "filename",
-          "extension",
-          "mime",
-          "bytes",
-          "fileCreatedAt",
-          "topicCreatedAt",
-          "durationSeconds",
-          "downloadCount",
-          "sourceHash",
-          "source"
-        ],
-        "windowStart": "2026-12-09T00:00:00+08:00",
-        "windowEnd": "2026-12-11T08:32:21.284Z",
-        "windowEndDate": "2026-12-11",
-        "windowComplete": true,
-        "archiveHasMore": true
-      }
-    ],
     "publicationEligibility": {
       "policy": "scan-observed-after-16",
       "eligible": true,
-      "scanObservedAt": "2026-12-11T08:32:21.284Z",
+      "scanObservedAt": "2026-12-12T15:28:21.603Z",
       "coverageComplete": true
     }
   },
   "groups": {
-    "segments": [],
+    "segments": [
+      {
+        "title": "【东北美护商贸】美护板块估值修复，优选高增标的",
+        "publishedAt": "2026-12-10T16:20:34.874000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145228554228"
+      },
+      {
+        "title": "美护大涨点评：看好大促旺季表现与底部筹码重估，重点推荐若羽臣、上海家化、毛戈平、上美股份！",
+        "publishedAt": "2026-12-10T14:43:59.746000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/14425824141445252"
+      },
+      {
+        "title": "[太阳]【东方零售美护】红果短剧流量成本再降级，再造抖音神话",
+        "publishedAt": "2026-12-10T13:37:40.450000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825452511854"
+      },
+      {
+        "title": "[红包]【申万美护】美护指数今日涨幅3.9%，政治局会议推动消费扩容提质",
+        "publishedAt": "2026-12-10T13:37:32.456000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825452511454"
+      },
+      {
+        "title": "美护：政策催化与低持仓下估值修复，关注费用效率与盈利兑现",
+        "publishedAt": "2026-12-10T13:18:42.569000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825418844844"
+      },
+      {
+        "title": "【国泰海通轻工 刘佳昆】新型烟草：国内HNB预期渐近",
+        "publishedAt": "2026-12-10T12:59:43.615000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825418184844"
+      },
+      {
+        "title": "【国金商社】2027 Call酒店（五）酒店一线观察：直营调改、供给降速、渠道变革-电话会议邀请",
+        "publishedAt": "2026-12-10T12:20:54.215000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152484222111"
+      },
+      {
+        "title": "【中信社服】旅游板块大涨简评：股价表现活跃，优选成长标的",
+        "publishedAt": "2026-12-10T12:20:27.851000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152484811822"
+      },
+      {
+        "title": "【长江社服】酒店行业周度数据更新",
+        "publishedAt": "2026-12-10T11:31:24.570000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145284545258"
+      },
+      {
+        "title": "旅游板块大涨：政策预期升温，关注主题催化",
+        "publishedAt": "2026-12-10T10:59:52.220000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825428521254"
+      },
+      {
+        "title": "🐒景区板块重点“猴”概念标的",
+        "publishedAt": "2026-12-10T10:07:30.387000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152458514252"
+      },
+      {
+        "title": "【古茗】公司交流要点：加盟商利润7月起同比回正，六代店提振堂食+咖啡烘焙拉动同店和利润，关注同店&开店拐点+高分红的现制饮品龙头",
+        "publishedAt": "2026-12-10T09:59:57.749000+08:00",
+        "sector": "餐饮茶饮",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152455414281"
+      },
+      {
+        "title": "#2027年铁路大大大大调图，利好京沪高铁",
+        "publishedAt": "2026-12-10T09:19:00.434000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152212844482"
+      },
+      {
+        "title": "【12.9食饮增量信息】洽洽食品符合红利低波画像，继续重点推荐；近期合同奶价涨幅显著持续，继续重点推荐头部乳企；鸣鸣很忙建议派发特别股息20亿元；泸州老窖集团增持。",
+        "publishedAt": "2026-12-10T08:46:20.615000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152215221552"
+      },
+      {
+        "title": "【东方食饮】鸣鸣很忙派息点评：上市后首次派息，股东回报机制强化",
+        "publishedAt": "2026-12-10T08:35:12.418000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145522541518"
+      },
+      {
+        "title": "布鲁可：海外动销高增，产品与渠道拓展并进",
+        "publishedAt": "2026-12-09T23:11:07.013000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/14425824544151242"
+      },
+      {
+        "title": "国盛商社【传智教育】首次覆盖：全面拥抱AI，盈利弹性释放",
+        "publishedAt": "2026-12-09T22:06:55.329000+08:00",
+        "sector": "教育人服",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825118555524"
+      },
+      {
+        "title": "📈巨子生物：美妆市场竞争加剧，考验定价定力",
+        "publishedAt": "2026-12-09T21:40:39.899000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145882141848"
+      },
+      {
+        "title": "重视红果短剧风口，再造美护品牌抖音神话【国金纺服美护】",
+        "publishedAt": "2026-12-09T20:49:36.371000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152885115542"
+      },
+      {
+        "title": "20261209#鸣鸣很忙派发...",
+        "publishedAt": "2026-12-09T19:01:31.513000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152854151241"
+      }
+    ],
     "minutes": [],
-    "audio": [],
-    "reports": []
+    "audio": [
+      {
+        "id": "zsxq-file-412582884182558",
+        "title": "免税市场近况20261207.mp3",
+        "publishedAt": "2026-12-10T11:29:05.535000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152485818121",
+        "status": "未转写",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-181451552128452",
+        "title": "新消费晚五荟：商社27年度策略巡礼-三条主线：底部拐点消费出海红利资产20261209.mp3",
+        "publishedAt": "2026-12-10T11:06:40.832000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152451484281",
+        "status": "未转写",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-412582844411218",
+        "title": "一起教育科技261209.mp3",
+        "publishedAt": "2026-12-10T01:05:36.965000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152821554582",
+        "status": "未转写",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-814284855855252",
+        "title": "北京人力20261208.mp3",
+        "publishedAt": "2026-12-10T01:05:36.965000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152821554582",
+        "status": "未转写",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-214284855512281",
+        "title": "商社机会再梳理20261208.mp3",
+        "publishedAt": "2026-12-10T01:00:38.345000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825158222814",
+        "status": "未转写",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-814284855521242",
+        "title": "中高端渠道专家交流-黄金珠宝、化妆品、奢侈品、线下零售等情况分享20261208.mp3",
+        "publishedAt": "2026-12-10T00:40:22.774000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152824154151",
+        "status": "未转写",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-412582844451858",
+        "title": "加盟连锁制黄金珠宝的红利属性探讨-周大福_潮宏基_周大生等20261208.mp3",
+        "publishedAt": "2026-12-10T00:40:22.774000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152824154151",
+        "status": "未转写",
+        "sector": "other"
+      }
+    ],
+    "reports": [
+      {
+        "id": "zsxq-file-584514112425484",
+        "title": "中国化妆品月报：2026年11月需求走弱，品牌分化加剧，毛戈平继续领跑China Cosmetics_ Monthly tracker_ Nov-26_ Widening brand divergence on weaker industry demand; Mao Geping continues to lead.pdf",
+        "publishedAt": "2026-12-10T11:05:32.415000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152451485541",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-214284512225581",
+        "title": "中国酒店业-不一样的复苏-一样的成长20261209.pdf",
+        "publishedAt": "2026-12-09T23:06:38.349000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145855555588",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-814284512284252",
+        "title": "商社27年度策略-三条主线-底部拐点消费出海红利资产20261209.pdf",
+        "publishedAt": "2026-12-09T23:05:16.316000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152822281111",
+        "status": "仅标题登记",
+        "sector": "other"
+      }
+    ]
   },
-  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
-  "attachmentBackfill": {
-    "at": "2026-12-11T18:00:32+08:00",
-    "originalCutoff": "2026-12-10T18:00:00+08:00",
-    "indexGeneratedAt": "2026-12-06T08:33:57.441Z",
-    "previousIndexGeneratedAt": "2026-12-06T08:33:57.441Z"
-  }
+  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。"
 }

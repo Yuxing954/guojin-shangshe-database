@@ -3,25 +3,25 @@
   "date": "2026-12-09",
   "windowStart": "2026-12-08T18:00:00+08:00",
   "cutoff": "2026-12-09T18:00:00+08:00",
-  "sourceThrough": "2026-12-04T13:35:26.786+0800",
+  "sourceThrough": "2026-12-12T22:40:27.634+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-12-06T08:33:57.441Z",
-    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "generatedAt": "2026-12-12T15:28:21.603Z",
+    "sourceThrough": "2026-12-12T22:40:27.634+0800",
     "scan": {
-      "observedAt": "2026-12-09T08:30:38.905Z",
+      "observedAt": "2026-12-12T15:28:21.603Z",
       "sourceGroup": "88888142214212",
       "sourceName": "水木调研纪要-2.0",
-      "topicsScanned": 30,
-      "topicsInWindow": 0,
-      "topicPages": 1,
-      "topicWindowFrom": "2026-12-07T00:00:00+08:00",
-      "topicWindowTo": null,
+      "topicsScanned": 2010,
+      "topicsInWindow": 1937,
+      "topicPages": 67,
+      "topicWindowFrom": "2026-12-04T00:00:00+08:00",
+      "topicWindowTo": "2026-12-12T22:40:27.634+0800",
       "boundaryReachedBeforeWindow": true,
-      "attachmentsObserved": 0,
-      "uniqueFileIds": 0,
+      "attachmentsObserved": 1189,
+      "uniqueFileIds": 1189,
       "duplicateFileIds": 0,
-      "newRecords": 0,
-      "existingRecordsRefreshed": 0,
+      "newRecords": 1087,
+      "existingRecordsRefreshed": 102,
       "attachmentContentRead": false,
       "sourceMetadataFields": [
         "fileId",
@@ -37,115 +37,143 @@
         "sourceHash",
         "source"
       ],
-      "windowStart": "2026-12-07T00:00:00+08:00",
-      "windowEnd": "2026-12-09T08:30:38.905Z",
-      "windowEndDate": "2026-12-09",
+      "windowStart": "2026-12-04T00:00:00+08:00",
+      "windowEnd": "2026-12-12T15:28:21.603Z",
+      "windowEndDate": "2026-12-12",
       "windowComplete": true,
       "archiveHasMore": true
     },
-    "coverageStatus": "pending",
+    "coverageStatus": "complete",
     "requestedWindowStart": "2026-12-08T18:00:00+08:00",
     "requestedCutoff": "2026-12-09T18:00:00+08:00",
-    "coverageScans": [
-      {
-        "observedAt": "2026-12-06T08:33:57.441Z",
-        "sourceGroup": "88888142214212",
-        "sourceName": "水木调研纪要-2.0",
-        "topicsScanned": 210,
-        "topicsInWindow": 176,
-        "topicPages": 7,
-        "topicWindowFrom": "2026-12-04T00:00:00+08:00",
-        "topicWindowTo": "2026-12-04T13:35:26.786+0800",
-        "boundaryReachedBeforeWindow": true,
-        "attachmentsObserved": 102,
-        "uniqueFileIds": 102,
-        "duplicateFileIds": 0,
-        "newRecords": 0,
-        "existingRecordsRefreshed": 61,
-        "attachmentContentRead": false,
-        "sourceMetadataFields": [
-          "fileId",
-          "topicId",
-          "filename",
-          "extension",
-          "mime",
-          "bytes",
-          "fileCreatedAt",
-          "topicCreatedAt",
-          "durationSeconds",
-          "downloadCount",
-          "sourceHash",
-          "source"
-        ],
-        "windowStart": "2026-12-04T00:00:00+08:00",
-        "windowEnd": "2026-12-06T08:33:57.441Z",
-        "windowEndDate": "2026-12-06",
-        "windowComplete": true,
-        "archiveHasMore": true
-      },
-      {
-        "observedAt": "2026-12-11T08:32:21.284Z",
-        "sourceGroup": "88888142214212",
-        "sourceName": "水木调研纪要-2.0",
-        "topicsScanned": 30,
-        "topicsInWindow": 0,
-        "topicPages": 1,
-        "topicWindowFrom": "2026-12-09T00:00:00+08:00",
-        "topicWindowTo": null,
-        "boundaryReachedBeforeWindow": true,
-        "attachmentsObserved": 0,
-        "uniqueFileIds": 0,
-        "duplicateFileIds": 0,
-        "newRecords": 0,
-        "existingRecordsRefreshed": 0,
-        "attachmentContentRead": false,
-        "sourceMetadataFields": [
-          "fileId",
-          "topicId",
-          "filename",
-          "extension",
-          "mime",
-          "bytes",
-          "fileCreatedAt",
-          "topicCreatedAt",
-          "durationSeconds",
-          "downloadCount",
-          "sourceHash",
-          "source"
-        ],
-        "windowStart": "2026-12-09T00:00:00+08:00",
-        "windowEnd": "2026-12-11T08:32:21.284Z",
-        "windowEndDate": "2026-12-11",
-        "windowComplete": true,
-        "archiveHasMore": true
-      }
-    ],
-    "missingIntervals": [
-      {
-        "start": "2026-12-08T18:00:00+08:00",
-        "end": "2026-12-09T00:00:00+08:00"
-      }
-    ],
     "publicationEligibility": {
       "policy": "scan-observed-after-16",
       "eligible": true,
-      "scanObservedAt": "2026-12-09T08:30:38.905Z",
-      "coverageComplete": false
-    },
-    "scanReceiptFile": "data/daily/resources/2026-12-09.json",
-    "usedHistoricalScan": true
+      "scanObservedAt": "2026-12-12T15:28:21.603Z",
+      "coverageComplete": true
+    }
   },
   "groups": {
-    "segments": [],
-    "minutes": [],
-    "audio": [],
-    "reports": []
+    "segments": [
+      {
+        "title": "旅游板块大涨：政策预期升温，关注主题催化",
+        "publishedAt": "2026-12-09T17:24:35.478000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145848428248"
+      },
+      {
+        "title": "茶饮门店呈现供给出清、龙头集中，外卖基数退潮+经营提质，古茗、霸王茶姬Q3同店转正，明年有望加速开店——关注龙头从成熟下行期估值切换至确定稳健成长估值",
+        "publishedAt": "2026-12-09T14:35:08.136000+08:00",
+        "sector": "餐饮茶饮",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145415488528"
+      },
+      {
+        "title": "继续重点Call酒店！我们推荐的逻辑重点在于供给端收缩，从周期的视角去推荐，向上看是内需里难得具备进攻型的品种！12月金股# 锦江酒店",
+        "publishedAt": "2026-12-09T14:27:32.604000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/14425824285814222"
+      },
+      {
+        "title": "BOSS直聘可转债及回购计划要点【广发传媒互联网】",
+        "publishedAt": "2026-12-09T09:01:37.833000+08:00",
+        "sector": "教育人服",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145485214258"
+      },
+      {
+        "title": "🌸【朗姿股份】金股更新：女装线下进展超预期，持续推荐❗",
+        "publishedAt": "2026-12-09T08:55:40.233000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152585155512"
+      },
+      {
+        "title": "美护指数今日涨幅3.8%，政治局会议推动消费扩容提质",
+        "publishedAt": "2026-12-08T22:10:09.822000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521484548558224"
+      },
+      {
+        "title": "[玫瑰]英美烟草发布2026年业绩Pre-close",
+        "publishedAt": "2026-12-08T20:33:17.229000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548212525842828"
+      },
+      {
+        "title": "🌟【国金商社】小菜园26M11点评",
+        "publishedAt": "2026-12-08T19:03:21.045000+08:00",
+        "sector": "餐饮茶饮",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548212551411518"
+      }
+    ],
+    "minutes": [
+      {
+        "id": "zsxq-file-214284551111451",
+        "title": "中高端渠道专家交流-黄金珠宝-化妆品-奢侈品-线下零售等情况分享20261208.pdf",
+        "publishedAt": "2026-12-08T22:07:24.059000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258414241282122",
+        "status": "仅标题登记",
+        "sector": "other"
+      }
+    ],
+    "audio": [
+      {
+        "id": "zsxq-file-814284584548212",
+        "title": "新型烟草产业跟踪20261208.mp3",
+        "publishedAt": "2026-12-09T00:26:30.927000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825221118214",
+        "status": "未转写",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-412582482458218",
+        "title": "消费行业又可以了？261208.mp3",
+        "publishedAt": "2026-12-09T00:19:43.015000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145448884258",
+        "status": "未转写",
+        "sector": "other"
+      }
+    ],
+    "reports": [
+      {
+        "id": "zsxq-file-584514258248454",
+        "title": "商社机会再梳理20261208.pdf",
+        "publishedAt": "2026-12-09T12:21:56.454000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152542288851",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-214284524255811",
+        "title": "巨子生物：美妆市场竞争加剧，考验定价策略.pdf",
+        "publishedAt": "2026-12-09T10:47:47.518000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152524212522",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-412582452442528",
+        "title": "主题投资：消费者调查显示AI智能体日益普及，附消费行业会议要点Thematic Alpha-Consumer Survey Shows AI Agents Gain Traction & Key Themes from the Consumer Conference.pdf",
+        "publishedAt": "2026-12-09T10:07:40.419000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548145455882818",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-181451252228512",
+        "title": "国内新型烟草产业趋势解读20261208.pdf",
+        "publishedAt": "2026-12-08T22:15:25.853000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521484548585254",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-412582484441848",
+        "title": "新型烟草投资机会梳理20261208.pdf",
+        "publishedAt": "2026-12-08T22:15:25.853000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521484548585254",
+        "status": "仅标题登记",
+        "sector": "other"
+      }
+    ]
   },
-  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
-  "attachmentBackfill": {
-    "at": "2026-12-11T18:01:16+08:00",
-    "originalCutoff": "2026-12-09T18:00:00+08:00",
-    "indexGeneratedAt": "2026-12-06T08:33:57.441Z",
-    "previousIndexGeneratedAt": "2026-12-06T08:33:57.441Z"
-  }
+  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。"
 }

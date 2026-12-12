@@ -3,25 +3,25 @@
   "date": "2026-12-11",
   "windowStart": "2026-12-10T18:00:00+08:00",
   "cutoff": "2026-12-11T18:00:00+08:00",
-  "sourceThrough": "2026-12-04T13:35:26.786+0800",
+  "sourceThrough": "2026-12-12T22:40:27.634+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-12-06T08:33:57.441Z",
-    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "generatedAt": "2026-12-12T15:28:21.603Z",
+    "sourceThrough": "2026-12-12T22:40:27.634+0800",
     "scan": {
-      "observedAt": "2026-12-11T08:32:21.284Z",
+      "observedAt": "2026-12-12T15:28:21.603Z",
       "sourceGroup": "88888142214212",
       "sourceName": "水木调研纪要-2.0",
-      "topicsScanned": 30,
-      "topicsInWindow": 0,
-      "topicPages": 1,
-      "topicWindowFrom": "2026-12-09T00:00:00+08:00",
-      "topicWindowTo": null,
+      "topicsScanned": 2010,
+      "topicsInWindow": 1937,
+      "topicPages": 67,
+      "topicWindowFrom": "2026-12-04T00:00:00+08:00",
+      "topicWindowTo": "2026-12-12T22:40:27.634+0800",
       "boundaryReachedBeforeWindow": true,
-      "attachmentsObserved": 0,
-      "uniqueFileIds": 0,
+      "attachmentsObserved": 1189,
+      "uniqueFileIds": 1189,
       "duplicateFileIds": 0,
-      "newRecords": 0,
-      "existingRecordsRefreshed": 0,
+      "newRecords": 1087,
+      "existingRecordsRefreshed": 102,
       "attachmentContentRead": false,
       "sourceMetadataFields": [
         "fileId",
@@ -37,107 +37,113 @@
         "sourceHash",
         "source"
       ],
-      "windowStart": "2026-12-09T00:00:00+08:00",
-      "windowEnd": "2026-12-11T08:32:21.284Z",
-      "windowEndDate": "2026-12-11",
+      "windowStart": "2026-12-04T00:00:00+08:00",
+      "windowEnd": "2026-12-12T15:28:21.603Z",
+      "windowEndDate": "2026-12-12",
       "windowComplete": true,
       "archiveHasMore": true
     },
-    "coverageStatus": "pending",
+    "coverageStatus": "complete",
     "requestedWindowStart": "2026-12-10T18:00:00+08:00",
     "requestedCutoff": "2026-12-11T18:00:00+08:00",
-    "coverageScans": [
-      {
-        "observedAt": "2026-12-06T08:33:57.441Z",
-        "sourceGroup": "88888142214212",
-        "sourceName": "水木调研纪要-2.0",
-        "topicsScanned": 210,
-        "topicsInWindow": 176,
-        "topicPages": 7,
-        "topicWindowFrom": "2026-12-04T00:00:00+08:00",
-        "topicWindowTo": "2026-12-04T13:35:26.786+0800",
-        "boundaryReachedBeforeWindow": true,
-        "attachmentsObserved": 102,
-        "uniqueFileIds": 102,
-        "duplicateFileIds": 0,
-        "newRecords": 0,
-        "existingRecordsRefreshed": 61,
-        "attachmentContentRead": false,
-        "sourceMetadataFields": [
-          "fileId",
-          "topicId",
-          "filename",
-          "extension",
-          "mime",
-          "bytes",
-          "fileCreatedAt",
-          "topicCreatedAt",
-          "durationSeconds",
-          "downloadCount",
-          "sourceHash",
-          "source"
-        ],
-        "windowStart": "2026-12-04T00:00:00+08:00",
-        "windowEnd": "2026-12-06T08:33:57.441Z",
-        "windowEndDate": "2026-12-06",
-        "windowComplete": true,
-        "archiveHasMore": true
-      },
-      {
-        "observedAt": "2026-12-11T08:32:21.284Z",
-        "sourceGroup": "88888142214212",
-        "sourceName": "水木调研纪要-2.0",
-        "topicsScanned": 30,
-        "topicsInWindow": 0,
-        "topicPages": 1,
-        "topicWindowFrom": "2026-12-09T00:00:00+08:00",
-        "topicWindowTo": null,
-        "boundaryReachedBeforeWindow": true,
-        "attachmentsObserved": 0,
-        "uniqueFileIds": 0,
-        "duplicateFileIds": 0,
-        "newRecords": 0,
-        "existingRecordsRefreshed": 0,
-        "attachmentContentRead": false,
-        "sourceMetadataFields": [
-          "fileId",
-          "topicId",
-          "filename",
-          "extension",
-          "mime",
-          "bytes",
-          "fileCreatedAt",
-          "topicCreatedAt",
-          "durationSeconds",
-          "downloadCount",
-          "sourceHash",
-          "source"
-        ],
-        "windowStart": "2026-12-09T00:00:00+08:00",
-        "windowEnd": "2026-12-11T08:32:21.284Z",
-        "windowEndDate": "2026-12-11",
-        "windowComplete": true,
-        "archiveHasMore": true
-      }
-    ],
-    "missingIntervals": [
-      {
-        "start": "2026-12-11T16:32:21.284000+08:00",
-        "end": "2026-12-11T18:00:00+08:00"
-      }
-    ],
     "publicationEligibility": {
       "policy": "scan-observed-after-16",
       "eligible": true,
-      "scanObservedAt": "2026-12-11T08:32:21.284Z",
-      "coverageComplete": false
+      "scanObservedAt": "2026-12-12T15:28:21.603Z",
+      "coverageComplete": true
     }
   },
   "groups": {
-    "segments": [],
+    "segments": [
+      {
+        "title": "餐饮板块推荐更新",
+        "publishedAt": "2026-12-11T14:07:02.769000+08:00",
+        "sector": "餐饮茶饮",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258154855125852"
+      },
+      {
+        "title": "【国金杨欣团队·美护】红果AI短剧+美妆破局投流困境，看好国货美护利润弹性",
+        "publishedAt": "2026-12-11T13:31:33.770000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258154514882251"
+      },
+      {
+        "title": "教育板块：优质内需赛道，关注龙头低估机会！",
+        "publishedAt": "2026-12-11T13:06:23.560000+08:00",
+        "sector": "教育人服",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548142415525458"
+      },
+      {
+        "title": "各位领导、务必重视# 红果短剧投流 美护消费新方向，2027年大机会",
+        "publishedAt": "2026-12-11T11:07:09.112000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548142422525428"
+      },
+      {
+        "title": "地素时尚交流总结：渠道改革成效显现，27年有望实现全渠道共振",
+        "publishedAt": "2026-12-11T09:28:19.334000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258154524422242"
+      },
+      {
+        "title": "推荐黄金珠宝：金价企稳+收入拐点+预计27Q2利润率拐点，关注高股息及明年业绩望修复标的",
+        "publishedAt": "2026-12-11T08:36:02.634000+08:00",
+        "sector": "黄金珠宝",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548142481242458"
+      },
+      {
+        "title": "酒店出行链大涨点评",
+        "publishedAt": "2026-12-11T08:35:34.075000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/45548142481551488"
+      },
+      {
+        "title": "传智教育：新增重点推荐，AI+教育龙头1210",
+        "publishedAt": "2026-12-10T23:21:05.786000+08:00",
+        "sector": "教育人服",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258152151584441"
+      },
+      {
+        "title": "九华旅游：百岁宫缆车改造时间延期，27年负面影响消除",
+        "publishedAt": "2026-12-10T21:32:55.962000+08:00",
+        "sector": "酒店旅游",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825484218184"
+      },
+      {
+        "title": "【开源商社】#促消费政策预期升温，红果短剧有望打开国货美妆新流量空间",
+        "publishedAt": "2026-12-10T19:40:40.141000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152415211452"
+      }
+    ],
     "minutes": [],
     "audio": [],
-    "reports": []
+    "reports": [
+      {
+        "id": "zsxq-file-584514422884444",
+        "title": "中国IP零售与玩具追踪：11月泡泡玛特国内线上销售降幅扩大，名创优品与布鲁可增长提速China IP Retailer and Toy Tracker_ Nov update_ Pop Mart China online decline widened; MINISO_Bloks accelerated.pdf",
+        "publishedAt": "2026-12-11T15:33:14.523000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258154851825852",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-584514558122844",
+        "title": "消费行业观点更新20261210.pdf",
+        "publishedAt": "2026-12-10T22:45:08.551000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/55521825821522154",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-814284221552512",
+        "title": "酒店行业一线观察-直营调改-供给降速-渠道变革20261210.pdf",
+        "publishedAt": "2026-12-10T22:34:53.546000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258152158521112",
+        "status": "仅标题登记",
+        "sector": "other"
+      }
+    ]
   },
   "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。"
 }

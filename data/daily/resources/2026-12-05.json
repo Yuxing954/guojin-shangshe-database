@@ -3,25 +3,25 @@
   "date": "2026-12-05",
   "windowStart": "2026-12-04T18:00:00+08:00",
   "cutoff": "2026-12-05T18:00:00+08:00",
-  "sourceThrough": "2026-12-04T13:35:26.786+0800",
+  "sourceThrough": "2026-12-12T22:40:27.634+0800",
   "attachmentCatalog": {
-    "generatedAt": "2026-12-06T08:33:57.441Z",
-    "sourceThrough": "2026-12-04T13:35:26.786+0800",
+    "generatedAt": "2026-12-12T15:28:21.603Z",
+    "sourceThrough": "2026-12-12T22:40:27.634+0800",
     "scan": {
-      "observedAt": "2026-12-06T08:33:57.441Z",
+      "observedAt": "2026-12-12T15:28:21.603Z",
       "sourceGroup": "88888142214212",
       "sourceName": "水木调研纪要-2.0",
-      "topicsScanned": 210,
-      "topicsInWindow": 176,
-      "topicPages": 7,
+      "topicsScanned": 2010,
+      "topicsInWindow": 1937,
+      "topicPages": 67,
       "topicWindowFrom": "2026-12-04T00:00:00+08:00",
-      "topicWindowTo": "2026-12-04T13:35:26.786+0800",
+      "topicWindowTo": "2026-12-12T22:40:27.634+0800",
       "boundaryReachedBeforeWindow": true,
-      "attachmentsObserved": 102,
-      "uniqueFileIds": 102,
+      "attachmentsObserved": 1189,
+      "uniqueFileIds": 1189,
       "duplicateFileIds": 0,
-      "newRecords": 0,
-      "existingRecordsRefreshed": 61,
+      "newRecords": 1087,
+      "existingRecordsRefreshed": 102,
       "attachmentContentRead": false,
       "sourceMetadataFields": [
         "fileId",
@@ -38,8 +38,8 @@
         "source"
       ],
       "windowStart": "2026-12-04T00:00:00+08:00",
-      "windowEnd": "2026-12-06T08:33:57.441Z",
-      "windowEndDate": "2026-12-06",
+      "windowEnd": "2026-12-12T15:28:21.603Z",
+      "windowEndDate": "2026-12-12",
       "windowComplete": true,
       "archiveHasMore": true
     },
@@ -49,20 +49,53 @@
     "publicationEligibility": {
       "policy": "scan-observed-after-16",
       "eligible": true,
-      "scanObservedAt": "2026-12-06T08:33:57.441Z",
+      "scanObservedAt": "2026-12-12T15:28:21.603Z",
       "coverageComplete": true
     }
   },
   "groups": {
-    "segments": [],
+    "segments": [
+      {
+        "title": "【西普尼】历峰集团验证腕表珠宝品类高增，春节旺季+高端品牌+免税共振，把握金表品牌升维窗口",
+        "publishedAt": "2026-12-05T11:46:18.392000+08:00",
+        "sector": "免税",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258412822444511"
+      },
+      {
+        "title": "[红包]# 布鲁可 调研要点261203（请勿转发、欢迎探讨！）",
+        "publishedAt": "2026-12-05T11:45:58.189000+08:00",
+        "sector": "零售与消费出海",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258412822442141"
+      }
+    ],
     "minutes": [],
     "audio": [],
-    "reports": []
+    "reports": [
+      {
+        "id": "zsxq-file-814282252188522",
+        "title": "中国东方教育20261204.pdf",
+        "publishedAt": "2026-12-04T23:24:57.736000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/82258412885258852",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-584515525824414",
+        "title": "鸣鸣很忙20261204.pdf",
+        "publishedAt": "2026-12-04T23:20:26.323000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258412885815581",
+        "status": "仅标题登记",
+        "sector": "other"
+      },
+      {
+        "id": "zsxq-file-214282258545881",
+        "title": "电子烟行业观点更新20261204.pdf",
+        "publishedAt": "2026-12-04T23:11:59.214000+08:00",
+        "url": "https://wx.zsxq.com/group/88888142214212/topic/22258412885511581",
+        "status": "仅标题登记",
+        "sector": "other"
+      }
+    ]
   },
-  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。",
-  "attachmentBackfill": {
-    "at": "2026-12-07T10:00:08+08:00",
-    "originalCutoff": "2026-12-05T18:00:00+08:00",
-    "indexGeneratedAt": "2026-12-06T08:33:57.441Z"
-  }
+  "policy": "仅依据已入库元数据列出标题、发布时间和来源主题；未下载、读取或转写附件，不把研究报告标为纪要。"
 }
